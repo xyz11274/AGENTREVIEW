@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:50:31.202574+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "fd78f2ead625891c5d0a5da57386ad2d3a6bb2dd65a43f214ac3510ca689a9db",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces μ-EigenGame, an unbiased, parallelizable reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. It motivates the change by identifying bias in α-EigenGame's minibatch updates, derives a linear update that decomposes over data partitions, proves asymptotic equivalence and zero bias (Lemmas 1–2), proves global convergence (Theorem 1) and that SVD is the unique Nash of a new game (Theorem 2), and validates on MNIST, a 14B-sample Meena embedding dataset, and a Facebook graph spectral clustering task.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, moving logically from bias diagnosis (Section 3.1) to bias removal (3.2), parallelism (3.3), theory (Section 4), experiments (Section 5), and discussion (Section 6), with a clear contributions paragraph in the introduction.\n  evidence_anchors: [SRC-004, SRC-008, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained: the \"penalties\" line (line 6) is left blank and the update direction is only given as \"rewards − penalties,\" so a reader cannot reproduce the algorithm from the pseudocode alone without reconstructing equation (4).\n  evidence_anchors: [SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: Fill in line 6 with the explicit penalty expression $\\sum_{j<i}(\\hat{v}_i^\\top C_m\\hat{v}_j)\\hat{v}_j$ and state the reward term explicitly, so the pseudocode matches equation (4).\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper repeatedly defers essential algorithmic and experimental detail to appendices (Algorithm 2, Jax pseudocode in Appendix F, efficient graph pseudocode in Appendix G, additional experiments in Appendix A), which weakens the main-text self-containedness for an expert reader.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 3\n  actionable_suggestion: Inline at least the core parallel aggregation step (Algorithm 2) and the graph-Laplacian update transformation into the main text, or summarize their key equations so the main narrative is self-sufficient.\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: Terminology is introduced and used consistently, with the α/μ naming convention clearly defined and the \"pseudo-gradient\" vs \"gradient\" distinction explicitly flagged when Δ is renamed to ∇̃.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The notation section defines hats for approximations, column ordering by eigenvalue, the parent notation $v_{j<i}$, the abbreviation $\\sum_{j<i}$, and the $v_{-i}$ convention, giving a consistent symbolic foundation.\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the α-EigenGame gradient in equation (2) uses $v_j$ (unhatted) in the denominator while the surrounding text and equation (1) use $\\hat{v}_j$, an inconsistency that could confuse readers about whether the true or approximate parent is meant.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 3\n  actionable_suggestion: Make the hat convention consistent throughout equations (1)–(3), or add a one-line note clarifying when true vs. approximate parents appear.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The step from equation (3) to equation (4) relies on the asymptotic assumption that $\\hat{v}_j$ is an eigenvector so that $C\\hat{v}_j=\\lambda'\\hat{v}_j$; the paper states this but the intermediate algebra (why the penalty direction collapses to $\\hat{v}_j$) is compressed and would benefit from an explicit line.\n  evidence_anchors: [SRC-009]\n  confidence: 3\n  actionable_suggestion: Add the explicit substitution $C\\hat{v}_j=\\lambda'\\hat{v}_j$ and $\\|\\hat{v}_j\\|=1$ as a displayed intermediate step between equations (3) and (4).\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The utility function in equation (8) is well explained, with the deflation term annotated and the stop-gradient operator $\\bullet$ defined, and the Rayleigh-quotient interpretation of $u_i^\\mu$ clearly stated.\n  evidence_anchors: [SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and well captioned, with the top/bottom panels and the (i)–(iv) sub-panels of 1b explicitly explained, including the Jensen's-inequality footnote for the downward shift.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 2's caption describes model and data parallelism with color-coded copies and $M=4$ devices, but the figure is referenced with the (a)/(b) labels split across the caption text, making it harder to map the description to the correct panel.\n  evidence_anchors: [SRC-011]\n  confidence: 2\n  actionable_suggestion: Ensure the (a)/(b) sub-labels are placed directly under each panel and that the caption text for each panel is clearly separated.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 3's caption is thorough, specifying runtime, minibatch sizes, learning-rate selection, number of trials, and the meaning of shading, which aids interpretation of the MNIST comparison.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 5a's caption relies on a non-standard \"petals\" visualization with a color-bar ordering instruction (\"starting with the rightmost petal and proceeding counterclockwise\"), which is difficult to parse without seeing the figure and may not be legible to a reader.\n  evidence_anchors: [SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a conventional confusion-matrix or per-cluster accuracy table alongside the petal plot so the clustering result is verifiable without decoding the visualization.\n\nKey questions for the authors:\n- Can you complete Algorithm 1 (line 6) so the pseudocode is self-contained and matches equation (4)?\n- Is the use of $v_j$ vs $\\hat{v}_j$ in equations (2)–(3) intentional, and can the hat convention be made uniform?\n- Could the key parallel aggregation (Algorithm 2) and graph-Laplacian update be inlined into the main text to reduce reliance on appendices?\n- Can Figure 5a be supplemented with a quantitative clustering table to make the result legible without the petal encoding?\n\nRecommendation: Accept",
+  "request_sha256": "419cc850620815d9f7de0f2207fb5ea82f5bb52fbc3088aa711d5566faccaaf7",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "ecb88b418226a02291524c711e235121e8336f7f925daee52b0f2083679ee42e"
+  },
+  "review_plan_identity_sha256": "f830599fa4a2a2947ca97bb2821ecbc32ab428814d546b358111871762811291",
+  "role": "CLAR",
+  "run_id": "no-memory-vector_search"
+}

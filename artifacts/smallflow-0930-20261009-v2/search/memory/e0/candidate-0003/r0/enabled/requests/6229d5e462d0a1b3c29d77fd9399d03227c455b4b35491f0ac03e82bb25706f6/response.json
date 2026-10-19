@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"topic\": \"CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity\",\n  \"content\": \"Reusable CLAR review guidance for papers proposing a soft-NLL / graph-distance target distribution over a WordNet-style taxonomy, applied to selective classification and zero-shot learning.\\n\\nKey CLAR weaknesses to check for and flag:\\n- CLAR-WRT: prose with grammatical errors/typos that impede comprehension (e.g., 'may poses', 'we presents', 'coconvolutional', 'sotmax-NLL', 'Shirk factor', 'predicated label', 'the hit meter'); inconsistent terminology across soft-NLL / softmax-NLL / hard-NLL. Suggest native-speaker proofreading and terminology standardization.\\n- CLAR-WRT: super-group retrieval algorithm given as prose steps rather than self-contained pseudocode; quantities used before definition (e.g., '1-hCorrectSet'); ambiguous ell-vs-digit-one notation ('l-hCorrectSet' vs '1-hCorrectSet'). Suggest numbered pseudocode with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, named variables, and disambiguation of ell vs 1.\\n- CLAR-WRT: selective-classification mechanism described with undefined symbols (selection function g(x), threshold theta, 'SR_top-1(x)', 'theta_o'); relationship between theta and target risk only gestured at. Suggest defining SR_top-1(x) and theta and stating how theta is set from a target risk.\\n- CLAR-NOT: inconsistent/under-specified notation: NLL target written as pi(y|x) in one place and Pi_{y0,y} in Eq. 1; taxonomy map defined as Pi_{i,j} = pi(i|j) but used as Pi_{y0,y}; distance metric d_G defined parenthetically mid-sentence. Suggest a notation table, one symbol for the target distribution, and explicit index convention (row = true class).\\n- CLAR-NOT: shrink-factor hyper-parameter confusing: Eq. 2 defines Pi_{i,i}/Pi_{i,j} = f_d, but Table 1 mixes 'distance level', 'shrink factor', and 'probability weights' without showing how the 61.9% normalization is derived; grouped-index vector notation [f_2, f_{3,4}, f_{5,6}] unexplained. Suggest a worked normalization example for the 'tabby' row and explicit explanation of f_{3,4}.\\n- CLAR-FIG: some figures hard to interpret: Figure 2 caption admits symbol-to-set mapping shown for only one curve per figure; Figure 4 (taxonomy statistics) histograms not described in caption; Figure 5 caption uses 'super-group hr' (likely typo for 'hit'). Suggest labeling all curves/symbols, descriptive captions, and fixing the typo.\\n- CLAR-FIG: Tables 2 and 3 report flat hit@k and hierarchical precision@k without inline units/definitions; cryptic 'Model name' rows (e.g., '[4] f2,f3,4,f5,6=0,100,1K') require cross-referencing shrink-vector notation. Suggest a legend/footnote defining the shrink-vector notation and stating hp@k is a fraction in [0,1].\\n- CLAR-WRT: abstract/intro claims not clearly supported by exposition, e.g., 'significant improvement ... in an order of magnitude' vs reported 45-63% relative improvements. Suggest aligning quantitative claims with reported numbers or clarifying what 'order of magnitude' refers to.\\n\\nStrength to acknowledge: a clear, well-labelled taxonomy example figure that concretely illustrates super-group retrieval steps (top-3 predictions 0,1,6; candidates A,B,D; LCA = D).\\n\\nCorrection note: do not treat any prior-paper fact as applying to the current paper; verify each typo, symbol, figure, and table against the current submission before citing.\",\n  \"reviewer_dimension\": \"CLAR\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791540331,
+    "id": "021791540331081f5028489cb353b460b901382cc77486962efc7",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 859,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2515,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3374
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"topic\": \"CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity\",\n  \"content\": \"Reusable CLAR review guidance for papers proposing a soft-NLL / graph-distance target distribution over a WordNet-style taxonomy, applied to selective classification and zero-shot learning.\\n\\nKey CLAR weaknesses to check for and flag:\\n- CLAR-WRT: prose with grammatical errors/typos that impede comprehension (e.g., 'may poses', 'we presents', 'coconvolutional', 'sotmax-NLL', 'Shirk factor', 'predicated label', 'the hit meter'); inconsistent terminology across soft-NLL / softmax-NLL / hard-NLL. Suggest native-speaker proofreading and terminology standardization.\\n- CLAR-WRT: super-group retrieval algorithm given as prose steps rather than self-contained pseudocode; quantities used before definition (e.g., '1-hCorrectSet'); ambiguous ell-vs-digit-one notation ('l-hCorrectSet' vs '1-hCorrectSet'). Suggest numbered pseudocode with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, named variables, and disambiguation of ell vs 1.\\n- CLAR-WRT: selective-classification mechanism described with undefined symbols (selection function g(x), threshold theta, 'SR_top-1(x)', 'theta_o'); relationship between theta and target risk only gestured at. Suggest defining SR_top-1(x) and theta and stating how theta is set from a target risk.\\n- CLAR-NOT: inconsistent/under-specified notation: NLL target written as pi(y|x) in one place and Pi_{y0,y} in Eq. 1; taxonomy map defined as Pi_{i,j} = pi(i|j) but used as Pi_{y0,y}; distance metric d_G defined parenthetically mid-sentence. Suggest a notation table, one symbol for the target distribution, and explicit index convention (row = true class).\\n- CLAR-NOT: shrink-factor hyper-parameter confusing: Eq. 2 defines Pi_{i,i}/Pi_{i,j} = f_d, but Table 1 mixes 'distance level', 'shrink factor', and 'probability weights' without showing how the 61.9% normalization is derived; grouped-index vector notation [f_2, f_{3,4}, f_{5,6}] unexplained. Suggest a worked normalization example for the 'tabby' row and explicit explanation of f_{3,4}.\\n- CLAR-FIG: some figures hard to interpret: Figure 2 caption admits symbol-to-set mapping shown for only one curve per figure; Figure 4 (taxonomy statistics) histograms not described in caption; Figure 5 caption uses 'super-group hr' (likely typo for 'hit'). Suggest labeling all curves/symbols, descriptive captions, and fixing the typo.\\n- CLAR-FIG: Tables 2 and 3 report flat hit@k and hierarchical precision@k without inline units/definitions; cryptic 'Model name' rows (e.g., '[4] f2,f3,4,f5,6=0,100,1K') require cross-referencing shrink-vector notation. Suggest a legend/footnote defining the shrink-vector notation and stating hp@k is a fraction in [0,1].\\n- CLAR-WRT: abstract/intro claims not clearly supported by exposition, e.g., 'significant improvement ... in an order of magnitude' vs reported 45-63% relative improvements. Suggest aligning quantitative claims with reported numbers or clarifying what 'order of magnitude' refers to.\\n\\nStrength to acknowledge: a clear, well-labelled taxonomy example figure that concretely illustrates super-group retrieval steps (top-3 predictions 0,1,6; candidates A,B,D; LCA = D).\\n\\nCorrection note: do not treat any prior-paper fact as applying to the current paper; verify each typo, symbol, figure, and table against the current submission before citing.\",\n  \"reviewer_dimension\": \"CLAR\"\n}",
+  "request_id": "6229d5e462d0a1b3c29d77fd9399d03227c455b4b35491f0ac03e82bb25706f6",
+  "response_sha256": "b3121646f8ea2906b4c68f68a3c3a33b382872396c6ab362ac1e0b3cb8710d44",
+  "tokens": {
+    "input_tokens": 2514,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

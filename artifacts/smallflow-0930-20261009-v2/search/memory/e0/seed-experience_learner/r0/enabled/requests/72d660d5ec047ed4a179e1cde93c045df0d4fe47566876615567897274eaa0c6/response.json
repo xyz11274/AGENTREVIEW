@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"trigger\": \"Reviewing a paper that proposes a new loss or training objective for classification, especially one that replaces hard one-hot targets with soft or graph/taxonomy-derived targets, and/or that reuses an existing evaluation protocol (e.g., DeViSE 2-hop) with a modified output.\",\n  \"review_heuristic\": \"For ORIG, separate the conceptual cleanliness of the reformulation from genuine algorithmic novelty: ask whether the mechanism is a direct instantiation of known soft-target/label-smoothing/hierarchy-aware training, and whether the paper isolates which design choices (distance metric, shrink schedule, normalization) are essential via ablations or comparisons to alternative soft-target constructions. For reused protocols, check whether the new task differs from the prior protocol beyond the output type and whether the rationale for the new output is motivated. For new metrics, check whether they are validated against additional hierarchical baselines to show they discriminate between methods. For empirical hyper-parameter studies, ask for a principled account of observed effects and cross-architecture validation. For claimed risk guarantees, verify the guarantee is formalized for the actual fallback output (e.g., a set/super-class), not only the top-1 branch.\",\n  \"evidence_to_check\": \"Look for: (1) explicit contrast of the new loss against prior soft-label, label-smoothing, and hierarchy-aware losses, with a statement of what is new beyond re-weighting targets by graph distance; (2) ablations isolating distance metric, shrink-factor schedule, and row normalization, plus at least one alternative soft-target construction; (3) a diagnostic showing how top-k distributions differ between the new and hard-target losses and why that suits the downstream retrieval algorithm; (4) formalization of risk-coverage for the super-group fallback branch; (5) a clear statement of how the zero-shot super-group task differs from the reused 2-hop protocol beyond output type; (6) whether new metrics (e.g., SG-hit, SG-specificity) are reported against additional hierarchical baselines; (7) whether any constructed subset is documented/released as a standalone benchmark with statistics; (8) failure analysis of cases where the new loss underperforms the hard-target baseline.\",\n  \"failure_mode\": \"The review may over-credit a clean but incremental reformulation as a novel method, or under-credit a genuinely useful new problem formulation or evaluation metric. It may also accept a reused evaluation protocol as a new task without checking whether the difference is more than the output type, and may treat empirical hyper-parameter trends as insights without demanding a principled explanation or cross-architecture validation.\",\n  \"why_it_matters\": \"ORIG scores hinge on distinguishing conceptual clarity from algorithmic novelty and on recognizing valuable new problem formulations, metrics, and analyses even when the method is a combination of existing techniques. Grounding each judgment in explicit comparisons, ablations, and protocol differences prevents both inflated novelty claims and dismissal of meaningful contributions.\",\n  \"reviewer_dimension\": \"ORIG\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791531936,
+    "id": "0217915319358552cb8822a4864991e162f30172d7ae7b6e189e8",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 619,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2934,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3553
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"trigger\": \"Reviewing a paper that proposes a new loss or training objective for classification, especially one that replaces hard one-hot targets with soft or graph/taxonomy-derived targets, and/or that reuses an existing evaluation protocol (e.g., DeViSE 2-hop) with a modified output.\",\n  \"review_heuristic\": \"For ORIG, separate the conceptual cleanliness of the reformulation from genuine algorithmic novelty: ask whether the mechanism is a direct instantiation of known soft-target/label-smoothing/hierarchy-aware training, and whether the paper isolates which design choices (distance metric, shrink schedule, normalization) are essential via ablations or comparisons to alternative soft-target constructions. For reused protocols, check whether the new task differs from the prior protocol beyond the output type and whether the rationale for the new output is motivated. For new metrics, check whether they are validated against additional hierarchical baselines to show they discriminate between methods. For empirical hyper-parameter studies, ask for a principled account of observed effects and cross-architecture validation. For claimed risk guarantees, verify the guarantee is formalized for the actual fallback output (e.g., a set/super-class), not only the top-1 branch.\",\n  \"evidence_to_check\": \"Look for: (1) explicit contrast of the new loss against prior soft-label, label-smoothing, and hierarchy-aware losses, with a statement of what is new beyond re-weighting targets by graph distance; (2) ablations isolating distance metric, shrink-factor schedule, and row normalization, plus at least one alternative soft-target construction; (3) a diagnostic showing how top-k distributions differ between the new and hard-target losses and why that suits the downstream retrieval algorithm; (4) formalization of risk-coverage for the super-group fallback branch; (5) a clear statement of how the zero-shot super-group task differs from the reused 2-hop protocol beyond output type; (6) whether new metrics (e.g., SG-hit, SG-specificity) are reported against additional hierarchical baselines; (7) whether any constructed subset is documented/released as a standalone benchmark with statistics; (8) failure analysis of cases where the new loss underperforms the hard-target baseline.\",\n  \"failure_mode\": \"The review may over-credit a clean but incremental reformulation as a novel method, or under-credit a genuinely useful new problem formulation or evaluation metric. It may also accept a reused evaluation protocol as a new task without checking whether the difference is more than the output type, and may treat empirical hyper-parameter trends as insights without demanding a principled explanation or cross-architecture validation.\",\n  \"why_it_matters\": \"ORIG scores hinge on distinguishing conceptual clarity from algorithmic novelty and on recognizing valuable new problem formulations, metrics, and analyses even when the method is a combination of existing techniques. Grounding each judgment in explicit comparisons, ablations, and protocol differences prevents both inflated novelty claims and dismissal of meaningful contributions.\",\n  \"reviewer_dimension\": \"ORIG\"\n}",
+  "request_id": "72d660d5ec047ed4a179e1cde93c045df0d4fe47566876615567897274eaa0c6",
+  "response_sha256": "17c2dff76f066b85c447a39c2fd18868644ecd6ef82a6689620d2f9ba793b0b6",
+  "tokens": {
+    "input_tokens": 2933,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

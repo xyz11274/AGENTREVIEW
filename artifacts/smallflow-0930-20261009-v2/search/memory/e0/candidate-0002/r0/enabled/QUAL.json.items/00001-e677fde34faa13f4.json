@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "ea6d803fa90e9e531756125262eb799454da85f97026e6eb0077ee1a95a5bac7",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "cec04bc9e72af1a0d5718cd8b9fba7891dec8bc3cccb9af76909c29500124bab",
+      "review_sha256": "f47a93d9be02aebd56d7ffdbcee89b7c0f01f7aea26a7c148161b5a37d7472c6"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0002",
+    "experience_sha256": "42bbaf40366f456a1d5da8b93a425854836b172a1e973de5f26c8109eec0675b",
+    "item_id": "7ba00ec8f2849e9976ca2bf5dbeb2cbbf9b6948f25165ce70ce56ecc554346c9",
+    "payload": {
+      "content": "Reusable QUAL review experience for PTQ papers on vision transformers. Methodological soundness: coherent core formulation (interval search maximizing output similarity, ranking loss on attention maps, bias correction from expected output shift) is a strength, but mixed-precision selection via nuclear-norm times squared output error is often under-specified (how the criterion is computed per candidate bit-width, Pareto-frontier construction, target model-size constraint enforcement). Ranking loss needs clarification on whether it applies to pre-softmax scores or post-softmax probabilities, and on margin/trade-off hyperparameter sensitivity. Experimental design: broad scope across architectures (ViT-B/L, DeiT-S/B, DETR), datasets (CIFAR-10/100, ImageNet, COCO) and fixed/mixed precision is a strength; weaknesses include ablation limited to one model/dataset, no isolation of the nuclear-norm allocation versus random/uniform allocation, and reporting only accuracy/mAP and model size without latency/throughput/energy despite deployment motivation. Reproducibility: hyperparameters and calibration sizes provided is a strength; missing code release, number of candidate intervals, exact search grid, and per-module bit-width mapping is a weakness. Comparisons: comparing against re-implemented CNN PTQ baselines (Percentile, EasyQuant, Bit-Split) is a strength, but uneven baseline coverage (only Percentile for ViT-B/L) weakens comparisons. Statistical rigor: single-run point estimates with no significance tests, confidence intervals, or variance, and unsupported counterintuitive claims that 8-bit quantization can exceed full precision, are weaknesses. Correction note: do not treat any prior-paper baseline availability or result as applying to the current paper; verify baseline coverage and reported gains from the paper itself.",
+      "reviewer_dimension": "QUAL",
+      "reviewer_name": "QUAL Specialist",
+      "topic": "QUAL review of PTQ for vision transformers: similarity/ranking-aware quantization with nuclear-norm mixed precision"
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "cec04bc9e72af1a0d5718cd8b9fba7891dec8bc3cccb9af76909c29500124bab"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

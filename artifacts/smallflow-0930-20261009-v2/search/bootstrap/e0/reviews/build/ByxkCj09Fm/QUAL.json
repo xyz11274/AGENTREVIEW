@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T06:38:30.744795+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "4fcf59f271225bcf77ffa3e834c60c86c2900dc6f17136c4a39b454fc6a918a3",
+    "request_sha256": "1ed5a63e3f6311c32cf1df0a4ae2d2cf62bcd768e249fefae03c14a4245bd8ef",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "a888f24b320bca5bc96169f51669c050de9fdfa9fa8da33ee62c5a019244bd97",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "ByxkCj09Fm",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper proposes a \"soft-NLL\" loss for supervised multiclass classification that replaces the hard one-hot target in cross-entropy with a class-taxonomy-derived probability distribution Π, where Π_{i,j} is inversely proportional to the shortest-path graph distance d_G(i,j) between classes. The authors train ResNet50 and AlexNet on ILSVRC12 1K and evaluate (i) flat hit@k and hierarchical precision@k (hp@k), (ii) a super-group (SG) retrieval algorithm using top-k predictions and l-hCorrectSets, applied to selective classification and zero-shot learning on ImageNet 2011 21K \"2-hop\" labels. They report large relative gains in hp@k with minor flat-hit degradation, and better SG-hit/SG-specificity than a hard-NLL baseline.\n\nDimension score (1-10): 4\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The soft-NLL formulation is mathematically coherent: it generalizes the standard NLL by replacing the one-hot π(y|x) with a row-wise taxonomy probability map Π, and the shrink-factor construction in Eq. 2 (Π_{i,i}/Π_{i,j}=f_d for d_G(i,j)=d) is a well-defined, consistent way to assign class-relationship weights.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The paper does not specify how the row-wise Π is normalized (or whether it is normalized at all), which matters because the loss in Eq. 1 is a weighted sum over log-probabilities; without normalization the effective loss scale varies per class and the \"probability\" interpretation is not guaranteed.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: State explicitly whether each row of Π sums to 1, and if not, justify the resulting loss scaling and its effect on the learning rate/optimization.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The super-group retrieval algorithm is described with several under-specified steps: the \"1-hCorrectSet\" is borrowed from Frome et al. (2013) without a self-contained definition, and the LCA selection uses a min over sums of distances whose tie-breaking and candidate-set construction are not fully specified.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Provide a precise, self-contained algorithmic description (pseudocode) of the SG retrieval, including definitions of l-hCorrectSet, candidate ancestor set, and tie-breaking.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental design covers two architectures (ResNet50, AlexNet), two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors f_d, and two downstream scenarios (selective classification and zero-shot), which is a reasonably broad validation of the central claim.\n  evidence_anchors: [SRC-007, SRC-009, SRC-011, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The zero-shot evaluation is not a standard zero-shot learning protocol: the model is used only to retrieve a super-group for unseen classes rather than to classify unseen classes, and the paper does not compare against standard ZSL baselines (e.g., DeViSE's actual zero-shot accuracy or other ZSL methods), so the \"zero shot learning\" framing overstates what is evaluated.\n  evidence_anchors: [SRC-014, SRC-011]\n  confidence: 4\n  actionable_suggestion: Either reframe the section as \"zero-shot super-group retrieval\" or add standard ZSL baselines and metrics (e.g., top-k accuracy on unseen classes) to substantiate the ZSL claim.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The selective classification experiment reuses the same trained soft-NLL model and compares only against a standard softmax model; the risk-coverage mechanism is imported from Geifman & El-Yaniv (2017) but no comparison to that selective-classification baseline is provided, and the reported numbers (e.g., 92% top-1 at 65% coverage) are not accompanied by variance or confidence intervals.\n  evidence_anchors: [SRC-013, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add the Geifman & El-Yaniv selective-classification baseline and report variance/confidence intervals over the risk-coverage curves.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: training details are deferred entirely to He et al. (2015) and Krizhevsky et al. (2012) (\"We use the data preprocessing, training procedures, and hyperparameters as described in these papers\"), no code is released, and the exact f_d values, p_thresh, and the zero-shot 2-hop label construction are only partially specified.\n  evidence_anchors: [SRC-007, SRC-014]\n  confidence: 4\n  actionable_suggestion: Provide a full hyperparameter table (f_d values, p_thresh, k/l ranges), dataset split details, and release code or a detailed training recipe.\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: Comparisons to prior work are thin: the only external semantic baseline is DeViSE (Frome et al., 2013), and the paper does not compare against other hierarchical/semantic loss methods (e.g., Norouzi et al., 2013, which is cited but not used as a baseline) or more recent hierarchical classification approaches.\n  evidence_anchors: [SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add comparisons to additional hierarchical/semantic-embedding baselines, including Norouzi et al. (2013), under matched architectures.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: No statistical significance testing or variance reporting is provided for any of the reported improvements; all results appear to be single runs, so the claimed \"significant improvement\" and \"order of magnitude\" gains in hp@k are not statistically validated.\n  evidence_anchors: [SRC-009, SRC-012]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds and apply significance tests (e.g., paired tests) for the hp@k and SG metric comparisons.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper does position its hp@k gains relative to DeViSE quantitatively, noting that DeViSE yields only ~2% and ~5% relative improvement at k=5 and k=10 versus the reported 45% and 63% for soft-NLL, which is a useful, concrete comparison.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Is each row of Π normalized to sum to 1, and how does the loss scale interact with the learning rate?\n- How exactly is the l-hCorrectSet defined, and how are ties broken in the LCA selection?\n- What are the exact f_d values, p_thresh, and k/l ranges used in the final reported models?\n- Why is the zero-shot evaluation framed as ZSL when it only retrieves super-groups rather than classifying unseen classes, and can standard ZSL baselines be added?\n- Are the reported improvements statistically significant across multiple runs?\n\nRecommendation: Weak Reject",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "6a4efad303cd13430525d31fb455d532dead2907df39a01b244fa7322787b0a8",
+      "prompt_sha256": "1ed5a63e3f6311c32cf1df0a4ae2d2cf62bcd768e249fefae03c14a4245bd8ef"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "DEEP HIERARCHICAL MODEL FOR HIERARCHICAL SELECTIVE CLASSIFICATION AND ZERO SHOT LEARNING\nObject recognition in real-world image scenes is still an open problem. With the growing number of classes, the similarity structures between them become complex and the distinction between classes blurs, which makes the classification problem particularly challenging. Standard N-way discrete classifiers treat all classes as disconnected and unrelated, and therefore unable to learn from their semantic relationships. In this work, we present a hierarchical inter-class relationship model and train it using a newly proposed probability-based loss function. Our hierarchical model provides significantly better semantic generalization ability compared to a regular N-way classifier. We further proposed an algorithm where given a probabilistic classification model it can return the input corresponding super-group based on classes hierarchy without any further learning. We deploy it in two scenarios in which super-group retrieval can be useful. The first one, selective classification, deals with the problem of low-confidence classification, wherein a model is unable to make a successful exact classification. \nThe second, zero-shot learning problem deals with making reasonable inferences on novel classes. Extensive experiments with the two scenarios show that our proposed hierarchical model yields more accurate and meaningful super-class predictions compared to a regular N-way classifier because of its significantly better semantic generalization ability.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "a888f24b320bca5bc96169f51669c050de9fdfa9fa8da33ee62c5a019244bd97",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "3138327c635be4837791ab19f33aa345125936918d13c406a5602de0482a3473",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper proposes a \"soft-NLL\" loss for supervised multiclass classification that replaces the hard one-hot target in cross-entropy with a class-taxonomy-derived probability distribution Π, where Π_{i,j} is inversely proportional to the shortest-path graph distance d_G(i,j) between classes. The authors train ResNet50 and AlexNet on ILSVRC12 1K and evaluate (i) flat hit@k and hierarchical precision@k (hp@k), (ii) a super-group (SG) retrieval algorithm using top-k predictions and l-hCorrectSets, applied to selective classification and zero-shot learning on ImageNet 2011 21K \"2-hop\" labels. They report large relative gains in hp@k with minor flat-hit degradation, and better SG-hit/SG-specificity than a hard-NLL baseline.\n\nDimension score (1-10): 4\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The soft-NLL formulation is mathematically coherent: it generalizes the standard NLL by replacing the one-hot π(y|x) with a row-wise taxonomy probability map Π, and the shrink-factor construction in Eq. 2 (Π_{i,i}/Π_{i,j}=f_d for d_G(i,j)=d) is a well-defined, consistent way to assign class-relationship weights.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The paper does not specify how the row-wise Π is normalized (or whether it is normalized at all), which matters because the loss in Eq. 1 is a weighted sum over log-probabilities; without normalization the effective loss scale varies per class and the \"probability\" interpretation is not guaranteed.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: State explicitly whether each row of Π sums to 1, and if not, justify the resulting loss scaling and its effect on the learning rate/optimization.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The super-group retrieval algorithm is described with several under-specified steps: the \"1-hCorrectSet\" is borrowed from Frome et al. (2013) without a self-contained definition, and the LCA selection uses a min over sums of distances whose tie-breaking and candidate-set construction are not fully specified.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Provide a precise, self-contained algorithmic description (pseudocode) of the SG retrieval, including definitions of l-hCorrectSet, candidate ancestor set, and tie-breaking.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental design covers two architectures (ResNet50, AlexNet), two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors f_d, and two downstream scenarios (selective classification and zero-shot), which is a reasonably broad validation of the central claim.\n  evidence_anchors: [SRC-007, SRC-009, SRC-011, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The zero-shot evaluation is not a standard zero-shot learning protocol: the model is used only to retrieve a super-group for unseen classes rather than to classify unseen classes, and the paper does not compare against standard ZSL baselines (e.g., DeViSE's actual zero-shot accuracy or other ZSL methods), so the \"zero shot learning\" framing overstates what is evaluated.\n  evidence_anchors: [SRC-014, SRC-011]\n  confidence: 4\n  actionable_suggestion: Either reframe the section as \"zero-shot super-group retrieval\" or add standard ZSL baselines and metrics (e.g., top-k accuracy on unseen classes) to substantiate the ZSL claim.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The selective classification experiment reuses the same trained soft-NLL model and compares only against a standard softmax model; the risk-coverage mechanism is imported from Geifman & El-Yaniv (2017) but no comparison to that selective-classification baseline is provided, and the reported numbers (e.g., 92% top-1 at 65% coverage) are not accompanied by variance or confidence intervals.\n  evidence_anchors: [SRC-013, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add the Geifman & El-Yaniv selective-classification baseline and report variance/confidence intervals over the risk-coverage curves.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: training details are deferred entirely to He et al. (2015) and Krizhevsky et al. (2012) (\"We use the data preprocessing, training procedures, and hyperparameters as described in these papers\"), no code is released, and the exact f_d values, p_thresh, and the zero-shot 2-hop label construction are only partially specified.\n  evidence_anchors: [SRC-007, SRC-014]\n  confidence: 4\n  actionable_suggestion: Provide a full hyperparameter table (f_d values, p_thresh, k/l ranges), dataset split details, and release code or a detailed training recipe.\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: Comparisons to prior work are thin: the only external semantic baseline is DeViSE (Frome et al., 2013), and the paper does not compare against other hierarchical/semantic loss methods (e.g., Norouzi et al., 2013, which is cited but not used as a baseline) or more recent hierarchical classification approaches.\n  evidence_anchors: [SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add comparisons to additional hierarchical/semantic-embedding baselines, including Norouzi et al. (2013), under matched architectures.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: No statistical significance testing or variance reporting is provided for any of the reported improvements; all results appear to be single runs, so the claimed \"significant improvement\" and \"order of magnitude\" gains in hp@k are not statistically validated.\n  evidence_anchors: [SRC-009, SRC-012]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds and apply significance tests (e.g., paired tests) for the hp@k and SG metric comparisons.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper does position its hp@k gains relative to DeViSE quantitatively, noting that DeViSE yields only ~2% and ~5% relative improvement at k=5 and k=10 versus the reported 45% and 63% for soft-NLL, which is a useful, concrete comparison.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Is each row of Π normalized to sum to 1, and how does the loss scale interact with the learning rate?\n- How exactly is the l-hCorrectSet defined, and how are ties broken in the LCA selection?\n- What are the exact f_d values, p_thresh, and k/l ranges used in the final reported models?\n- Why is the zero-shot evaluation framed as ZSL when it only retrieves super-groups rather than classifying unseen classes, and can standard ZSL baselines be added?\n- Are the reported improvements statistically significant across multiple runs?\n\nRecommendation: Weak Reject",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "build",
+  "schema_version": "research-core-v2-artifact-v1"
+}

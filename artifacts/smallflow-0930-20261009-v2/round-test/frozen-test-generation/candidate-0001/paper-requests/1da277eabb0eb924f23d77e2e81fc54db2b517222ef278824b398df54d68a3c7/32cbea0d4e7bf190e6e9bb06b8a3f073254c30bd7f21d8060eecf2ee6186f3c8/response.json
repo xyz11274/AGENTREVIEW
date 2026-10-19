@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## QUAL Review Guidance (transferable)\n\n### MET\n- Check that every loss/objective term is fully specified: which tensor it acts on, and how its hyperparameters interact. Ask: is the ranking/label loss applied to pre- or post-softmax scores, and is the margin/trade-off justified by sensitivity analysis? [e5cae06809bf]\n- Require explicit definitions of any margin, temperature, or trade-off parameter, with a sensitivity study rather than a single value. [e5cae06809bf]\n\n### EXP\n- Verify that headline claims (\"competitive/superior\") are supported by per-dataset evidence, not only aggregate average ranks. Ask for per-dataset breakdowns. [718f120da931]\n- Ask whether average-rank differences against baselines are statistically significant under a paired test across folds/datasets. [3cedc6646e3e]\n- Investigate degenerate datasets: if one dataset yields near-zero for nearly all methods, ask whether its inclusion distorts average ranks. [ecf72e2247e0]\n\n### STA\n- Check for significance tests, confidence intervals, and variance across runs; single-run point estimates do not establish that small gains are meaningful. [3d7e1e1ea980]\n- For reported improvements (e.g., small percentage gains), require mean and standard deviation over multiple runs/seeds plus significance tests for main comparisons. [3d7e1e1ea980] [e379bf85c803]\n- Where rankings drive claims, require paired significance tests (e.g., Wilcoxon) across folds/datasets alongside standard deviations. [718f120da931]\n\n### REP\n- Confirm implementation details sufficient to reproduce: exact objective inputs, hyperparameter values, number of runs/seeds, and evaluation protocol. [e5cae06809bf] [e379bf85c803]\n- Ask for released code/configs or precise descriptions of any non-obvious design choice. [e5cae06809bf]\n\n### CMP\n- Ensure comparisons use identical evaluation protocols and report variance, so ranking differences are interpretable. [718f120da931]\n- Require paired tests against each baseline rather than only aggregate rank summaries. [3cedc6646e3e]\n\n### Corrections to preserve\n- Original erroneous claim: reported gains are meaningful without statistical support. Correction: single-run point estimates (often <1%) are not shown to be statistically significant; report mean/SD over multiple runs and apply significance tests. [3d7e1e1ea980]\n- Original erroneous claim: \"highly competitive and even superior\" follows from average ranks. Correction: average ranks over datasets without per-dataset significance testing or variance do not support that claim; add paired tests and SDs. [718f120da931]\n- Original erroneous claim: improvements (e.g., 8.59% vs 9.47%) are established. Correction: single-run validation errors without CIs or significance tests do not establish statistical significance; report mean/SD over seeds and paired tests. [e379bf85c803]\n\n### Actionable author questions\n- Which exact matrix does the ranking loss use, and how were margin/trade-off chosen? [e5cae06809bf]\n- Are average-rank differences significant under a paired test across folds? [3cedc6646e3e]\n- Does any degenerate dataset distort average ranks? [ecf72e2247e0]",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791545972,
+    "id": "021791545972228a26c038f02b678ab9b92d428aac71a32150791",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 720,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1694
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## QUAL Review Guidance (transferable)\n\n### MET\n- Check that every loss/objective term is fully specified: which tensor it acts on, and how its hyperparameters interact. Ask: is the ranking/label loss applied to pre- or post-softmax scores, and is the margin/trade-off justified by sensitivity analysis? [e5cae06809bf]\n- Require explicit definitions of any margin, temperature, or trade-off parameter, with a sensitivity study rather than a single value. [e5cae06809bf]\n\n### EXP\n- Verify that headline claims (\"competitive/superior\") are supported by per-dataset evidence, not only aggregate average ranks. Ask for per-dataset breakdowns. [718f120da931]\n- Ask whether average-rank differences against baselines are statistically significant under a paired test across folds/datasets. [3cedc6646e3e]\n- Investigate degenerate datasets: if one dataset yields near-zero for nearly all methods, ask whether its inclusion distorts average ranks. [ecf72e2247e0]\n\n### STA\n- Check for significance tests, confidence intervals, and variance across runs; single-run point estimates do not establish that small gains are meaningful. [3d7e1e1ea980]\n- For reported improvements (e.g., small percentage gains), require mean and standard deviation over multiple runs/seeds plus significance tests for main comparisons. [3d7e1e1ea980] [e379bf85c803]\n- Where rankings drive claims, require paired significance tests (e.g., Wilcoxon) across folds/datasets alongside standard deviations. [718f120da931]\n\n### REP\n- Confirm implementation details sufficient to reproduce: exact objective inputs, hyperparameter values, number of runs/seeds, and evaluation protocol. [e5cae06809bf] [e379bf85c803]\n- Ask for released code/configs or precise descriptions of any non-obvious design choice. [e5cae06809bf]\n\n### CMP\n- Ensure comparisons use identical evaluation protocols and report variance, so ranking differences are interpretable. [718f120da931]\n- Require paired tests against each baseline rather than only aggregate rank summaries. [3cedc6646e3e]\n\n### Corrections to preserve\n- Original erroneous claim: reported gains are meaningful without statistical support. Correction: single-run point estimates (often <1%) are not shown to be statistically significant; report mean/SD over multiple runs and apply significance tests. [3d7e1e1ea980]\n- Original erroneous claim: \"highly competitive and even superior\" follows from average ranks. Correction: average ranks over datasets without per-dataset significance testing or variance do not support that claim; add paired tests and SDs. [718f120da931]\n- Original erroneous claim: improvements (e.g., 8.59% vs 9.47%) are established. Correction: single-run validation errors without CIs or significance tests do not establish statistical significance; report mean/SD over seeds and paired tests. [e379bf85c803]\n\n### Actionable author questions\n- Which exact matrix does the ranking loss use, and how were margin/trade-off chosen? [e5cae06809bf]\n- Are average-rank differences significant under a paired test across folds? [3cedc6646e3e]\n- Does any degenerate dataset distort average ranks? [ecf72e2247e0]",
+  "request_id": "32cbea0d4e7bf190e6e9bb06b8a3f073254c30bd7f21d8060eecf2ee6186f3c8",
+  "response_sha256": "6c556e087c1ebbe4e829df06d0bc24dc06dfce41d4dd1a7f0aec2ccd374432fb",
+  "tokens": {
+    "input_tokens": 974,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

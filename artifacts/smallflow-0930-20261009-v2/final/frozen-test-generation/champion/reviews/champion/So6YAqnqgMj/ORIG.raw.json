@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:30:51.058867+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "9b6ff19459bd387c82734efe35a0d16d9ed8cdd4f817aee3b7711f4820335cdc",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper builds on EigenGame (Gemp et al., 2021), which casts top-k eigendecomposition as a k-player competitive game whose Nash equilibrium is the set of eigenvectors. The authors identify that α-EigenGame's gradient contains a nonlinear ratio term (a penalty coefficient) that cannot be estimated without bias from minibatches, which blocks data-parallel aggregation. They propose μ-EigenGame, which shifts the perspective from estimating a penalty coefficient to estimating a penalty direction, yielding an update that is linear in C and therefore decomposes over data partitions. They prove asymptotic equivalence to α-EigenGame with exact parents (Lemma 1), zero bias under sampling (Lemma 2), global stochastic convergence (Theorem 1), and that SVD is the unique Nash of a newly reverse-engineered pseudo-utility game (Theorem 2). Experiments cover MNIST, a 14-billion-sample Meena embedding dataset with data parallelism on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The paper introduces a genuinely new update rule (μ-EigenGame) whose key conceptual move is reframing the penalty from a coefficient to a direction, making the update linear in C and thus unbiasedly estimable and decomposable over data partitions.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a short formal statement of the exact conditions (e.g., parent quality) under which the direction-substitution is justified, beyond the asymptotic argument, to sharpen the conceptual claim.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides a novel reverse-engineering analysis that recovers a pseudo-utility function u_i^μ via the stop-gradient operator, showing the μ-update is the pseudo-gradient of a deflation-based Rayleigh quotient, and proves SVD is the unique Nash of this new game.\n  evidence_anchors: [SRC-013, SRC-014]\n  confidence: 4\n  actionable_suggestion: Discuss more explicitly how the stop-gradient pseudo-utility relates to standard deflation-based eigensolvers, to help readers place the theoretical contribution.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper offers an insightful diagnosis of why α-EigenGame degrades with small minibatches, attributing it to the nonlinear ratio in the penalty coefficient and the resulting Jensen-type overestimation, supported by a utility-landscape experiment.\n  evidence_anchors: [SRC-007, SRC-008, SRC-003]\n  confidence: 4\n  actionable_suggestion: Quantify the bias magnitude as a function of minibatch size to make the diagnosis more predictive rather than illustrative.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines game-theoretic eigendecomposition with the deflation view of classical eigensolvers and with Hebbian GHA, articulating the relationship between μ-EigenGame and GHA updates and framing the result as a bridge between statistical and neuro-inspired learning.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 3\n  actionable_suggestion: Make the GHA connection more than expository by deriving a concrete condition under which the two updates coincide or diverge, and test it.\n\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The paper demonstrates a meaningful new experimental capability—data-parallel scaling of eigendecomposition on a 14-billion-sample, 131TB Meena embedding dataset—showing μ-EigenGame benefits from increased effective batch size while α-EigenGame does not.\n  evidence_anchors: [SRC-016, SRC-011]\n  confidence: 4\n  actionable_suggestion: Report wall-clock and communication overhead breakdowns to substantiate the practical scaling claim beyond iteration counts.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup largely reuses existing benchmarks (MNIST, Meena embeddings, Facebook graph) and existing metrics (longest correct eigenvector streak, normalized subspace distance) from Gemp et al. (2021), so the evaluation contribution is a new scaling angle rather than new datasets or protocols.\n  evidence_anchors: [SRC-015, SRC-017]\n  confidence: 3\n  actionable_suggestion: Introduce at least one new benchmark or evaluation protocol tailored to the unbiased/parallel property (e.g., a controlled bias-vs-batch-size benchmark) to strengthen the experimental originality.\n\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation (top-k eigendecomposition as a game) is inherited from EigenGame; the paper's novelty lies in reformulating the update and utility rather than in posing a new task or dataset.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 4\n  actionable_suggestion: Clarify explicitly in the introduction which parts of the problem formulation are inherited versus newly defined, so the originality claim is unambiguous.\n\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical assessment of α-EigenGame's biased updates, including a demonstration that increasing data parallelism has no effect on α-EigenGame, which challenges the assumption that the original formulation scales.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Extend the negative assessment to other stochastic eigensolvers (e.g., Oja, GHA) under the same parallel protocol to show the limitation is not unique to α-EigenGame.\n\nKey questions for the authors:\n- Beyond asymptotic equivalence (Lemma 1), can you characterize the bias of μ-EigenGame when parents are inexact, and how it compares quantitatively to α-EigenGame's bias?\n- Is the pseudo-utility with stop-gradient the only utility consistent with the μ-update, or are there alternatives, and does the choice affect convergence or Nash uniqueness?\n- How much of the reported speedup on Meena is attributable to unbiasedness versus to the larger effective batch size and momentum, and can these be disentangled?\n- Does the μ-update's connection to GHA imply any shared failure modes (e.g., under non-distinct eigenvalues or ill-conditioned C) that should be reported?\n- What is the practical overhead of the data-parallel aggregation step, and does it remain favorable at larger k or higher dimensionality?\n\nRecommendation: Weak Accept",
+  "request_sha256": "5d773d98bac57690a52423e49c860a97daff241c8b7a80a3a957492087fde4b3",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "3472f050c09fa6cfcaea881b31f52dcecf78d894f62797078dcccc2a78eba4a5"
+  },
+  "review_plan_identity_sha256": "45768f5751f0bf74c8497e67ad95607845e43f18bf554c862e06c012596c4683",
+  "role": "ORIG",
+  "run_id": "champion"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:35:59.063426+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ebd66738f7194542dcab561290ffd112612d39626dd5fa40eb6d40d47de5889c",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: NSNet is a neural framework that casts SAT and #SAT as probabilistic inference over a factor-graph-like representation of CNF formulas. It rewrites Belief Propagation (BP) for satisfiability, then replaces BP's update operators with learnable MLPs while preserving BP's probabilistic interpretation (Proposition 1: BP is a special case). For SAT, NSNet performs marginal inference over satisfying assignments and uses the estimated marginals to initialize a stochastic local search (Sparrow); for #SAT, it learns the Bethe approximation of the partition function. Experiments on SATLIB (SAT and #SAT) and BIRD (#SAT) compare against BP, NeuroSAT, BPNN, PDP, QuerySAT, ApproxMC3, and F2.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological contribution is a genuinely novel GNN design: NSNet places latent embeddings on directed edges of a variable-assignment/clause bipartite graph and passes messages between neighboring edges, with update operators that structurally mirror BP's sum and LSE aggregations, and Proposition 1 formally shows BP is recovered as a special case (d=1, identity A1/A3, normalization A2).\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Strengthen the claim by adding an empirical ablation that instantiates the BP special case (d=1, identity/normalization operators) inside the NSNet code path to demonstrate the equivalence holds in practice, not only in the proposition.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The edge-centric representation with typed satisfying/dissatisfying edges is a non-trivial architectural departure from the node-centric literal-clause GNNs used by NeuroSAT and successors, and it is what enables the stated permutation-invariance and negation-equivariance properties (Proposition 2).\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Provide the Proposition 2 proofs and a small empirical invariance/equivariance test (e.g., permuting variables/clauses and negating literals) in the main text to substantiate the claimed structural advantage.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper offers a well-articulated creative combination: BP's probabilistic semantics + learnable MLP operators + a Bayesian/MLE unsupervised objective for marginals + SLS initialization, unified so that the same framework serves both SAT (marginal inference) and #SAT (Bethe free-energy/partition-function estimation).\n  evidence_anchors: [SRC-007, SRC-010, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add a diagram or table explicitly mapping each NSNet component to its BP counterpart and to the SAT/#SAT objective, to make the combination's rationale even more transparent.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper reframes SAT solving around a conceptual insight—predicting a single satisfying assignment is ill-posed because many solutions exist, whereas the marginal distribution over all satisfying assignments is unique and more learnable—and supports this with the observation that unsupervised marginal training substantially beats supervised single-assignment training (27.9% vs 9.4% for NSNet; 7.8% vs 1.7% for NeuroSAT).\n  evidence_anchors: [SRC-010, SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: Formalize the \"marginals are more learnable\" intuition with a small theoretical or controlled-synthetic argument (e.g., showing the supervised target is non-identifiable while the marginal is), to elevate it from empirical observation to insight.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The experimental setup is more ambitious than prior neural SAT work: instead of small synthetic datasets, it uses the diverse SATLIB suite (46,200 instances, 100–600 variables across RND3SAT/BMS/CBS/GCP/SW-GCP) and evaluates both initial-assignment accuracy and SLS-solver accuracy, plus #SAT on BIRD and SATLIB with RMSE and runtime.\n  evidence_anchors: [SRC-014, SRC-015, SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report per-category variance and statistical significance for the initial-assignment results (Table 1) as is done for the SLS results, and clarify the train/test split protocol to strengthen reproducibility.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The #SAT evaluation reuses the BIRD subset and split from BPNN and the SATLIB split from the SAT experiments, so the experimental protocol itself is largely inherited rather than newly introduced; no new benchmark or evaluation protocol is proposed.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Introduce a new stress-test benchmark or evaluation protocol (e.g., scaling to larger variable counts or out-of-distribution formula families) to demonstrate generality beyond the reused BIRD/SATLIB settings.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides useful critical/negative evidence: BP consistently fails to match neural baselines on #SAT, and the authors interpret this as evidence that NSNet synthesizes a better message-passing algorithm rather than merely approximating BP; it also candidly reports that NSNet cannot compete with ApproxMC3 on precision and that BPNN fails to converge on SATLIB.\n  evidence_anchors: [SRC-019, SRC-021]\n  confidence: 3\n  actionable_suggestion: Turn these negative observations into a dedicated analysis section (e.g., where and why BP diverges vs. NSNet) to extract more generalizable insight about learned vs. fixed inference.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulations (SAT as marginal inference, #SAT as partition-function/Bethe estimation) are reframings of known tasks rather than new tasks or datasets; the novelty lies in the inference-based treatment and the unified framework, not in defining a previously unaddressed problem.\n  evidence_anchors: [SRC-003, SRC-013]\n  confidence: 4\n  actionable_suggestion: Explicitly position the marginal-inference formulation against existing weighted-model-counting/marginal formulations in the related work to clarify what is genuinely new in the problem framing.\n- subcategory: ORIG-COM\n  polarity: weakness\n  claim: The unsupervised SAT loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation (Bayesian derivation; used only for training vs. also at test time) is a modest conceptual delta that could be seen as a repurposing of an existing objective.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Provide a direct empirical or theoretical comparison isolating the effect of the Bayesian/MLE derivation versus QuerySAT's query mechanism to justify the claimed distinction.\n\nKey questions for the authors:\n- Can you empirically instantiate the BP special case (d=1, identity A1/A3, normalization A2) within NSNet to confirm Proposition 1 beyond the algebraic argument?\n- What concrete evidence supports the claim that marginals are \"more feasible for neural networks to learn\" beyond the supervised-vs-unsupervised accuracy gap—can this be isolated from the training-signal difference?\n- How much of the SAT/#SAT performance gain is attributable to the novel edge-centric architecture versus the unsupervised marginal objective versus the SLS initialization?\n- Since the #SAT protocol reuses BPNN's BIRD split and the SATLIB split, what new evaluation would demonstrate generality to unseen formula distributions or larger scales?\n- Given the acknowledged resemblance to QuerySAT's loss, what is the precise, testable difference in behavior between the two objectives?\n\nRecommendation: Weak Accept",
+  "request_sha256": "f377624eae1912a3d98edef07d4a9899e7b4454e985ce264d3ecc59ee42eab40",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "d1535b044efa10ee7698698af00600f970f57002b4d3e487dc4d7ab2c36bdbbf"
+  },
+  "review_plan_identity_sha256": "1e1bcc2498af64f4aae5d01122c7e416151304fc7d4a48bb05dee75df443d26c",
+  "role": "ORIG",
+  "run_id": "no-memory-llm_summarizer"
+}

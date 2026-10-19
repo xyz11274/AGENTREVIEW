@@ -1,0 +1,33 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_summarizer",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "Convert the retrieved Review Experience below into reusable peer-review guidance for the POL dimension. The hits may come from papers on unrelated topics; extract only transferable review practice and never assert a prior-paper fact about the current paper.\nRules:\n- Group guidance under these subcategories when present: ANO, DAT, ETH, IMP, PLG.\n- Give 1-3 concrete review checks or author questions per subcategory.\n- Preserve every explicit correction, stating the original erroneous claim and the correction separately.\n- Cite the originating REVIEW EXPERIENCE ids in square brackets.\n- Keep the entire answer under 4200 characters.\n\nCurrent paper query:\nRole: POL\nTitle: Inception Transformer\nAbstract: Recent studies show that transformer has strong capability of building long-range dependencies, yet is incompetent in capturing high frequencies that predominantly convey local information. To tackle this issue, we present a novel and general-purpose Inception Transformer, or iFormer for short, that effectively learns comprehensive features with both high- and low-frequency information in visual data. Specifically, we design an Inception mixer to explicitly graft the advantages of convolution and max-pooling for capturing the high-frequency information to transformers. Different from recent hybrid frameworks, the Inception mixer brings greater efficiency through a channel splitting mechanism to adopt parallel convolution/max-pooling path and self-attention path as high- and low-frequency mixers, while having the flexibility to model discriminative information scattered within a wide frequency range. Considering that bottom layers play more roles in capturing high-frequency details while top layers more in modeling low-frequency global information, we further introduce a frequency ramp structure, i.e., gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer, which can effectively trade-off high- and low-frequency components across different layers. We benchmark the iFormer on a series of vision tasks, and showcase that it achieves impressive performance on image classification, COCO detection and ADE20K segmentation. For example, our iFormer-S hits the top-1 accuracy of 83.4% on ImageNet-1K, much higher than DeiT-S by 3.6%, and even slightly better than much bigger model Swin-B (83.3%) with only 1/4 parameters and 1/3 FLOPs. Code and models are released at https://github.com/sail-sg/iFormer.\n\nRetrieved Review Experience:\n[IMP | 664a41e14b8a]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- Do the authors foresee any safety-critical or privacy-relevant deployment risks from making vision transformers more easily deployable on edge devices?\n\n[IMP | d9407cae9bd2]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of soft-NLL taxonomy-aware classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing gaps]\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n\n[IMP | ff6d8f3c3ca9]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of differentiable quantization paper: anonymity, data licensing, broader impact]\n- Do you foresee any dual-use or societal risks from making mixed-precision quantization more accessible for edge deployment?\n\n[IMP | 7fd7e5f0f2cf]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of SPN/MPN generative autoencoder paper: anonymity violation, missing broader impact, data licensing, plagiarism]\n- Are there any foreseeable dual-use or privacy risks in the encoding/decoding scheme, and how are they mitigated?\n\n[STA | f7e15338f36a]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- subcategory: POL-IMPpolarity: weakness claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results. evidence_anchors: [SRC-020] confidence: 4 actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.\n\n[GEN | bd936385f5aa]\n[REVIEW EXPERIENCE role=POL subcategory=GEN topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\nSOURCE REVIEW ID: 5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898 ROLE: POL",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": null
+}

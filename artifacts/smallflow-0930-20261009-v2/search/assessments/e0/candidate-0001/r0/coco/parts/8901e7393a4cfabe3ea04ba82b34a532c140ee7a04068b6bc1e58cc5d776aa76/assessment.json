@@ -1,0 +1,861 @@
+{
+  "aggregate": {
+    "absolute_scores": {
+      "Average": 3.66875,
+      "BERT.": 81.52248859405518,
+      "BLEU": 0.28206833440327006,
+      "Clarity": 4.5,
+      "Complete.": 200.0,
+      "Correct.": 3.375,
+      "Ground.": 4.75,
+      "Paper.": 4.0,
+      "ROUGE-L": 7.82122905027933,
+      "Thoro.": 1.875,
+      "Verify.": 4.0
+    },
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "candidate_id": "candidate-0001",
+  "candidate_identity": {
+    "candidate": {
+      "candidate_id": "candidate-0001",
+      "change": "Title: Make review memory dimension-scoped, segment-granular, and budget-bounded\n- Diagnosis: retrieval returned off-topic whole-review blobs and the summarizer produced unbounded generic text (7k–23k chars) while judges still scored alignment/completeness 3 on every paper; no dedup, no subcategory conditioning, no in-domain fallback.\n- Memory design: KnowledgeBase gains a dimension→subcategory taxonomy; write splits reviews into tagged segments with batched embedding and content-hash dedup; read conditions the probe on the dimension, de-duplicates, prefers on-dimension subcategories, and caps hits.\n- Instruction change: the four interaction strings now require correction-preserving structured entries, dimension-consistent retrieval, and a bounded dimension-keyed guidance block that never asserts prior-paper facts about the current paper.\n- Fallback: a short static dimension checklist replaces the inflated cross-topic summary when no in-domain hit survives, generalizing across papers and dimensions.\n\n```python\n\"\"\"Dimension-scoped review memory: structured writes, fine-grained retrieval, bounded summaries.\"\"\"\n\nimport re\nfrom dataclasses import dataclass\nfrom hashlib import sha256\n\nINSTRUCTION_KNOWLEDGE_ITEM = (\n\"Store compact, self-contained Review Experience entries. Keep the reviewer \"\n\"dimension, a subcategory tag, the polarity, the claim, and any explicit correction \"\n\"that separates an original erroneous claim from its fix. Never store a prior-paper \"\n\"fact as if it applied to the current paper.\"\n)\nINSTRUCTION_QUERY = (\n\"The query carries the current paper's title/abstract and the reviewer dimension. \"\n\"Retrieve only dimension-consistent experience and treat it as reusable review \"\n\"practice, never as evidence about the current paper.\"\n)\nINSTRUCTION_RESPONSE = (\n\"Return a short, dimension-keyed guidance block grouped by the dimension's own \"\n\"subcategories, with concrete review checks and author questions, preserved \"\n\"corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character \"\n\"budget and assert no prior-paper fact about the current paper.\"\n)\nALWAYS_ON_KNOWLEDGE = (\n\"The summary is guidance, not evidence about the Frozen Paper; every current-paper \"\n\"claim and evidence anchor must be derived from the Frozen Paper itself.\"\n)\n\n\n@dataclass\nclass KnowledgeItem:\ntopic: str = \"\"\ncontent: str = \"\"\nreviewer_dimension: str = \"\"\n\n\n@dataclass\nclass Query:\nquery_text: str = \"\"\nreviewer_dimension: str = \"\"\n\n\ndef plan_review(toolkit, query, memory_context):\nevidence = toolkit.retrieve_current_s2(limit=5)\nselected_ids = []\nfor item in evidence:\nresult_id = str(\nitem.get(\"paperId\") or item.get(\"paper_id\") or item.get(\"id\") or \"\"\n)\nif result_id and result_id not in selected_ids:\nselected_ids.append(result_id)\nreturn {\n\"protocol\": \"evolvable-review-plan-v1\",\n\"s2_disposition\": \"use\" if selected_ids else \"consulted_no_use\",\n\"selected_s2_ids\": selected_ids,\n\"decision_label\": \"seed_always_consult_top5\",\n\"usage_instruction\": (\n\"Use selected frozen S2 evidence only for related-work context; cite its \"\n\"IDs and do not treat it as evidence for claims about the current paper.\"\n),\n\"context_order\": [\"memory\", \"s2\", \"strategy\"],\n\"review_strategy\": (\n\"Review the Frozen Paper for the assigned specialist dimension. Apply \"\n\"Memory conditionally and keep current-paper claims grounded in the paper.\"\n),\n}\n\n\nclass KnowledgeBase:\nTOP_K = 48\nMAX_HITS = 6\nMAX_SUMMARY_CHARS = 4200\nMIN_SEGMENT_CHARS = 48\nMAX_SEGMENT_CHARS = 900\n\nSUBPATTERNS = (\n(\"MET\", (\"theor\", \"proof\", \"lemma\", \"proposition\", \"theorem\", \"deriv\", \"formulat\",\n\"guarantee\", \"assumption\", \"bound\", \"identifiab\")),\n(\"EXP\", (\"experiment\", \"dataset\", \"ablation\", \"benchmark\", \"baseline\", \"evaluat\",\n\"hyperparam\", \"architect\", \"protocol\", \"empirical\")),\n(\"STA\", (\"significan\", \"confidence\", \"variance\", \"seed\", \"standard deviation\",\n\"error bar\", \"statistical\", \"point estimate\", \"repeated run\", \"multi-run\")),\n(\"REP\", (\"reproduc\", \"code release\", \"released\", \"implementa\", \"data split\",\n\"license\", \"supplement\", \"configur\", \"checkpoint\")),\n(\"CMP\", (\"compar\", \"prior work\", \"state of the art\", \"competit\", \"baseline\",\n\"outperform\")),\n(\"WRT\", (\"organiz\", \"flow\", \"readab\", \"prose\", \"grammar\", \"typograph\", \"narrati\",\n\"roadmap\", \"structure\", \"terminolog\")),\n(\"NOT\", (\"notat\", \"symbol\", \"defin\", \"index\", \"convent\", \"first use\", \"ambiguous\")),\n(\"FIG\", (\"figure\", \"caption\", \"table\", \"axis\", \"legend\", \"plot\", \"header\", \"row\",\n\"column\")),\n(\"BRD\", (\"broader\", \"generality\", \"transfer\", \"domain\", \"applica\", \"reusab\")),\n(\"DOM\", (\"domain\", \"real-world\", \"regime\", \"benefit\", \"condition\", \"practitioner\")),\n(\"SOT\", (\"state of the art\", \"margin\", \"gain\", \"superior\", \"leading\", \"sota\",\n\"beats\")),\n(\"IMP\", (\"impact\", \"ethic\", \"fair\", \"dual-use\", \"societal\", \"deploy\", \"risk\",\n\"harm\", \"privacy\", \"environment\")),\n(\"PROB\", (\"problem\", \"task\", \"first to\", \"novel problem\", \"problem formulation\")),\n(\"MTH\", (\"method\", \"algorithm\", \"architect\", \"model\", \"design\", \"mechanism\")),\n(\"COM\", (\"combin\", \"compon\", \"integr\", \"pipeline\", \"building block\")),\n(\"ANL\", (\"insight\", \"analys\", \"propert\", \"behav\", \"diagnos\", \"characteriz\",\n\"interpret\")),\n(\"NEG\", (\"negative result\", \"failure\", \"fail\", \"limitation\", \"underperform\",\n\"worse\", \"degrad\", \"counterexample\")),\n(\"ANO\", (\"anonym\", \"double-blind\", \"identif\", \"leak\", \"author block\")),\n(\"DAT\", (\"data provenance\", \"dataset\", \"license\", \"pii\", \"consent\", \"terms of use\")),\n(\"ETH\", (\"ethic\", \"responsib\", \"misuse\", \"harm\", \"dual-use\")),\n(\"PLG\", (\"plagiar\", \"dual submission\", \"duplicat\", \"attribut\", \"prior art\")),\n)\n\nMORPH = {\n\"QUAL\": (\"MET\", \"EXP\", \"STA\", \"REP\", \"CMP\"),\n\"CLAR\": (\"WRT\", \"NOT\", \"FIG\"),\n\"SIGN\": (\"BRD\", \"DOM\", \"SOT\", \"IMP\"),\n\"ORIG\": (\"PROB\", \"MTH\", \"COM\", \"ANL\", \"EXP\", \"NEG\"),\n\"POL\": (\"ANO\", \"DAT\", \"ETH\", \"IMP\", \"PLG\"),\n}\n\nFALLBACK = {\n\"QUAL\": (\n\"check theory assumptions and necessity, experimental coverage and ablation \"\n\"isolation, statistical variance, reproducibility and release, and comparison \"\n\"breadth under matched settings\"\n),\n\"CLAR\": (\n\"check organization and roadmap, notation defined at first use, and \"\n\"self-contained figures and tables\"\n),\n\"SIGN\": (\n\"check broad relevance and transferability, domain benefit across settings, \"\n\"state-of-the-art standing with variance, and impact, fairness, and dual-use\"\n),\n\"ORIG\": (\n\"check problem and method novelty beyond re-parameterization, combination \"\n\"rationale, analysis insight, new experimental resources, and negative results\"\n),\n\"POL\": (\n\"check anonymity across text and references, data provenance and licensing, \"\n\"ethics and dual-use, impact and reproducibility checklists, and plagiarism or \"\n\"dual submission\"\n),\n}\n\ndef __init__(self, toolkit):\nself.toolkit = toolkit\nself.collection = toolkit.create_vector_collection(\"review_experience_v4\")\nself.seen = set()\nself.role_counts = {}\n\n@staticmethod\ndef role_of(value):\ntext = str(value or \"\").upper()\nfor name in (\"QUAL\", \"CLAR\", \"SIGN\", \"ORIG\", \"POL\"):\nif name in text:\nreturn name\nreturn text\n\ndef tags_of(self, text):\nlow = str(text or \"\").lower()\nfound = []\nfor tag, keys in self.SUBPATTERNS:\nfor key in keys:\nif key in low:\nfound.append(tag)\nbreak\nreturn found\n\ndef segments_of(self, raw_text):\ntext = str(raw_text or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\nif not text.strip():\nreturn []\njoined = []\nfor line in text.split(\"\\n\"):\nstripped = line.strip()\nif not stripped:\njoined.append(\"\\n\\n\")\nelif stripped.startswith((\"- \", \"* \", \"• \")) or re.match(r\"^\\d+[\\.\\)]\\s\", stripped) is not None:\njoined.append(\"\\n\\n\" + stripped)\nelse:\njoined.append(stripped + \" \")\nblocks = [b.strip() for b in \"\".join(joined).split(\"\\n\\n\") if b.strip()]\nsegments = []\nfor block in blocks:\nif len(block) <= self.MAX_SEGMENT_CHARS:\nsegments.append(block)\ncontinue\nchunk = \"\"\nfor sentence in re.split(r\"(?<=[.;:!?])\\s+\", block):\nif chunk and len(chunk) + len(sentence) + 1 > self.MAX_SEGMENT_CHARS:\nsegments.append(chunk.strip())\nchunk = sentence\nelse:\nchunk = (chunk + \" \" + sentence).strip()\nif chunk.strip():\nsegments.append(chunk.strip())\nreturn [s for s in segments if len(s) >= self.MIN_SEGMENT_CHARS]\n\ndef write(self, item: KnowledgeItem, raw_text: str) -> None:\nrole = self.role_of(item.reviewer_dimension)\ntopic = str(item.topic or \"\").strip()\nsource = str(raw_text or item.content or \"\").strip()\nif not role or not source:\nreturn\nsegments = self.segments_of(source)\nif not segments:\nsegments = [source[: self.MAX_SEGMENT_CHARS]]\nentries = []\nids = []\nmetas = []\nfor segment in segments:\nbody = segment.strip()\nif not body:\ncontinue\ntags = self.tags_of(body)\ntag = tags[0] if tags else \"GEN\"\nentry = \"[REVIEW EXPERIENCE role={} subcategory={} topic={}]\\n{}\".format(\nrole, tag, topic, body\n)\nitem_id = sha256(entry.encode(\"utf-8\")).hexdigest()\nif item_id in self.seen:\ncontinue\nself.seen.add(item_id)\nentries.append(entry)\nids.append(item_id)\nmetas.append({\n\"role\": role,\n\"subcategory\": tag,\n\"topic\": topic,\n\"tags\": \",\".join(tags[:6]),\n\"chars\": len(entry),\n})\nif not entries:\nreturn\nself.collection.add(entries, self.toolkit.embed(entries), metas, ids)\nself.role_counts[role] = int(self.role_counts.get(role, 0)) + len(entries)\nself.toolkit.log(\"write_segments\", {\n\"role\": role,\n\"topic\": topic,\n\"stored\": len(entries),\n\"role_total\": self.role_counts.get(role, 0),\n})\n\ndef fallback(self, role):\nchecks = self.FALLBACK.get(role, \"check general rigor and grounding in the current paper\")\nreturn (\n\"[NO IN-DOMAIN REVIEW EXPERIENCE RETRIEVED]\\n\"\n\"No stored {} review was relevant to this paper. Apply these dimension checks \"\n\"directly to the Frozen Paper and ground every claim in the paper itself: {}.\"\n).format(role, checks)\n\ndef read(self, query: Query) -> str:\ntext = str(query.query_text or \"\").strip()\nif not text:\nreturn \"\"\nrole = self.role_of(query.reviewer_dimension)\nwants = list(self.MORPH.get(role, ()))\nfocus = \", \".join(wants) if wants else \"general rigor\"\nprobe = \"{} reviewer dimension for the current paper. {} Focus subcategories: {}.\".format(\nrole, text, focus\n)\nprobe_vectors = self.toolkit.embed([probe])\nif not probe_vectors:\nreturn \"\"\nresults = self.collection.query(probe_vectors[0], top_k=self.TOP_K)\ncandidates = []\nseen_keys = set()\nfor result in results:\nmeta = result.get(\"metadata\") or {}\nhit_role = self.role_of(meta.get(\"role\"))\nif role and hit_role and hit_role != role:\ncontinue\nbody = str(result.get(\"text\") or \"\").strip()\nif not body:\ncontinue\nkey = body[:200]\nif key in seen_keys:\ncontinue\nseen_keys.add(key)\ntag = str(meta.get(\"subcategory\") or \"\")\npreferred = 1 if (not wants or tag in wants) else 0\nscore = float(result.get(\"score\") or 0.0)\ncandidates.append((preferred, score, str(result.get(\"id\") or \"\"), tag, body))\ncandidates.sort(key=lambda row: (-row[0], -row[1]))\nchosen = candidates[: self.MAX_HITS]\nself.toolkit.log(\"retrieval_hits\", [\n{\"id\": row[2], \"score\": round(row[1], 4), \"subcategory\": row[3], \"role\": role}\nfor row in chosen\n])\nif not chosen:\nsummary = self.fallback(role)\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\nentries = [\n\"[{} | {}]\\n{}\".format(row[3] or \"GEN\", row[2][:12], row[4][: self.MAX_SEGMENT_CHARS])\nfor row in chosen\n]\nentries = self.toolkit.select_memory_entries(entries, purpose=\"summary_input\")\nif not entries:\nsummary = self.fallback(role)\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\nhistory = \"\\n\\n\".join(entries)\nprompt = (\n\"Convert the retrieved Review Experience below into reusable peer-review \"\n\"guidance for the {} dimension. The hits may come from papers on unrelated \"\n\"topics; extract only transferable review practice and never assert a \"\n\"prior-paper fact about the current paper.\\n\"\n\"Rules:\\n\"\n\"- Group guidance under these subcategories when present: {}.\\n\"\n\"- Give 1-3 concrete review checks or author questions per subcategory.\\n\"\n\"- Preserve every explicit correction, stating the original erroneous claim \"\n\"and the correction separately.\\n\"\n\"- Cite the originating REVIEW EXPERIENCE ids in square brackets.\\n\"\n\"- Keep the entire answer under {} characters.\\n\\n\"\n\"Current paper query:\\n{}\\n\\n\"\n\"Retrieved Review Experience:\\n{}\"\n).format(role, focus, self.MAX_SUMMARY_CHARS, text, history)\nsummary = str(self.toolkit.llm_completion(\n[{\"role\": \"user\", \"content\": prompt}],\nagent_name=\"Review Memory Summarizer\",\n))\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\n```",
+      "lineage": [
+        "seed-llm_summarizer"
+      ],
+      "parent_id": "seed-llm_summarizer",
+      "program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+        "sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "reflection": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/mstar-trace.json",
+        "sha256": "e2fe082c4611750ca7b9d1ea93a336086c5437f8b95e593a86b733280df1956a"
+      },
+      "revision": 0,
+      "round": 1,
+      "seed": "llm_summarizer",
+      "seed_kind": "evolved"
+    },
+    "experiment_protocol_sha256": "efc09a417b0a6a3a80332a4002e9b09717387ab49b2cac7fd415d6fe704fc823",
+    "generation_identity": {
+      "host_generation_ast_sha256": "f5c96f99de153e22dadb3c863458438d369f21e4ed792100288edbe82fa8ab73",
+      "meta": {
+        "identity_version": "meta-synthesis-identity-v2",
+        "name": "Final Meta Synthesizer",
+        "output_protocol_version": "meta-synthesis-output-v2",
+        "rendering_protocol_version": "meta-opinion-markdown-v3",
+        "request_protocol_version": "meta-synthesis-request-v2",
+        "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+        "source_path": "META_SYNTHESIS_Request_v2.md",
+        "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+        "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+      },
+      "roles": {
+        "CLAR": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer CLAR",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+          "task_id": "CLAR"
+        },
+        "ORIG": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer ORIG",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+          "task_id": "ORIG"
+        },
+        "POL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer POL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+          "task_id": "POL"
+        },
+        "QUAL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer QUAL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+          "task_id": "QUAL"
+        },
+        "SIGN": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer SIGN",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+          "task_id": "SIGN"
+        }
+      },
+      "sources": [
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+          "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+          "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+          "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+          "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+          "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+          "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+          "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+          "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+          "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+          "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+          "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+          "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+          "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+          "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+          "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+          "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+          "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+          "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+          "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+          "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+          "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+          "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+          "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+          "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+          "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+          "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+          "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+          "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+          "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+          "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+          "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+          "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+          "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+          "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+          "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+          "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      ]
+    },
+    "memory_enabled": true,
+    "non_memory_conditions": {
+      "final_mode": "meta",
+      "frozen_s2": {},
+      "review_policy_program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/seeds/vector_search.py",
+        "sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "s2_mode": "off"
+    },
+    "role_reviews": {
+      "CLAR": [
+        {
+          "paper_id": "C_vsGwEIjAr",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/C_vsGwEIjAr/CLAR.json",
+          "sha256": "d2a74151e2c3e9c0d5841f23cf452251ce264dc8e266eb712e71a23d4fc6ce5b"
+        }
+      ],
+      "ORIG": [
+        {
+          "paper_id": "C_vsGwEIjAr",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/C_vsGwEIjAr/ORIG.json",
+          "sha256": "309a274fee90fac6e24be729088d56225066b56d6de8c791160ce067d094f705"
+        }
+      ],
+      "POL": [
+        {
+          "paper_id": "C_vsGwEIjAr",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/C_vsGwEIjAr/POL.json",
+          "sha256": "f694bfb4282a97e248ff69f8d2b6f3fa4991e7503cd539e5fa6f9580a833efa2"
+        }
+      ],
+      "QUAL": [
+        {
+          "paper_id": "C_vsGwEIjAr",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/C_vsGwEIjAr/QUAL.json",
+          "sha256": "0cac42a846e5f7c54161753c5fe7dbd1959585cde8158ceee0584a969b696b67"
+        }
+      ],
+      "SIGN": [
+        {
+          "paper_id": "C_vsGwEIjAr",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/C_vsGwEIjAr/SIGN.json",
+          "sha256": "8a3df97377f8af57e7d9ffc63abc077e85851369b58dc832261aca013eee4994"
+        }
+      ]
+    },
+    "runtime": [
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/__init__.py",
+        "sha256": "f9cec16c509ecb2f0c957c0fc90e4dba2ec84a420aafb65537085e0c8e5bcf53"
+      },
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/codex_apply_patch.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "c01a5d946083872f33cf75e661b56f2f2097a43e95cbb9a93e1a16dc60b2a1e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+        "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__init__.py",
+        "sha256": "6d4c11a99ccbed2644c706446dea5f81874d7a8590fb1f9c83160e104557f5d9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__main__.py",
+        "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cli.py",
+        "sha256": "ef6e7dd3d38727d3dbb2011d6e0bde87b74e5a07dcd8a69c109e40504a5914ce"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_integrity.py",
+        "sha256": "9deef6ea8dd17eba4a011ba3868eecbd411ee84bb29fa79988e79c053b36d8f6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+        "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cohort_receipt.py",
+        "sha256": "e64d47e2ca8a6649522c6568229ab875dbffa1382df308483f3da2976f383192"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+        "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+        "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+        "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco.py",
+        "sha256": "415729f1eaf1201edceb4fa1e384b2b7db59dbaa1f8e62cffa9ed94fe593d5b0"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py",
+        "sha256": "cfffcd1097e201c78359629d1b0149fd90aa2501a9d023e210874248d9be6283"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+        "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+        "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_protocol.py",
+        "sha256": "e058a93a534a6b18607dcb3783c77c17a2bdb80409807e93156e49967bc0e42d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_report.py",
+        "sha256": "131609d6c307c4bd210264babfe61b4f15dd871ad99ee2d3203de5c8b90e4302"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+        "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/failure_policy.py",
+        "sha256": "554c6a6edd16c4b3afd66e21618e0cc3bd1089683b82a4d2cd7ef4d4709b17a6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+        "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+        "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+        "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+        "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+        "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/model_watch.py",
+        "sha256": "adcf80a987d2650b235b2bb02a3d7bf8f60e9d191185ed7cc1401f0162d0a6c5"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+        "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_adapter.py",
+        "sha256": "b134a6c2f67d7324b382c789e2b070cd26bed2c99416616d73e35e91ab27aa04"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_prompts.py",
+        "sha256": "f0c7152b7788c700bedd22d566b9cde9c60978930f927bebf871557e0472797f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+        "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_patch.py",
+        "sha256": "4440c021877583b7097bbdac9fb37ee605918b359be9ce0c4e7892e21a5c3d23"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+        "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/reflection_budget.py",
+        "sha256": "9ebfdc530a07e1113f49fd10778e7dc606e41aaa42dc04cbe29430d5df48be2a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+        "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+        "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+        "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+        "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+        "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+        "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_evolution.py",
+        "sha256": "11e87c411d005128467f0bfd3bf4a95e349aec8a53ad600aff189d85b7b15275"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_experiment.py",
+        "sha256": "42f59a49e07165035420a17c1b5def88c2212fb22c3db97643f593e7eca21d2e"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_model_guard.py",
+        "sha256": "8fa575d63e2c5cf25591c14bbdd0a25c3e41d1dc4370d31a6ea5d81499c977a1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_service.py",
+        "sha256": "e715cb056f33aec20a9c9b7e577b43102b8808e04a64d8e09abde0aa0be430cd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+        "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+        "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/transport_observer.py",
+        "sha256": "d3adb0a9abd1f9be7802bf2cb2d0a352dd6f667cd05c203d3914d9dc5956fe1a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+        "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+        "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/LICENSE",
+        "sha256": "9426c8f750a9609f9e6fb11cc4e2422e050d64fd88e2970134a265cb9939a668"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/manifest.json",
+        "sha256": "1e5c98215d5864dde937c5be96c5c7b28019eb2eb5cba2e5b093583c675f4ce9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+        "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+        "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+        "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+        "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+        "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+        "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+        "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+        "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+        "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+        "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+      }
+    ],
+    "snapshots": {
+      "CLAR": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/CLAR.json",
+        "sha256": "027c9d6822322a1a04595b6ec83f5bb0bda830c7fde94840e26589645b84954a"
+      },
+      "ORIG": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/ORIG.json",
+        "sha256": "fa408a64afcd8a8a756f4dd71b03379cb29e050c0d2dee1797d583e6661fff07"
+      },
+      "POL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/POL.json",
+        "sha256": "b978a88c354ff9bbf315c0b370e425f1ebcd176ad2c735d54df4174afeddf295"
+      },
+      "QUAL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/QUAL.json",
+        "sha256": "bed61a8df4170f52bb5e9fc58fb8909f7cdc34d080e0439f01c4f97f79638c69"
+      },
+      "SIGN": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/SIGN.json",
+        "sha256": "25bd6f85a6d5dd2b7c4af13521c10b5ab1c301ec6ecf1c0cd3896e92790c9f78"
+      }
+    }
+  },
+  "complete_count": 1,
+  "evaluation_epoch": 0,
+  "expected_count": 1,
+  "inputs": {
+    "references": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/static/scoring-only/references.json",
+      "sha256": "3d9ee0bce658308f580aec88a0df65136dca9f5ec1b4acc53e46f15d5e41a5eb"
+    },
+    "reviews": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/reviews.json",
+      "sha256": "cad4ff24af0db8e4151275d656a5df6fdde2bd610f75d66784b09829c15072d7"
+    },
+    "scoring_config": {
+      "path": "/data/xyj/shengao/AgentReview_0930/config/0930-pilot-local/scoring.frozen.json",
+      "sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be"
+    }
+  },
+  "mean_score": 4.0,
+  "paper_ids": [
+    "C_vsGwEIjAr"
+  ],
+  "papers": [
+    {
+      "paper_id": "C_vsGwEIjAr",
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/papers/000000.json",
+      "sha256": "391b420d6592f062b8cdec599215e0696e1cea74e8d8c2d1e479efd39478d868"
+    }
+  ],
+  "partition": "static",
+  "protocol": "research-v2-development-coco-receipt-v1",
+  "purpose": "development",
+  "receipt_id": "f4ba296861917bfa19092c6fa92d6b8a3dee47deee80529d614dcf87615eaf49",
+  "review_target": "final",
+  "rows": [
+    {
+      "applicability": {
+        "Average": "applicable",
+        "BERT.": "applicable",
+        "BLEU": "applicable",
+        "Clarity": "applicable",
+        "Complete.": "applicable",
+        "Correct.": "applicable",
+        "Ground.": "applicable",
+        "Paper.": "applicable",
+        "ROUGE-L": "applicable",
+        "Thoro.": "applicable",
+        "Verify.": "applicable"
+      },
+      "candidate_id": "candidate-0001",
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "2. I found the paper to be relatively clearly written and concise.\n\n- the writing is very engaging and overall very good\n\n- the paper is very well structured, and offers many control experiments in the\nsupplement\n\n- minor: in A.4, the last paragraph is a copy from the first paragraph and footnote 6/7 are the same\n\nI think the paper is very well written, and the empirical experiments are\nconducted thoroughly and without any obvious flaws.\n\n*Writing*: To me, the most insightful aspect of this paper are the psychophysical experiments.\nHowever, most of the paper is about identifying DDD / analysing example difficulty (fig 3,4,5).\nSo, I think the paper will be more interesting to the community if the main paper has more emphasis on (i) results of both psychophysical experiments and (ii) model similarity results with DDD-free datasets, and less emphasis on (i) robustness of DDD results w.r.t. hyper-parameters, (ii) example difficulty analysis during training and (iii) discussion.\nHowever, this probably requires significant restructuring..\n\n(-) I think the paper (as of now) overemphasizes results that are not significantly novel.\nHowever, this is minor and hopefully can be fixed (see above).",
+            "test_text": "- QUAL: The headline DDD percentages are inconsistent across the paper: the abstract states 46.0% trivial and 11.5% impossible, while the ResNet-18-variant analysis reports 48.2% learned by all and 14.3% consistently misclassified, and the introduction says 'nearly 60%' are trivial or impossible; the paper does not clearly reconcile which model set each number refers to. Evidence anchors: SRC-002, SRC-012, SRC-010.\n\n- CLAR: The paper is well organized along a clear argumentative arc (motivation in the intro, methods, then results building from controlled variants to SOTA models to subsampling to humans), and the central claim is stated consistently in the abstract, intro, and discussion. Evidence anchors: SRC-001, SRC-004, SRC-014.\n\n- CLAR: The key term 'trivial'/'impossible' is used with inconsistent thresholds: the abstract and intro describe 'trivial' as all models correct and 'impossible' as all models wrong, but Section 3.2 redefines them as 'learned by all except one model' and 'misclassified by all except one model,' which changes the reported percentages (46.0%/11.5%) relative to the earlier 48.2%/14.3%. Evidence anchors: SRC-012, SRC-010.\n\n- Suggested revision for CLAR opinion 2: Define 'trivial'/'impossible' once with an explicit criterion (e.g., 'all N models correct' vs. 'all but one correct') and use that single definition consistently, or explicitly label the two variants (e.g., strict vs. relaxed) wherever the percentages appear.\n\n- CLAR: The paper's central construct 'dichotomous data difficulty (DDD)' is named and used throughout but never given a precise operational definition (e.g., a threshold on the fraction of trivial/impossible images, or a bimodality criterion), leaving the reader to infer it from examples. Evidence anchors: SRC-003, SRC-010.\n\n- Suggested revision for CLAR opinion 3: Add a short definition box or sentence specifying the operational criterion for DDD (e.g., 'a dataset exhibits DDD if the error-count histogram is dominated by the all-correct and all-wrong bins') and state how it is measured.\n\n- CLAR: The Methods section describes the experimental design in prose but provides no pseudocode or structured workflow for the core pipeline (training variants, storing per-epoch responses, computing error consistency, and the subsampling procedure), making step-by-step reproduction harder. Evidence anchors: SRC-006, SRC-007.\n\n- Suggested revision for CLAR opinion 4: Add a compact algorithm/pseudocode block listing inputs (datasets, model configs, epochs), outputs (per-image per-epoch correctness matrices, κ matrices), and the exact subsampling rule for removing trivial/impossible images.\n\n- Suggested revision for CLAR opinion 6: Clarify the generative process explicitly (per-class mean and variance, pixel value range, whether means differ across classes) and provide a worked example for one class.\n\n- Suggested revision for SIGN opinion 2: Provide a compact main-text table quantifying trivial/impossible/in-between proportions for CIFAR-100 and at least one additional real dataset, and state explicitly which parts of the DDD claim are dataset-specific versus general.\n\n- Suggested revision for ORIG opinion 7: Make the logical dependency between the three strands (controlled study → DDD diagnosis → human validation) explicit in the introduction."
+          },
+          "ORIG-ANL": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 4,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "- DDD-free datasets can be used to potentially improve ensemble performance (e.g. ensembling models with decisions that are least correlated on the set of in-between images).\n*Psychophysical experiments*: The results (and design) of the new follow-up experiment are interesting! Along with the first human study, I think these experiments adequately address my initial concern about limited analysis of trivial/in-between/impossible. These experiments add a new dimension to the example difficulty research direction, which has so far only focused on summary statistics obtained while training the model.\n\nThe insights are very significant and novel, and I feel this paper is a very important contribution.\nNO.\n\n- The psychophysical experiment results in section 3.4 are quite surprising, and suggest that humans and CNNs share a similar notion of image difficulty (albeit at a coarse level).\n\n[R1] Hacohen, G., Choshen, L. and Weinshall, D., 2020, November. Let’s agree to agree: Neural networks share classification order on real datasets. In International Conference on Machine Learning (pp. 3950-3960). PMLR.\n[R2] Agarwal, C., D'souza, D. and Hooker, S., 2020. Estimating example difficulty using variance of gradients. arXiv preprint arXiv:2008.11600.\n[R3] Baldock, R.J., Maennel, H. and Neyshabur, B., 2021. Deep Learning Through the Lens of Example Difficulty. arXiv preprint arXiv:2106.09647.\n[R4] Mangalam, K. and Prabhu, V.U., 2019. Do deep neural networks learn shallow learnable examples first?.\n\n- DDD / example difficulty needs to be taken into account while measuring model similarity and current approaches (eg. representation similarity methods) do not take this into account.",
+            "test_text": "- ORIG: The paper's central insight—that high cross-model error consistency is driven by a dichotomous dataset difficulty distribution rather than by inductive bias being irrelevant—is a genuinely novel and important reframing of a known phenomenon (consistent model errors), and the epoch-by-epoch/image-by-image analysis (Figure 4, Figure 5) provides mechanistic evidence that models 'forget' and 'swap' ~12.37% of decisions per epoch while accuracy barely moves. Evidence anchors: SRC-009, SRC-010.\n\n- ORIG: The paper offers a valuable critical insight that DDD is amplified but not caused by label errors, distinguishing its contribution from prior label-error work (Northcutt et al., Beyer et al., Tsipras et al.) and showing the problem affects a much larger fraction of ImageNet. Evidence anchors: SRC-011.\n\n- Suggested revision for ORIG opinion 5: Explicitly state the delta from prior difficulty/ambiguity analyses and test whether the partition boundary is stable across accuracy regimes and model pools."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 4,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "- The purpose of Figure 4 is unclear. The takeways reported from figure 4 are already known observations from previous works. [R5, R6] discusses learning order and [R4] discusses training time as a proxy for example difficulty.\n\n- \"...all models end up with a similar decision boundary\". This statement is incorrect.\nWhile models with similar decision boundaries will make similar errors, it is not necessary that models that make similar errors have similar decision boundaries. There is a separate line of work [R7, R8] that study feature learning and decision boundaries despite differing inductive biases of different architectures.\n\n[R5] Toneva, M., Sordoni, A., Combes, R.T.D., Trischler, A., Bengio, Y. and Gordon, G.J., 2018. An empirical study of example forgetting during deep neural network learning. arXiv preprint arXiv:1812.05159.\n[R6] Kalimeris, D., Kaplun, G., Nakkiran, P., Edelman, B., Yang, T., Barak, B. and Zhang, H., 2019. Sgd on neural networks learns functions of increasing complexity. Advances in Neural Information Processing Systems, 32, pp.3496-3506.\n\n[R7] Wang, L., Hu, L., Gu, J., Wu, Y., Hu, Z., He, K. and Hopcroft, J., 2018. Towards understanding learning representations: To what extent do different neural networks learn the same representation. arXiv preprint arXiv:1810.11750.\n[R8] Shah, H., Tamuly, K., Raghunathan, A., Jain, P. and Netrapalli, P., 2020. The pitfalls of simplicity bias in neural networks. arXiv preprint arXiv:2006.07710.\nNO.\n\nThanks for the response. The rebuttal addresses my concerns about label errors, trivial vs. in-between vs. impossible images (the new experiment design addresses this), and contextualising results w.r.t. previous works.\nHowever, I still have questions/concerns about (i) past work on example difficulty vs. DDD phenomenon and (ii) validity and usefulness of DDD-free datasets:\n\n> As you pointed out, a number of papers investigated easy and hard examples---e.g. references R2--R4 for MNIST/CIFAR, and R1 for ImageNet.\nThus, where is the difference to DDD?\nWhile it was known that models often make similar errors /learn examples in the same order, it was unclear whether this was caused by models or by data.\nI am not entirely convinced by this argument. Based on my understanding of  prior work on easy/hard examples, the results show that models _with different architectures_ have a similar \"learning order\".\nThat is, the examples that are easy  (learned first) and hard (learned towards the end) are similar for different architecture. This strongly suggests that data has an over-sized impact on model decisions, independent of which model architecture is used.\n\n(+) My primary concerns about limited analysis of trivial/impossible images, connections to work on example difficulty and DDD-free datasets have been addressed.",
+            "test_text": "- QUAL: The comparison set is well chosen relative to prior work: it directly engages the error-consistency line (Geirhos et al.), model-similarity work (Mania et al., Tramèr et al.), and dataset-issue work (Northcutt et al. label errors, Beyer et al., Tsipras et al., Recht et al.), and explicitly positions DDD as distinct from and larger than label errors. Evidence anchors: SRC-005, SRC-011.\n\n- QUAL: The paper does not compare its DDD characterization against existing image-difficulty or data-maps style analyses (e.g., per-image difficulty scores, forgetting-event literature) beyond citing training-sampling work, so it is unclear how DDD relates to established difficulty metrics. Evidence anchors: SRC-005, SRC-011.\n\n- Suggested revision for QUAL opinion 9: Add a comparison of the trivial/impossible partition to at least one established per-image difficulty or forgetting-score metric to show DDD captures something beyond existing measures."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.166666666666667,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Weaknesses:\nOverall, I wish the authors had focused more on what seems to me as the most supported claim the authors can make given their experiments: around half of the images in existing test sets are not providing meaningful signal about the performance of today's models, and the consequence of this might be that existing evaluation approaches are hiding or at least downplaying the differences between models. All the authors show is that within this \"difficult\" set, models make different errors. Are these errors just randomly distributed between all the images? Are they clustered around certain classes? If we just focus on this \"difficult\" set, how do standard classification metrics differ between models?\n\nTo me, the claims the authors make about \"difficulty\" are far less supported and require significant additional work. As it stands, the wording used by the authors may be potentially misleading. How can we be confident that these images are \"difficult\"? Isn't it possible that these images may simply contain multiple possible plausible labels, and annotators disagreed? Existing work has shown relatively high disagreement rates [1], [2] in image classification datasets among annotators.\n[1] Joshua C. Peterson*, Ruairidh M. Battleday*, Thomas L. Griffiths, & Olga Russakovsky (2019). Human uncertainty makes classification more robust. In Proceedings of the IEEE International Conference on Computer Vision.\n[2] Mitchell L. Gordon, Kaitlyn Zhou, Kayur Patel, Tatsunori Hashimoto, and Michael S. Bernstein. 2021. The Disagreement Deconvolution: Bringing Machine Learning Performance Metrics In Line With Reality. Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.\n\nAlso, why did the authors not ask annotators whether an image would fall into the 3rd \"difficult\" category?\nNO.\n\n- DDD-free datasets can be used to potentially improve ensemble performance (e.g. ensembling models with decisions that are least correlated on the set of in-between images).\n*Psychophysical experiments*: The results (and design) of the new follow-up experiment are interesting! Along with the first human study, I think these experiments adequately address my initial concern about limited analysis of trivial/in-between/impossible. These experiments add a new dimension to the example difficulty research direction, which has so far only focused on summary statistics obtained while training the model.\n\n### Strengths\n- 13 variants to ResNet-18 as well as 11 SOTA models where analyzed on\nImageNet, CIFAR-100 and a gaussian toy dataset\n\n- the writing is very engaging and overall very good\n\n- the paper is very well structured, and offers many control experiments in the\nsupplement\n\nI think the paper is very well written, and the empirical experiments are\nconducted thoroughly and without any obvious flaws.\n\n**Strengths**\n- The experiments on error consistencies across (i) models trained with different hyperparameters (figure 3) and (ii) state-of-the-art models (figure 2 and figure 5) are thorough and clearly showcase the effect of dichotomous data difficulty on model predictions.\n\n- The experiment on dataset subsampling is insightful, as it suggests that that the effect of model architecture and task complexity can be amplified in the absence of DDD / dataset issues. The drop in error consistency is quite drastic, so it would be good to have the individual model accuracies reported in the paper as well.\n**Weaknesses**\n\n- Scope of empirical analysis limited.\nWhile all experiments in the paper serve to identify DDD, it is not clear if this is a dataset \"issue\" per se. Is it reasonable or even possible to curate large-scale datasets that do not have DDD? Answering these questions requires additional analysis on what it means for examples to be \"trivial\" or \"impossible\".\n\nFor example, are all \"trivial\" examples within a class similar in some aspect? are \"in-between\" images contributing the most to the model's performance? Experiments or preliminary analysis in this direction would have made the paper (and its conclusions) stronger.\n**References**\n\nThanks for the response. The rebuttal addresses my concerns about label errors, trivial vs. in-between vs. impossible images (the new experiment design addresses this), and contextualising results w.r.t. previous works.\nHowever, I still have questions/concerns about (i) past work on example difficulty vs. DDD phenomenon and (ii) validity and usefulness of DDD-free datasets:\n\n- DDD / example difficulty needs to be taken into account while measuring model similarity and current approaches (eg. representation similarity methods) do not take this into account.\n\n(+) My primary concerns about limited analysis of trivial/impossible images, connections to work on example difficulty and DDD-free datasets have been addressed.",
+            "test_text": "- QUAL: The central causal claim that DDD causes high model agreement is supported by a subsampling experiment, but the paper does not fully rule out the alternative that the remaining in-between images are simply intrinsically noisier or harder, which would also lower κ; the authors acknowledge this concern only briefly and do not provide a quantitative control such as matching accuracy or difficulty distribution between full and subsampled sets. Evidence anchors: SRC-013, SRC-010.\n\n- Suggested revision for QUAL opinion 2: Add a control where models are retrained or evaluated on a difficulty-matched subset with the same accuracy level, or report κ as a function of accuracy to separate the effect of removing extremes from the effect of reduced accuracy.\n\n- QUAL: The experimental design is unusually comprehensive for this question: 30 networks per dataset across three datasets, 60 additional control networks, 13 ResNet-18 variants, and 11 deliberately diverse SOTA models (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarially trained ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP), with RSA results reported as a converging measure. Evidence anchors: SRC-008, SRC-012.\n\n- QUAL: The 'trivial' and 'impossible' labels are defined by the very set of models under study, so the reported DDD fraction is model-set-dependent and the paper does not quantify sensitivity of the DDD estimate to the number or diversity of models included. Evidence anchors: SRC-012, SRC-010.\n\n- Suggested revision for QUAL opinion 5: Report DDD fractions as a function of the number of models (learning curve over model count) and with held-out models to show the estimate is not an artifact of the specific model pool.\n\n- SIGN: The generality of the DDD diagnostic is only partially demonstrated: the main quantitative evidence is on ImageNet, with CIFAR-100 and a self-generated Gaussian dataset relegated to the appendix and described only as 'a first indication,' so the claim that DDD is a broad property of large-scale evaluation sets is not fully established. Evidence anchors: SRC-011, SRC-007.\n\n- Suggested revision for SIGN opinion 4: Add at least one worked example outside image classification (e.g., a text or tabular benchmark) showing the trivial/impossible distribution and whether it similarly masks model differences.\n\n- SIGN: The paper provides a substantial and consistent empirical result: across 13 ResNet-18 variants and 11 radically different SOTA models, roughly 46.0% trivial and 11.5% impossible images are reported, with only 42.5% of images able to differentiate models, and this pattern is shown to hold across architectures, optimizers, and training objectives. Evidence anchors: SRC-012, SRC-008.\n\n- SIGN: The headline 'masking' effect is not decomposed: the paper reports aggregate trivial/impossible/in-between proportions but does not isolate how much of the reduced error consistency after subsampling is attributable specifically to removing trivial versus impossible images, nor does it report statistical significance tests for the consistency differences. Evidence anchors: SRC-013, SRC-009.\n\n- Suggested revision for ORIG opinion 2: Provide a quantitative breakdown of the overlap between the 'impossible' set and known label-error sets to make the 'amplified but not caused' claim fully verifiable.\n\n- ORIG: The controlled experimental design—30 networks per dataset with one factor varied at a time, storing all network states and responses per epoch—is a meaningful and reusable evaluation protocol that goes beyond standard accuracy comparisons. Evidence anchors: SRC-006, SRC-007.\n\n- Suggested revision for ORIG opinion 4: Report per-image human agreement alongside the CNN partition to enable a direct human-vs-CNN difficulty comparison resource.\n\n- Suggested revision for ORIG opinion 8: Address the potential artifact that reduced sample size after subsampling could lower κ, by reporting κ on matched-size random subsets as a control.\n\n- ORIG: The claim that removing trivial/impossible images 'reveals' model differences (Figure 6) is not fully isolated from the confound of reduced sample size and changed class balance, which the paper acknowledges only briefly. Evidence anchors: SRC-013.\n\n- Suggested revision for ORIG opinion 9: Include a control experiment with random subsampling of equal size to demonstrate the effect is due to difficulty selection, not sample reduction."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 3,
+              "average": 3.0,
+              "claim_extraction": "normal",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "> Afterwards, the trivial and impossible images would have to be removed. This is an easy to implement and effective approach to attain DDD-free datasets.\nIf you take a dataset, train some models, remove the \"trivial\" and \"impossible\" examples, and retrain a new model on the DDD-free dataset, it can still exhibit DDD w.r.t. the new (retrained) models? Isn't it DDD-free only w.r.t. the models trained on the \"original\" dataset?",
+            "test_text": "- QUAL: The core methodological construct—error consistency (κ) computed image-by-image and epoch-by-epoch, with single-factor controlled variations of architecture, optimiser, learning rate, initialisation, batch size, data order, and hardware randomness—is a well-formulated and appropriate way to test whether inductive-bias changes alter decision boundaries. Evidence anchors: SRC-006, SRC-008."
+          },
+          "QUAL-REP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 2,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 5,\n  \"alignment\": 2,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 5
+            },
+            "ref_text": "The authors also need to detail the exact procedure used in their human study. Exactly what questions were asked, what did the interface look like, how many participants were there, how were they compensated, etc.\n\nYou've addressed my reproducibility concerns, thanks!\n\n- the experiments are well documented for reproducibility\n### Weaknesses",
+            "test_text": "- QUAL: The paper provides a reproducibility statement, states that all code is in the supplementary material and will be released on GitHub with example Jupyter notebooks, and specifies hardware and software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and the thingsvision toolkit for RSA. Evidence anchors: SRC-007, SRC-016.\n\n- QUAL: Key implementation details needed to reproduce the controlled comparisons are deferred to the appendix and not summarized in the main text—e.g., the exact list of ResNet-18 variant conditions, training hyperparameters, and the epoch or checkpoint selection used for the SOTA-model analysis—and the paper notes that not all trained models can be distributed due to supplementary size limits. Evidence anchors: SRC-007, SRC-008.\n\n- Suggested revision for QUAL opinion 7: Include a compact table of all conditions and hyperparameters in the main text or a clearly referenced appendix table, and provide a stable external link for the full model checkpoints.\n\n- CLAR: The Gaussian-noise dataset description is ambiguous: it states 'The i-th class has a mean of 128 and a standard deviation of σ = i,' but does not clarify whether the mean is shared across classes, how classes are then distinguishable, or the units/range of pixel values, making the synthetic setup hard to reproduce. Evidence anchors: SRC-007.\n\n- Suggested revision for ORIG opinion 3: Release the per-epoch, per-image decision matrices as a documented benchmark artifact so others can reuse the DDD partition."
+          },
+          "SIGN-BRD": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 4,
+              "average": 3.75,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "Strengths:\n1. The authors tackle a timely and important problem.\n\n3. The experiments that the authors conduct are fascinating and in my view point to many potential challenges in today's evaluation of image classification models which must be further explored.\n\nThe insights are very significant and novel, and I feel this paper is a very important contribution.\nNO.\n\n- Scope of empirical analysis limited.\nWhile all experiments in the paper serve to identify DDD, it is not clear if this is a dataset \"issue\" per se. Is it reasonable or even possible to curate large-scale datasets that do not have DDD? Answering these questions requires additional analysis on what it means for examples to be \"trivial\" or \"impossible\".",
+            "test_text": "- SIGN: The paper addresses a broadly important problem—how dataset difficulty structure confounds model comparison and evaluation—that is relevant well beyond a single architecture family, since it questions the validity of standard benchmark-based conclusions about inductive bias. Evidence anchors: SRC-004, SRC-010."
+          },
+          "SIGN-DOM": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 3,
+              "average": 3.1666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Also, I have concerns about actionable benefits of DDD-free datasets. What insights can practitioners gain from DDD-free datasets that cannot be obtained by looking at subpopulation performance or OOD datasets? DDD-free datasets will amplify the differences that are already present but what concrete implications does this have for practitioners?",
+            "test_text": "- SIGN: The domain benefit is demonstrated only for image classification; the paper does not show whether the trivial/impossible structure and its masking effect appear in non-classification or non-vision tasks, limiting claims about the phenomenon's domain reach. Evidence anchors: SRC-012, SRC-014."
+          }
+        },
+        "only_ref_tag": [],
+        "only_test_tag": [
+          "CLAR-NOT",
+          "ORIG-COM",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-ETH",
+          "POL-IMP",
+          "POL-PLG",
+          "QUAL-STA",
+          "SIGN-IMP"
+        ]
+      },
+      "evaluation_epoch": 0,
+      "metric_counts": {
+        "Average": 1,
+        "BERT.": 1,
+        "BLEU": 1,
+        "Clarity": 1,
+        "Complete.": 1,
+        "Correct.": 1,
+        "Ground.": 1,
+        "Paper.": 1,
+        "ROUGE-L": 1,
+        "Thoro.": 1,
+        "Verify.": 1
+      },
+      "metrics": {
+        "Average": 3.66875,
+        "BERT.": 81.52248859405518,
+        "BLEU": 0.28206833440327006,
+        "Clarity": 4.5,
+        "Complete.": 200.0,
+        "Correct.": 3.375,
+        "Ground.": 4.75,
+        "Paper.": 4.0,
+        "ROUGE-L": 7.82122905027933,
+        "Thoro.": 1.875,
+        "Verify.": 4.0
+      },
+      "paper_id": "C_vsGwEIjAr",
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.166666666666667,
+        "claim_extraction": "claim",
+        "clarity": 3,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 5,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 3\n}",
+        "success": true,
+        "verifiability": 5
+      },
+      "partition": "static",
+      "protocol": "research-v2-development-coco-paper-v1",
+      "raw": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/stages/evaluation/result-001.json",
+        "sha256": "9a62940b2440b8125ba184b764da328f131059c4a5274a2bf970038d52a8e6fd"
+      },
+      "review": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/final_reviews/candidate-0001/C_vsGwEIjAr.json",
+        "sha256": "8eb073ed45c34a32c921814ce9e62a9e7a1b3be19a7afa41f7433152be6161dd"
+      },
+      "run_id": "0930-smallflow-20261009-v2",
+      "scoring_protocol": {
+        "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+        "protocol": "research-v2-coco-deepseek-judge-v2",
+        "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+      },
+      "status": "complete"
+    }
+  ],
+  "run_id": "0930-smallflow-20261009-v2",
+  "scoring_protocol": {
+    "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+    "protocol": "research-v2-coco-deepseek-judge-v2",
+    "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+  },
+  "stage_integrity": {
+    "classify": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/integrity/classify.json",
+      "sha256": "6d68dea4b359a0dbf702624f852e3c0ec29d49b67cbaa6f832cf7946be135622"
+    },
+    "evaluation": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/integrity/evaluation.json",
+      "sha256": "464f2008125df6c5a03fc3b3587d677cd012da5e499607a1c2562a89150fd466"
+    },
+    "split": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/integrity/split.json",
+      "sha256": "4f077b2b16698de2c95316a8d4808f70573f77b29f57928b0e6d64248249f568"
+    }
+  },
+  "status": "complete"
+}

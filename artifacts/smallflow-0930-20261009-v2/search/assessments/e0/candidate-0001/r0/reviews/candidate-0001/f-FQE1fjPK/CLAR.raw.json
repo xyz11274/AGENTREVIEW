@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:53:34.784830+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "bbb4a58485ba110634ea516944be7c6863b1a1bfcfc1a02cd7a0ab781eff1176",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: NSNet proposes a neural framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus SLS initialization) and #SAT (via a learned Bethe approximation of the partition function). The paper is organized into standard sections (Introduction, Preliminaries, Methodology, Experiments, Related Work, Discussion) and includes two architecture/representation figures and three results tables.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper follows a clean, conventional structure and the narrative from BP preliminaries to the NSNet message-passing scheme to the SAT/#SAT objectives is easy to follow.\n  evidence_anchors: [SRC-001, SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The core methodological contribution is presented with a clear separation between the BP rewriting (Eq. 5), the neural generalization (Eq. 6-7), and the two downstream objectives (Eq. 8-11), which aids step-by-step reading.\n  evidence_anchors: [SRC-007, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper does not provide pseudocode or an explicit algorithm block for the NSNet message-passing loop or the SLS initialization procedure, so a reader cannot easily trace the full training/inference workflow from inputs to outputs.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a self-contained algorithm box for the NSNet forward pass (inputs: CNF, T, d; outputs: marginals/factor beliefs) and a second box for the SLS initialization using estimated marginals, with all variables defined.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally inconsistent, e.g., the framework is described as \"neural probabilistic\" in the title/abstract while the body alternates between \"probabilistic inference,\" \"marginal inference,\" and \"neural version of BP,\" and the loss is described both as \"unsupervised\" and as derived from a \"Bayesian perspective.\"\n  evidence_anchors: [SRC-001, SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Standardize the key terms (e.g., always \"marginal inference\" for SAT, \"Bethe approximation\" for #SAT) and state once, explicitly, that the SAT training objective is unsupervised MLE.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The notation for BP messages, beliefs, and the Bethe free energy is introduced with definitions and is used consistently across the preliminaries and methodology.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The LSE operator with the subscript \"x_a^* \\ x_i\" is central to Eq. 5 and Eq. 7 but its exact enumeration semantics (which assignments are summed over, and the \"at least one satisfying edge\" constraint) is only partially explained in prose, making the update hard to reproduce precisely.\n  evidence_anchors: [SRC-007, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Give a formal definition of the LSE-with-subscript operator, including the index set it ranges over and the satisfying-edge constraint, ideally with one worked example on a small clause.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The normalization convention for the variable-to-factor messages (the term z_{i→a}^{(k)}) is stated but the corresponding normalization for factor-to-variable messages is only noted as absent, which leaves the numerical-stability argument incomplete for readers trying to reimplement Eq. 5.\n  evidence_anchors: [SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a short remark clarifying why no normalization is applied to m_{a→i} and how this interacts with the LSE in Eq. 7.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The neural operators A1, A2, A3 are described as \"parameterized by MLPs in our implementation,\" but the paper does not specify their input/output dimensionalities or how the flip-value term m(1-x_i) is constructed, which is needed to reproduce Eq. 6.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Specify the input/output shapes of A1, A2, A3 and define how the flipped embedding m(1-x_i) is obtained (e.g., a separate learnable vector or a permutation of the pair).\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 clearly illustrates the proposed graph representation, using solid/dashed edges to encode satisfying/dissatisfying assignments, and the caption defines X_i^1 and X_i^0.\n  evidence_anchors: [SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Table 1 and Table 2 are well-structured with clear headers (learning regime, method, iteration counts, categories) and report standard deviations for SLS runs, aiding interpretation.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3 (BIRD RMSE and cactus plots) is referenced only by \"Left\"/\"Right\" in the caption and the axes/units (e.g., RMSE scale, runtime units, solved-count axis) are not fully described in the caption, so the figure is not self-contained.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define each axis, units, and the meaning of the cactus-plot curves, and label the panels explicitly.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 3 reports RMSE and runtime but the caption does not state the dataset split or the number of instances, and the \"< 0.01\" runtime entry lacks a defined measurement convention, reducing reproducibility.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Add the number of instances and the timing convention (per-instance vs. total, GPU vs. CPU) to the Table 3 caption.\n\nKey questions for the authors:\n- Can you provide a self-contained pseudocode block for the NSNet message-passing loop and the SLS initialization, with all inputs, outputs, and variables defined?\n- Can you formally define the LSE-with-subscript operator in Eq. 5/7, including the index set and the satisfying-edge constraint, with one worked example?\n- Can you specify the input/output dimensionalities of A1, A2, A3 and how the flipped embedding m(1-x_i) is constructed?\n- Can you make Figure 3 and Table 3 captions self-contained by defining axes, units, instance counts, and timing conventions?\n- Can you standardize the terminology (marginal inference vs. probabilistic inference; unsupervised vs. Bayesian) throughout the paper?\n\nRecommendation: Weak Accept",
+  "request_sha256": "cab2913aba6be23e09a6cf16b212e02f795dc24855c94c5c1d26976c86368b10",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "658cf12f0053dd4d5d263ef77c0a0324819d0a10d56f43e1d0d36ec7f69d314e"
+  },
+  "review_plan_identity_sha256": "9376c634afe4bf8f1eab470808b51356de89fe8e715e1184711343fed1c2e13b",
+  "role": "CLAR",
+  "run_id": "candidate-0001"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:58:36.756818+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "9b2b3a9c045af310e6d065971401847e10e0bbea58fe84ee2d2024cc30d5eafa",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LR) under Gaussian marginals with bounded (Massart-style) noise, where the ground-truth ranking is induced by an unknown matrix W* and each observed ranking flips any pair's order with probability at most η<1/2. It gives (i) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with Õ(d log(k)/ε) samples, built from an improper reduction to O(k²) Massart halfspace problems plus a second-order-cone \"compression\" program, and (ii) a proper algorithm for top-r disagreement with Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by the angle metric d_angle. The paper is purely theoretical: no experiments, no code, and no empirical validation.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological pipeline is coherent and technically well-motivated: the reduction of noisy LR to O(k²) Massart halfspace subproblems, aggregation via a 3-approximation MFAS routine, and compression to a k×d matrix via a second-order conic program are internally consistent and correctly tied to the claimed guarantees.\n  evidence_anchors: [SRC-008, SRC-014, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The proper-learning guarantee hinges on Claim 2 (existence of a feasible ball of radius r ≥ 2^{-poly(d,k,1/ε,log(1/δ))}), but the main text only asserts this and defers the proof; the runtime claim \"poly(N,k)\" therefore rests on an unverified condition-number bound that is central to the result.\n  evidence_anchors: [SRC-009, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: State the explicit polynomial degree of the runtime in d, k, 1/ε, and 1/(1-2η) in the theorem statements, and summarize the key steps of the Claim 2 proof (e.g., the conditioning argument) in the main text so the runtime claim is self-contained.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The top-r result (Theorem 2) is derived by combining the KT-distance proper learner with Lemma 1, but the main text only sketches the top-1 case (Lemma 3) and defers the general r>1 proof; the claimed Õ(kr) dependence is not substantiated in the main body.\n  evidence_anchors: [SRC-010, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Provide at least a proof sketch of the general-r case in the main text, showing explicitly where the factor r (rather than k) arises, so the improvement over the naive O(k²) bound is verifiable.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper contains no experiments, synthetic or otherwise, to empirically validate the algorithms, the sample-complexity rates, or the geometric Lemma 1; all claims are theoretical.\n  evidence_anchors: [SRC-001, SRC-005, SRC-007]\n  confidence: 5\n  actionable_suggestion: Add a small synthetic study (e.g., Gaussian x, known W*, simulated η-noisy rankings) reporting empirical KT and top-r error versus sample size and η, to corroborate the predicted Õ(d log k/ε) and Õ(dkr/ε) rates and the (1-2η)^{-6} dependence.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The (1-2η)^{-6} dependence in the sample complexity is asserted but not discussed or justified in the main text, and no lower bound or tightness argument is given for the η-dependence.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 3\n  actionable_suggestion: Explain the source of the (1-2η)^{-6} factor (e.g., which subroutine contributes it) and discuss whether it is an artifact of the reduction or believed necessary; if possible, state any known lower bounds on the η-dependence.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: there is no code, no pseudocode-level specification of the MassartLTF subroutine's parameters beyond a citation, and the MFAS subroutine is deferred to supplementary material, so a reader cannot reimplement the pipeline from the main text alone.\n  evidence_anchors: [SRC-008, SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Include self-contained pseudocode for MassartLTF (or its exact interface and guarantees) and for the MFAS 3-approximation, and release reference code for the improper and proper learners.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough and situates the contribution well against Massart halfspace learning, agnostic/RCN models, and prior label-ranking literature, and it correctly identifies the reduction-to-binary-classification lineage.\n  evidence_anchors: [SRC-011, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper claims the first efficient algorithms for noisy linear LR but does not compare its sample-complexity rates against the closest theoretical LR/ranking-aggregation works (e.g., noisy ranking aggregation or Mallows-model learning) in a quantitative table.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity and noise assumptions against the most relevant prior theoretical ranking-learning results to make the \"first/optimal\" claims precise.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: Statistical rigor is not applicable in the usual empirical sense (no runs, no variance), but the theoretical guarantees are stated with explicit 1-δ confidence and expectation over the Gaussian, which is the appropriate analogue.\n  evidence_anchors: [SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What is the explicit polynomial runtime of the proper learner, and can you summarize the conditioning argument behind Claim 2 in the main text?\n- Where exactly does the factor r (rather than k²) enter in the general top-r proof, and can you sketch it in the main body?\n- What is the source of the (1-2η)^{-6} dependence, and is it believed necessary or an artifact of the reduction?\n- Can you provide any empirical validation (even synthetic) of the predicted sample-complexity rates and the geometric Lemma 1?\n- Will code or self-contained pseudocode for MassartLTF and MFAS be released to enable reproduction?\n\nRecommendation: Weak Accept",
+  "request_sha256": "79c0c843bd7cb8e4435e137fba92d9c16039bc2c47a92eb84a6a77ec82044e72",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "59f69f1ffd4ed60077d1db8b9a74c4c5bdc1e9fce2b16cad2eaadc105a58058f"
+  },
+  "review_plan_identity_sha256": "874a5d80368b2ac279b682d9b6c484da6b27c96c7341af121acc3a7e514bbcd8",
+  "role": "QUAL",
+  "run_id": "seed-experience_learner"
+}

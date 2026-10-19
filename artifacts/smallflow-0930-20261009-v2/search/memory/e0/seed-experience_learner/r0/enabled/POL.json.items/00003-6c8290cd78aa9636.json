@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "76b76d1f71e68243eac3aefcf6f9fedaaee6099ed9ddc1cd51b81d5a1ae0e597",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "645e63c4b7be95a1ffc430161355be6d06863e99a76785a1915872d6657c3498",
+      "review_sha256": "be69924a6a83ea86c2fac871f7dd52c373a7532f9d4fbb849ca850080eebac7f"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "005e2034fa7b62ef213cfa4c50c027ea628836604efe2a53b83d6bf53bbb6481",
+    "item_id": "90c52193e09edd8fb1535e926c494ebfaca6f76866fda6c6243b97d6af9ebebc",
+    "payload": {
+      "evidence_to_check": "Author names, affiliations, and emails in the header; self-identifying phrases such as 'following the initial work of Vergari et al. (2016)'; presence/absence of broader-impact or ethics sections and checklists; dataset names, sources, and license/consent statements; citations to companion technical reports for experimental details; textual/figure overlap with prior work.",
+      "failure_mode": "Failing to flag an unanonymised submission that lists full author names, departments, institutions, and emails, which directly violates double-blind review policy; also missing absent broader-impact statements, missing dataset licensing/privacy statements, and unaddressed ethical or dual-use risks.",
+      "review_heuristic": "Check the submission for double-blind compliance by scanning the author block, acknowledgements, and self-identifying citations; verify presence of a broader-impact/ethics statement and required conference checklist; confirm dataset provenance, licensing, and privacy handling; assess whether ethical risks or dual-use are discussed; and check for plagiarism/dual submission and reliance on external companion reports for key details.",
+      "reviewer_dimension": "POL",
+      "trigger": "Reviewing a submission for policy/compliance (POL) concerns, especially when the paper is a conference submission with author information, dataset usage, and broader-impact expectations.",
+      "why_it_matters": "Double-blind violations can compromise the integrity of peer review and may lead to desk rejection; missing broader-impact, ethics, and data-compliance disclosures violate conference and legal expectations; unclear licensing or reliance on external reports undermines reproducibility and compliance transparency."
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "645e63c4b7be95a1ffc430161355be6d06863e99a76785a1915872d6657c3498"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

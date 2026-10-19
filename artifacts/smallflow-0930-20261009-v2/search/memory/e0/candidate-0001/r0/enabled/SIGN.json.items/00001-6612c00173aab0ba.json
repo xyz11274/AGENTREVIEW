@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "ce21ed6458397469fbc0cf9cadd91eeff5ef137b3126abac1a93af180514e148",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee",
+      "review_sha256": "356167f13fe408ba12db2ddd18085f8cb6fc64bb9c7d096ba48dd221a7b5fdb7"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "5d91659d3e5c59674b8f9586d32d463e44ba0f268c61129f7af5c9f1d9bae942",
+    "item_id": "edfb8ba96d264efebc2aabb850a7a372794afbdde62be126dc5622e6b6aaf678",
+    "payload": {
+      "content": "Paper proposes post-training quantization (PTQ) for vision transformers, optimizing per-layer quantization intervals to maximize output Pearson correlation, adding a ranking loss for self-attention value order, bias correction, and nuclear-norm sensitivity for mixed-precision bit-widths. Evaluated on ViT-B/L, DeiT-S/B (CIFAR-10/100, ImageNet) and DETR (COCO) against Percentile, EasyQuant, Bit-Split. SIGN score 7, confidence 4, recommendation Accept.\n\nStrengths:\n- SIGN-BRD: Timely, broadly relevant problem; among first to study PTQ specifically for ViTs, likely to interest quantization and vision-transformer communities.\n- SIGN-DOM: Demonstrated across meaningful architectures and benchmarks (ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet; DETR on COCO), showing domain relevance beyond a single model/dataset.\n- SIGN-SOT: Consistent, non-trivial gains over strong PTQ baselines, e.g., DeiT-B 8-bit 79.42 (Bit-Split) to 80.48 and 81.29 with mixed-precision; DETR 8-bit mixed-precision 41.7 mAP vs 40.6 (Bit-Split) and 42.0 full-precision.\n- SIGN-IMP: Clear practical deployment value: 6-bit models save ~25% memory and ~44% compute vs 8-bit PTQ without fine-tuning, relevant for edge/mobile inference.\n\nWeaknesses:\n- SIGN-SOT: Some improvements are marginal and may be within run-to-run noise, e.g., DETR 6-bit mixed-precision 40.5 vs 40.1 non-mixed, and ViT-B ImageNet 8-bit 76.98 vs 76.49 without mixed-precision, with no statistical support.\n- SIGN-IMP: No discussion of societal/ethical ramifications, fairness, accessibility, or environmental impact of enabling broader ViT deployment, nor who benefits or may be harmed.\n\nActionable suggestions: position PTQ-for-ViT as distinct from CNN PTQ and BERT quantization; add another ViT family (e.g., Swin) or segmentation task; report multi-run means/std and significance tests, marking non-significant deltas; clarify whether mixed-precision model-size differences (e.g., 86.0 vs 86.8 MB) are controlled for SOTA claims; add measured latency/energy on real hardware; add an impact statement covering efficiency/energy benefits, dual-use/privacy, and fairness of quantization-induced accuracy shifts.\n\nKey questions: Are gains over EasyQuant/Bit-Split statistically significant across seeds with variance estimates? How much improvement comes from mixed-precision vs similarity/ranking/bias-correction components, and are model sizes matched for SOTA claims? Does the method generalize to other ViT families (e.g., Swin) and dense prediction beyond DETR? Can measured inference latency/energy on real hardware support deployment claims? What are societal, fairness, and environmental implications of making ViTs more deployable via PTQ?",
+      "reviewer_dimension": "SIGN",
+      "topic": "SIGN review of PTQ for vision transformers: broad relevance, domain benchmarks, SOTA gains, and societal impact"
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

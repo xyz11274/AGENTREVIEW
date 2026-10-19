@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T07:30:49.057372+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "e6d6c22d6deccb74fe2f54dd2037bc34ff3d2d6f774f0dd9814c5253e2591dd3",
+    "request_sha256": "3eed0e0f2911139a60cead875f963386fc09d4462a5ba2af40965e14c5fcf3c9",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "806ac66121a5b8b01ac37c649d48883de8155bd62b627ba08033a634dc5bc05e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose central idea is to explicitly separate high- and low-frequency processing. An \"Inception token mixer\" splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), then fuses them; a \"frequency ramp structure\" gradually shifts channel capacity from the high-frequency to the low-frequency mixer across depth. The paper reports ImageNet classification, COCO detection/segmentation, and ADE20K segmentation results, plus ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception token mixer is a genuinely new architectural component: it splits channels into parallel high-frequency (max-pooling + depthwise convolution) and low-frequency (self-attention) paths and fuses them, which is a concrete design advance over serial or fully parallel conv/attention hybrids.\n  evidence_anchors: [SRC-004, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper articulates a clear rationale for combining convolution/max-pooling with self-attention: prior work [27] shows some channels process local and others global information, so splitting channels by frequency avoids the redundancy of processing all channels in every branch.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: weakness\n  claim: The novelty of the combination is weakened by the fact that the individual ingredients (channel splitting, parallel conv/attention, max-pooling, depthwise convolution, pooling-before-attention) are all well-known; the paper does not isolate how much the specific frequency-based channel assignment contributes beyond generic channel splitting.\n  evidence_anchors: [SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: Add an ablation comparing frequency-based channel assignment against random or non-frequency channel splits under identical budgets to show the frequency framing is doing real work.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides a novel analytical insight by using Fourier spectrum and relative log amplitude visualizations to show that ViT behaves as a low-pass filter and that iFormer's branches capture more high-frequency content, directly motivating the architecture.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The frequency analysis is largely qualitative/visual (Fourier spectra, Grad-CAM) and lacks quantitative metrics or formal analysis linking measured frequency content to the reported accuracy gains.\n  evidence_anchors: [SRC-007, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Provide quantitative frequency-band energy metrics per branch and correlate them with accuracy to substantiate the mechanistic claim.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful reframing of the conv/attention hybrid problem, but it is an incremental variation of existing hybrid ViT tasks rather than a wholly new problem or dataset.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem framing by formalizing the frequency-decomposition objective and stating what new constraints or settings it introduces beyond prior hybrids.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup reuses standard benchmarks (ImageNet-1K, COCO, ADE20K) without introducing a new dataset, benchmark, or evaluation protocol tailored to the frequency claim.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Introduce a diagnostic benchmark or protocol that directly measures high- vs low-frequency modeling capability to validate the central claim beyond standard accuracy.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper includes an honest limitation statement acknowledging that the frequency ramp channel ratios are manually defined and task-dependent, which is a useful critical self-assessment.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Turn this limitation into a systematic sensitivity study over channel ratios to quantify robustness.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The frequency ramp structure is a straightforward monotonic schedule of channel ratios across depth, and the ablation only compares three coarse settings, so its methodological novelty is limited.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Compare against learned/adaptive channel allocation (e.g., NAS) and finer-grained schedules to establish the necessity of the specific ramp design.\n\nKey questions for the authors:\n- What is genuinely new relative to the closest parallel conv/attention hybrids (e.g., CoaT, ViTAE), and can you demonstrate it with a direct controlled comparison?\n- Which component drives the reported gains—the frequency-based channel split, the max-pooling branch, the depthwise convolution, or the fusion module—and can each be isolated under identical budgets?\n- What quantitative evidence (beyond Fourier/Grad-CAM visualizations) supports the claim that iFormer captures more high-frequency information, and how does it correlate with accuracy?\n- Is the specific frequency ramp schedule necessary, or do simpler/learned channel allocations perform comparably?\n- When does iFormer fail or underperform relative to baselines, and why?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "a43d99d223d4720b61b4caeed427af34643ef098936bc5ecff6824e3aefcb1ef",
+      "prompt_sha256": "3eed0e0f2911139a60cead875f963386fc09d4462a5ba2af40965e14c5fcf3c9"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "ee896ba537463fdc1445b6bc401765fa912c248c9ea7ff9a70756e651118579f",
+              "tokens": 1826
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "d3e5e750f9c7de7d8a4ff3f65ed356f8ae9db90adecf491411d2af1196e0c46d",
+              "tokens": 1806
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "9ea9fa30191fd9c789ed92966d397bfc17ada3f233d0f998c33e6a30551a585a",
+              "tokens": 1366
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "31dd3425bb243993cb822768d1ea180f0bdde97864196a9d0c90e33b6f7e62f5",
+              "tokens": 1603
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 6604
+        }
+      ],
+      "context": "## Reusable ORIG Peer-Review Guidance\n\n**Scope note:** The following is synthesized only from the supplied REVIEW EXPERIENCE hits. It is guidance for how to review the current paper on the ORIG dimension; it does not assert that any prior-paper fact applies to the current paper.\n\n### 1. Calibrate novelty claims against prior art\n- Treat \"first/novel\" claims as requiring explicit positioning against the closest prior work, not just assertion. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93]\n- Separate genuinely new components from adaptations of known techniques, and state precisely what is new versus inherited. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Where a contribution is a domain transfer or recombination, ask for a sharper problem framing (new setting, assumptions, or constraints) rather than accepting the transfer as novelty. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 2. Require component-level attribution\n- Ask for ablations that isolate each proposed component under identical budgets, so the marginal benefit of each is quantified. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- For components adapted from prior methods, request direct comparison against the source method under matched conditions. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- Ask whether the central design choice (e.g., a specific schedule, ratio, or proxy) is necessary, or whether simpler alternatives achieve comparable results. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 3. Distinguish intuitive motivation from substantiated analysis\n- Flag when a paper offers an intuitive interpretation but no formal theory or direct measurement to support it. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Request quantitative validation of qualitative observations (e.g., spectral analysis, rank-correlation metrics, reconstruction-error bounds). [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Where theoretical claims are made, ask for formal statements (propositions/lemmas) and for extension to the cases actually used in experiments. [fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 4. Evaluate experimental and evaluation novelty\n- Note when standard benchmarks are reused without a new dataset, benchmark, or protocol, and ask whether a diagnostic benchmark or protocol targeting the paper's central claim would strengthen it. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Credit new evaluation metrics or protocols as genuine contributions, but ask for comparison against additional baselines to show the metrics discriminate meaningfully. [23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93]\n- Ask for sensitivity studies (e.g., calibration budget, hyperparameters, seeds) where practicality or robustness is central. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 5. Value critical and negative results\n- Treat critical comparative assessments and negative results as strengths when present. [fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- Where a paper reports only performance-oriented comparisons, ask for failure analysis: when and why existing methods fail, and when the proposed approach is harmful. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Encourage turning honest limitations into systematic ablations to give negative findings more weight. [45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 6. Assess coherence of the overall combination\n- When multiple components are combined, ask for an explicit rationale mapping each component to a distinct error source or design requirement. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Ask for justification of specific design choices (e.g., why one proxy, splitting scheme, or formulation is preferable to alternatives) with controlled comparisons. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 7. Preserve explicit corrections\n- Where a review corrects an original erroneous claim, keep the correction distinct from the original claim and do not present the correction as the paper's position. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 8. Suggested key questions for authors (ORIG dimension)\n- What is genuinely new relative to the closest prior work, and can you demonstrate it with a direct comparison? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Which component drives the reported gains, and can it be isolated under identical budgets? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- What direct evidence (measurements, formal analysis) supports the central mechanistic claim? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Is the specific design choice necessary, or do simpler alternatives perform comparably? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- How sensitive are results to key hyperparameters and evaluation conditions? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- When does the proposed approach fail or underperform, and why? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac",
+              "role": "ORIG",
+              "score": 0.6334108186639318
+            },
+            {
+              "id": "23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93",
+              "role": "ORIG",
+              "score": 0.5382263480203885
+            },
+            {
+              "id": "fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4",
+              "role": "ORIG",
+              "score": 0.5204945216873725
+            },
+            {
+              "id": "45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601",
+              "role": "ORIG",
+              "score": 0.496703869496603
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## Reusable ORIG Peer-Review Guidance\n\n**Scope note:** The following is synthesized only from the supplied REVIEW EXPERIENCE hits. It is guidance for how to review the current paper on the ORIG dimension; it does not assert that any prior-paper fact applies to the current paper.\n\n### 1. Calibrate novelty claims against prior art\n- Treat \"first/novel\" claims as requiring explicit positioning against the closest prior work, not just assertion. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93]\n- Separate genuinely new components from adaptations of known techniques, and state precisely what is new versus inherited. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Where a contribution is a domain transfer or recombination, ask for a sharper problem framing (new setting, assumptions, or constraints) rather than accepting the transfer as novelty. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 2. Require component-level attribution\n- Ask for ablations that isolate each proposed component under identical budgets, so the marginal benefit of each is quantified. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- For components adapted from prior methods, request direct comparison against the source method under matched conditions. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- Ask whether the central design choice (e.g., a specific schedule, ratio, or proxy) is necessary, or whether simpler alternatives achieve comparable results. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 3. Distinguish intuitive motivation from substantiated analysis\n- Flag when a paper offers an intuitive interpretation but no formal theory or direct measurement to support it. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Request quantitative validation of qualitative observations (e.g., spectral analysis, rank-correlation metrics, reconstruction-error bounds). [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Where theoretical claims are made, ask for formal statements (propositions/lemmas) and for extension to the cases actually used in experiments. [fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 4. Evaluate experimental and evaluation novelty\n- Note when standard benchmarks are reused without a new dataset, benchmark, or protocol, and ask whether a diagnostic benchmark or protocol targeting the paper's central claim would strengthen it. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Credit new evaluation metrics or protocols as genuine contributions, but ask for comparison against additional baselines to show the metrics discriminate meaningfully. [23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93]\n- Ask for sensitivity studies (e.g., calibration budget, hyperparameters, seeds) where practicality or robustness is central. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 5. Value critical and negative results\n- Treat critical comparative assessments and negative results as strengths when present. [fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- Where a paper reports only performance-oriented comparisons, ask for failure analysis: when and why existing methods fail, and when the proposed approach is harmful. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Encourage turning honest limitations into systematic ablations to give negative findings more weight. [45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 6. Assess coherence of the overall combination\n- When multiple components are combined, ask for an explicit rationale mapping each component to a distinct error source or design requirement. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Ask for justification of specific design choices (e.g., why one proxy, splitting scheme, or formulation is preferable to alternatives) with controlled comparisons. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n\n### 7. Preserve explicit corrections\n- Where a review corrects an original erroneous claim, keep the correction distinct from the original claim and do not present the correction as the paper's position. [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n\n### 8. Suggested key questions for authors (ORIG dimension)\n- What is genuinely new relative to the closest prior work, and can you demonstrate it with a direct comparison? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Which component drives the reported gains, and can it be isolated under identical budgets? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- What direct evidence (measurements, formal analysis) supports the central mechanistic claim? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]\n- Is the specific design choice necessary, or do simpler alternatives perform comparably? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- How sensitive are results to key hyperparameters and evaluation conditions? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; fac6f56ac6345799329240f956ac17de5ad3de7bea238241f844f244849ca4b4]\n- When does the proposed approach fail or underperform, and why? [f8e7fa83cccec1effc8ca81cef623f4b3976159d12f49164efbe490c6fd0e1ac; 23300fd2e896522a663ab04b6103bfeed04195ba892d5dcf0ad953124c824a93; 45482918a9308311689554bef1f69b31dec040eb1905dcf9923313888a32b601]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Reviewer dimension: ORIG\nPaper summary: The paper introduces the Inception Transformer (iFormer), a general-purpose vision backbone that aims to learn both high- and low-frequency information in visual data. Its core contribution is the Inception mixer, which uses a channel-splitting mechanism to run parallel convolution/max-pooling paths (high-frequency mixers) and self-attention paths (low-frequency mixers), plus a frequency ramp structure that gradually shifts channel capacity from high-frequency to low-frequency mixers across layers. The paper benchmarks iFormer on ImageNet-1K classification, COCO detection, and ADE20K segmentation, reporting strong accuracy/efficiency trade-offs (e.g., iFormer-S 83.4% top-1, better than DeiT-S by 3.6% and slightly better than Swin-B with 1/4 parameters and 1/3 FLOPs).\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception mixer is a genuinely new architectural design that explicitly grafts convolution and max-pooling as high-frequency mixers alongside self-attention as a low-frequency mixer, rather than merely stacking hybrid blocks.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 4\n  actionable_suggestion: Add an explicit ablation isolating the max-pooling path from the convolution path to quantify each high-frequency component's contribution.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The channel-splitting mechanism that runs parallel convolution/max-pooling and self-attention paths is a creative combination of existing techniques, with a clear rationale of modeling discriminative information across a wide frequency range.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 4\n  actionable_suggestion: Provide a more detailed justification for why channel splitting is preferable to spatial splitting or sequential hybrid blocks, ideally with controlled comparisons.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The frequency ramp structure, which gradually decreases dimensions fed to the high-frequency mixer and increases those to the low-frequency mixer across layers, is a novel architectural schedule motivated by the observation that bottom layers capture high-frequency details while top layers model low-frequency global information.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 4\n  actionable_suggestion: Ablate the ramp schedule (e.g., fixed vs. linear vs. non-linear ramps) to demonstrate that the specific frequency ramp is necessary for the reported gains.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation is not a new task or dataset; it addresses the established challenge of building vision backbones that capture both local high-frequency and global low-frequency information, which is a well-known tension in vision transformers.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 4\n  actionable_suggestion: Clarify how the frequency-based framing differs from prior hybrid or multi-scale vision transformer formulations beyond terminology.\n- subcategory: ORIG-ANL\n  polarity: neutral\n  claim: The paper offers an intuitive frequency-based interpretation of why convolution/max-pooling and self-attention are complementary, but it does not provide formal theoretical analysis or frequency-domain measurements to substantiate the high-/low-frequency claims.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 3\n  actionable_suggestion: Add spectral analysis (e.g., Fourier or wavelet analysis of learned features) to empirically verify that the designated mixers indeed capture the claimed frequency bands.\n- subcategory: ORIG-EXP\n  polarity: neutral\n  claim: The experimental setup uses standard benchmarks (ImageNet-1K, COCO, ADE20K) and does not introduce a new dataset, benchmark, or evaluation protocol.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 4\n  actionable_suggestion: Consider introducing a diagnostic benchmark or evaluation protocol specifically targeting high- vs. low-frequency feature learning to better support the paper's central claim.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; its comparisons are performance-oriented rather than critical evaluations of prior hybrid designs.\n  evidence_anchors: [SRC-1(page=1)]\n  confidence: 3\n  actionable_suggestion: Include a critical analysis of when and why existing hybrid transformers fail to capture high-frequency information, supported by controlled experiments.\n\nKey questions for the authors:\n- How does the Inception mixer differ conceptually and empirically from prior hybrid designs that interleave convolution and attention, beyond the channel-splitting implementation?\n- What direct evidence (e.g., spectral analysis or frequency-band ablations) supports the claim that convolution/max-pooling paths capture high frequencies and self-attention paths capture low frequencies?\n- Is the frequency ramp structure essential, or would a fixed allocation of channels to each mixer achieve comparable performance?\n- How sensitive are the reported gains to the specific channel-splitting ratio and the ramp schedule hyperparameters?\n\nRecommendation: Weak Accept",
+        "reviewer_dimension": "ORIG"
+      },
+      "resources": {
+        "completion_chars": 13392,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 26.160688429139555,
+        "prompt_chars": 41905,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "806ac66121a5b8b01ac37c649d48883de8155bd62b627ba08033a634dc5bc05e",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "638cb3e6f7d20cbd179aaf07ae8249981fc22c0d3642edde691a15cd397b396d",
+  "review_text": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose central idea is to explicitly separate high- and low-frequency processing. An \"Inception token mixer\" splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), then fuses them; a \"frequency ramp structure\" gradually shifts channel capacity from the high-frequency to the low-frequency mixer across depth. The paper reports ImageNet classification, COCO detection/segmentation, and ADE20K segmentation results, plus ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception token mixer is a genuinely new architectural component: it splits channels into parallel high-frequency (max-pooling + depthwise convolution) and low-frequency (self-attention) paths and fuses them, which is a concrete design advance over serial or fully parallel conv/attention hybrids.\n  evidence_anchors: [SRC-004, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper articulates a clear rationale for combining convolution/max-pooling with self-attention: prior work [27] shows some channels process local and others global information, so splitting channels by frequency avoids the redundancy of processing all channels in every branch.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: weakness\n  claim: The novelty of the combination is weakened by the fact that the individual ingredients (channel splitting, parallel conv/attention, max-pooling, depthwise convolution, pooling-before-attention) are all well-known; the paper does not isolate how much the specific frequency-based channel assignment contributes beyond generic channel splitting.\n  evidence_anchors: [SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: Add an ablation comparing frequency-based channel assignment against random or non-frequency channel splits under identical budgets to show the frequency framing is doing real work.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides a novel analytical insight by using Fourier spectrum and relative log amplitude visualizations to show that ViT behaves as a low-pass filter and that iFormer's branches capture more high-frequency content, directly motivating the architecture.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The frequency analysis is largely qualitative/visual (Fourier spectra, Grad-CAM) and lacks quantitative metrics or formal analysis linking measured frequency content to the reported accuracy gains.\n  evidence_anchors: [SRC-007, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Provide quantitative frequency-band energy metrics per branch and correlate them with accuracy to substantiate the mechanistic claim.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful reframing of the conv/attention hybrid problem, but it is an incremental variation of existing hybrid ViT tasks rather than a wholly new problem or dataset.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem framing by formalizing the frequency-decomposition objective and stating what new constraints or settings it introduces beyond prior hybrids.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup reuses standard benchmarks (ImageNet-1K, COCO, ADE20K) without introducing a new dataset, benchmark, or evaluation protocol tailored to the frequency claim.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Introduce a diagnostic benchmark or protocol that directly measures high- vs low-frequency modeling capability to validate the central claim beyond standard accuracy.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper includes an honest limitation statement acknowledging that the frequency ramp channel ratios are manually defined and task-dependent, which is a useful critical self-assessment.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Turn this limitation into a systematic sensitivity study over channel ratios to quantify robustness.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The frequency ramp structure is a straightforward monotonic schedule of channel ratios across depth, and the ablation only compares three coarse settings, so its methodological novelty is limited.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Compare against learned/adaptive channel allocation (e.g., NAS) and finer-grained schedules to establish the necessity of the specific ramp design.\n\nKey questions for the authors:\n- What is genuinely new relative to the closest parallel conv/attention hybrids (e.g., CoaT, ViTAE), and can you demonstrate it with a direct controlled comparison?\n- Which component drives the reported gains—the frequency-based channel split, the max-pooling branch, the depthwise convolution, or the fusion module—and can each be isolated under identical budgets?\n- What quantitative evidence (beyond Fourier/Grad-CAM visualizations) supports the claim that iFormer captures more high-frequency information, and how does it correlate with accuracy?\n- Is the specific frequency ramp schedule necessary, or do simpler/learned channel allocations perform comparably?\n- When does iFormer fail or underperform relative to baselines, and why?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer ORIG",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+    "task_id": "ORIG"
+  },
+  "role": "ORIG",
+  "run_id": "seed-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:25:52.543758+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (trimmed MLE) for robust learning in generalized linear models under adversarial corruption. The main theoretical contribution is a general analysis showing that the classical iterative trimming heuristic achieves minimax near-optimal risk for a broad family of GLMs (Gaussian, Poisson, Binomial, and a general smooth class) under label corruption, improving the ε-dependence from prior O(σ) bounds to O(ε log(1/ε)) and matching the Ω(ε) minimax lower bound up to sub-polynomial factors. The second contribution extends the estimator to simultaneous label and covariate corruption via a semi-definite-programming-based alternating minimization that enforces a PSD covariance constraint to restore the resilience property, achieving the same near-optimal rates under identity/known covariance.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper's central contribution is a genuinely new and general theoretical analysis showing that the classical iterative trimmed MLE heuristic—previously analyzed only for Gaussian regression—achieves minimax near-optimal rates across a broad family of GLMs, improving the corruption-level dependence from O(σ) to O(ε log(1/ε)) and matching the Ω(ε) lower bound up to sub-polynomial factors.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: State the minimax lower bound and the exact gap (sub-polynomial factor) explicitly in a single comparison table across GLMs, so the \"near-optimality\" claim is verifiable at a glance.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The Poisson-regression analysis contains a non-obvious technical insight: because b''(θ)=exp(θ) is unbounded, the standard smoothness argument fails, and the authors exploit the special property b'(θ)=b''(θ) to show that a large second-order derivative along the β*−β̂ direction would itself yield a large likelihood improvement, restoring the smooth-objective argument.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Generalize this \"b'=b''\" trick into a stated condition on the link/variance function and identify which other exponential-family members satisfy it, to make the insight reusable.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The extension to simultaneous label and covariate corruption is a conceptually meaningful methodological step: replacing the best-fit-subset selection with an SDP that enforces a PSD covariance constraint restores the resilience property that breaks down under covariate corruption, yielding a polynomial-time algorithm with near-minimax rates.\n  evidence_anchors: [SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: Clarify the computational cost of the covering/packing SDP and whether the near-linear-time solver claim holds for the specific constraint set used here.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The core estimator is not new—it is the classical iterative trimmed MLE heuristic, and the alternating minimization algorithm is explicitly described as having a form \"studied in [26, 7]\"; the methodological novelty is concentrated in the analysis and in the SDP modification rather than in a new estimator.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Position the contribution explicitly as an analysis paper and state clearly which algorithmic components (initialization, trimming schedule, SDP constraint) are inherited versus new.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The combination of the trimmed-MLE alternating minimization with a PSD covariance constraint borrowed from robust mean estimation and robust regression is a well-motivated synergy: the paper articulates precisely why the resilience condition on the corrupted set E breaks down under covariate corruption and how the PSD constraint restores it.\n  evidence_anchors: [SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: Make the rationale for the specific constraint threshold (1+ε log(1/ε))·I explicit, e.g., derive it from the resilience requirement rather than presenting it as an assumption.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem setup—robust GLM estimation under Huber-style ε-contamination with label-only and label+covariate corruption—is a standard formulation rather than a new task; the paper adopts the existing corruption model and the existing trimmed-MLE objective.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 4\n  actionable_suggestion: Articulate what new problem aspect the general-GLM analysis introduces (e.g., handling unbounded variance functions) and why existing Gaussian-only analyses cannot be extended trivially.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and presents no experimental setup, benchmark, or dataset; the \"experiments\" are proof sketches and illustrative lemmas, so there is no new empirical evaluation protocol or data contribution.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a small synthetic or semi-synthetic simulation validating the predicted ε-dependence (e.g., error vs. ε curves) to complement the theory, since the practical heuristic is claimed to work well.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or a critical assessment of prior methods beyond noting that prior bounds are sub-optimal or restricted; the comparison to [26] and [4] is framed as improvement rather than as a critical evaluation.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: Include a discussion of regimes where the trimmed-MLE approach is expected to fail or where the SDP constraint is too restrictive (e.g., unknown covariance), turning the limitation into an explicit critical assessment.\n\nKey questions for the authors:\n- Beyond generalizing the analysis from Gaussian regression to a broader GLM family, what is the specific conceptual advance that makes the general-GLM proof non-trivial, and can you state the key condition on the variance function b''(·) that your analysis requires?\n- The Poisson analysis relies on b'(θ)=b''(θ); does this extend to other exponential families, and what happens for GLMs where the variance function is unbounded but this identity fails?\n- How does the SDP-based algorithm's error rate compare to the label-only rate when the covariance is unknown, and is the identity/known-covariance assumption essential or an artifact of the analysis?\n- Can you provide even a small simulation validating the predicted O(ε log(1/ε)) scaling, given that the estimator is a practical heuristic?\n- What is the computational complexity of the covering/packing SDP in the sample-corruption algorithm, and does it remain practical for moderate d and n?\n\nRecommendation: Weak Accept",
+  "request_sha256": "9edcf63b805e7941fc617859dabdc4a2bef1300a28c14e5c27391187f86762bc",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "9a19ca8f9c074250951923cf002e93c99134ede1453dce8263abb1f9446b7079"
+  },
+  "review_plan_identity_sha256": "b9d7d1b60714c887d5914bc7b09366f9c468da2374b28e5ca805e8b743677638",
+  "role": "ORIG",
+  "run_id": "seed-vector_search"
+}

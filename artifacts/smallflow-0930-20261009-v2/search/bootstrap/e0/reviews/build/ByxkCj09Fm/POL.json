@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T06:39:15.382858+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "ed39d2bbab17dc4ebc5212db1bafe6f71f07db77fbcfcaffdd4c9d311a6403cf",
+    "request_sha256": "a91dee23c74bc48c627cf081c919bc672b66cf739086bc6c0b660f26270b41e6",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "d2e3b6aba3d6a81324321d7f521bcdeae91b8e97b1bb00e0ac3cccf436e45e05",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "ByxkCj09Fm",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "d39131e544e12ee1e02579393858e03ba860902a98c880ebe5fb077a6cef6095",
+      "prompt_sha256": "a91dee23c74bc48c627cf081c919bc672b66cf739086bc6c0b660f26270b41e6"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "DEEP HIERARCHICAL MODEL FOR HIERARCHICAL SELECTIVE CLASSIFICATION AND ZERO SHOT LEARNING\nObject recognition in real-world image scenes is still an open problem. With the growing number of classes, the similarity structures between them become complex and the distinction between classes blurs, which makes the classification problem particularly challenging. Standard N-way discrete classifiers treat all classes as disconnected and unrelated, and therefore unable to learn from their semantic relationships. In this work, we present a hierarchical inter-class relationship model and train it using a newly proposed probability-based loss function. Our hierarchical model provides significantly better semantic generalization ability compared to a regular N-way classifier. We further proposed an algorithm where given a probabilistic classification model it can return the input corresponding super-group based on classes hierarchy without any further learning. We deploy it in two scenarios in which super-group retrieval can be useful. The first one, selective classification, deals with the problem of low-confidence classification, wherein a model is unable to make a successful exact classification. \nThe second, zero-shot learning problem deals with making reasonable inferences on novel classes. Extensive experiments with the two scenarios show that our proposed hierarchical model yields more accurate and meaningful super-class predictions compared to a regular N-way classifier because of its significantly better semantic generalization ability.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "d2e3b6aba3d6a81324321d7f521bcdeae91b8e97b1bb00e0ac3cccf436e45e05",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "build",
+  "schema_version": "research-core-v2-artifact-v1"
+}

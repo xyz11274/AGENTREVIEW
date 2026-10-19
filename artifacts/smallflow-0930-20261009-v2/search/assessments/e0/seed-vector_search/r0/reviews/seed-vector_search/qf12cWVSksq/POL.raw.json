@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:06:35.298220+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "36434743adc583a97e094403fbd88e19dd138be2f692722e5b9c71975e4f7d6f",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper proposes the Inception Transformer (iFormer), a vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), combined with a \"frequency ramp\" structure that shifts channel capacity from high- to low-frequency mixers across depth. Experiments cover ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation, with ablations and Grad-CAM visualizations. From a policy/compliance standpoint, this is a purely technical architecture contribution using standard public vision benchmarks, with no human-subjects data, no personal data, and no explicit ethics, licensing, or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder \"Affiliation / Address / email\" and no self-identifying names, acknowledgements, or author URLs in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper states \"Code and models will be released\" without a URL, so no anonymity leak occurs, but the release commitment is unverifiable at review time.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: Provide an anonymized repository link (e.g., anonymous.4open.science) or defer the release statement to the camera-ready.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite proposing a general-purpose vision backbone intended for broad deployment across classification, detection, and segmentation.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a short ethics/broader-impact paragraph noting that a stronger general backbone inherits and can amplify biases present in ImageNet/COCO/ADE20K training data, and discuss any foreseeable misuse in surveillance or safety-critical perception.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The method is a general architecture contribution with no direct dual-use or fairness-specific mechanism beyond those inherent to the underlying vision models, so the absence of ethical discussion is a moderate rather than severe gap.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only standard public benchmark datasets (ImageNet-1K, COCO, ADE20K) with proper citations and no personally identifiable or sensitive data, and the training/evaluation procedures follow established protocols.\n  evidence_anchors: [SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing terms or usage conditions of the datasets and pretrained checkpoints it relies on (ImageNet, COCO, ADE20K, and the Timm/mmdetection/mmsegmentation baselines), leaving data-use compliance implicit.\n  evidence_anchors: [SRC-011, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add a brief data-availability/licensing note confirming that each dataset and pretrained checkpoint is used under its respective terms of use.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with a consistent citation apparatus and clear positioning against prior serial/parallel hybrid designs (CvT, CoAtNet, ViTAE, GLiT, UniFormer), with no evidence of textual or figure duplication or dual submission in the provided content.\n  evidence_anchors: [SRC-006]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the paper ends with a technical conclusion and a limitation about manually defined channel ratios.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations section covering the implications of a more accurate general-purpose vision backbone.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not specify a software license or concrete release plan for the proposed implementation, and the appendix referenced for model configurations is not included in the provided content, limiting reproducibility and compliance transparency.\n  evidence_anchors: [SRC-010, SRC-021]\n  confidence: 3\n  actionable_suggestion: State whether code/models will be released and under what license, and include the referenced appendix configuration details in the submission.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- What are the licensing/usage terms of the datasets (ImageNet-1K, COCO, ADE20K) and pretrained checkpoints used, and does the training/evaluation comply with them?\n- Will the code and models be released, and under what license?\n- Do the authors foresee any fairness, bias, or dual-use risks from a stronger general-purpose vision backbone, and how are they mitigated?\n- Can you confirm that no author-identifying information appears in the main text, appendix, or supplementary material?\n\nRecommendation: Weak Accept",
+  "request_sha256": "7e516fdc66501bdaee299f4d9fd48c2bcbf1f7cde74919c6c9294ecb4083147f",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "481ff3579262590cb8dfbaf8b43c4449f38626cf0301a8e242d81174662f4e3a"
+  },
+  "review_plan_identity_sha256": "930b7639da6919e53614a9c32b0adb189b6be67d48f0bc2c939fe58846bc01fb",
+  "role": "POL",
+  "run_id": "seed-vector_search"
+}

@@ -1,0 +1,837 @@
+{
+  "created_at": "2026-10-09T08:22:19.371323+00:00",
+  "final_review_id": "58e09bc252448820d9ddcacee8c5f4b84b177132303b4f1367f72c91ec06a5a3",
+  "generation_config": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "temperature": 0.0
+  },
+  "meta_identity": {
+    "identity_version": "meta-synthesis-identity-v2",
+    "name": "Final Meta Synthesizer",
+    "output_protocol_version": "meta-synthesis-output-v2",
+    "rendering_protocol_version": "meta-opinion-markdown-v3",
+    "request_protocol_version": "meta-synthesis-request-v2",
+    "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+    "source_path": "META_SYNTHESIS_Request_v2.md",
+    "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+    "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+  },
+  "mode": "meta",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0IywQ8uxJx",
+  "review_text": "- QUAL: The core theoretical development is internally consistent: the energy in eq. (7) yields the gradient flow in eq. (8) exactly when Ω and W are symmetric, and the attraction/repulsion decomposition via positive/negative eigenvalues of W (eq. 9) is mathematically coherent. Evidence anchors: SRC-011, SRC-012.\n\n- QUAL: The HFD characterizations are stated as sufficient conditions (e.g., Prop. 3.1 requires ρ_- > λ_+^W; Thm. 4.3 requires the two-sided inequality in eq. 14), and the paper does not establish necessity or a quantitative bound relating the margin to the rate at which the HFD limit is approached in practice. Evidence anchors: SRC-013, SRC-019.\n\n- Suggested revision for QUAL opinion 2: Add a remark or proposition clarifying whether the HFD conditions are necessary as well as sufficient.\n\n- Suggested revision for QUAL opinion 2: Provide a quantitative bound (e.g., in terms of ε_HFD) on the time or layer count needed to reach the HFD regime.\n\n- QUAL: The claim that 'in all our experiments we have seen no gain in performance when including non-linear activations' is asserted without supporting numbers, and the non-linear energy derivation is deferred to Appendix B.3, so the linear-only analysis is not empirically justified in the main text. Evidence anchors: SRC-015.\n\n- Suggested revision for QUAL opinion 3: Report the non-linear vs. linear ablation numbers in the main text or a clearly referenced table to substantiate restricting analysis to the linear case.\n\n- QUAL: The synthetic experiments with controlled homophily directly test the central theoretical claim: neg-prod (non-positive spectrum) outperforms prod (non-negative spectrum) at low homophily and vice versa at high homophily, and the prediction-homophily curves corroborate the smoothing/sharpening interpretation. Evidence anchors: SRC-021, SRC-023.\n\n- QUAL: The real-world evaluation is a single table (Table 1) with no ablation isolating the contribution of the source term β, the diagonal Ω, or the DD vs. D vs. time-dependent W choices on real datasets; the DD-vs-sum-vs-GCN ablation is deferred to Appendix Figure 4. Evidence anchors: SRC-022, SRC-024.\n\n- Suggested revision for QUAL opinion 5: Move the key real-data ablations (W structure, β, Ω) into the main text and report them across multiple datasets rather than only in the appendix.\n\n- QUAL: The efficiency claim ('faster than GCN') is supported only by a figure in the appendix (Figure 5) rather than measured latency/throughput numbers in the main text, and the complexity analysis is asymptotic. Evidence anchors: SRC-022.\n\n- Suggested revision for QUAL opinion 6: Provide concrete wall-clock/throughput measurements (hardware, batch size, layers) in the main text to back the speed claim.\n\n- QUAL: Reproducibility is hindered: there is no code-release statement, and key training details (learning rate, weight decay, number of layers m, step size τ, hidden dimension d, early-stopping/integration-time selection) are not given in the main text, with dataset details deferred to Appendix D.3. Evidence anchors: SRC-017, SRC-026.\n\n- Suggested revision for QUAL opinion 7: Add a hyperparameter table (τ, m, d, lr, weight decay, dropout, split seeds) and a code-release statement.\n\n- Suggested revision for QUAL opinion 7: Specify how the integration time T is selected per dataset.\n\n- QUAL: The comparison set is broad and recent, including heterophily-tailored methods (GGCN, Geom-GCN, H2GCN, GPRGNN, Sheaf) plus continuous baselines (CGNN, GRAND) that are also analyzed theoretically, and standard splits from Pei et al. are used. Evidence anchors: SRC-024, SRC-025.\n\n- QUAL: The paper claims to 'extend results of [26,27]' and to refute the low-pass folklore, but the discrete LFD result for the non-residual case is stated without a direct numerical comparison to the specific GCN/oversmoothing analyses it claims to supersede beyond the GCN-curve in Figure 2. Evidence anchors: SRC-019, SRC-030.\n\n- Suggested revision for QUAL opinion 9: Add an explicit quantitative comparison (e.g., measured Dirichlet energy trajectories) against the cited oversmoothing analyses to substantiate the claimed extension.\n\n- QUAL: Table 1 reports mean ± std, but there is no significance testing; several GRAFF gains over strong baselines (e.g., Texas 88.38 vs. Sheaf 85.95; Wisconsin 88.83 vs. Sheaf 89.41) are within overlapping standard deviations, so 'competitive/on par or better' claims are not statistically validated. Evidence anchors: SRC-024, SRC-025.\n\n- Suggested revision for QUAL opinion 10: Add paired significance tests (e.g., across splits) and report the number of runs/seeds.\n\n- Suggested revision for QUAL opinion 10: Temper claims where confidence intervals overlap.\n\n- QUAL: The synthetic curves in Figure 2 are reported without variance/confidence bands, so the monotonic trends used to confirm Prop. 3.1 and Thm. 4.3 are not shown to be statistically robust. Evidence anchors: SRC-021, SRC-023.\n\n- Suggested revision for QUAL opinion 11: Add error bars or shaded confidence intervals over multiple seeds to the synthetic homophily curves.\n\n- CLAR: The paper is well organized with an explicit roadmap: Section 2 introduces the gradient-flow formalism, Section 3 the general pairwise energy, Section 4 the comparison with GNNs, and Section 5 experiments, and the contributions are enumerated as (i)-(iii) in the introduction. Evidence anchors: SRC-002, SRC-003.\n\n- CLAR: The central narrative is stated repeatedly and consistently, e.g., the claim that negative eigenvalues of W induce HFD dynamics desirable for heterophily recurs in the abstract, introduction, Section 3, and Section 4. Evidence anchors: SRC-001, SRC-006, SRC-013, SRC-019.\n\n- CLAR: The paper lacks a self-contained pseudocode or numbered step list for the central GRAFF procedure; the model is only described via equations (12) and the prose 'methodology' paragraph, with details such as the (DD) parametrization of W deferred to prose and appendices. Evidence anchors: SRC-017, SRC-021, SRC-022.\n\n- Suggested revision for CLAR opinion 3: Add a compact algorithm box in the main text listing inputs (F0, A, hyperparameters tau, m, beta), the update in eq. (12), the (DD)/(D) parametrization of W, and the stopping criterion T = m*tau.\n\n- CLAR: Several key terms and design choices are introduced with limited definition in the main text, e.g., the 'diagonally-dominant (DD), diagonal (D) and time-dependent' structures for W are named but their exact construction is compressed into a dense paragraph. Evidence anchors: SRC-021, SRC-022.\n\n- Suggested revision for CLAR opinion 4: Break the 'Methodology' paragraph into a short bulleted list defining each W variant (DD, D, sum, prod, neg-prod) with its eigenvalue-sign property and trainable parameters.\n\n- CLAR: Notation is defined upfront in a dedicated 'Notations adopted throughout the paper' paragraph, covering F, f_i, f^r, vec(F), lambda_+/lambda_-, rho_B, gap(B), Kronecker product, and 'a.e.'. Evidence anchors: SRC-004.\n\n- CLAR: Some symbols used in the main results are not defined at first use in the main text, e.g., epsilon_HFD and delta_HFD appear in Propositions/Theorem statements with the explicit value of delta_HFD deferred to Appendix C.3, and rho_- is defined only in the sentence preceding Theorem 4.3. Evidence anchors: SRC-013, SRC-019.\n\n- Suggested revision for CLAR opinion 6: Define epsilon_HFD and delta_HFD inline (or in a small notation table) at their first appearance.\n\n- Suggested revision for CLAR opinion 6: State rho_- explicitly before Proposition 3.1 rather than only before Theorem 4.3.\n\n- CLAR: The derivation of the gradient-flow equations is largely deferred to the appendix (e.g., 'with associated gradient flow of the form (see Appendix B)'), so the main text states eq. (8) and eq. (10) without intermediate steps. Evidence anchors: SRC-011, SRC-012, SRC-014.\n\n- Suggested revision for CLAR opinion 7: Include a short derivation sketch in the main text showing how the gradient of E^tot yields eq. (8), and note the symmetry requirement on Omega and W explicitly at that point.\n\n- CLAR: Figure 1 provides an intuitive visual of the GRAFF dynamics with attractive and repulsive forces leading to a non-smoothing process, and Figure 2 reports synthetic homophily experiments that directly support the spectral claims. Evidence anchors: SRC-001, SRC-023.\n\n- CLAR: Figure 2 is referenced as evidence for multiple distinct claims (prod-curve, neg-prod-curve, GCN-curve, top/bottom panels) but the caption is minimal ('Experiments on synthetic datasets with controlled homophily'), leaving axes, curve identities, and the meaning of the cross/circle markers to be inferred from the text. Evidence anchors: SRC-023, SRC-026.\n\n- Suggested revision for CLAR opinion 9: Expand the Figure 2 caption to label axes, define each curve (prod, neg-prod, sum, DD, GCN), and explain the cross/circle homophily markers so the figure is self-contained.\n\n- CLAR: Table 1 is dense and mixes homophilic and heterophilic datasets in a single block without sub-headers or a column indicating the setting, and the model-name rows (e.g., GRAFF (DD), GRAFF (D), GRAFF-timedep (DD)) require the reader to cross-reference the methodology text. Evidence anchors: SRC-024, SRC-025.\n\n- Suggested revision for CLAR opinion 10: Split Table 1 into homophilic and heterophilic sub-blocks with sub-headers.\n\n- Suggested revision for CLAR opinion 10: Add a footnote defining the (DD)/(D)/timedep suffixes and the 'Hom level' column.\n\n- SIGN: The paper addresses a broadly relevant problem—explaining and controlling GNN dynamics via an energy/gradient-flow lens—and its central insight (the spectrum of the channel-mixing matrix governs LFD vs. HFD behavior) is transferable to multiple GNN research threads including over-smoothing, heterophily, and spectral GNN analysis. Evidence anchors: SRC-001, SRC-002, SRC-006.\n\n- Suggested revision for SIGN opinion 1: Explicitly state which communities (spectral GNN theory, heterophily modeling, continuous-depth GNNs) can directly reuse the framework.\n\n- Suggested revision for SIGN opinion 1: Demonstrate the recipe (Lemma 4.2) on at least one additional architecture family beyond the linear convolutional case.\n\n- SIGN: The broad-impact claim that the framework 'refutes the folklore of graph convolutional models being too simple' is supported mainly by a single lightweight linear instantiation and synthetic/benchmark node classification; the paper does not demonstrate the framework's explanatory reach on other tasks or modalities, so the generality of the paradigm remains asserted rather than shown. Evidence anchors: SRC-027, SRC-021.\n\n- Suggested revision for SIGN opinion 2: Scope the broad-impact claim explicitly to node classification on attributed graphs, or add one non-primary task (e.g., link prediction or graph-level classification) to substantiate transferability.\n\n- SIGN: For the graph-learning domain, the paper provides a concrete, mechanistically motivated account of heterophily handling: negative eigenvalues of W act as repulsive forces that sharpen edge-gradients, and the synthetic homophily sweep (neg-prod vs. prod) empirically corroborates the predicted HFD/LFD behavior. Evidence anchors: SRC-009, SRC-023, SRC-021.\n\n- Suggested revision for SIGN opinion 3: Add per-dataset significance tests and a clearer statement of the homophily regime in which GRAFF is expected to help versus fail, so practitioners can decide when to adopt it.\n\n- SIGN: Domain benefit on real-world heterophilic benchmarks is mixed rather than dominant: GRAFF (DD) leads on Texas and Wisconsin and is competitive on Chameleon, but trails GGCN/Sheaf on Film, Squirrel, and is below GCNII/Sheaf on Citeseer/Pubmed, so the domain-level advantage is dataset-dependent and not uniformly established. Evidence anchors: SRC-024, SRC-025.\n\n- Suggested revision for SIGN opinion 4: Report per-dataset significance tests against the strongest heterophilic baselines.\n\n- Suggested revision for SIGN opinion 4: Explicitly delineate the regimes (homophily level, graph size) where GRAFF wins versus loses.\n\n- SIGN: Improvements over state of the art are marginal and inconsistent: on several datasets the reported deltas versus strong baselines (GGCN, Sheaf, GCNII) are within overlapping standard deviations, and the paper does not provide statistical significance testing to support superiority claims. Evidence anchors: SRC-024, SRC-025.\n\n- Suggested revision for SIGN opinion 5: Provide seed-level variance, confidence intervals, or paired significance tests.\n\n- Suggested revision for SIGN opinion 5: Mark non-significant deltas as such rather than presenting all comparisons as competitive-or-better.\n\n- SIGN: The paper does report a genuine efficiency advantage—GRAFF is stated to be faster than GCN and to use fewer parameters via weight sharing across layers—which is a meaningful practical improvement over heavier heterophily-specific models. Evidence anchors: SRC-022, SRC-027.\n\n- Suggested revision for SIGN opinion 6: Quantify the efficiency claim with measured wall-clock latency, memory, and parameter counts in a table rather than relying on a figure, and report hardware/setup details.\n\n- SIGN: The paper includes an explicit societal-impact statement linking improved GNN explainability to assessing large-scale deployment effects, and notes the reduced computational footprint of the proposed model. Evidence anchors: SRC-027.\n\n- Suggested revision for SIGN opinion 7: Extend the impact discussion to concrete risks (e.g., misuse of repulsive/high-frequency dynamics on sensitive graph data) and to who benefits or may be harmed, beyond the general explainability framing.\n\n- SIGN: The societal-impact discussion is brief and does not address fairness, accessibility, or dual-use risks of the proposed dynamics, nor does it quantify the environmental benefit of the claimed efficiency beyond a qualitative statement. Evidence anchors: SRC-027.\n\n- Suggested revision for SIGN opinion 8: Add a short but concrete impact paragraph covering fairness across graph domains, potential harms of sharpening/repulsion on adversarial or privacy-sensitive graphs, and measured energy/compute savings.\n\n- ORIG: The paper introduces a genuinely new algorithmic lens by parametrizing an energy rather than the evolution equations, so that GNN dynamics become gradient flows of a learnable multi-particle energy with symmetric channel-mixing, yielding the concrete model F(t+τ)=F(t)+τ(−F(t)Ω+ĀF(t)W+βF(0)) with weights shared across layers. Evidence anchors: SRC-001, SRC-006, SRC-017.\n\n- Suggested revision for ORIG opinion 1: Add a short positioning table contrasting GRAFF's parametrization (energy vs. equations, shared symmetric W, residual from Euler discretization) against PDE-GCN, CGNN, GRAND, and GCNII to make the conceptual delta explicit in the main text.\n\n- ORIG: The spectral analysis linking the sign structure of W to low/high-frequency dominance is a substantive new insight: Proposition 3.1 and Theorem 4.3 show that negative eigenvalues of W can make the dynamics HFD, and the paper explicitly contrasts this with prior over-smoothing results that ignore or bound the channel-mixing spectrum. Evidence anchors: SRC-013, SRC-019, SRC-020.\n\n- Suggested revision for ORIG opinion 2: State the HFD condition (|λ−W|(ρΔ−1) > λ+W) as a headline design rule in the main text and connect it quantitatively to the observed synthetic curves.\n\n- ORIG: Proposition 4.1 provides a useful critical characterization of existing continuous GNNs, showing PDE-GCN_D is smoothing, CGNN is never HFD, and GRAND over-smooths to the feature mean, which sharpens understanding of when these models can handle heterophily. Evidence anchors: SRC-016, SRC-018.\n\n- Suggested revision for ORIG opinion 3: Extend this analysis to at least one recent heterophily-specific discrete model (e.g., GGCN or GPRGNN) to show the framework's diagnostic reach beyond the three continuous baselines.\n\n- ORIG: The combination of gradient-flow formalism, spectral graph filtering, and the attraction/repulsion decomposition W=Θ+ᵀΘ+−Θ−ᵀΘ− is coherent and well-motivated, and the paper articulates the rationale by connecting negative eigenvalues to sign-flipped edge weights and to existing negative-edge-weight methods. Evidence anchors: SRC-012, SRC-020.\n\n- Suggested revision for ORIG opinion 4: Make the equivalence to sign-flipped edge weights a formal corollary with a small experiment isolating it, so the combination's payoff is demonstrated rather than asserted.\n\n- ORIG: The problem setting (node classification on homophilic/heterophilic graphs) is standard; the novelty lies in the reformulation of GNN evolution as a gradient flow rather than in a new task or dataset. Evidence anchors: SRC-001, SRC-002.\n\n- Suggested revision for ORIG opinion 5: Clarify in the introduction that the contribution is a framework/analysis rather than a new task, and state which previously unaddressed question (role of channel-mixing spectrum) it answers.\n\n- ORIG: The synthetic homophily-controlled experiments with prod/neg-prod/sum/(DD) variants of W, together with prediction-homophily measurements, constitute a meaningful new evaluation protocol that directly tests the spectral claims. Evidence anchors: SRC-021, SRC-022, SRC-023.\n\n- Suggested revision for ORIG opinion 6: Report the synthetic protocol (generation parameters, seeds, variance) as a reusable benchmark description so others can reproduce the homophily sweep.\n\n- ORIG: The real-world evaluation reuses existing datasets and splits from prior work, so it adds limited new experimental infrastructure; the competitive-but-not-dominant results (e.g., GRAFF(DD) 88.38 on Texas vs. Sheaf 85.95, but 54.52 on Squirrel vs. Sheaf 56.34) make the practical novelty claim harder to assess. Evidence anchors: SRC-024, SRC-025, SRC-026.\n\n- Suggested revision for ORIG opinion 7: Add a controlled comparison against at least one alternative energy parametrization under identical parameter/runtime budgets to isolate the benefit of the gradient-flow design.\n\n- ORIG: The paper offers a critical assessment of the folklore that graph convolutional models are low-pass filters, showing via Theorem 4.3 that with a residual connection and sufficient negative mass in W the dynamics can be HFD, and that without the residual it is LFD regardless of W's spectrum. Evidence anchors: SRC-019, SRC-023.\n\n- Suggested revision for ORIG opinion 8: Add a failure analysis of cases where the negative-spectrum mechanism hurts (e.g., high-homophily graphs with neg-prod) with quantitative ablations rather than only the qualitative curve.\n\n- ORIG: The core discrete model is a linear, residual, symmetric graph convolution, and the paper itself notes no observed gains from non-linear activations or learned attention A, so the methodological advance over existing linear/residual GNNs is partly a re-parametrization whose marginal benefit is not fully isolated. Evidence anchors: SRC-014, SRC-015, SRC-021.\n\n- Suggested revision for ORIG opinion 9: Provide an ablation that holds the architecture fixed and varies only the symmetry/sharing constraints to quantify how much of the performance comes from the gradient-flow structure itself.\n\n- POL: The submission is correctly anonymized: the title page uses 'Anonymous Author(s)' with placeholder affiliation/address/email, and no author names, affiliations, or self-identifying URLs appear in the body or references. Evidence anchors: SRC-001.\n\n- Suggested revision for POL opinion 1: Maintain the anonymous placeholder in the camera-ready transition and re-check any supplementary material for identifying metadata.\n\n- POL: The broader-impact discussion is a single short paragraph that only asserts improved explainability and efficiency, without addressing foreseeable misuse, fairness/bias inheritance, or deployment risks of graph learning on social/biological data. Evidence anchors: SRC-027.\n\n- Suggested revision for POL opinion 2: Expand the societal-impact section to cover concrete dual-use and misuse scenarios (e.g., surveillance or social-network inference), potential bias inherited from graph data, and any mitigations.\n\n- Suggested revision for POL opinion 2: Complete the venue's required broader-impact/ethics checklist.\n\n- POL: The paper does not state whether code or model checkpoints will be released, nor under what software license, and essential experimental configuration (hyperparameters, splits, training details) is deferred to the Appendix rather than summarized in the main text. Evidence anchors: SRC-021, SRC-026.\n\n- Suggested revision for POL opinion 3: Add an explicit reproducibility/release statement (code availability and license).\n\n- Suggested revision for POL opinion 3: Summarize key hyperparameters, splits, and integration-time choices in the main paper or supplementary material.\n\n- POL: The paper uses standard public graph benchmarks (Texas, Wisconsin, Cornell, Film, Squirrel, Chameleon, Citeseer, Pubmed, Cora) and a synthetic Cora variant, but provides no data-provenance or licensing/terms-of-use statement and no confirmation that no personally identifiable or sensitive information is involved. Evidence anchors: SRC-024, SRC-026.\n\n- Suggested revision for POL opinion 4: Add a short data-provenance statement naming each dataset, its source and license/terms, and confirming the absence of PII or sensitive content.\n\n- Suggested revision for POL opinion 4: Note that splits are taken from prior work.\n\n- POL: The paper does not raise salient ethical risks in its own methodology (no human subjects, no personal data, no safety-critical deployment), but it also does not discuss fairness or bias implications of the attractive/repulsive dynamics it introduces. Evidence anchors: SRC-027.\n\n- Suggested revision for POL opinion 5: Briefly discuss whether the learned repulsive/attractive forces could amplify or mitigate bias in node classification, and whether the framework has any fairness-relevant failure modes.\n\n- POL: The paper positions itself clearly against prior work with citations (e.g., over-smoothing, spectral GNNs, Neural ODEs, PDE-GCN, CGNN, GRAND) and shows no evidence of textual or figure duplication or dual submission. Evidence anchors: SRC-003, SRC-018.\n\n- Suggested revision for POL opinion 6: Continue to ensure that any reused figures or text from prior work are properly attributed.\n\n- POL: The paper provides concrete complexity and parameter-count analyses (O(|V|pd + |E|d²) scaling; parameter bounds for the DD and D variants) and reports runtime comparisons, which supports reproducibility and resource transparency. Evidence anchors: SRC-022.\n\n- Suggested revision for POL opinion 7: Consider adding hardware and wall-clock details to further strengthen reproducibility.\n\nFinal recommendation: Weak Accept",
+  "run_id": "feedback-0001-e0",
+  "schema_version": "research-core-v2-artifact-v1",
+  "source_review_ids": [
+    "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd",
+    "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b",
+    "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919",
+    "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a",
+    "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+  ],
+  "structured_meta": {
+    "paper_context_sha256": "d6a5670e7a2e5a9fab27515bfe217e05efb91dd6374089e1f4e670ed1fb0d336",
+    "protocol": "meta-synthesis-output-v2",
+    "recommendation": "Weak Accept",
+    "rendering_protocol": "meta-opinion-markdown-v3",
+    "sections": [
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The core theoretical development is internally consistent: the energy in eq. (7) yields the gradient flow in eq. (8) exactly when Ω and W are symmetric, and the attraction/repulsion decomposition via positive/negative eigenvalues of W (eq. 9) is mathematically coherent.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The HFD characterizations are stated as sufficient conditions (e.g., Prop. 3.1 requires ρ_- > λ_+^W; Thm. 4.3 requires the two-sided inequality in eq. 14), and the paper does not establish necessity or a quantitative bound relating the margin to the rate at which the HFD limit is approached in practice.",
+            "suggestions": [
+              "Add a remark or proposition clarifying whether the HFD conditions are necessary as well as sufficient.",
+              "Provide a quantitative bound (e.g., in terms of ε_HFD) on the time or layer count needed to reach the HFD regime."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The claim that 'in all our experiments we have seen no gain in performance when including non-linear activations' is asserted without supporting numbers, and the non-linear energy derivation is deferred to Appendix B.3, so the linear-only analysis is not empirically justified in the main text.",
+            "suggestions": [
+              "Report the non-linear vs. linear ablation numbers in the main text or a clearly referenced table to substantiate restricting analysis to the linear case."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The synthetic experiments with controlled homophily directly test the central theoretical claim: neg-prod (non-positive spectrum) outperforms prod (non-negative spectrum) at low homophily and vice versa at high homophily, and the prediction-homophily curves corroborate the smoothing/sharpening interpretation.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022",
+              "SRC-024"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The real-world evaluation is a single table (Table 1) with no ablation isolating the contribution of the source term β, the diagonal Ω, or the DD vs. D vs. time-dependent W choices on real datasets; the DD-vs-sum-vs-GCN ablation is deferred to Appendix Figure 4.",
+            "suggestions": [
+              "Move the key real-data ablations (W structure, β, Ω) into the main text and report them across multiple datasets rather than only in the appendix."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The efficiency claim ('faster than GCN') is supported only by a figure in the appendix (Figure 5) rather than measured latency/throughput numbers in the main text, and the complexity analysis is asymptotic.",
+            "suggestions": [
+              "Provide concrete wall-clock/throughput measurements (hardware, batch size, layers) in the main text to back the speed claim."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Reproducibility is hindered: there is no code-release statement, and key training details (learning rate, weight decay, number of layers m, step size τ, hidden dimension d, early-stopping/integration-time selection) are not given in the main text, with dataset details deferred to Appendix D.3.",
+            "suggestions": [
+              "Add a hyperparameter table (τ, m, d, lr, weight decay, dropout, split seeds) and a code-release statement.",
+              "Specify how the integration time T is selected per dataset."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The comparison set is broad and recent, including heterophily-tailored methods (GGCN, Geom-GCN, H2GCN, GPRGNN, Sheaf) plus continuous baselines (CGNN, GRAND) that are also analyzed theoretically, and standard splits from Pei et al. are used.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-030"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper claims to 'extend results of [26,27]' and to refute the low-pass folklore, but the discrete LFD result for the non-residual case is stated without a direct numerical comparison to the specific GCN/oversmoothing analyses it claims to supersede beyond the GCN-curve in Figure 2.",
+            "suggestions": [
+              "Add an explicit quantitative comparison (e.g., measured Dirichlet energy trajectories) against the cited oversmoothing analyses to substantiate the claimed extension."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Table 1 reports mean ± std, but there is no significance testing; several GRAFF gains over strong baselines (e.g., Texas 88.38 vs. Sheaf 85.95; Wisconsin 88.83 vs. Sheaf 89.41) are within overlapping standard deviations, so 'competitive/on par or better' claims are not statistically validated.",
+            "suggestions": [
+              "Add paired significance tests (e.g., across splits) and report the number of runs/seeds.",
+              "Temper claims where confidence intervals overlap."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The synthetic curves in Figure 2 are reported without variance/confidence bands, so the monotonic trends used to confirm Prop. 3.1 and Thm. 4.3 are not shown to be statistically robust.",
+            "suggestions": [
+              "Add error bars or shaded confidence intervals over multiple seeds to the synthetic homophily curves."
+            ]
+          }
+        ],
+        "role": "QUAL"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-002",
+              "SRC-003"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper is well organized with an explicit roadmap: Section 2 introduces the gradient-flow formalism, Section 3 the general pairwise energy, Section 4 the comparison with GNNs, and Section 5 experiments, and the contributions are enumerated as (i)-(iii) in the introduction.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-006",
+              "SRC-013",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The central narrative is stated repeatedly and consistently, e.g., the claim that negative eigenvalues of W induce HFD dynamics desirable for heterophily recurs in the abstract, introduction, Section 3, and Section 4.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper lacks a self-contained pseudocode or numbered step list for the central GRAFF procedure; the model is only described via equations (12) and the prose 'methodology' paragraph, with details such as the (DD) parametrization of W deferred to prose and appendices.",
+            "suggestions": [
+              "Add a compact algorithm box in the main text listing inputs (F0, A, hyperparameters tau, m, beta), the update in eq. (12), the (DD)/(D) parametrization of W, and the stopping criterion T = m*tau."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Several key terms and design choices are introduced with limited definition in the main text, e.g., the 'diagonally-dominant (DD), diagonal (D) and time-dependent' structures for W are named but their exact construction is compressed into a dense paragraph.",
+            "suggestions": [
+              "Break the 'Methodology' paragraph into a short bulleted list defining each W variant (DD, D, sum, prod, neg-prod) with its eigenvalue-sign property and trainable parameters."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Notation is defined upfront in a dedicated 'Notations adopted throughout the paper' paragraph, covering F, f_i, f^r, vec(F), lambda_+/lambda_-, rho_B, gap(B), Kronecker product, and 'a.e.'.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Some symbols used in the main results are not defined at first use in the main text, e.g., epsilon_HFD and delta_HFD appear in Propositions/Theorem statements with the explicit value of delta_HFD deferred to Appendix C.3, and rho_- is defined only in the sentence preceding Theorem 4.3.",
+            "suggestions": [
+              "Define epsilon_HFD and delta_HFD inline (or in a small notation table) at their first appearance.",
+              "State rho_- explicitly before Proposition 3.1 rather than only before Theorem 4.3."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-012",
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The derivation of the gradient-flow equations is largely deferred to the appendix (e.g., 'with associated gradient flow of the form (see Appendix B)'), so the main text states eq. (8) and eq. (10) without intermediate steps.",
+            "suggestions": [
+              "Include a short derivation sketch in the main text showing how the gradient of E^tot yields eq. (8), and note the symmetry requirement on Omega and W explicitly at that point."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 1 provides an intuitive visual of the GRAFF dynamics with attractive and repulsive forces leading to a non-smoothing process, and Figure 2 reports synthetic homophily experiments that directly support the spectral claims.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-023",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 2 is referenced as evidence for multiple distinct claims (prod-curve, neg-prod-curve, GCN-curve, top/bottom panels) but the caption is minimal ('Experiments on synthetic datasets with controlled homophily'), leaving axes, curve identities, and the meaning of the cross/circle markers to be inferred from the text.",
+            "suggestions": [
+              "Expand the Figure 2 caption to label axes, define each curve (prod, neg-prod, sum, DD, GCN), and explain the cross/circle homophily markers so the figure is self-contained."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Table 1 is dense and mixes homophilic and heterophilic datasets in a single block without sub-headers or a column indicating the setting, and the model-name rows (e.g., GRAFF (DD), GRAFF (D), GRAFF-timedep (DD)) require the reader to cross-reference the methodology text.",
+            "suggestions": [
+              "Split Table 1 into homophilic and heterophilic sub-blocks with sub-headers.",
+              "Add a footnote defining the (DD)/(D)/timedep suffixes and the 'Hom level' column."
+            ]
+          }
+        ],
+        "role": "CLAR"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper addresses a broadly relevant problem—explaining and controlling GNN dynamics via an energy/gradient-flow lens—and its central insight (the spectrum of the channel-mixing matrix governs LFD vs. HFD behavior) is transferable to multiple GNN research threads including over-smoothing, heterophily, and spectral GNN analysis.",
+            "suggestions": [
+              "Explicitly state which communities (spectral GNN theory, heterophily modeling, continuous-depth GNNs) can directly reuse the framework.",
+              "Demonstrate the recipe (Lemma 4.2) on at least one additional architecture family beyond the linear convolutional case."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-027",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The broad-impact claim that the framework 'refutes the folklore of graph convolutional models being too simple' is supported mainly by a single lightweight linear instantiation and synthetic/benchmark node classification; the paper does not demonstrate the framework's explanatory reach on other tasks or modalities, so the generality of the paradigm remains asserted rather than shown.",
+            "suggestions": [
+              "Scope the broad-impact claim explicitly to node classification on attributed graphs, or add one non-primary task (e.g., link prediction or graph-level classification) to substantiate transferability."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-023",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "For the graph-learning domain, the paper provides a concrete, mechanistically motivated account of heterophily handling: negative eigenvalues of W act as repulsive forces that sharpen edge-gradients, and the synthetic homophily sweep (neg-prod vs. prod) empirically corroborates the predicted HFD/LFD behavior.",
+            "suggestions": [
+              "Add per-dataset significance tests and a clearer statement of the homophily regime in which GRAFF is expected to help versus fail, so practitioners can decide when to adopt it."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Domain benefit on real-world heterophilic benchmarks is mixed rather than dominant: GRAFF (DD) leads on Texas and Wisconsin and is competitive on Chameleon, but trails GGCN/Sheaf on Film, Squirrel, and is below GCNII/Sheaf on Citeseer/Pubmed, so the domain-level advantage is dataset-dependent and not uniformly established.",
+            "suggestions": [
+              "Report per-dataset significance tests against the strongest heterophilic baselines.",
+              "Explicitly delineate the regimes (homophily level, graph size) where GRAFF wins versus loses."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Improvements over state of the art are marginal and inconsistent: on several datasets the reported deltas versus strong baselines (GGCN, Sheaf, GCNII) are within overlapping standard deviations, and the paper does not provide statistical significance testing to support superiority claims.",
+            "suggestions": [
+              "Provide seed-level variance, confidence intervals, or paired significance tests.",
+              "Mark non-significant deltas as such rather than presenting all comparisons as competitive-or-better."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022",
+              "SRC-027"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper does report a genuine efficiency advantage—GRAFF is stated to be faster than GCN and to use fewer parameters via weight sharing across layers—which is a meaningful practical improvement over heavier heterophily-specific models.",
+            "suggestions": [
+              "Quantify the efficiency claim with measured wall-clock latency, memory, and parameter counts in a table rather than relying on a figure, and report hardware/setup details."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-027"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper includes an explicit societal-impact statement linking improved GNN explainability to assessing large-scale deployment effects, and notes the reduced computational footprint of the proposed model.",
+            "suggestions": [
+              "Extend the impact discussion to concrete risks (e.g., misuse of repulsive/high-frequency dynamics on sensitive graph data) and to who benefits or may be harmed, beyond the general explainability framing."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-027"
+            ],
+            "source_review_ids": [
+              "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The societal-impact discussion is brief and does not address fairness, accessibility, or dual-use risks of the proposed dynamics, nor does it quantify the environmental benefit of the claimed efficiency beyond a qualitative statement.",
+            "suggestions": [
+              "Add a short but concrete impact paragraph covering fairness across graph domains, potential harms of sharpening/repulsion on adversarial or privacy-sensitive graphs, and measured energy/compute savings."
+            ]
+          }
+        ],
+        "role": "SIGN"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-006",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper introduces a genuinely new algorithmic lens by parametrizing an energy rather than the evolution equations, so that GNN dynamics become gradient flows of a learnable multi-particle energy with symmetric channel-mixing, yielding the concrete model F(t+τ)=F(t)+τ(−F(t)Ω+ĀF(t)W+βF(0)) with weights shared across layers.",
+            "suggestions": [
+              "Add a short positioning table contrasting GRAFF's parametrization (energy vs. equations, shared symmetric W, residual from Euler discretization) against PDE-GCN, CGNN, GRAND, and GCNII to make the conceptual delta explicit in the main text."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The spectral analysis linking the sign structure of W to low/high-frequency dominance is a substantive new insight: Proposition 3.1 and Theorem 4.3 show that negative eigenvalues of W can make the dynamics HFD, and the paper explicitly contrasts this with prior over-smoothing results that ignore or bound the channel-mixing spectrum.",
+            "suggestions": [
+              "State the HFD condition (|λ−W|(ρΔ−1) > λ+W) as a headline design rule in the main text and connect it quantitatively to the observed synthetic curves."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "Proposition 4.1 provides a useful critical characterization of existing continuous GNNs, showing PDE-GCN_D is smoothing, CGNN is never HFD, and GRAND over-smooths to the feature mean, which sharpens understanding of when these models can handle heterophily.",
+            "suggestions": [
+              "Extend this analysis to at least one recent heterophily-specific discrete model (e.g., GGCN or GPRGNN) to show the framework's diagnostic reach beyond the three continuous baselines."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The combination of gradient-flow formalism, spectral graph filtering, and the attraction/repulsion decomposition W=Θ+ᵀΘ+−Θ−ᵀΘ− is coherent and well-motivated, and the paper articulates the rationale by connecting negative eigenvalues to sign-flipped edge weights and to existing negative-edge-weight methods.",
+            "suggestions": [
+              "Make the equivalence to sign-flipped edge weights a formal corollary with a small experiment isolating it, so the combination's payoff is demonstrated rather than asserted."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The problem setting (node classification on homophilic/heterophilic graphs) is standard; the novelty lies in the reformulation of GNN evolution as a gradient flow rather than in a new task or dataset.",
+            "suggestions": [
+              "Clarify in the introduction that the contribution is a framework/analysis rather than a new task, and state which previously unaddressed question (role of channel-mixing spectrum) it answers."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-022",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The synthetic homophily-controlled experiments with prod/neg-prod/sum/(DD) variants of W, together with prediction-homophily measurements, constitute a meaningful new evaluation protocol that directly tests the spectral claims.",
+            "suggestions": [
+              "Report the synthetic protocol (generation parameters, seeds, variance) as a reusable benchmark description so others can reproduce the homophily sweep."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-025",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The real-world evaluation reuses existing datasets and splits from prior work, so it adds limited new experimental infrastructure; the competitive-but-not-dominant results (e.g., GRAFF(DD) 88.38 on Texas vs. Sheaf 85.95, but 54.52 on Squirrel vs. Sheaf 56.34) make the practical novelty claim harder to assess.",
+            "suggestions": [
+              "Add a controlled comparison against at least one alternative energy parametrization under identical parameter/runtime budgets to isolate the benefit of the gradient-flow design."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper offers a critical assessment of the folklore that graph convolutional models are low-pass filters, showing via Theorem 4.3 that with a residual connection and sufficient negative mass in W the dynamics can be HFD, and that without the residual it is LFD regardless of W's spectrum.",
+            "suggestions": [
+              "Add a failure analysis of cases where the negative-spectrum mechanism hurts (e.g., high-homophily graphs with neg-prod) with quantitative ablations rather than only the qualitative curve."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-015",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The core discrete model is a linear, residual, symmetric graph convolution, and the paper itself notes no observed gains from non-linear activations or learned attention A, so the methodological advance over existing linear/residual GNNs is partly a re-parametrization whose marginal benefit is not fully isolated.",
+            "suggestions": [
+              "Provide an ablation that holds the architecture fixed and varies only the symmetry/sharing constraints to quantify how much of the performance comes from the gradient-flow structure itself."
+            ]
+          }
+        ],
+        "role": "ORIG"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The submission is correctly anonymized: the title page uses 'Anonymous Author(s)' with placeholder affiliation/address/email, and no author names, affiliations, or self-identifying URLs appear in the body or references.",
+            "suggestions": [
+              "Maintain the anonymous placeholder in the camera-ready transition and re-check any supplementary material for identifying metadata."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-027"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The broader-impact discussion is a single short paragraph that only asserts improved explainability and efficiency, without addressing foreseeable misuse, fairness/bias inheritance, or deployment risks of graph learning on social/biological data.",
+            "suggestions": [
+              "Expand the societal-impact section to cover concrete dual-use and misuse scenarios (e.g., surveillance or social-network inference), potential bias inherited from graph data, and any mitigations.",
+              "Complete the venue's required broader-impact/ethics checklist."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper does not state whether code or model checkpoints will be released, nor under what software license, and essential experimental configuration (hyperparameters, splits, training details) is deferred to the Appendix rather than summarized in the main text.",
+            "suggestions": [
+              "Add an explicit reproducibility/release statement (code availability and license).",
+              "Summarize key hyperparameters, splits, and integration-time choices in the main paper or supplementary material."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-024",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper uses standard public graph benchmarks (Texas, Wisconsin, Cornell, Film, Squirrel, Chameleon, Citeseer, Pubmed, Cora) and a synthetic Cora variant, but provides no data-provenance or licensing/terms-of-use statement and no confirmation that no personally identifiable or sensitive information is involved.",
+            "suggestions": [
+              "Add a short data-provenance statement naming each dataset, its source and license/terms, and confirming the absence of PII or sensitive content.",
+              "Note that splits are taken from prior work."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-027"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper does not raise salient ethical risks in its own methodology (no human subjects, no personal data, no safety-critical deployment), but it also does not discuss fairness or bias implications of the attractive/repulsive dynamics it introduces.",
+            "suggestions": [
+              "Briefly discuss whether the learned repulsive/attractive forces could amplify or mitigate bias in node classification, and whether the framework has any fairness-relevant failure modes."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper positions itself clearly against prior work with citations (e.g., over-smoothing, spectral GNNs, Neural ODEs, PDE-GCN, CGNN, GRAND) and shows no evidence of textual or figure duplication or dual submission.",
+            "suggestions": [
+              "Continue to ensure that any reused figures or text from prior work are properly attributed."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper provides concrete complexity and parameter-count analyses (O(|V|pd + |E|d²) scaling; parameter bounds for the DD and D variants) and reports runtime comparisons, which supports reproducibility and resource transparency.",
+            "suggestions": [
+              "Consider adding hardware and wall-clock details to further strengthen reproducibility."
+            ]
+          }
+        ],
+        "role": "POL"
+      }
+    ],
+    "source_anchors": {
+      "SRC-001": "SRC-001 | chars=[0,2000) | type=text | text=# Graph Neural Networks as Gradient Flows Anonymous Author(s) Affiliation Address email # Abstract Dynamical systems min",
+      "SRC-002": "SRC-002 | chars=[2000,4000) | type=text | text=ork we can (i) interpret GNNs as a multi-particle dynamics where the learned parameters determine pairwise attractive an",
+      "SRC-003": "SRC-003 | chars=[4000,6000) | type=text | text=mixing' matrix. The concept of gradient flows has been a standard tool in physics and differential geometry [14], from w",
+      "SRC-004": "SRC-004 | chars=[6000,8000) | type=text | text=an undirected graph with $n$ nodes. We denote by $\\mathbf{F} \\in \\mathbb{R}^{n \\times d}$ the matrix of $d$ -dimensional",
+      "SRC-006": "SRC-006 | chars=[10000,12000) | type=text | text=ixing' matrices. This shows that by learning to distribute more mass over the negative (positive) eigenvalues of the cha",
+      "SRC-009": "SRC-009 | chars=[16000,18000) | type=text | text=ents might contain more relevant information for separating classes [45] – the prototypical example being the eigenvecto",
+      "SRC-011": "SRC-011 | chars=[20000,22000) | type=text | text=$$ \\mathcal {E} _ {\\mathbf {W}} ^ {\\operatorname {D i r}} (\\mathbf {F}) = \\frac {1}{2} \\sum_ {i} \\left\\langle \\mathbf {f",
+      "SRC-012": "SRC-012 | chars=[22000,24000) | type=text | text=\\Theta}_{+}^{\\top}\\boldsymbol{\\Theta}_{+} - \\boldsymbol{\\Theta}_{-}^{\\top}\\boldsymbol{\\Theta}_{-}$ , by decomposing the",
+      "SRC-013": "SRC-013 | chars=[24000,26000) | type=text | text=$ \\epsilon_ {\\mathrm {H F D}} := \\min \\left\\{\\rho_ {-} - \\lambda_ {+} ^ {\\mathbf {W}}, | \\lambda_ {-} ^ {\\mathbf {W}} |",
+      "SRC-014": "SRC-014 | chars=[26000,28000) | type=text | text=the fixed matrix $\\bar{\\mathbf{A}}$ with a more general symmetric graph vector field $\\mathcal{A}$ satisfying $\\mathcal{",
+      "SRC-015": "SRC-015 | chars=[28000,30000) | type=text | text=rformance when including non-linear activations. Third, we can always 'push the non-linear maps' in either the encoding",
+      "SRC-016": "SRC-016 | chars=[30000,32000) | type=text | text=N is never HFD and if we remove the source term, then $\\mathcal{E}^{\\mathrm{Dir}}(\\mathbf{F}_{\\mathrm{CGNN}}(t) / ||\\mat",
+      "SRC-017": "SRC-017 | chars=[32000,34000) | type=text | text=\\mathrm{DE}}(\\mathbf{F}(T))$ produced by a decoder $\\psi_{\\mathrm{DE}}: \\mathbb{R}^{n \\times d} \\to \\mathbb{R}^{n \\times",
+      "SRC-018": "SRC-018 | chars=[34000,36000) | type=text | text=ar versions of GCN [24, 40], GAT [39], GraphSAGE [20] and GCNII [9] to name a few. Over-smoothing analysis in discrete s",
+      "SRC-019": "SRC-019 | chars=[36000,38000) | type=text | text=hat standard GCNs act as low-pass filters and thus over-smooth in the limit. Indeed, in these cases the spectrum of W is",
+      "SRC-020": "SRC-020 | chars=[38000,40000) | type=text | text=if we let $\\{\\lambda_r^{\\mathbf{W}}\\}$ be the spectrum of $\\mathbf{W}$ with associated orthonormal basis of eigenvectors",
+      "SRC-021": "SRC-021 | chars=[40000,42000) | type=text | text=h HFD (LFD) respectively. We show that the gradient flow in eq. (12) - a linear, residual, symmetric graph convolutional",
+      "SRC-022": "SRC-022 | chars=[42000,44000) | type=text | text=}(\\text{neg-prod})$ variants have only non-negative (non-positive) eigenvalues. Complexity and number of parameters. If",
+      "SRC-023": "SRC-023 | chars=[44000,46000) | type=text | text=nd neg-prod are 'extreme' choices and serve the purpose of highlighting that by turning off one side of the spectrum thi",
+      "SRC-024": "SRC-024 | chars=[46000,48000) | type=text | text=td>183</td><td>7,600</td><td>5,201</td><td>2,277</td><td>3,327</td><td>18,717</td><td>2,708</td></tr><tr><td>#Edges</td>",
+      "SRC-025": "SRC-025 | chars=[48000,50000) | type=text | text=d><td>76.50 ± 1.36</td><td>88.42 ± 0.50</td><td>86.98 ± 1.27</td></tr><tr><td>GAT</td><td>52.16 ± 6.63</td><td>49.41 ± 4",
+      "SRC-026": "SRC-026 | chars=[50000,52000) | type=text | text=ctrum of $\\mathbf{W}$ has a sign) by decreasing or increasing the initial homophily respectively. Real world experiments",
+      "SRC-027": "SRC-027 | chars=[52000,54000) | type=text | text=ectrum of the channel-mixing as well. From a practical perspective, our framework allows for 'educated' choices resultin",
+      "SRC-030": "SRC-030 | chars=[58000,60000) | type=text | text=evisiting graph neural networks: All we have is low-pass filters. arXiv preprint arXiv:1905.09550, 2019. [27] K. Oono an"
+    },
+    "source_review_ids_by_role": {
+      "CLAR": "ca213aba52f48b4a544150373b8165fdbcdcd6609201829e45d922403ebabe4b",
+      "ORIG": "bb9e1bc5ec12aac6150b4bfb4726423cd1dd93043cd99038f0819c165e2ea67a",
+      "POL": "fc838be6101df05b310442578b9ef181f27462cc67692253c120436410de9acb",
+      "QUAL": "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd",
+      "SIGN": "4b0f7e64a97af44eb25e7e003b4cdbef63efa9a452ee0da5707309a8f1c04919"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:58:37.526448+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "9b2b3a9c045af310e6d065971401847e10e0bbea58fe84ee2d2024cc30d5eafa",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper introduces μ-EigenGame, a reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. The key technical move is replacing the ratio-based alignment penalty (which makes stochastic updates biased) with a linear penalty direction, yielding an unbiased update (Lemma 2) that is asymptotically equivalent to α-EigenGame with exact parents (Lemma 1). This unbiasedness enables data parallelism (averaging updates across devices for a larger effective batch). The paper proves global stochastic convergence (Theorem 1) and shows SVD is the unique Nash of a new game defined by a pseudo-utility using a stop-gradient operator (Theorem 2). Experiments cover MNIST, a 14B-sample Meena embedding dataset (131TB), and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological contribution is well-formulated: the authors correctly identify that the ratio term in the α-EigenGame penalty prevents unbiased estimation, and the reformulation to a linear penalty direction (equation 4) is mathematically consistent, with Lemma 1 (asymptotic equivalence) and Lemma 2 (zero bias) cleanly proved.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The paper is careful to distinguish the μ-EigenGame direction from a true gradient, explicitly renaming Δ to pseudo-gradient and using a stop-gradient operator to define the utility, and it honestly analyzes the alternative true-gradient variant in Appendix H.1, finding it performs worse.\n  evidence_anchors: [SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The convergence guarantee (Theorem 1) is only asymptotic and relies on the asymptotic equivalence to α-EigenGame plus unbiasedness; the paper explicitly defers finite-sample convergence to future work, so the practical rate/accuracy claims are not theoretically bounded.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: Provide at least a finite-sample or non-asymptotic rate bound, or clearly scope the theoretical claim as asymptotic-only in the abstract and contributions.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experiments span a range of scales and tasks: MNIST with multiple baselines (GHA, Matrix Krasulina, Oja's algorithm), a 14B-sample/131TB Meena embedding dataset with a computed ground-truth solution, and spectral clustering on a 134,833-node Facebook graph, which is a strong demonstration of scalability.\n  evidence_anchors: [SRC-015, SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The MNIST comparison is the only experiment with multiple external baselines; the large-scale Meena and Facebook experiments compare only against α-EigenGame, so the claimed superiority over the broader class of stochastic/streaming PCA methods is not established at scale.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add at least one scalable external baseline (e.g., Oja/streaming k-PCA or a sketching method) to the Meena and graph experiments.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper does not report ablation studies isolating the contribution of the unbiased update versus the data-parallelism mechanism; the Meena scaling result conflates the two, so it is unclear how much gain comes from unbiasedness alone versus larger effective batch size.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Include an ablation holding effective batch size fixed to separate the unbiased-update effect from the parallelism effect.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: The paper provides substantial implementation detail: pseudocode for μ-EigenGame (Algorithm 1), references to additional parallel pseudocode (Algorithm 2) and Jax pseudo-code in Appendix F, and specific hyperparameters for the Meena experiment (minibatch 4,096, learning rate 5e-5, Nesterov momentum 0.9, TPU configuration).\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered by the absence of a code release statement and by the fact that the largest experiment depends on a proprietary Meena embedding dataset that is not publicly available, making the headline scalability result hard to reproduce.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Release code and, if the Meena embeddings cannot be shared, provide a reproducible large-scale public substitute (e.g., a public web-scale embedding dataset).\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions μ-EigenGame well against prior work, explicitly relating it to GHA (equation 9), Oja's algorithm, randomized/sketching methods, and distributed PCA, and it correctly notes the connection to the Hebbian learning literature.\n  evidence_anchors: [SRC-005, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: Despite citing randomized/sketching approaches (Halko et al., Sarlos, Cohen et al., Frequent Directions) and distributed PCA methods, the paper does not empirically compare against any of them, so the claim of being \"better than optimizing\" is only tested against α-EigenGame and a few streaming methods on MNIST.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Add empirical comparisons to at least one randomized/sketching SVD method on a shared benchmark.\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The paper reports variance information: MNIST results are means over 10 trials with ± standard error shading and learning rates selected on 10 held-out runs, and the Meena experiment reports standard errors over 5 random seeds.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: No formal significance tests are reported for the headline comparisons (e.g., μ-EigenGame vs α-EigenGame on Meena or the clustering accuracy), so the statistical meaningfulness of the reported improvements is not established beyond standard errors.\n  evidence_anchors: [SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add paired significance tests or confidence intervals for the main comparisons.\n\nKey questions for the authors:\n- Can you provide a non-asymptotic or finite-sample convergence rate, or explicitly scope the theoretical claim as asymptotic-only?\n- How much of the Meena speedup is attributable to unbiasedness versus the larger effective batch size from data parallelism? An ablation at fixed effective batch size would clarify this.\n- Why are no randomized/sketching or distributed PCA baselines included in the large-scale experiments, given they are cited as the relevant alternatives?\n- Will code be released, and can a public large-scale dataset substitute for the proprietary Meena embeddings to enable reproduction?\n- Are the reported improvements statistically significant, and can you report paired tests or confidence intervals?\n\nRecommendation: Weak Accept",
+  "request_sha256": "a3b942b84c098d40bc26f3b43241d4295efd7c2f5bf29709eada3697b3c83e3c",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "3378bf22b7270a04e0f2a7dff0cc5de3f95c3f876533f5c866c305bc0cc2a72f"
+  },
+  "review_plan_identity_sha256": "f5c66283f48ce7d7c1a14506d329b89f238d70bd7eaf8d3ffbe19ca9371a9f76",
+  "role": "QUAL",
+  "run_id": "seed-experience_learner"
+}

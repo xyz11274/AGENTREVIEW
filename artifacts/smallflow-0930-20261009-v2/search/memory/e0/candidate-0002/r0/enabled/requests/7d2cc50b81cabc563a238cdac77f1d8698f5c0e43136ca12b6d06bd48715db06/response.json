@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"topic\": \"Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns\",\n  \"content\": \"Reusable QUAL review experience for a paper proposing a taxonomy-derived soft-NLL loss (replacing one-hot targets with a class-distance-based probability map Π) for multiclass classification, evaluated on ILSVRC12 1K with ResNet50/AlexNet and applied to super-group retrieval, selective classification, and zero-shot settings.\\n\\nKey reusable QUAL judgments:\\n- QUAL-MET strength: A soft-NLL formulation that generalizes standard NLL by replacing the one-hot target with a row-wise taxonomy probability map, with a shrink-factor construction (Π_{i,i}/Π_{i,j}=f_d for graph distance d), can be mathematically coherent and well-defined.\\n- QUAL-MET weakness: Papers often fail to specify whether each row of Π is normalized; because the loss is a weighted sum over log-probabilities, lack of normalization changes per-class loss scale and undermines the probability interpretation. Ask authors to state row normalization and justify loss scaling vs. learning rate.\\n- QUAL-MET weakness: Super-group retrieval algorithms are frequently under-specified: borrowed definitions (e.g., l-hCorrectSet from Frome et al. 2013) are not self-contained, and LCA selection with min-over-sums of distances lacks tie-breaking and candidate-set details. Request pseudocode.\\n- QUAL-EXP strength: Broad validation across two architectures, two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors, and two downstream scenarios can reasonably support the central claim.\\n- QUAL-EXP weakness: A 'zero-shot' evaluation that only retrieves a super-group for unseen classes rather than classifying unseen classes, and omits standard ZSL baselines/metrics, overstates the ZSL framing. Recommend reframing as zero-shot super-group retrieval or adding standard ZSL baselines.\\n- QUAL-EXP weakness: Selective classification that reuses the same trained model and compares only to a standard softmax model, without the imported selective-classification baseline (e.g., Geifman & El-Yaniv 2017) and without variance/confidence intervals, is inadequate.\\n- QUAL-REP weakness: Deferring all training details to prior papers (He et al. 2015; Krizhevsky et al. 2012), releasing no code, and only partially specifying f_d values, p_thresh, and label construction severely limits reproducibility. Request a full hyperparameter table, split details, and code/recipe.\\n- QUAL-CMP weakness: Thin external comparisons (only DeViSE as a semantic baseline; Norouzi et al. 2013 cited but not used as a baseline) and no recent hierarchical classification baselines weaken positioning. Recommend matched-architecture comparisons to additional hierarchical/semantic-embedding baselines.\\n- QUAL-STA weakness: No significance testing or variance reporting; single-run results cannot substantiate claims of 'significant' or 'order of magnitude' gains. Recommend multiple seeds, mean/std, and paired significance tests.\\n- QUAL-CMP strength: Quantitatively positioning hp@k gains against DeViSE (e.g., ~2%/~5% relative at k=5/10 vs. reported 45%/63%) is a useful concrete comparison.\\n\\nCorrection note: Do not treat any prior-paper fact (e.g., DeViSE's actual accuracy or Geifman & El-Yaniv's method) as evidence about the current paper; only the current paper's own reported comparisons and omissions are relevant.\",\n  \"reviewer_name\": \"QUAL Specialist\",\n  \"reviewer_dimension\": \"QUAL\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791537512,
+    "id": "021791537511918b19f2272b96096885d7095f98214c2101184a8",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 775,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2784,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3559
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"topic\": \"Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns\",\n  \"content\": \"Reusable QUAL review experience for a paper proposing a taxonomy-derived soft-NLL loss (replacing one-hot targets with a class-distance-based probability map Π) for multiclass classification, evaluated on ILSVRC12 1K with ResNet50/AlexNet and applied to super-group retrieval, selective classification, and zero-shot settings.\\n\\nKey reusable QUAL judgments:\\n- QUAL-MET strength: A soft-NLL formulation that generalizes standard NLL by replacing the one-hot target with a row-wise taxonomy probability map, with a shrink-factor construction (Π_{i,i}/Π_{i,j}=f_d for graph distance d), can be mathematically coherent and well-defined.\\n- QUAL-MET weakness: Papers often fail to specify whether each row of Π is normalized; because the loss is a weighted sum over log-probabilities, lack of normalization changes per-class loss scale and undermines the probability interpretation. Ask authors to state row normalization and justify loss scaling vs. learning rate.\\n- QUAL-MET weakness: Super-group retrieval algorithms are frequently under-specified: borrowed definitions (e.g., l-hCorrectSet from Frome et al. 2013) are not self-contained, and LCA selection with min-over-sums of distances lacks tie-breaking and candidate-set details. Request pseudocode.\\n- QUAL-EXP strength: Broad validation across two architectures, two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors, and two downstream scenarios can reasonably support the central claim.\\n- QUAL-EXP weakness: A 'zero-shot' evaluation that only retrieves a super-group for unseen classes rather than classifying unseen classes, and omits standard ZSL baselines/metrics, overstates the ZSL framing. Recommend reframing as zero-shot super-group retrieval or adding standard ZSL baselines.\\n- QUAL-EXP weakness: Selective classification that reuses the same trained model and compares only to a standard softmax model, without the imported selective-classification baseline (e.g., Geifman & El-Yaniv 2017) and without variance/confidence intervals, is inadequate.\\n- QUAL-REP weakness: Deferring all training details to prior papers (He et al. 2015; Krizhevsky et al. 2012), releasing no code, and only partially specifying f_d values, p_thresh, and label construction severely limits reproducibility. Request a full hyperparameter table, split details, and code/recipe.\\n- QUAL-CMP weakness: Thin external comparisons (only DeViSE as a semantic baseline; Norouzi et al. 2013 cited but not used as a baseline) and no recent hierarchical classification baselines weaken positioning. Recommend matched-architecture comparisons to additional hierarchical/semantic-embedding baselines.\\n- QUAL-STA weakness: No significance testing or variance reporting; single-run results cannot substantiate claims of 'significant' or 'order of magnitude' gains. Recommend multiple seeds, mean/std, and paired significance tests.\\n- QUAL-CMP strength: Quantitatively positioning hp@k gains against DeViSE (e.g., ~2%/~5% relative at k=5/10 vs. reported 45%/63%) is a useful concrete comparison.\\n\\nCorrection note: Do not treat any prior-paper fact (e.g., DeViSE's actual accuracy or Geifman & El-Yaniv's method) as evidence about the current paper; only the current paper's own reported comparisons and omissions are relevant.\",\n  \"reviewer_name\": \"QUAL Specialist\",\n  \"reviewer_dimension\": \"QUAL\"\n}",
+  "request_id": "7d2cc50b81cabc563a238cdac77f1d8698f5c0e43136ca12b6d06bd48715db06",
+  "response_sha256": "62e9810c17b777be482f1c6c7b413f43c67f0ba1d17d53501a886d31d2064814",
+  "tokens": {
+    "input_tokens": 2783,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

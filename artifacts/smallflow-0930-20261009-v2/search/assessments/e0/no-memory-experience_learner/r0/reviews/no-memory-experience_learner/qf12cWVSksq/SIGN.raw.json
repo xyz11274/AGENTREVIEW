@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:02:14.057775+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "739c1f452d77e94e717742797aa30e86a6df61f2cc31802c9eb47abcd3c20426",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper introduces iFormer, a general-purpose vision backbone that augments ViTs with an \"Inception token mixer\" splitting channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that shifts channel capacity from high- to low-frequency mixers across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, claiming consistent gains over CNN, ViT, and hybrid baselines.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant problem—designing a general-purpose vision backbone that captures both high- and low-frequency information—and its channel-splitting frequency perspective is likely to interest researchers working on hybrid CNN-transformer architectures and frequency analysis of ViTs.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Strengthen the broader-impact framing by explicitly connecting the frequency-splitting principle to other modalities (video, medical imaging) and by discussing whether the idea generalizes beyond classification-style backbones.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The contribution is demonstrated across three core vision domains—ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation—showing domain-relevant benefits rather than a single-benchmark result.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one domain-specific or fine-grained benchmark (e.g., fine-grained classification) to substantiate the claim that high-frequency modeling benefits tasks where local texture matters.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The reported gains over strong baselines are consistent and non-trivial: iFormer-S reaches 83.4% top-1 on ImageNet-1K, +0.7% over CSwin-T and +0.5% over UniFormer-S at comparable or smaller size, and iFormer-B reaches 84.6%, +1.0% over comparable SoTA ViTs and +1.5% over ConvNeXt-S.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Provide statistical support (multiple seeds, variance/confidence intervals) for the headline margins, since several improvements are in the 0.5–1.0% range and could be sensitive to training variance.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: Improvements extend beyond classification to dense prediction, e.g., iFormer-S achieves 46.2 AP^b on COCO Mask R-CNN 1x and 48.6 mIoU on ADE20K Semantic FPN, surpassing UniFormer-S by 2.0 mIoU with less computation.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report detection/segmentation results under longer training schedules (e.g., 3x) to verify that the advantage persists under stronger, more standard protocols.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The ablation evidence for the two core novelties is thin: the Inception mixer ablation shows only 80.8 → 81.2 top-1 (0.4 points) and the frequency ramp structure only 80.5 → 81.2 (0.7 points) under 100-epoch training, without variance estimates, making the individual component contributions look marginal.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Run ablations with multiple seeds and report mean±std, and include a parameter/FLOP-matched attention-only baseline to isolate the benefit of the frequency-splitting design from capacity differences.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss practical or societal ramifications—no consideration of who benefits or may be harmed, fairness, deployment constraints, or environmental cost of training—despite proposing a general-purpose backbone intended for broad reuse.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering intended use, potential failure modes (e.g., biased pretraining data), compute/energy cost, and accessibility of released models.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper acknowledges a concrete practical limitation—the manually defined channel ratios in the frequency ramp structure require experience to tune per task—which is useful for practitioners assessing adoption cost.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: Quantify the sensitivity to channel-ratio choices (e.g., a sweep) so practitioners can judge how much tuning effort is required.\n\nKey questions for the authors:\n- Are the headline ImageNet/COCO/ADE20K gains stable across random seeds, and can you report variance or confidence intervals?\n- How much of the improvement comes from the frequency-splitting mechanism versus simply adding convolution/max-pooling capacity at matched parameters and FLOPs?\n- Does the high-frequency modeling claim translate into measurable gains on fine-grained or texture-sensitive tasks, as the motivation suggests?\n- How sensitive is performance to the manually chosen channel ratios, and what is the practical tuning burden for a new domain?\n- What are the compute/energy costs and intended-use considerations for releasing iFormer as a general-purpose backbone?\n\nRecommendation: Weak Accept",
+  "request_sha256": "129210ef65428d50d8c75a737be456a857a769d45c17c2a482e7cc00ccc6970a",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "8230ff0f65ee2f85b1db3fa6c20ea36f6f19dd2523a9452debf6ca972fafe490"
+  },
+  "review_plan_identity_sha256": "b30dd707a667559fa47f5a0d9aa0dd55efb681f34d488d4fb96a3e6bd2efaf97",
+  "role": "SIGN",
+  "run_id": "no-memory-experience_learner"
+}

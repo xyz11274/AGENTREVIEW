@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T08:54:53.995948+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "24195762abed8e87303daa78b546465c8174df8f5bc8c6e56b469ac07b61b658",
+    "request_sha256": "422b59fcd2f2397963a05f2b6e76f814b8f9df577cdf9343e50f8c3cc6ae5041",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "440f3482d34b8891b49e2bcc0e83559fae9eae2d1ae8dd0bd874a9442cf7acfa",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: POL\n\nPaper summary: The paper studies \"dichotomous data difficulty\" (DDD) on ImageNet and beyond, showing that most validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), which masks model differences. It trains many ResNet-18 variants and evaluates SOTA models, performs a human psychophysical experiment, and includes an ethics statement, reproducibility statement, and CO2 accounting. From a POL perspective, the paper is largely compliant: it anonymises authors, provides an ethics statement with consent and CO2 details, and discusses dataset issues. Weaknesses are the absence of explicit dataset licensing statements, limited discussion of broader societal harms beyond a single sentence, and no explicit IRB/ethics-approval identifier for the human study.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymised, with \"Anonymous authors\" and \"Paper under double-blind review\" and no visible acknowledgements or institutional identifiers in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper states code is available in the supplementary material and will be published as a public GitHub repository upon acceptance, which could risk de-anonymisation if the repository is already identifiable; the paper does not clarify anonymisation of supplementary code.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Ensure supplementary code and any repository links are fully anonymised (no author names, institution-specific paths, or commit metadata) during review.\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper includes an explicit ethics statement covering potential social harm, environmental aspects (GPU/CO2 accounting), and the psychophysical experiment, and states that written consent was collected from all participants.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The ethics statement is brief and asserts \"We do not expect that our work causes harm to people or groups\" without discussing potential dual-use or downstream harms of improved model-differentiation methods or of the human/CNN comparison line of work.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Expand the ethics statement to discuss potential misuse or downstream implications (e.g., benchmarking, dataset curation, human-machine comparison) and any accuracy/safety trade-offs.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses ImageNet, CIFAR-100, and a self-generated Gaussian dataset but does not state licensing or usage terms for the datasets, nor does it explicitly document consent/privacy handling for the ImageNet images used in the human experiment beyond removing some images and avoiding human-containing images.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add explicit dataset licensing/usage statements for ImageNet and CIFAR-100, and document the criteria and process for excluding images in the psychophysical experiment.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper acknowledges ImageNet's problematic categories and states that some images were removed in the psychophysical experiment and that no images containing humans are shown in the paper.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides a broader-impact-relevant ethics statement including environmental impact quantification (250 GPU days, 1800 kWh, ~720 kg CO2) and a commitment to CO2 compensation and model sharing.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not reference completion of the venue's required broader-impact/ethics checklist, and the discussion focuses on technical and cognitive-science implications rather than societal implications.\n  evidence_anchors: [SRC-014, SRC-016]\n  confidence: 3\n  actionable_suggestion: Complete and reference the venue's required broader-impact/ethics checklist and add a short societal-implications paragraph to the discussion.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The human psychophysical experiment reports participant demographics and compensation but does not provide an IRB/ethics-approval identifier or statement of institutional review.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an explicit IRB/ethics-approval statement or identifier for the human study.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism, self-plagiarism, or dual submission is apparent from the paper; related work is cited and the contribution is framed as novel.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing and usage terms for ImageNet and CIFAR-100 as used here, and do they permit the described training and human-experiment usage?\n- Was IRB/ethics approval obtained for the psychophysical experiment, and can an approval identifier be provided?\n- How is the supplementary code anonymised, and will the promised public repository be de-identified during review?\n- Has the venue's required broader-impact/ethics checklist been completed, and can it be referenced?\n- Can the ethics statement be expanded to address potential dual-use or downstream societal implications of the method?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "bb494f662052292574a6333df96976177cc33861871eac38acc5f2d7891d33ee",
+      "prompt_sha256": "422b59fcd2f2397963a05f2b6e76f814b8f9df577cdf9343e50f8c3cc6ae5041"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "f353265b77e4cca87cd7abcb24b2010e2eb9a11a91e966f8d1f7b05a6444f770",
+              "tokens": 90
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "d21def7158eb29ae1cfe95057a2d393ac2b08d1fa4a8cffa9da8f004db358939",
+              "tokens": 73
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "d7452bb2e1e0713a46ecda7ca65a36e1fc115d0461c7c73cf309558931a77761",
+              "tokens": 84
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "c200d0cd5a5bdffea67dfb2bf58b12e58f3c5e904f6be8bf15abb9c73d83f89d",
+              "tokens": 129
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "71801f4556940509aa3e34a9000a6d4d186ebd11643ec57ea57b2cc7c5efa57a",
+              "tokens": 139
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "e629138960b22deb3a0ecfbdc1e4431201d026414ef11b30171b79e8845840cc",
+              "tokens": 170
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 686
+        }
+      ],
+      "context": "## POL Peer-Review Guidance\n\n### ANO\n- Check the submitted PDF for acknowledgments, funding notes, or self-identifying metadata that name individuals or institutions; if present, ask whether they will be removed to preserve double-blind review [a5f36c3e7d95].\n- Confirm that anonymization extends beyond the main text (e.g., supplementary files, repository links, code comments).\n\n### DAT\n- Ask authors to state the licensing/usage terms for every dataset used, including any privacy or consent concerns, even for standard public benchmarks [d9407cae9bd2].\n- Verify whether any data was newly collected or drawn from existing training sets, and whether that introduces identifiability or consent issues [edf43d062340].\n- Check that dataset claims (e.g., \"no personally identifiable information\") are supported by explicit evidence anchors rather than asserted.\n\n### ETH\n- Require an ethics/IRB statement where human data, annotations, or sensitive applications are involved; flag its absence as a weakness [f7e15338f36a].\n- Ask authors to discuss potential harms or responsible-AI implications of the method, especially when deployment in surveillance, autonomous vehicles, or other safety-critical perception systems is explicitly motivated [43e99d154100].\n- Request a brief ethics paragraph noting any accuracy/safety trade-offs relevant to sensitive deployments [43e99d154100].\n\n### IMP\n- Check for a broader-impact statement and completion of the venue's required checklist; absence is a reportable weakness [f7e15338f36a].\n- Ask whether the authors foresee safety-critical or privacy-relevant deployment risks from making the method more easily deployable (e.g., on edge devices) [664a41e14b8a].\n- Confirm the conclusion addresses societal implications, not only technical contributions and results [f7e15338f36a].\n\n### PLG\n- Verify that any named-acknowledgment or institutional disclosure is either removed or justified under the venue's anonymity policy [a5f36c3e7d95].\n- Check that dataset usage complies with the original licenses and that any deviations are disclosed [d9407cae9bd2].\n\n### Corrections to Preserve\n- Original erroneous claim: The submission includes an Acknowledgments section naming individuals and an institution. Correction: This must be removed to preserve double-blind review [a5f36c3e7d95].\n- Original erroneous claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications. Correction: Add a brief ethics/broader-impact paragraph covering deployment risks and accuracy/safety trade-offs [43e99d154100].\n- Original erroneous claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists. Correction: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section [f7e15338f36a].\n\n*Note: These are transferable review practices only; no prior-paper fact is asserted about the current paper.*",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "d9407cae9bd2c58a9f8da644a69e046e6552f170b7cb04b6e374a36557ce4aa6",
+              "role": "POL",
+              "score": 0.5564,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "664a41e14b8aa7a8949e51b95d16d5161e854a9628708621e9947dec9e5b42d2",
+              "role": "POL",
+              "score": 0.5297,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "a5f36c3e7d957779cc594ce17246116cf53d62bc46cb69b37ee3022c44424744",
+              "role": "POL",
+              "score": 0.4942,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "edf43d0623400e69c2115f0031a060961b10bdc82044f25d1dc4b655af380bae",
+              "role": "POL",
+              "score": 0.6015,
+              "subcategory": "MET"
+            },
+            {
+              "id": "f7e15338f36a49f1f68358f79293ef87dba61598c45829cd1830b0bbac704666",
+              "role": "POL",
+              "score": 0.6011,
+              "subcategory": "STA"
+            },
+            {
+              "id": "43e99d154100c0c40de41d59aef218a0302d3b0a4667e2ab9b7c0ac5e295f597",
+              "role": "POL",
+              "score": 0.5895,
+              "subcategory": "STA"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## POL Peer-Review Guidance\n\n### ANO\n- Check the submitted PDF for acknowledgments, funding notes, or self-identifying metadata that name individuals or institutions; if present, ask whether they will be removed to preserve double-blind review [a5f36c3e7d95].\n- Confirm that anonymization extends beyond the main text (e.g., supplementary files, repository links, code comments).\n\n### DAT\n- Ask authors to state the licensing/usage terms for every dataset used, including any privacy or consent concerns, even for standard public benchmarks [d9407cae9bd2].\n- Verify whether any data was newly collected or drawn from existing training sets, and whether that introduces identifiability or consent issues [edf43d062340].\n- Check that dataset claims (e.g., \"no personally identifiable information\") are supported by explicit evidence anchors rather than asserted.\n\n### ETH\n- Require an ethics/IRB statement where human data, annotations, or sensitive applications are involved; flag its absence as a weakness [f7e15338f36a].\n- Ask authors to discuss potential harms or responsible-AI implications of the method, especially when deployment in surveillance, autonomous vehicles, or other safety-critical perception systems is explicitly motivated [43e99d154100].\n- Request a brief ethics paragraph noting any accuracy/safety trade-offs relevant to sensitive deployments [43e99d154100].\n\n### IMP\n- Check for a broader-impact statement and completion of the venue's required checklist; absence is a reportable weakness [f7e15338f36a].\n- Ask whether the authors foresee safety-critical or privacy-relevant deployment risks from making the method more easily deployable (e.g., on edge devices) [664a41e14b8a].\n- Confirm the conclusion addresses societal implications, not only technical contributions and results [f7e15338f36a].\n\n### PLG\n- Verify that any named-acknowledgment or institutional disclosure is either removed or justified under the venue's anonymity policy [a5f36c3e7d95].\n- Check that dataset usage complies with the original licenses and that any deviations are disclosed [d9407cae9bd2].\n\n### Corrections to Preserve\n- Original erroneous claim: The submission includes an Acknowledgments section naming individuals and an institution. Correction: This must be removed to preserve double-blind review [a5f36c3e7d95].\n- Original erroneous claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications. Correction: Add a brief ethics/broader-impact paragraph covering deployment risks and accuracy/safety trade-offs [43e99d154100].\n- Original erroneous claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists. Correction: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section [f7e15338f36a].\n\n*Note: These are transferable review practices only; no prior-paper fact is asserted about the current paper.*"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond). The paper analyzes model decision boundaries and ImageNet validation set difficulty, finding 46.0% trivial and 11.5% impossible images, with humans predicting image difficulty at 81.4%.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 3306,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 7.879800884053111,
+        "prompt_chars": 10692,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "440f3482d34b8891b49e2bcc0e83559fae9eae2d1ae8dd0bd874a9442cf7acfa",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "3de717e66769b87b13c4c5b812b0004df6a147df77e32235dde08162aadfc8bc",
+  "review_text": "Reviewer dimension: POL\n\nPaper summary: The paper studies \"dichotomous data difficulty\" (DDD) on ImageNet and beyond, showing that most validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), which masks model differences. It trains many ResNet-18 variants and evaluates SOTA models, performs a human psychophysical experiment, and includes an ethics statement, reproducibility statement, and CO2 accounting. From a POL perspective, the paper is largely compliant: it anonymises authors, provides an ethics statement with consent and CO2 details, and discusses dataset issues. Weaknesses are the absence of explicit dataset licensing statements, limited discussion of broader societal harms beyond a single sentence, and no explicit IRB/ethics-approval identifier for the human study.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymised, with \"Anonymous authors\" and \"Paper under double-blind review\" and no visible acknowledgements or institutional identifiers in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper states code is available in the supplementary material and will be published as a public GitHub repository upon acceptance, which could risk de-anonymisation if the repository is already identifiable; the paper does not clarify anonymisation of supplementary code.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Ensure supplementary code and any repository links are fully anonymised (no author names, institution-specific paths, or commit metadata) during review.\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper includes an explicit ethics statement covering potential social harm, environmental aspects (GPU/CO2 accounting), and the psychophysical experiment, and states that written consent was collected from all participants.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The ethics statement is brief and asserts \"We do not expect that our work causes harm to people or groups\" without discussing potential dual-use or downstream harms of improved model-differentiation methods or of the human/CNN comparison line of work.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Expand the ethics statement to discuss potential misuse or downstream implications (e.g., benchmarking, dataset curation, human-machine comparison) and any accuracy/safety trade-offs.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses ImageNet, CIFAR-100, and a self-generated Gaussian dataset but does not state licensing or usage terms for the datasets, nor does it explicitly document consent/privacy handling for the ImageNet images used in the human experiment beyond removing some images and avoiding human-containing images.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add explicit dataset licensing/usage statements for ImageNet and CIFAR-100, and document the criteria and process for excluding images in the psychophysical experiment.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper acknowledges ImageNet's problematic categories and states that some images were removed in the psychophysical experiment and that no images containing humans are shown in the paper.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides a broader-impact-relevant ethics statement including environmental impact quantification (250 GPU days, 1800 kWh, ~720 kg CO2) and a commitment to CO2 compensation and model sharing.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not reference completion of the venue's required broader-impact/ethics checklist, and the discussion focuses on technical and cognitive-science implications rather than societal implications.\n  evidence_anchors: [SRC-014, SRC-016]\n  confidence: 3\n  actionable_suggestion: Complete and reference the venue's required broader-impact/ethics checklist and add a short societal-implications paragraph to the discussion.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The human psychophysical experiment reports participant demographics and compensation but does not provide an IRB/ethics-approval identifier or statement of institutional review.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an explicit IRB/ethics-approval statement or identifier for the human study.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism, self-plagiarism, or dual submission is apparent from the paper; related work is cited and the contribution is framed as novel.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing and usage terms for ImageNet and CIFAR-100 as used here, and do they permit the described training and human-experiment usage?\n- Was IRB/ethics approval obtained for the psychophysical experiment, and can an approval identifier be provided?\n- How is the supplementary code anonymised, and will the promised public repository be de-identified during review?\n- Has the venue's required broader-impact/ethics checklist been completed, and can it be referenced?\n- Can the ethics statement be expanded to address potential dual-use or downstream societal implications of the method?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

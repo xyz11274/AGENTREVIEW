@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:50:43.760336+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "443548c1ad52d0409087c4ea4c0e150a43cadafb83ae9e83d767512b0b55cec7",
+    "request_sha256": "3346c93fd0140851867b2627f49ec74d9e47d6fa8a9f55825aebef4460f8b745",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "76c1a7fab728c569b885e50e2623afe478132906ff1b9db18d93f2e6c0afc3ec",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for the fundamental class of Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) noise on pairwise orderings. It provides the first efficient algorithms with provable guarantees for this noisy setting: a proper learner achieving ε normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner for top-r disagreement with Õ(dkr/ε) samples. The technical core is a reduction to O(k²) Massart halfspace subproblems, a voting/MFAS aggregation for an improper learner, a second-order conic program to \"compress\" the pairwise classifiers into a k×d matrix, and a new geometric lemma bounding top-r disagreement by an angle metric via Gaussian surface area arguments.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper opens a new theoretical direction by giving the first provable, efficient algorithms for noisy linear label ranking, connecting LR to the well-studied Massart halfspace literature and thereby likely to influence both learning theory and ranking research.\n  evidence_anchors: [SRC-005, SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The top-r disagreement bound via the angle metric (Lemma 1) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, which broadens the paper's potential reach beyond LR.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: To strengthen the broad-impact claim, the authors could explicitly state which other multiclass/ranking settings the angle-to-top-r lemma applies to and under what distributional assumptions.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The work addresses an important and practically motivated domain problem (label ranking, e.g., ad targeting) where prior methods largely lack provable guarantees and/or noise tolerance, and it delivers proper learners with compact O(kd) representations and efficient O(kd + k log k) inference.\n  evidence_anchors: [SRC-002, SRC-006, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain relevance is argued but not empirically demonstrated; there are no experiments on any real or synthetic LR benchmark, so the practical benefit for the application domain remains unvalidated.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 4\n  actionable_suggestion: Add even a small synthetic experiment (e.g., Gaussian features with Mallows noise) comparing the proper learner against a naive pairwise-reduction baseline to substantiate the domain claim.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexity is argued to be qualitatively optimal up to log factors, since for k=2 the problem subsumes Massart halfspace learning for which Ω(d/ε) samples are information-theoretically necessary, giving a principled optimality anchor for the improvement.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: For top-r disagreement the paper improves over the naive route (which would require O(dk²) samples via KT distance of order ε/k²) to Õ(dkr/ε), and notes near-tightness for r=O(1) against the Θ(kd) top-1 lower bound.\n  evidence_anchors: [SRC-005, SRC-007]\n  confidence: 4\n  actionable_suggestion: Clarify the r=k case explicitly: the paper states O(k²d) but acknowledges O(dk) may suffice, so a short discussion of the gap and whether the algorithm can be adapted would sharpen the SOTA positioning.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement is established only in theory; there is no empirical comparison against any baseline or prior heuristic, so the magnitude of practical gains over existing LR methods is not demonstrated.\n  evidence_anchors: [SRC-011]\n  confidence: 4\n  actionable_suggestion: Provide a controlled empirical study on synthetic data with known ground-truth W* to quantify realized KT/top-r error versus sample size.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The societal-impact discussion is a single sentence asserting no negative social impact, with no consideration of fairness, who benefits or may be harmed, or environmental/computational costs, despite the ad-targeting application being explicitly invoked.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 5\n  actionable_suggestion: Expand the impact statement to discuss potential harms of ranking/ad-targeting systems (e.g., filter bubbles, fairness across groups), the assumptions (Gaussian marginals, bounded noise) that limit deployment, and any computational/environmental considerations.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The bounded-noise assumption (η<1/2) and Gaussian marginal are reasonable and well-motivated by the Massart halfspace connection, but the paper does not discuss the practical consequences of violating these assumptions in real ranking data.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 3\n  actionable_suggestion: Add a brief discussion of robustness/limitations when the Gaussian or bounded-noise assumptions fail, and whether results extend to isotropic log-concave distributions as hinted.\n\nKey questions for the authors:\n- Can you provide any empirical validation (even synthetic) that the proper learner's practical KT/top-r error tracks the theoretical sample complexity, and how it compares to a standard pairwise-reduction baseline?\n- For the r=k case, is the O(k²d) sample bound a limitation of the analysis or the algorithm, and can the O(dk) information-theoretic bound be approached efficiently?\n- How sensitive are the guarantees to the Gaussian marginal and bounded-noise assumptions, and to what extent do the results extend to isotropic log-concave distributions?\n- Given the ad-targeting motivation, what are the potential fairness and societal risks of deploying such ranking models, and how might they be mitigated?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "a23f942eff3e177597bdb10b18a64e952665fa46749f6a681bf41dc6ccc82000",
+      "prompt_sha256": "3346c93fd0140851867b2627f49ec74d9e47d6fa8a9f55825aebef4460f8b745"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise\nLabel Ranking (LR) is the supervised task of learning a sorting function that maps feature vectors $x \\in \\mathbb{R}^d$ to rankings $\\sigma(x) \\in \\mathbb S_k$ over a finite set of $k$ labels. We focus on the fundamental case of learning linear sorting functions (LSFs) under Gaussian marginals: $x$ is sampled from the $d$-dimensional standard normal and  the ground truth ranking $\\sigma^\\star(x)$ is the ordering induced by  sorting the coordinates of the vector $W^\\star x$, where  $W^\\star \\in \\mathbb{R}^{k \\times d}$ is unknown. We consider learning LSFs in the presence of bounded noise: assuming that a noiseless example is of the form $(x, \\sigma^\\star(x))$, we observe $(x, \\pi)$, where for any pair of elements $i \\neq j$, the probability that the order of $i, j$ is different in $\\pi$ than in  $\\sigma^\\star(x)$ is at most $\\eta < 1/2$. We design efficient non-proper and proper learning algorithms that  learn hypotheses within normalized Kendall's Tau distance $\\epsilon$ from the ground truth  with $N= \\widetilde{O}(d\\log(k)/\\epsilon)$ labeled examples and runtime $\\mathrm{poly}(N, k)$. For the more challenging top-$r$ disagreement loss, we give an efficient proper learning algorithm that achieves $\\epsilon$ top-$r$ disagreement with the ground truth with $N = \\widetilde{O}(d k r /\\epsilon)$ samples and $\\mathrm{poly}(N)$ runtime.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "76c1a7fab728c569b885e50e2623afe478132906ff1b9db18d93f2e6c0afc3ec",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "1ece1cd7ad76939c18cc06ade6ff924c03546cfb17252fd47fd56fa951795117",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for the fundamental class of Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) noise on pairwise orderings. It provides the first efficient algorithms with provable guarantees for this noisy setting: a proper learner achieving ε normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner for top-r disagreement with Õ(dkr/ε) samples. The technical core is a reduction to O(k²) Massart halfspace subproblems, a voting/MFAS aggregation for an improper learner, a second-order conic program to \"compress\" the pairwise classifiers into a k×d matrix, and a new geometric lemma bounding top-r disagreement by an angle metric via Gaussian surface area arguments.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper opens a new theoretical direction by giving the first provable, efficient algorithms for noisy linear label ranking, connecting LR to the well-studied Massart halfspace literature and thereby likely to influence both learning theory and ranking research.\n  evidence_anchors: [SRC-005, SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The top-r disagreement bound via the angle metric (Lemma 1) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, which broadens the paper's potential reach beyond LR.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: To strengthen the broad-impact claim, the authors could explicitly state which other multiclass/ranking settings the angle-to-top-r lemma applies to and under what distributional assumptions.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The work addresses an important and practically motivated domain problem (label ranking, e.g., ad targeting) where prior methods largely lack provable guarantees and/or noise tolerance, and it delivers proper learners with compact O(kd) representations and efficient O(kd + k log k) inference.\n  evidence_anchors: [SRC-002, SRC-006, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain relevance is argued but not empirically demonstrated; there are no experiments on any real or synthetic LR benchmark, so the practical benefit for the application domain remains unvalidated.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 4\n  actionable_suggestion: Add even a small synthetic experiment (e.g., Gaussian features with Mallows noise) comparing the proper learner against a naive pairwise-reduction baseline to substantiate the domain claim.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexity is argued to be qualitatively optimal up to log factors, since for k=2 the problem subsumes Massart halfspace learning for which Ω(d/ε) samples are information-theoretically necessary, giving a principled optimality anchor for the improvement.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: For top-r disagreement the paper improves over the naive route (which would require O(dk²) samples via KT distance of order ε/k²) to Õ(dkr/ε), and notes near-tightness for r=O(1) against the Θ(kd) top-1 lower bound.\n  evidence_anchors: [SRC-005, SRC-007]\n  confidence: 4\n  actionable_suggestion: Clarify the r=k case explicitly: the paper states O(k²d) but acknowledges O(dk) may suffice, so a short discussion of the gap and whether the algorithm can be adapted would sharpen the SOTA positioning.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement is established only in theory; there is no empirical comparison against any baseline or prior heuristic, so the magnitude of practical gains over existing LR methods is not demonstrated.\n  evidence_anchors: [SRC-011]\n  confidence: 4\n  actionable_suggestion: Provide a controlled empirical study on synthetic data with known ground-truth W* to quantify realized KT/top-r error versus sample size.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The societal-impact discussion is a single sentence asserting no negative social impact, with no consideration of fairness, who benefits or may be harmed, or environmental/computational costs, despite the ad-targeting application being explicitly invoked.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 5\n  actionable_suggestion: Expand the impact statement to discuss potential harms of ranking/ad-targeting systems (e.g., filter bubbles, fairness across groups), the assumptions (Gaussian marginals, bounded noise) that limit deployment, and any computational/environmental considerations.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The bounded-noise assumption (η<1/2) and Gaussian marginal are reasonable and well-motivated by the Massart halfspace connection, but the paper does not discuss the practical consequences of violating these assumptions in real ranking data.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 3\n  actionable_suggestion: Add a brief discussion of robustness/limitations when the Gaussian or bounded-noise assumptions fail, and whether results extend to isotropic log-concave distributions as hinted.\n\nKey questions for the authors:\n- Can you provide any empirical validation (even synthetic) that the proper learner's practical KT/top-r error tracks the theoretical sample complexity, and how it compares to a standard pairwise-reduction baseline?\n- For the r=k case, is the O(k²d) sample bound a limitation of the analysis or the algorithm, and can the O(dk) information-theoretic bound be approached efficiently?\n- How sensitive are the guarantees to the Gaussian marginal and bounded-noise assumptions, and to what extent do the results extend to isotropic log-concave distributions?\n- Given the ad-targeting motivation, what are the potential fairness and societal risks of deploying such ranking models, and how might they be mitigated?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "no-memory-vector_search",
+  "schema_version": "research-core-v2-artifact-v1"
+}

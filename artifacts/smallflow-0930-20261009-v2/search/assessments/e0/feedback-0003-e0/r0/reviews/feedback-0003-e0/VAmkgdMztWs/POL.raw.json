@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:50:15.913573+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "a3764ddd9d1a367a9bcdc6bfffa2769fe97e379dfc7e5f8ad3afe7cdf6b8cfe7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper is a theoretical and empirical study of network robustness treated as a mathematical property. It formalizes four robustness notions (SR, LR, CR, SCR), compares their logical strength, interpretability, and dataset assumptions, and shows how these definitions drive training, evaluation metrics, and attacks. Experiments on FASHION-MNIST and GTSRB compare data augmentation, adversarial training, and constraint-loss training. The submission is anonymized and uses public datasets.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper uses only standard public benchmarks (FASHION-MNIST and GTSRB) and cites their sources, with no personally identifiable or sensitive data involved.\n  evidence_anchors: [SRC-017, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add an explicit data-availability/licensing statement naming each dataset, its source, and its license/terms.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: There is no explicit licensing or data-provenance statement covering the datasets or any pretrained checkpoints, which is a common compliance gap even for widely used public datasets.\n  evidence_anchors: [SRC-017, SRC-022]\n  confidence: 3\n  actionable_suggestion: Include a short data-provenance and licensing paragraph specifying dataset sources and terms of use.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper motivates robustness from a safety and security perspective but does not discuss ethical risks, dual-use of adversarial attack methods, fairness, or potential harms.\n  evidence_anchors: [SRC-002, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/dual-use note acknowledging that improved attack and robustness methods can be misused and describing any mitigations.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The method is a general analysis of robustness definitions rather than a deployment-specific system, so ethical harms largely derive from downstream applications rather than the contribution itself.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The contribution is clearly positioned against prior art with appropriate citations, and reused methods (e.g., DL2 constraint-to-loss translation, PGD/FGSM) are attributed to their sources.\n  evidence_anchors: [SRC-006, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: The paper does not explicitly assert originality or non-duplicate submission, which is a neutral observation rather than a defect.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: No broader-impact statement or venue-required ethics/reproducibility checklist is present in the paper, and no IRB/ethics approval is reported (though none appears strictly required for public benchmark experiments).\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a concise broader-impact statement.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: Reproducibility details are partial: optimizer, learning rate, epochs, batch size, and constraint parameters are given, but hardware, training times, and code/model release under a license are not specified.\n  evidence_anchors: [SRC-018, SRC-020]\n  confidence: 3\n  actionable_suggestion: Report hardware/training-time budgets and state whether code and trained models will be released and under what license.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper defers substantial experimental detail to an appendix and future work (e.g., constraint-satisfaction verification), which limits the completeness of the compliance-relevant reproducibility record in the main text.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 3\n  actionable_suggestion: Summarize key appendix experimental configurations in the main text to strengthen reproducibility.\n\nKey questions for the authors:\n- Under what licenses/terms are FASHION-MNIST and GTSRB used, and is any consent or privacy handling required?\n- Is the venue-required broader-impact/ethics checklist completed, and where is it located?\n- Will code and trained models be released, and under what license?\n- Are there foreseeable dual-use risks from the attack methodology, and how are they mitigated?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Accept",
+  "request_sha256": "75f6b87699153de47bf97a77d5b25c29b1582da2db9dbf285871792b493f3d87",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "1a7703c230788fca1220d40d6aba649016bb360fad64c544fa8ad0849add7b0e"
+  },
+  "review_plan_identity_sha256": "0abed30b9a788996cb1a194d3fdba6e3b7023d4d575c9803454f3cf416233171",
+  "role": "POL",
+  "run_id": "feedback-0003-e0"
+}

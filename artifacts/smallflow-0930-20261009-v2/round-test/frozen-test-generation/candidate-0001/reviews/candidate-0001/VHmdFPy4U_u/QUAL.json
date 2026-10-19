@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T11:45:14.049054+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "b2fa9f324ac633609965a403dfc81e482ac613803c399e22594f375bcb7bddcf",
+    "request_sha256": "7f0614a56480b109fc0138a485bba9a7a2557fcc1ca5bb42bdb4df49b5fc43b6",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (alternating minimization over a subset and the parameter) for robust learning in generalized linear models under Huber-style adversarial corruption. It proves near-minimax parameter recovery rates for Gaussian, Poisson, and Binomial regression under label corruption (Theorems 4.2–4.4), and extends the estimator to joint label+covariate corruption via an SDP-based variant (Theorems 5.1–5.2). The core technical machinery is a resilience argument applied to the uncorrupted subset, plus a likelihood-comparison argument to bound the adversary-controlled portion.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The method is well-formulated: the trimmed MLE is clearly defined as a biconvex objective, and the paper is explicit that alternating minimization only returns a first-order stationary point rather than a global optimum, with the analysis built around that stationary-point notion.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proof strategy is coherent and technically grounded: it decomposes the stationary-point condition into an uncorrupted part bounded via resilience and an adversary-controlled part bounded via a likelihood-comparison inequality, and it explicitly handles the non-smooth Poisson case by exploiting b'(θ)=b''(θ).\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The SDP-based sample-corruption algorithm relies on a PSD/covariance constraint that requires the covariate covariance to be identity or known, which the paper itself concedes makes its error rate incomparable to general-covariance results; this is a substantive restriction on the claimed generality of Theorem 1.2.\n  evidence_anchors: [SRC-004, SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: State the covariance assumption as an explicit condition of Theorem 1.2/5.1/5.2 in the theorem statements, and discuss how the guarantee degrades (or what changes) when Σ is unknown or ill-conditioned.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and reports no empirical experiments; there is no validation of the iterative trimmed MLE or the SDP variant on synthetic or real data, so the practical claims (e.g., that the heuristic \"works well in practice\") are not experimentally supported within this submission.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add synthetic experiments (varying ε, d, n, and model family) comparing the estimator's empirical ℓ2 error to the proven rates and to baselines such as [26] and [25], plus a small real-data demonstration.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: Theorems 4.2–4.4 and 5.1–5.2 are stated with differing success probabilities and sample-size conditions (e.g., 1−δ vs. 0.99, n=Ω((d+log(1/δ))/ε²) vs. n=Ω(d/ε²)), and the main text does not consolidate these into a single consistent experimental/parameter regime, making it hard to assess the tightness and comparability of the rates.\n  evidence_anchors: [SRC-010, SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: Provide a summary table of assumptions, sample complexity, success probability, and resulting rate for each model family and corruption type.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: no code is released, and key implementation details for the SDP step (solver, tolerance, how the PSD constraint is enforced, termination η) are not specified, so the algorithms cannot be readily reproduced.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Release reference code and specify the SDP solver, constraint tolerance, and all hyperparameters (ε, η, R) used in any accompanying experiments.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Several proof components are deferred to the appendix and only sketched in the main text (e.g., the general smooth-GLM result and the sample-corruption proofs), so the main text alone does not contain enough detail to verify the central claims.\n  evidence_anchors: [SRC-015, SRC-019]\n  confidence: 3\n  actionable_suggestion: Move at least one full non-Poisson proof (e.g., Binomial) into the main text or provide a self-contained appendix roadmap mapping each theorem to its lemmas.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions its rates against prior work, noting that [26] and [4] achieve only O(σ) error for Gaussian regression while this work achieves O(σε log(1/ε)), and it cites the minimax lower bound of Ω(ε) to argue near-optimality.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the closest prior work [26] is qualitative; the paper does not provide a side-by-side table of assumptions, rates, and applicable model families against [26], [25], [31], and [10], which would make the claimed improvement concrete.\n  evidence_anchors: [SRC-005, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a comparison table listing each prior method's model class, corruption model, sample complexity, and error rate versus the corresponding result here.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The theoretical guarantees are stated as high-probability bounds with fixed constants (1−δ or 0.99), but the paper does not discuss the constants hidden in the O(·) rates or how they depend on R, d, and ε, which limits assessment of statistical meaningfulness at practical sample sizes.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: State the leading constants or at least their dependence on R, d, and ε, and clarify the regime of ε (e.g., constant vs. vanishing) in which the rates are meaningful.\n\nKey questions for the authors:\n- Can you provide empirical validation (synthetic and/or real) of the iterative trimmed MLE and the SDP variant, comparing empirical error to the proven rates and to baselines [26], [25]?\n- For the sample-corruption algorithm, how does the guarantee change if Σ is unknown or not identity, and can the PSD constraint be adapted to general covariance?\n- What are the hidden constants in the O(·) rates, and how do they scale with R, d, and ε?\n- Will you release code and specify the SDP solver, tolerances, and all hyperparameters to enable reproduction?\n- Can you consolidate the differing success probabilities and sample-complexity conditions across Theorems 4.2–4.4 and 5.1–5.2 into a single consistent summary?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "64afdfd264c2017981079cbb66290710f0d1e8aaf645fcd189aba1191133d1fe",
+      "prompt_sha256": "7f0614a56480b109fc0138a485bba9a7a2557fcc1ca5bb42bdb4df49b5fc43b6"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "da7875507208faedd448270928e073881c03a0c9cb844231a76ab81ee58132bc",
+              "tokens": 203
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "67b8a426b5f4b5f45f67c088daeed7fa5d468f9771e35778463f3f3e9b7be3a0",
+              "tokens": 146
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "b23d16fd8a6b952e6133b50850376ff4db29b04c0ecabf3fe4786f15f4dedddb",
+              "tokens": 65
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "04ddd79ce156e8157dd3ffcf2bb2fff4d3fddf4235bd71e5c3c4f5d555add54b",
+              "tokens": 88
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "190d532accbf84abd018a7da39e37489fdeab07092b76b73154a497d641d3d33",
+              "tokens": 129
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "66fe5bb76443588a4ab323718d3cea7e7646fb67d2fd8a1ecaf9b7c31d876ac2",
+              "tokens": 183
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 814
+        }
+      ],
+      "context": "## QUAL Peer-Review Guidance\n\n### MET\n- Check whether any weighting/normalization matrix (e.g., row-wise Π) is explicitly defined as normalized; if not, ask how the loss scale is controlled and whether the \"probability\" interpretation holds. [022b5b8de748]\n- Ask authors to state whether each row sums to 1; if not, require justification of the resulting loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n\n### EXP\n- Verify that selective/robustness experiments compare against the original baseline the mechanism is imported from, not only a standard model. [8e6443e23cdd]\n- Require exact hyperparameters, resulting embedding/parameter sizes, and structural statistics sufficient to reproduce the method from the main text. [1256c258eecb]\n- Check that reported gains are accompanied by variance or confidence intervals, especially for risk-coverage or top-1 style curves. [8e6443e23cdd]\n\n### STA\n- Check whether significance tests, confidence intervals, or variance across runs are reported; single-run point estimates with small gains are insufficient. [3d7e1e1ea980]\n- Ask: are the reported improvements statistically significant across multiple runs? [6d28e566769c]\n- Require mean and standard deviation over multiple runs plus significance tests for main comparisons. [3d7e1e1ea980]\n\n### REP\n- Check whether code release is stated; if not, request it. [ddcc66ac5731]\n- Require precise description of forward/backward procedures (e.g., rounding/STE handling) and exact dataset splits. [ddcc66ac5731]\n\n### CMP\n- Ensure the comparison set includes the source baseline for any imported mechanism, not just a generic alternative. [8e6443e23cdd]\n- Require variance/confidence intervals alongside comparative numbers so gains are interpretable. [8e6443e23cdd]\n\n### Corrections\n- Original erroneous claim: selective classification reuses the same trained model and compares only against a standard softmax model. Correction: the Geifman & El-Yaniv (2017) selective-classification baseline must be added, and variance/confidence intervals reported over risk-coverage curves. [8e6443e23cdd]\n- Original erroneous claim: results are single-run point estimates. Correction: report mean and standard deviation over multiple runs and apply significance tests for main comparisons. [3d7e1e1ea980]\n- Original erroneous claim: normalization of row-wise Π is unspecified. Correction: state explicitly whether each row sums to 1; if not, justify loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n- Original erroneous claim: code release and some implementation details are only partially described. Correction: release code and provide precise forward/backward rounding procedure and data splits. [ddcc66ac5731]",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "8e6443e23cdd1202057f3ca5181acff6aecc98120f7684ac6aff6e6986f7949b",
+              "role": "QUAL",
+              "score": 0.5053,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "3d7e1e1ea98069e77480b32dd345c60ba7826d496de3278ded3e889f1b49a2e0",
+              "role": "QUAL",
+              "score": 0.4992,
+              "subcategory": "STA"
+            },
+            {
+              "id": "6d28e566769cf193e2ca646fe8afd171f278c9818a950852bdc67042f882f660",
+              "role": "QUAL",
+              "score": 0.4902,
+              "subcategory": "STA"
+            },
+            {
+              "id": "1256c258eecbe6732cc416ab06aa46edb548a77256b1b5e6e4c9afb0487fcb88",
+              "role": "QUAL",
+              "score": 0.4896,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "ddcc66ac573142d5c8f4a2fe940a9fee71bd3ec61ccb4620b42aa8cfe6b5176a",
+              "role": "QUAL",
+              "score": 0.4883,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "022b5b8de74821dc06be9978bf4a9fd9012cd6b48cd601b49bad54c5f084eeb3",
+              "role": "QUAL",
+              "score": 0.4879,
+              "subcategory": "MET"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## QUAL Peer-Review Guidance\n\n### MET\n- Check whether any weighting/normalization matrix (e.g., row-wise Π) is explicitly defined as normalized; if not, ask how the loss scale is controlled and whether the \"probability\" interpretation holds. [022b5b8de748]\n- Ask authors to state whether each row sums to 1; if not, require justification of the resulting loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n\n### EXP\n- Verify that selective/robustness experiments compare against the original baseline the mechanism is imported from, not only a standard model. [8e6443e23cdd]\n- Require exact hyperparameters, resulting embedding/parameter sizes, and structural statistics sufficient to reproduce the method from the main text. [1256c258eecb]\n- Check that reported gains are accompanied by variance or confidence intervals, especially for risk-coverage or top-1 style curves. [8e6443e23cdd]\n\n### STA\n- Check whether significance tests, confidence intervals, or variance across runs are reported; single-run point estimates with small gains are insufficient. [3d7e1e1ea980]\n- Ask: are the reported improvements statistically significant across multiple runs? [6d28e566769c]\n- Require mean and standard deviation over multiple runs plus significance tests for main comparisons. [3d7e1e1ea980]\n\n### REP\n- Check whether code release is stated; if not, request it. [ddcc66ac5731]\n- Require precise description of forward/backward procedures (e.g., rounding/STE handling) and exact dataset splits. [ddcc66ac5731]\n\n### CMP\n- Ensure the comparison set includes the source baseline for any imported mechanism, not just a generic alternative. [8e6443e23cdd]\n- Require variance/confidence intervals alongside comparative numbers so gains are interpretable. [8e6443e23cdd]\n\n### Corrections\n- Original erroneous claim: selective classification reuses the same trained model and compares only against a standard softmax model. Correction: the Geifman & El-Yaniv (2017) selective-classification baseline must be added, and variance/confidence intervals reported over risk-coverage curves. [8e6443e23cdd]\n- Original erroneous claim: results are single-run point estimates. Correction: report mean and standard deviation over multiple runs and apply significance tests for main comparisons. [3d7e1e1ea980]\n- Original erroneous claim: normalization of row-wise Π is unspecified. Correction: state explicitly whether each row sums to 1; if not, justify loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n- Original erroneous claim: code release and some implementation details are only partially described. Correction: release code and provide precise forward/backward rounding procedure and data splits. [ddcc66ac5731]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 2864,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 4.994746146723628,
+        "prompt_chars": 10125,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "88c60b1ab68fa85ac62ca573772cfeba52f9ea900cb0467d87612e69eaf2b5db",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (alternating minimization over a subset and the parameter) for robust learning in generalized linear models under Huber-style adversarial corruption. It proves near-minimax parameter recovery rates for Gaussian, Poisson, and Binomial regression under label corruption (Theorems 4.2–4.4), and extends the estimator to joint label+covariate corruption via an SDP-based variant (Theorems 5.1–5.2). The core technical machinery is a resilience argument applied to the uncorrupted subset, plus a likelihood-comparison argument to bound the adversary-controlled portion.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The method is well-formulated: the trimmed MLE is clearly defined as a biconvex objective, and the paper is explicit that alternating minimization only returns a first-order stationary point rather than a global optimum, with the analysis built around that stationary-point notion.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proof strategy is coherent and technically grounded: it decomposes the stationary-point condition into an uncorrupted part bounded via resilience and an adversary-controlled part bounded via a likelihood-comparison inequality, and it explicitly handles the non-smooth Poisson case by exploiting b'(θ)=b''(θ).\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The SDP-based sample-corruption algorithm relies on a PSD/covariance constraint that requires the covariate covariance to be identity or known, which the paper itself concedes makes its error rate incomparable to general-covariance results; this is a substantive restriction on the claimed generality of Theorem 1.2.\n  evidence_anchors: [SRC-004, SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: State the covariance assumption as an explicit condition of Theorem 1.2/5.1/5.2 in the theorem statements, and discuss how the guarantee degrades (or what changes) when Σ is unknown or ill-conditioned.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and reports no empirical experiments; there is no validation of the iterative trimmed MLE or the SDP variant on synthetic or real data, so the practical claims (e.g., that the heuristic \"works well in practice\") are not experimentally supported within this submission.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add synthetic experiments (varying ε, d, n, and model family) comparing the estimator's empirical ℓ2 error to the proven rates and to baselines such as [26] and [25], plus a small real-data demonstration.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: Theorems 4.2–4.4 and 5.1–5.2 are stated with differing success probabilities and sample-size conditions (e.g., 1−δ vs. 0.99, n=Ω((d+log(1/δ))/ε²) vs. n=Ω(d/ε²)), and the main text does not consolidate these into a single consistent experimental/parameter regime, making it hard to assess the tightness and comparability of the rates.\n  evidence_anchors: [SRC-010, SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: Provide a summary table of assumptions, sample complexity, success probability, and resulting rate for each model family and corruption type.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: no code is released, and key implementation details for the SDP step (solver, tolerance, how the PSD constraint is enforced, termination η) are not specified, so the algorithms cannot be readily reproduced.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Release reference code and specify the SDP solver, constraint tolerance, and all hyperparameters (ε, η, R) used in any accompanying experiments.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Several proof components are deferred to the appendix and only sketched in the main text (e.g., the general smooth-GLM result and the sample-corruption proofs), so the main text alone does not contain enough detail to verify the central claims.\n  evidence_anchors: [SRC-015, SRC-019]\n  confidence: 3\n  actionable_suggestion: Move at least one full non-Poisson proof (e.g., Binomial) into the main text or provide a self-contained appendix roadmap mapping each theorem to its lemmas.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions its rates against prior work, noting that [26] and [4] achieve only O(σ) error for Gaussian regression while this work achieves O(σε log(1/ε)), and it cites the minimax lower bound of Ω(ε) to argue near-optimality.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the closest prior work [26] is qualitative; the paper does not provide a side-by-side table of assumptions, rates, and applicable model families against [26], [25], [31], and [10], which would make the claimed improvement concrete.\n  evidence_anchors: [SRC-005, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a comparison table listing each prior method's model class, corruption model, sample complexity, and error rate versus the corresponding result here.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The theoretical guarantees are stated as high-probability bounds with fixed constants (1−δ or 0.99), but the paper does not discuss the constants hidden in the O(·) rates or how they depend on R, d, and ε, which limits assessment of statistical meaningfulness at practical sample sizes.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: State the leading constants or at least their dependence on R, d, and ε, and clarify the regime of ε (e.g., constant vs. vanishing) in which the rates are meaningful.\n\nKey questions for the authors:\n- Can you provide empirical validation (synthetic and/or real) of the iterative trimmed MLE and the SDP variant, comparing empirical error to the proven rates and to baselines [26], [25]?\n- For the sample-corruption algorithm, how does the guarantee change if Σ is unknown or not identity, and can the PSD constraint be adapted to general covariance?\n- What are the hidden constants in the O(·) rates, and how do they scale with R, d, and ε?\n- Will you release code and specify the SDP solver, tolerances, and all hyperparameters to enable reproduction?\n- Can you consolidate the differing success probabilities and sample-complexity conditions across Theorems 4.2–4.4 and 5.1–5.2 into a single consistent summary?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

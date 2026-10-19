@@ -1,0 +1,179 @@
+{
+  "applicability": {
+    "Average": "applicable",
+    "BERT.": "applicable",
+    "BLEU": "applicable",
+    "Clarity": "applicable",
+    "Complete.": "applicable",
+    "Correct.": "applicable",
+    "Ground.": "applicable",
+    "Paper.": "applicable",
+    "ROUGE-L": "applicable",
+    "Thoro.": "applicable",
+    "Verify.": "applicable"
+  },
+  "candidate_id": "coco-native",
+  "category_judge_scores": {
+    "category_scores": {
+      "CLAR-WRT": {
+        "judge_scores": {
+          "actionability": 3,
+          "alignment": 3,
+          "average": 3.0,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 2,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 2
+        },
+        "ref_text": "Strengths:\nThe studied setting, as a combination of the adopted estimator, the distributional assumption and the contamination models, is novel with respect to the cited literature in the manuscript. The asserted results and technical proofs seem solid. The paper is well-written and very easy to follow.\n\n3. Line 1 in Algorithm 1 filters out data points with large labels in terms of $\\ell_1$ norm. Does it still apply to nominal distributions? Some explanations or references will be appreciated.\n\n- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.\n\nBy the way, Online and Distribution-Free Robustness: Regression and Contextual Bandits with Huber Contamination has been accepted to FOCS so please revise the reference entry accordingly.\n\n* The writing is clear. Proof sketch is appreciated.\n## Weaknesses\n\n* In algorithm 1, |T| = (1 - 2eps) n is assigned to the new S_hat. Should it be (1-eps)n according to the description elsewhere and in [26]? This is related to my next question",
+        "test_text": "4. The paper is well-organized, with clear theorem statements, proof sketches, and a detailed example for Poisson regression.\n\n5. The proof sketches are helpful but some technical details are deferred to the appendix; the main text could benefit from more intuition on the resilience property and its application.\n## Questions"
+      },
+      "ORIG-ANL": {
+        "judge_scores": {
+          "actionability": "X",
+          "alignment": 4,
+          "average": 4.25,
+          "claim_extraction": "normal",
+          "clarity": 5,
+          "completeness": 4,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 4,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": "X"
+        },
+        "ref_text": "- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.\n\n* The result is a clear step beyond existing work towards the theoretical understanding of a heuristic but widely used algorithm.\n\n* Particularly, the results improved existing constant error bounds to ~O(eps) (the minimax optimal), with a dependence on the corruption level.",
+        "test_text": "1. Provides a general theoretical analysis of the iterative trimmed MLE for a broad family of GLMs, significantly extending prior work that only covered Gaussian regression.\n\n2. Achieves minimax near-optimal error rates under label corruptions, with explicit rates for Gaussian, Poisson, and Binomial regression.\n\n5. The results improve upon existing bounds, e.g., for Gaussian regression the error is O(ε log(1/ε)) versus previous O(σ) or O(ε) bounds, and nearly matches the minimax lower bound.\n## Weaknesses"
+      },
+      "ORIG-MTH": {
+        "judge_scores": {
+          "actionability": "X",
+          "alignment": 3,
+          "average": 3.0,
+          "claim_extraction": "normal",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": "X"
+        },
+        "ref_text": "The authors have partially addressed the limitations. Potential negative societal impact is not mentioned but unnecessary due to the theoretical nature of the work. The studied problem is interesting and results have rigorous technical proofs. If the authors can put this work  in a more clear position in the literature, I believe the paper can improve significantly.\nNo",
+        "test_text": "3. Extends the approach to the more challenging setting of simultaneous label and covariate corruptions using an SDP-based algorithm, with theoretical guarantees."
+      },
+      "QUAL-CMP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.5,
+          "claim_extraction": "claim",
+          "clarity": 5,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 2,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": 2
+        },
+        "ref_text": "The authors have partially addressed the limitations. Potential negative societal impact is not mentioned but unnecessary due to the theoretical nature of the work. The studied problem is interesting and results have rigorous technical proofs. If the authors can put this work  in a more clear position in the literature, I believe the paper can improve significantly.\nNo",
+        "test_text": "1. Can the SDP-based algorithm be made more practical, e.g., by using first-order methods or approximations, and what is the empirical performance compared to existing robust GLM methods?"
+      },
+      "QUAL-EXP": {
+        "judge_scores": {
+          "actionability": 3,
+          "alignment": 3,
+          "average": 3.0,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 2,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 2
+        },
+        "ref_text": "- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.",
+        "test_text": "2. The SDP-based algorithm may be computationally expensive for large-scale problems, and the paper does not provide empirical validation or practical considerations.\n\n2. How does the algorithm perform when the corruption fraction ε is unknown? Is there a way to adaptively estimate it?"
+      },
+      "QUAL-MET": {
+        "judge_scores": {
+          "actionability": 3,
+          "alignment": 4,
+          "average": 3.5,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 3,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "Strengths:\nThe studied setting, as a combination of the adopted estimator, the distributional assumption and the contamination models, is novel with respect to the cited literature in the manuscript. The asserted results and technical proofs seem solid. The paper is well-written and very easy to follow.\n\nThe authors have remarked several limitations including sub-Gaussian covariates and a very limited assumption on the covariance for sample corruption model.\n\nLine 1 in Algorithm 1 is optional for theoretical results.\nIn practice, it yields good initialization. Does filtering out points with large label norms depend on the zero-mean assumption of x in Definition 3.3? If x has a non-zero mean, is Line 1 still applicable?\n\n* The proof relies on sub-gaussian data and its “resilience” property, which can be a strong assumption that the original data is from “nice” distribution.",
+        "test_text": "1. The algorithm for sample corruption requires the covariance matrix to be identity or known, which limits its applicability compared to the label corruption case that works for general covariance.\n\n3. The analysis relies on sub-Gaussian design and specific properties of the GLMs; it is unclear how sensitive the results are to violations of these assumptions.\n\n3. The paper assumes sub-Gaussian covariates; how do the results extend to heavier-tailed distributions or to cases where the covariance is unknown but estimable?\n\n4. For the sample corruption model, the requirement of known covariance is restrictive. Can the algorithm be modified to handle unknown covariance, perhaps by jointly estimating it?\n\n5. The error rates for Poisson and Binomial regression have exponential or logarithmic factors; are these factors necessary, or can they be improved to match the minimax lower bound more closely?\n## Limitations"
+      }
+    },
+    "only_ref_tag": [
+      "CLAR-NOT",
+      "ORIG-PROB",
+      "POL-PLG"
+    ],
+    "only_test_tag": []
+  },
+  "evaluation_epoch": 0,
+  "metric_counts": {
+    "Average": 1,
+    "BERT.": 1,
+    "BLEU": 1,
+    "Clarity": 1,
+    "Complete.": 1,
+    "Correct.": 1,
+    "Ground.": 1,
+    "Paper.": 1,
+    "ROUGE-L": 1,
+    "Thoro.": 1,
+    "Verify.": 1
+  },
+  "metrics": {
+    "Average": 3.341666666666667,
+    "BERT.": 83.3785355091095,
+    "BLEU": 0.4098943654290031,
+    "Clarity": 4.333333333333333,
+    "Complete.": 70.0,
+    "Correct.": 3.3333333333333335,
+    "Ground.": 4.333333333333333,
+    "Paper.": 3.4,
+    "ROUGE-L": 7.547169811320753,
+    "Thoro.": 2.0,
+    "Verify.": 2.25
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "paper_judge_scores": {
+    "actionability": 3,
+    "alignment": 4,
+    "average": 3.3333333333333335,
+    "claim_extraction": "claim",
+    "clarity": 3,
+    "completeness": 3,
+    "grounding_specificity": 4,
+    "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 3\n}",
+    "success": true,
+    "verifiability": 3
+  },
+  "partition": "sealed_test",
+  "protocol": "research-v2-development-coco-paper-v1",
+  "raw": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/coco-native/r0/coco/parts/f93abbaec9c55d25b32c98dbee9083ffd983c2693b34b12cb797a2fa337f67aa/stages/evaluation/result-001.json",
+    "sha256": "7059ca853aac2fcf078f54b5692b6fea5654156196ef444716f13a5b2296626f"
+  },
+  "review": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/frozen-test-generation/coco-native/native/VHmdFPy4U_u.json",
+    "sha256": "8a98987fbe56517fb633a6c3a8aa25df8fe17f7c81d7f86c8d55cc2cdc14dd33"
+  },
+  "run_id": "0930-smallflow-20261009-v2",
+  "scoring_protocol": {
+    "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+    "protocol": "research-v2-coco-deepseek-judge-v2",
+    "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+  },
+  "status": "complete"
+}

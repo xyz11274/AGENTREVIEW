@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:46:58.448592+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e569140651378aba20f3654ef4adcb6bf2590055cfe2fa2e14000f342a4533e7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper investigates whether differences in inductive bias (architecture, optimiser, learning rate, initialisation, training objective) produce different decision boundaries on ImageNet. Using error consistency (κ) across 13 controlled ResNet-18 variants and 11 radically different SOTA models (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarially trained ResNet-50, Bagnet-33, SIN-trained ResNet-50, HRNet, CLIP), the authors find that models agree strongly on their errors (κ ≈ 0.7). They attribute this to \"dichotomous data difficulty\" (DDD): 46.0% of ImageNet validation images are \"trivial\" (all but one model correct) and 11.5% are \"impossible\" (all but one model wrong), leaving only 42.5% of images that could differentiate models. Removing trivial and impossible images reveals pronounced model differences (κ approaching 0). A psychophysical experiment shows humans predict which images are trivial/impossible for CNNs at 81.4% accuracy. DDD is also reported for CIFAR-100 and a synthetic Gaussian dataset.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important and timely problem—whether inductive bias actually shapes model decision boundaries—and its DDD diagnosis is likely to influence multiple research areas including benchmarking, model comparison methodology, and human-machine comparison.\n  evidence_anchors: [SRC-001, SRC-004, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The finding that high model agreement is a dataset artifact rather than evidence that inductive bias is irrelevant is a conceptual reframing with cross-community implications, explicitly contrasted with underspecification (D'Amour et al., 2020) as \"overspecification.\"\n  evidence_anchors: [SRC-014, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The domain contribution is demonstrated on a meaningful and diverse set of models spanning self-supervised, semi-supervised, transformer, recurrent, compressed, adversarially trained, and language-image objectives, strengthening the generality of the DDD claim within computer vision.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The claim that DDD generalizes \"beyond ImageNet\" rests on CIFAR-100 and a self-generated Gaussian-noise dataset, with the supporting evidence deferred to the appendix (section A.4) rather than presented in the main text, weakening the domain-generality demonstration.\n  evidence_anchors: [SRC-007, SRC-011]\n  confidence: 3\n  actionable_suggestion: Move the CIFAR-100 and Gaussian DDD histograms/error-consistency numbers into the main text with explicit per-dataset trivial/impossible percentages to substantiate the \"and beyond\" claim.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The paper provides a substantial and consistent empirical result: error consistency around 0.7 across all controlled variations, and a clear demonstration that removing trivial/impossible images drives consistency toward zero, which is a strong, controlled comparison rather than a marginal benchmark gain.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline DDD percentages (46.0% trivial, 11.5% impossible, 42.5% in-between) and the epoch-to-epoch decision-swap rate (12.37%) are reported as point estimates without confidence intervals, seed-level variance, or significance tests, and the \"all except one model\" criterion is a non-standard threshold that could shift the reported proportions.\n  evidence_anchors: [SRC-009, SRC-012]\n  confidence: 3\n  actionable_suggestion: Report the trivial/impossible/in-between proportions with variance across seeds or model subsets, and show sensitivity of the headline percentages to the \"all except one\" threshold (e.g., strict all-correct/all-wrong vs. leave-one-out).\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper includes an explicit ethics statement quantifying environmental cost (~250 GPU days, 1800 kWh, ~720 kg CO2 equivalent, with compensation) and discusses psychophysical participant consent and removal of problematic ImageNet images, which is a thoughtful treatment of societal and environmental ramifications.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The practical implications of DDD for dataset construction and benchmarking are discussed qualitatively, but the paper does not quantify the downstream benefit of difficulty-balanced datasets (e.g., whether model selection or architecture comparison decisions would change), limiting the demonstrated real-world value.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add a concrete demonstration that difficulty-balanced evaluation changes a practical conclusion—e.g., that two models ranked equivalent on full ImageNet are separable on the in-between subset—to substantiate the practical payoff.\n\nKey questions for the authors:\n- Can you report confidence intervals or seed-level variance for the headline DDD proportions (46.0% / 11.5% / 42.5%) and for the 12.37% epoch-to-epoch decision-swap rate?\n- How sensitive are the trivial/impossible proportions to the \"all except one model\" criterion versus a strict all-correct/all-wrong definition?\n- What concrete practical decision (model selection, architecture comparison) would change if evaluation were restricted to the 42.5% in-between images, and can you quantify that?\n- Is the DDD effect on CIFAR-100 and the Gaussian dataset comparable in magnitude to ImageNet, and can those numbers be surfaced in the main text?\n\nRecommendation: Accept",
+  "request_sha256": "381d44e9ee698ee7417240e5a3a5aaa41ca02c76035909546c122e530d5d827d",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "b54370170e86cd1ab104b43e250754bb6fca5382812ed4ea753b8a7de056973d"
+  },
+  "review_plan_identity_sha256": "88f6974dddaa522cd199099daafaacb7db9647d836b9fecfdbb1d086cb5cbad6",
+  "role": "SIGN",
+  "run_id": "seed-experience_learner"
+}

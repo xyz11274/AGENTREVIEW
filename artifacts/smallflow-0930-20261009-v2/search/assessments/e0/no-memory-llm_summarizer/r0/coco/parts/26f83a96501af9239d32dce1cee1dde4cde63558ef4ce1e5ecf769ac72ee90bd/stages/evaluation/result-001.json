@@ -1,0 +1,360 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ],
+      "paper_id": "f-FQE1fjPK",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/no-memory-llm_summarizer/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/stages/classify/result-001.jsonl",
+    "sha256": "00f3247b62ded775daa103ab1313bf819c70771427c302b2bc761f92b2a32884"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/no-memory-llm_summarizer/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/integrity/evaluation.json",
+    "sha256": "f4a94d9a0851b4f35b86f709c021e73511a26ce65650e7e914257306167fb9b2"
+  },
+  "paper_ids": [
+    "f-FQE1fjPK"
+  ],
+  "papers": {
+    "f-FQE1fjPK": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "- In the rebuttal, you mentioned that the \"relative error\" is <2%, though the RMSE is ~2. I read this as a factor of 2, not as 2%. Could you elaborate?\n\nStrengths:\nThe paper is well-written and well-motivated and has a principled way of deriving the GNN architecture from BP. The\nWeaknesses:",
+            "test_text": "- Suggested revision for QUAL opinion 3: Clarify in the abstract and method that #SAT requires labeled counts, and quantify how sensitive results are to label quality/availability.\n\n- CLAR: The paper is well organized, with a clear narrative arc from BP preliminaries to the NSNet message-passing scheme and then to the two downstream tasks (SAT and #SAT), making the overall pipeline easy to follow. Evidence anchors: SRC-001, SRC-005, SRC-008, SRC-010, SRC-013.\n\n- CLAR: The paper explicitly motivates its design choices, e.g., framing the marginal-inference approach through Question 1 about which satisfying assignment a network should predict, which aids reader comprehension of the method's rationale. Evidence anchors: SRC-010.\n\n- Suggested revision for CLAR opinion 3: Add a compact pseudocode block or a table specifying each operator's inputs, outputs, and MLP dimensions, and clarify how the LSE enumeration over satisfying assignments is implemented in practice.\n\n- CLAR: The claim that NSNet subsumes BP (Proposition 1) is stated but its proof is only sketched in a single sentence, and the paper defers Proposition 2's explanations and proofs to the Appendix, which weakens the self-containedness of the main text. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 4: Provide at least a short proof sketch for Proposition 1 in the main text and summarize the key argument of Proposition 2 so the reader need not consult the Appendix to follow the core claims.\n\n- Suggested revision for SIGN opinion 7: Frame the contribution explicitly as a speed-accuracy trade-off and characterize regimes (instance size/structure) where NSNet's accuracy is competitive.\n\n- Suggested revision for ORIG opinion 3: Add a diagram or table explicitly mapping each NSNet component to its BP counterpart and to the SAT/#SAT objective, to make the combination's rationale even more transparent."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 4,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "I do not share the concerns about novelty raised by some other reviewers.\nWhile the method differs only in details from other published approaches, these details appear to be pretty important as the experiments suggest.\n\nStrengths:\nThe paper proposes to learn NN models for solving SAT and #SAT with unsupervised learning.\n\n(1) Please give in-depth discussions on how your work is different from existing works regarding model architecture and learning losses.\n(2) Regarding learning losses, what new perspectives do we have? Simply applying existing/similar losses to learn a model is not good enough for NeurIPS. There is a similar work [1] that also uses the Bethe approximation of the partition function for #SAT.\n[1] https://arxiv.org/abs/2205.04423\nN/A.\nNo\n\nStrengths:\nThe paper is well-written and well-motivated and has a principled way of deriving the GNN architecture from BP. The\nWeaknesses:\n\n- Training the model for SAT in an unsupervised way using equation (9) is somewhat novel although the label of the instance still needs to be known a priori since the model is trained on only satisfiable instances.\n\n- Obtaining a satisfying assignment from variable biases is not novel as NeuroSAT also extracts satisfying assignments by training on a single bit of supervision.\n\n- Lastly initializing an SLS solver with neural predictions is also not novel and has been done by Li et al. [1] and others in the past.",
+            "test_text": "- QUAL: The unsupervised SAT objective is derived coherently from a Bayesian marginal-inference perspective, and the paper clearly distinguishes it from QuerySAT's query mechanism. Evidence anchors: SRC-011, SRC-012.\n\n- ORIG: The core methodological contribution is a genuinely novel GNN design: NSNet places latent embeddings on directed edges of a variable-assignment/clause bipartite graph and passes messages between neighboring edges, with update operators that structurally mirror BP's sum and LSE aggregations, and Proposition 1 formally shows BP is recovered as a special case (d=1, identity A1/A3, normalization A2). Evidence anchors: SRC-008, SRC-009.\n\n- ORIG: The edge-centric representation with typed satisfying/dissatisfying edges is a non-trivial architectural departure from the node-centric literal-clause GNNs used by NeuroSAT and successors, and it is what enables the stated permutation-invariance and negation-equivariance properties (Proposition 2). Evidence anchors: SRC-008, SRC-009.\n\n- ORIG: The unsupervised SAT loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation (Bayesian derivation; used only for training vs.\n\nalso at test time) is a modest conceptual delta that could be seen as a repurposing of an existing objective. Evidence anchors: SRC-012."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 3.5,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Unfortunately the paper includes some claims with respect to ApproxMC3 that I do not find convincing. I kindly ask the authors to carefully inspect these issues and either explain how I am wrong or revise the claims. The score I gave the paper reflect my current perception of the paper and I'd be happy to be proven wrong and will increase my score accordingly.\n\nPlease respond to/refute the concerns raise in \"strengths and weaknesses\".\nNo immediate societal impact.\n\n- Did you also compare to ApproxMC4, which seems to offer better performance than ApproxMC3? (I think this is not strictly necessary, but it would make the paper stronger.)\n\n(1) Please give in-depth discussions on how your work is different from existing works regarding model architecture and learning losses.\n(2) Regarding learning losses, what new perspectives do we have? Simply applying existing/similar losses to learn a model is not good enough for NeurIPS. There is a similar work [1] that also uses the Bethe approximation of the partition function for #SAT.\n[1] https://arxiv.org/abs/2205.04423\nN/A.\nNo\n\nOn the #SAT front the use of variable biases and factor beliefs to predict the log of the model count of the given formula was also done by Kuck et al. in BPNN.\n[Results:]\n\nGiven the close similarities between the proposed approach and some of the baselines used in the paper, it is interesting to have an intuitive explanation as to why NSNet achieves better results relative to other neural solvers, such as NeuroSAT and BPNN?\nSpecifically a more thorough ablation and architectural comparison to BPNN is very welcome! Some example metrics to compare the models are number of parameters, number of inference time message passing iterations used for NeuroSAT and BPNN, etc.\nSee above",
+            "test_text": "- QUAL: The related work and baselines cover the relevant recent literature, including NeuroSAT, PDP, QuerySAT, NLocalSAT, BPNN, NEBP, FE-NBP, and approximate counters ApproxMC3 and F2. Evidence anchors: SRC-020, SRC-021.\n\n- QUAL: The comparison to NLocalSAT, which also guides SLS initialization, is discussed qualitatively but not empirically benchmarked, despite being the closest prior work for the SAT pipeline. Evidence anchors: SRC-020.\n\n- Suggested revision for ORIG opinion 8: Explicitly position the marginal-inference formulation against existing weighted-model-counting/marginal formulations in the related work to clarify what is genuinely new in the problem framing.\n\n- POL: The work is clearly positioned against prior art with extensive citations (e.g., NeuroSAT, QuerySAT, BPNN, NLocalSAT), and the authors explicitly distinguish their unsupervised loss from QuerySAT's query mechanism, indicating no evident plagiarism or uncredited reuse. Evidence anchors: SRC-012, SRC-020, SRC-021."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 4.166666666666667,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Questionable claim: \"This demonstrates that NSNet [...] gains more than three orders of speedups over ApproxMC3 at an acceptable cost of precision.\" This paper does not contain any evaluation about the impact of the precision loss on downstream applications, so calling them \"acceptable\" is not appropriate.\nInstead the authors should emphasize that they significantly reduce the accuracy gap between ApproxMC3 an the competing methods.\n\nPlease respond to/refute the concerns raise in \"strengths and weaknesses\".\nNo immediate societal impact.\n\nBIRD benchmark: Sorry, my fault. I did not notice that is the benchmark from the ApproxMC3 paper.\nAdditional questions:\n\nThe results are interesting and the proposed approach does indeed better on the chosen baselines in terms of solving accuracy of the initial assignments for SAT.\nWhen it comes to initializing the SLS solvers however, the results are more or less on par with vanilla BP (BP-Sparrow vs. NSNet-Sparrow). For #SAT, the authors use BPNN and ApproxMC3 (among others) as baselines and show superior RMSE wrt. BPNN and better runtime wrt. ApproxMC3 on BIRD benchmark. A criticism to approximate neural #SAT solvers, which also applies to BPNN, is that unlike ApproxMC3 and other probably approximately correct (or PAC) counters, they do not provide any guarantees that the results fall within a confidence interval of the true model count. This makes runtime comparison to ApproxMC3 unfair and limits the use case of these types of solvers, unlike [2] which improved the heuristic of an exact solver.\nHaving said that NSNet clearly beats the BPNN on these benchmarks which is an interesting result.\n[2]: Vaezipoor et al. “Learning Branching Heuristic for Propositional Model Counting”\n\nGiven the close similarities between the proposed approach and some of the baselines used in the paper, it is interesting to have an intuitive explanation as to why NSNet achieves better results relative to other neural solvers, such as NeuroSAT and BPNN?\nSpecifically a more thorough ablation and architectural comparison to BPNN is very welcome! Some example metrics to compare the models are number of parameters, number of inference time message passing iterations used for NeuroSAT and BPNN, etc.\nSee above",
+            "test_text": "- Suggested revision for QUAL opinion 3: Clarify in the abstract and method that #SAT requires labeled counts, and quantify how sensitive results are to label quality/availability.\n\n- QUAL: The SAT experiments use a diverse, non-synthetic benchmark (SATLIB with five categories, 46,200 instances, 100-600 variables) and compare against BP, NeuroSAT, PDP, QuerySAT, and multiple SLS initializations, with mean/std over 10 runs for SLS solvers. Evidence anchors: SRC-015, SRC-016.\n\n- QUAL: The #SAT evaluation is thin: on SATLIB only three methods are reported (ApproxMC3, F2, NSNet) because BPNN failed to converge, and the paper does not report variance, confidence intervals, or per-category breakdowns for the RMSE/runtime table. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for QUAL opinion 5: Report per-category RMSE/runtime with variance and explain why BPNN failed to converge on SATLIB.\n\n- QUAL: The claim that NSNet outperforms BP on #SAT is supported only by the statement that BP consistently fails to achieve comparable results, without quantitative BP numbers in the main tables/figures. Evidence anchors: SRC-019, SRC-021.\n\n- Suggested revision for QUAL opinion 6: Include BP's quantitative RMSE/runtime on BIRD and SATLIB in the main results or appendix tables.\n\n- Suggested revision for QUAL opinion 10: Add an empirical comparison against NLocalSAT-style initialization under the same SLS solver.\n\n- Suggested revision for SIGN opinion 4: Report the precision/accuracy trade-off more explicitly (e.g., relative error distributions) so practitioners can judge when the speedup is worth the accuracy cost.\n\n- Suggested revision for ORIG opinion 1: Strengthen the claim by adding an empirical ablation that instantiates the BP special case (d=1, identity/normalization operators) inside the NSNet code path to demonstrate the equivalence holds in practice, not only in the proposition.\n\n- Suggested revision for ORIG opinion 2: Provide the Proposition 2 proofs and a small empirical invariance/equivariance test (e.g., permuting variables/clauses and negating literals) in the main text to substantiate the claimed structural advantage.\n\n- ORIG: The paper reframes SAT solving around a conceptual insight - predicting a single satisfying assignment is ill-posed because many solutions exist, whereas the marginal distribution over all satisfying assignments is unique and more learnable - and supports this with the observation that unsupervised marginal training substantially beats supervised single-assignment training (27.9% vs 9.4% for NSNet; 7.8% vs 1.7% for NeuroSAT). Evidence anchors: SRC-010, SRC-011, SRC-015.\n\n- Suggested revision for ORIG opinion 6: Introduce a new stress-test benchmark or evaluation protocol (e.g., scaling to larger variable counts or out-of-distribution formula families) to demonstrate generality beyond the reused BIRD/SATLIB settings.\n\n- Suggested revision for ORIG opinion 9: Provide a direct empirical or theoretical comparison isolating the effect of the Bayesian/MLE derivation versus QuerySAT's query mechanism to justify the claimed distinction."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 3,
+              "average": 3.3333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Update after the rebuttal and discussion phase: The authors were able to address my concerns and I have to revise my view of the paper. The results on #SAT are pretty impressive. This is a method to quickly estimate the solution count of complicated formulas. Unfortunately the approach does not provide any guarantees on the accuracy, but this may still be very helpful in the field.\n\nPlease respond to/refute the concerns raise in \"strengths and weaknesses\".\nNo immediate societal impact.\n\nThank you for addressing my concerns. I'm revising my view of the paper - this is good work! Will change my score for the paper accordingly.",
+            "test_text": "- QUAL: The message passing scheme is well-formulated and explicitly shown to subsume BP as a special case, with Proposition 1 giving the exact parameterization (d=1, identity A1/A3, normalization A2) that recovers Equation 5. Evidence anchors: SRC-008, SRC-009.\n\n- QUAL: The #SAT training objective is a direct MSE regression to ground-truth counts from a #SAT solver, which is a supervised shortcut rather than the unsupervised Bethe-learning framing implied by the abstract; the paper itself acknowledges this limitation. Evidence anchors: SRC-013, SRC-022.\n\n- POL: The authors provide an honest limitations discussion, explicitly noting that NSNet does not apply to unsatisfiable instances and that #SAT training requires labeled data whose generation is costly for hard instances. Evidence anchors: SRC-022."
+          }
+        },
+        "only_ref_tag": [
+          "SIGN-DOM",
+          "SIGN-IMP"
+        ],
+        "only_test_tag": [
+          "CLAR-FIG",
+          "CLAR-NOT",
+          "ORIG-ANL",
+          "ORIG-EXP",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-IMP",
+          "QUAL-REP"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8153027296066284,
+        "bertscore_precision": 0.8111691474914551,
+        "bertscore_recall": 0.8194786310195923,
+        "bleu": 0.00297515656906035,
+        "rougeL": 0.08232445520581114
+      },
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.166666666666667,
+        "claim_extraction": "claim",
+        "clarity": 4,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.7600000000000002,
+          "BERT-F1": 81.53027296066284,
+          "BERT.": null,
+          "BLEU": 0.297515656906035,
+          "Clarity": 5.0,
+          "Complete.": 166.66666666666669,
+          "Correct.": null,
+          "Correctness": 3.2,
+          "Ground.": null,
+          "Grounding": 4.8,
+          "Paper.": 4.0,
+          "ROUGE-L": 8.232445520581114,
+          "Thoro.": null,
+          "Thoroughness": 2.2,
+          "Verifiability": 3.6,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 166.66666666666669
+          }
+        },
+        "input_label": "f-FQE1fjPK",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.7600000000000002,
+          "BERT.": 81.53027296066284,
+          "BLEU": 0.297515656906035,
+          "Clarity": 5.0,
+          "Complete.": 166.66666666666669,
+          "Correct.": 3.2,
+          "Ground.": 4.8,
+          "Paper.": 4.0,
+          "ROUGE-L": 8.232445520581114,
+          "Thoro.": 2.2,
+          "Verify.": 3.6
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 166.66666666666669
+          }
+        },
+        "input_label": "f-FQE1fjPK",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.7600000000000002,
+      "BERT-F1": 81.53027296066284,
+      "BERT.": null,
+      "BLEU": 0.297515656906035,
+      "Clarity": 5.0,
+      "Complete.": 166.66666666666669,
+      "Correct.": null,
+      "Correctness": 3.2,
+      "Ground.": null,
+      "Grounding": 4.8,
+      "Paper.": 4.0,
+      "ROUGE-L": 8.232445520581114,
+      "Thoro.": null,
+      "Thoroughness": 2.2,
+      "Verifiability": 3.6,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 166.66666666666669
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/no-memory-llm_summarizer/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/request.json",
+    "sha256": "f4eb06b0928a7fc20d97345c24b7fba55e14b7c4a1cf689d4491117f827a7189"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.7600000000000002,
+      "BERT.": 81.53027296066284,
+      "BLEU": 0.297515656906035,
+      "Clarity": 5.0,
+      "Complete.": 166.66666666666669,
+      "Correct.": 3.2,
+      "Ground.": 4.8,
+      "Paper.": 4.0,
+      "ROUGE-L": 8.232445520581114,
+      "Thoro.": 2.2,
+      "Verify.": 3.6
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 166.66666666666669
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 6,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

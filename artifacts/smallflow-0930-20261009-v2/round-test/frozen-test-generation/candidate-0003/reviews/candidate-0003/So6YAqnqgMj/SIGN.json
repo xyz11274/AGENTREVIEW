@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T11:50:18.883419+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "6f0d4b503154aedaeffef848b01b30622c2f46ed73f4ac400e830b5f2f422e3f",
+    "request_sha256": "21c9ffc3231d2d7b4105fa4989cd8a76749b4855dd65f619796428e0652811a6",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ba90195d7ace4ea9492b350c575b3a76e37dafef239e86181c95fe2be1cea2e9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. By shifting from estimating a penalty coefficient to a penalty direction, the update becomes linear in C, enabling unbiased minibatch estimates, data parallelism, and a new game whose unique Nash is the SVD. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work targets a broadly important primitive—top-k eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and modern spectral representation learning, so the unbiased/parallelizable reformulation is likely to interest multiple subcommunities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper offers a conceptual contribution beyond the algorithm: it recovers a novel game whose unique Nash is the SVD and argues for designing updates directly rather than deriving them from utilities, which may influence how others formulate spectral problems.\n  evidence_anchors: [SRC-013, SRC-014, SRC-019]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by sketching how the \"updates-to-utilities\" design pattern could be applied to at least one other spectral objective (e.g., generalized eigenproblems).\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated on a genuinely large-scale domain task—recovering 256 eigenvectors of a 14-billion-sample, 131TB Meena embedding dataset—where μ-EigenGame (8×) recovers all 256 in under 40,000 iterations (~2h45m, ~0.5 epoch), a scale that is practically relevant for large-scale ML pipelines.\n  evidence_anchors: [SRC-016, SRC-011]\n  confidence: 4\n  actionable_suggestion: Report wall-clock and cost comparisons against a strong distributed/randomized SVD baseline at the same scale, not only against α-EigenGame.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral clustering experiment on the Facebook graph recovers ground-truth clusters with 99.92% accuracy, showing concrete domain benefit for graph spectral methods.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one additional graph/domain benchmark to show the clustering benefit is not specific to this single social-network dataset.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The central SOTA-relevant claim—that unbiased updates let μ-EigenGame scale with effective batch size while α-EigenGame does not—is supported by the Meena parallelism experiment, where increasing data parallelism improves μ-EigenGame but leaves α-EigenGame unchanged.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide statistical significance tests (beyond standard errors over 5 seeds) for the parallelism scaling gap and for the MNIST streak/subspace-distance comparisons.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: Improvements over α-EigenGame are the primary comparison, but the paper's own framing positions it against a broader class of stochastic/randomized/sketching SVD methods; the evidence that μ-EigenGame beats those strong alternatives (rather than only its predecessor) is limited to MNIST.\n  evidence_anchors: [SRC-005, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add head-to-head comparisons against randomized/sketching SVD and Oja-style methods on the large-scale and graph settings, with matched compute budgets.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The convergence guarantee is asymptotic (lim T→∞) with a square-summable step size, and finite-sample convergence is explicitly deferred, so the theoretical improvement over prior deterministic finite-sample results is not established at practical iteration counts.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Provide finite-sample or non-asymptotic rates, or empirically characterize the iteration regime where the asymptotic guarantee becomes practically meaningful.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact discussion—no treatment of fairness, privacy, environmental/compute cost, or who benefits or may be harmed—despite operating at a 131TB, multi-TPU scale where energy and access implications are salient.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add an impact statement covering compute/energy footprint of the large-scale experiments, accessibility of the method to resource-constrained practitioners, and any fairness considerations in downstream spectral clustering/representation learning.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper identifies a practical accessibility benefit: improved robustness to small minibatches makes the method more amenable to integration with deep learning, optimization, and regularization techniques that rely on spectral information.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Quantify this benefit with a downstream experiment (e.g., spectral normalization or gradient-covariance preconditioning) to substantiate the practical-value claim.\n\nKey questions for the authors:\n- Beyond α-EigenGame, how does μ-EigenGame compare to strong randomized/sketching SVD and Oja-style baselines at matched compute on the large-scale and graph tasks?\n- Are the reported gains statistically significant, and can you provide significance tests for the parallelism-scaling and MNIST comparisons?\n- Can you provide finite-sample or non-asymptotic convergence results, or characterize the iteration regime where the asymptotic guarantee is practically relevant?\n- What are the compute/energy costs and accessibility implications of the 131TB, multi-TPU experiments, and who benefits or may be harmed by faster large-scale spectral methods?\n- Does the \"design updates directly\" paradigm transfer to other spectral objectives (e.g., generalized eigenproblems), and can you demonstrate one such case?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "c1aacbc322db50573b75aee4240ef9aa90291b55a93dec01dde25f1af28028c5",
+      "prompt_sha256": "21c9ffc3231d2d7b4105fa4989cd8a76749b4855dd65f619796428e0652811a6"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "a875193c50619fe3ae90ec7c940e9113575d21c8b7576a6699ed3507f8e471db",
+              "tokens": 57
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "c7442673e4a851a513460ab18165ae253f3e704deba15e140a6178cad79cb7c0",
+              "tokens": 69
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "be43a782d40ba690277dd1121c00b4bf081a44e1b1187963466c337ef7e4bf0e",
+              "tokens": 62
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "d2e42134cb261727444ae9b94d2a4d47d7a49f0acdb1541754f7db92f6866c39",
+              "tokens": 60
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "577176b4ca6f026ed3ae90b5b467f287bf22f019a12d04bcc1509d04428357aa",
+              "tokens": 56
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "d90987917189b49049f88f68a0b69acf00c8e125d9fa3b33e64d3c36623886ea",
+              "tokens": 68
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 372
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=SIGN retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for SIGN subcategories: BRD, DOM, SOT, IMP.\n\n[IMP | 4316720b4aa7]\n[REVIEW EXPERIENCE role=SIGN subcategory=IMP topic=SIGN review of differentiable quantization parametrization paper]\n- Can you add an impact statement addressing societal/environmental effects and potential fairness concerns of aggressive quantization?\n\n[SOT | a65dcd5a8cb8]\n[REVIEW EXPERIENCE role=SIGN subcategory=SOT topic=SIGN review of PTQ for vision transformers]\n- How much of the improvement comes from mixed-precision versus the similarity/ranking/bias-correction components, and are model sizes matched when making SOTA claims?\n\n[BRD | ae709dc3957a]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review of SPN/MPN representation learning paper]\n- Do you foresee any fairness, privacy, or environmental implications of using SPN/MPN representations in downstream applications?\n\n[BRD | 03fde79cb00b]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review of soft-NLL hierarchical classification loss]\n- Can the super-group retrieval benefit be demonstrated on a taxonomy or domain other than ImageNet/WordNet?\n\n[DOM | 122c79dc3894]\n[REVIEW EXPERIENCE role=SIGN subcategory=DOM topic=SIGN review of PTQ for vision transformers]\n- What are the societal, fairness, and environmental implications of making vision transformers more deployable via PTQ?\n\n[BRD | a0d61eb1aaf4]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review of differentiable quantization parametrization paper]\n- Does the parametrization insight transfer to non-classification tasks or non-vision modalities, and can you demonstrate at least one such case?",
+      "instruction_response": "Return a short dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "4316720b4aa763f3f75304c366340dde3bb6c73599753707c5e64852b061515a",
+              "role": "SIGN",
+              "score": 0.5347,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "a65dcd5a8cb8865088cbaf46994cc1b754bed86f570db75ea29df778ebe70156",
+              "role": "SIGN",
+              "score": 0.502,
+              "subcategory": "SOT"
+            },
+            {
+              "id": "ae709dc3957a5f79e128e4dc5c9f9cc6ebb8c549b6cb24a6d892f383ffd2245b",
+              "role": "SIGN",
+              "score": 0.4958,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "03fde79cb00b832824d237d40f10cae54336139260c0af414293e612191b745d",
+              "role": "SIGN",
+              "score": 0.4934,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "122c79dc3894359b1f71d5e3e2079f2178e4b8b885d7cb4bfdeebc913b60ce6b",
+              "role": "SIGN",
+              "score": 0.4928,
+              "subcategory": "DOM"
+            },
+            {
+              "id": "a0d61eb1aaf4eee7be33c9981dc82ec0180749f134b201057d83e4f569ff72ca",
+              "role": "SIGN",
+              "score": 0.4915,
+              "subcategory": "BRD"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 1873,
+            "role": "SIGN"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+      "program_version": "candidate-0003",
+      "query": {
+        "query_text": "Review the paper 'EigenGame Unloaded: When playing games is better than optimizing' strictly through the SIGN (Significance) dimension. Assess broad research impact (SIGN-BRD), domain/applied impact (SIGN-DOM), improvement over state of the art (SIGN-SOT), and real-world/societal impact (SIGN-IMP). Ground every judgment in the paper's abstract and any available paper evidence, and cite source anchors where possible.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 473,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.531938012689352,
+        "prompt_chars": 5303,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "ba90195d7ace4ea9492b350c575b3a76e37dafef239e86181c95fe2be1cea2e9",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "ff2a9cbdaeb20509da2adfa6589ae51de4c73039e55102ea00275ca304b1086e",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. By shifting from estimating a penalty coefficient to a penalty direction, the update becomes linear in C, enabling unbiased minibatch estimates, data parallelism, and a new game whose unique Nash is the SVD. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work targets a broadly important primitive—top-k eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and modern spectral representation learning, so the unbiased/parallelizable reformulation is likely to interest multiple subcommunities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper offers a conceptual contribution beyond the algorithm: it recovers a novel game whose unique Nash is the SVD and argues for designing updates directly rather than deriving them from utilities, which may influence how others formulate spectral problems.\n  evidence_anchors: [SRC-013, SRC-014, SRC-019]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by sketching how the \"updates-to-utilities\" design pattern could be applied to at least one other spectral objective (e.g., generalized eigenproblems).\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated on a genuinely large-scale domain task—recovering 256 eigenvectors of a 14-billion-sample, 131TB Meena embedding dataset—where μ-EigenGame (8×) recovers all 256 in under 40,000 iterations (~2h45m, ~0.5 epoch), a scale that is practically relevant for large-scale ML pipelines.\n  evidence_anchors: [SRC-016, SRC-011]\n  confidence: 4\n  actionable_suggestion: Report wall-clock and cost comparisons against a strong distributed/randomized SVD baseline at the same scale, not only against α-EigenGame.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral clustering experiment on the Facebook graph recovers ground-truth clusters with 99.92% accuracy, showing concrete domain benefit for graph spectral methods.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one additional graph/domain benchmark to show the clustering benefit is not specific to this single social-network dataset.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The central SOTA-relevant claim—that unbiased updates let μ-EigenGame scale with effective batch size while α-EigenGame does not—is supported by the Meena parallelism experiment, where increasing data parallelism improves μ-EigenGame but leaves α-EigenGame unchanged.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide statistical significance tests (beyond standard errors over 5 seeds) for the parallelism scaling gap and for the MNIST streak/subspace-distance comparisons.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: Improvements over α-EigenGame are the primary comparison, but the paper's own framing positions it against a broader class of stochastic/randomized/sketching SVD methods; the evidence that μ-EigenGame beats those strong alternatives (rather than only its predecessor) is limited to MNIST.\n  evidence_anchors: [SRC-005, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add head-to-head comparisons against randomized/sketching SVD and Oja-style methods on the large-scale and graph settings, with matched compute budgets.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The convergence guarantee is asymptotic (lim T→∞) with a square-summable step size, and finite-sample convergence is explicitly deferred, so the theoretical improvement over prior deterministic finite-sample results is not established at practical iteration counts.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Provide finite-sample or non-asymptotic rates, or empirically characterize the iteration regime where the asymptotic guarantee becomes practically meaningful.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact discussion—no treatment of fairness, privacy, environmental/compute cost, or who benefits or may be harmed—despite operating at a 131TB, multi-TPU scale where energy and access implications are salient.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add an impact statement covering compute/energy footprint of the large-scale experiments, accessibility of the method to resource-constrained practitioners, and any fairness considerations in downstream spectral clustering/representation learning.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper identifies a practical accessibility benefit: improved robustness to small minibatches makes the method more amenable to integration with deep learning, optimization, and regularization techniques that rely on spectral information.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Quantify this benefit with a downstream experiment (e.g., spectral normalization or gradient-covariance preconditioning) to substantiate the practical-value claim.\n\nKey questions for the authors:\n- Beyond α-EigenGame, how does μ-EigenGame compare to strong randomized/sketching SVD and Oja-style baselines at matched compute on the large-scale and graph tasks?\n- Are the reported gains statistically significant, and can you provide significance tests for the parallelism-scaling and MNIST comparisons?\n- Can you provide finite-sample or non-asymptotic convergence results, or characterize the iteration regime where the asymptotic guarantee is practically relevant?\n- What are the compute/energy costs and accessibility implications of the 131TB, multi-TPU experiments, and who benefits or may be harmed by faster large-scale spectral methods?\n- Does the \"design updates directly\" paradigm transfer to other spectral objectives (e.g., generalized eigenproblems), and can you demonstrate one such case?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "candidate-0003",
+  "schema_version": "research-core-v2-artifact-v1"
+}

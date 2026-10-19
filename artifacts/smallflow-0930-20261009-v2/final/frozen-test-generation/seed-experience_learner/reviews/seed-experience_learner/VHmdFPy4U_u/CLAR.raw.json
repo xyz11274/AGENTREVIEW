@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:03:33.814868+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e6c7358a26b66c13a4dc4b50998d67dce669a4f3a0a80712b23b5314f4025e41",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial label corruption and, separately, under joint label+covariate corruption. It analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter) and proves near-minimax rates for Gaussian, Poisson, and Binomial regression, then extends the estimator to the sample-corruption setting via an SDP-based weighted variant. The submission is a theory paper: the main text contains definitions, two algorithm boxes, informal and formal theorem statements, and proof sketches, with full proofs deferred to the appendix.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized into a conventional and easy-to-follow structure (Introduction with informal theorems, Related Work, Preliminaries, Label Corruption, Sample Corruption, Conclusion), and the proof-sketch sections give a readable high-level roadmap of the two central claims (approximate stationarity and stationarity-implies-closeness).\n  evidence_anchors: [SRC-001, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained or reproducible as written: the loop header is garbled (\"for $t = 1$ to $\\infty$ do do\"), the termination branch is malformed (the \"if ... then\" has no body and the return statement is placed inside the loop without an explicit else/break), and the roles of the input parameters $\\varepsilon$, $\\eta$, $R$ are not reconciled with the algorithm body (e.g., the initial pruning uses $\\varepsilon$ while the per-round subset uses $2\\varepsilon$, and the theorem statements pass $\\varepsilon=\\varepsilon_c$ or $\\varepsilon=2\\varepsilon_c$ without explaining the discrepancy).\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 5\n  actionable_suggestion: Rewrite Algorithm 1 as clean pseudocode with an explicit stopping condition (e.g., \"if improvement < eta then break and return beta^{(t)}\"), state the relationship between the input $\\varepsilon$ and the true corruption fraction $\\varepsilon_c$ once, and remove the duplicated \"do do\".\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2 has the same presentation defects as Algorithm 1: the loop header repeats \"do do\", the SDP block is inlined without a numbered step or a clear separation between the SDP objective, the box constraints, the $\\ell_1$ constraint, and the PSD constraint, and the termination branch again lacks a body/return.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 5\n  actionable_suggestion: Present the SDP as a clearly delimited optimization block with labeled constraints (C1)-(C4), give the loop an explicit break/return, and state the output variable at the top of the box.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology and symbol usage around the corruption fraction is inconsistent: the abstract and informal theorems use $\\epsilon$, the definitions use $\\varepsilon$, and the formal theorems introduce a separate $\\varepsilon_c$ for the true corruption fraction while the algorithm is run with $\\varepsilon$; the reader must infer the intended relation (e.g., $\\varepsilon=2\\varepsilon_c$ for Poisson) from individual theorem statements.\n  evidence_anchors: [SRC-003, SRC-004, SRC-007, SRC-010]\n  confidence: 4\n  actionable_suggestion: Fix a single symbol for the true corruption level and a single symbol for the algorithm's trimming parameter, define their relationship once in Section 3, and use them consistently in all theorem statements.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The main text repeatedly defers essential content to the appendix without a self-contained summary, e.g., \"The result for other GLM is deferred to Appendix A.4\", the general smooth-GLM result is only in the informal Theorem 1.1, and the sample-corruption algorithm's guarantees for models other than Gaussian/Binomial are said to be in Appendix B.\n  evidence_anchors: [SRC-010, SRC-003, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add a short main-text table or paragraph summarizing which GLMs are covered in the main text versus the appendix, and state the general smooth-GLM theorem formally in the main text.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The core definitions (GLM density, mean/variance functions, sub-Gaussian design, corruption models, trimmed MLE, and the $\\gamma$-approximate stationary point) are stated explicitly and in a logical order, which makes the mathematical setup reasonably clear.\n  evidence_anchors: [SRC-006, SRC-007, SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Several symbols are used before or without a clean definition, notably the scalar $\\phi$ in Definition 3.1 (introduced but never used or explained), the sub-Gaussian norm \"1\" in Definition 3.3 (the normalization is asserted without justification), and the resilience bound is quoted with a specific constant form without stating the full conditions under which it holds.\n  evidence_anchors: [SRC-006, SRC-007, SRC-013]\n  confidence: 4\n  actionable_suggestion: Either remove $\\phi$ or explain its role, justify the sub-Gaussian norm normalization, and state the resilience lemma with its assumptions (sample size, moment conditions) at the point of first use.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof sketch contains notational slips that impede verification, e.g., in the lower-bound decomposition the mean function is written as $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ where $\\boldsymbol{\\beta}^{*}$ is intended, and the same expression mixes $\\beta$ and $\\hat{\\beta}$ ambiguously across the two terms.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Proofread the decomposition to consistently write $b'(\\beta^{*\\top}\\mathbf{x}_i)$ and $b'(\\hat{\\beta}^{\\top}\\mathbf{x}_i)$, and add a one-line statement of which term is being bounded and why.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The relationship between the informal Theorem 1.1 rates and the formal Theorems 4.2-4.4 is not made explicit; for instance the Binomial rate in Theorem 1.1 is written as $O(\\frac{1}{\\sqrt[m]{m}}\\epsilon\\sqrt{\\log(m/\\varepsilon)\\log(1/\\varepsilon)})$ while Theorem 4.4 gives $O(\\varepsilon\\sqrt{\\frac{\\log(m/\\varepsilon)\\log(1/\\varepsilon)}{m}})$, and the reader must verify these agree.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: Use identical expressions in the informal and formal statements, or add a remark noting the equivalence of the two forms.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, plots, or tables at all; the only visual aids are the two algorithm boxes, so there is no empirical or schematic visualization to aid understanding of the method or its behavior.\n  evidence_anchors: [SRC-001, SRC-008, SRC-017]\n  confidence: 5\n  actionable_suggestion: Add at least a schematic of the alternating-minimization workflow (trim step vs. fit step) and, if space permits, a small synthetic experiment plot showing error versus corruption level for the three GLMs to make the rates concrete.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The algorithm boxes function as the primary visual aids but are not legible as standalone artifacts: they lack a clear input/output header line in the rendered form, the SDP constraints in Algorithm 2 are run together, and there is no caption explaining the variables (e.g., $w_i$, $S^{(0)}$).\n  evidence_anchors: [SRC-008, SRC-017]\n  confidence: 4\n  actionable_suggestion: Give each algorithm a caption that defines all variables and constraints, and format the SDP constraints as a labeled list so the box is self-contained.\n\nKey questions for the authors:\n- What is the exact relationship between the algorithm's trimming parameter $\\varepsilon$ and the true corruption fraction $\\varepsilon_c$, and why does it differ across the Gaussian, Poisson, and Binomial theorems?\n- Can Algorithm 1 and Algorithm 2 be rewritten so that an expert could implement them directly, including an explicit stopping rule and a clear separation of the SDP objective and constraints?\n- Is the scalar $\\phi$ in Definition 3.1 used anywhere, and if not, can it be removed?\n- Can the informal Theorem 1.1 rates be made symbolically identical to the formal Theorems 4.2-4.4 to avoid reader-side verification?\n- Would the authors consider adding a workflow schematic and a small empirical plot to make the method and its rates more immediately interpretable?\n\nRecommendation: Weak Accept",
+  "request_sha256": "3a842f0c45ea98bf1d47d86ca44f5f350fff040cbbf5542cceaec404eef06120",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "55ba4d3304d4567e9ed1876075ee7583277faadc25d04a44c3036dbe702a315f"
+  },
+  "review_plan_identity_sha256": "8c3b6aed4860ffea76aba03fcee88c5406908c60c3875eea7d91995c77c1b8f4",
+  "role": "CLAR",
+  "run_id": "seed-experience_learner"
+}

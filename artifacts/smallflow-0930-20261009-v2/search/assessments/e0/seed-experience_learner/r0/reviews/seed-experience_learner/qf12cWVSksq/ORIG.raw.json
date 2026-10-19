@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:52:47.523768+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose core component is an \"Inception token mixer\" that splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that gradually shifts channel capacity from high- to low-frequency mixers across depth. The motivation is that ViTs behave as low-pass filters and under-capture high-frequency local detail. Experiments cover ImageNet-1K classification, COCO detection/segmentation, and ADE20K semantic segmentation, with ablations on mixer components and channel-ratio schedules.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper's central originality is a creative combination: channel-split parallel routing of max-pooling, depthwise convolution, and self-attention into explicit high-/low-frequency mixers, with a depth-wise channel-ratio schedule, which is a non-trivial synthesis of known hybrid CNN/ViT ideas rather than a single new primitive.\n  evidence_anchors: [SRC-004, SRC-006, SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a compact table explicitly contrasting iFormer's channel-split parallel design against serial hybrids (CvT, CoAtNet, ViT-hybrid) and parallel hybrids (CoaT, ViTAE, GLiT) on the axes of branch type, fusion mechanism, and channel allocation, so the novelty of the combination is unambiguous.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The individual components are largely adaptations of existing techniques—depthwise convolution, max-pooling, self-attention, channel splitting, and pooling-based attention cost reduction—so the algorithmic novelty rests on their arrangement rather than on a genuinely new operation.\n  evidence_anchors: [SRC-006, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Isolate the marginal contribution of each design choice (channel split vs. full-channel parallel branches; max-pooling vs. convolution; fusion module vs. simple sum/concat) under identical parameter and FLOP budgets, and report whether the gains come from the combination or from any single component.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The Fourier-spectrum analysis of ViT vs. iFormer and the per-branch spectra (attention concentrating low frequencies; max-pooling and depthwise convolution enhancing high frequencies) provide a useful, if qualitative, insight that links architecture to frequency behavior.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 3\n  actionable_suggestion: Quantify the frequency analysis (e.g., report energy ratios in defined frequency bands per branch and per layer, with statistics across seeds) rather than relying on visual spectra, and connect the measured frequency content to downstream accuracy.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative: it reuses standard ImageNet-1K, COCO, and ADE20K protocols and standard backbones (Mask R-CNN, Semantic FPN) without introducing new benchmarks, datasets, or evaluation protocols.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Introduce at least one evaluation that directly tests the paper's frequency hypothesis—e.g., a high-frequency-sensitive benchmark or a controlled frequency-perturbation study—so the claimed advantage is measured, not only inferred from aggregate accuracy.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful and clearly motivated framing, but it is a refinement of the known low-pass-filter observation rather than a new task or dataset.\n  evidence_anchors: [SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem statement by specifying which vision tasks or regimes (e.g., fine-grained recognition, texture-heavy scenes) most benefit from high-frequency modeling, and demonstrate that targeted benefit empirically.\n- subcategory: ORIG-NEG\n  polarity: weakness\n  claim: The paper reports only positive ablations (removing branches reduces accuracy; the ramp schedule helps) and does not present negative results or failure cases where the high-frequency mixer hurts, despite the manually tuned channel ratios acknowledged as a limitation.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a failure analysis showing settings or tasks where the frequency-ramp design underperforms a plain attention mixer, and report sensitivity to the channel-ratio hyperparameter to substantiate the limitation.\n\nKey questions for the authors:\n- What is genuinely new beyond combining channel splitting, max-pooling, depthwise convolution, and self-attention—can you isolate the marginal gain of the combination versus each component under matched budgets?\n- How does iFormer differ mechanistically from parallel hybrids like CoaT, ViTAE, and GLiT beyond the channel-split and fusion module, and can you quantify that difference?\n- Can the frequency claims be supported quantitatively (band-energy statistics per branch/layer) rather than by visual spectra alone?\n- Are there tasks or configurations where the high-frequency mixer or the ramp schedule degrades performance, and how sensitive is the model to the manually set channel ratios?\n- Does the design offer any new evaluation protocol or benchmark that directly measures high-frequency modeling capability?\n\nRecommendation: Weak Accept",
+  "request_sha256": "91eac26e8c52ef45c8a9ef14b6067e0323b197c01d4b5e1d1ef13210bd54632a",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "5046a3ee605f19f2bc764e708fa6e71d9a9573703ccff3876b94063bcbae6302"
+  },
+  "review_plan_identity_sha256": "65ba8b018f843f90d2b075a4a4b49250fcbf375a88cc13aff60ae37af9d6b8a8",
+  "role": "ORIG",
+  "run_id": "seed-experience_learner"
+}

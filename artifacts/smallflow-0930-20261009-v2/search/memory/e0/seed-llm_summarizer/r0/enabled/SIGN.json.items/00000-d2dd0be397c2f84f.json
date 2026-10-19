@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "5b67bad52f6f0f3ffbf08cbac7094cbe7dcd2015808032f1f554a6bc161ee0f9",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-llm_summarizer/program.py",
+    "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+    "program_version": "seed-llm_summarizer",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "llm_summarizer",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 0,
+      "review_id": "506de8a881d8353b2c631da7700d673adb89dd7bd0b5a96cb99c394194786eb7",
+      "review_sha256": "5b5118c666f1a5f244df6c44c535caaf24a695fde3296a4ec550d82c8050e605"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-llm_summarizer",
+    "experience_sha256": "9338ca924a3de650fbef00e12513270fc28109262883bb1923399f03b56dd1af",
+    "item_id": "43f953d4c8a6a15e5f6b56a5f5f9cebebdac427a9763e12ff9b280cb04ad0dbf",
+    "payload": {
+      "content": "SOURCE REVIEW ID: 506de8a881d8353b2c631da7700d673adb89dd7bd0b5a96cb99c394194786eb7\nROLE: SIGN\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: SIGN\nPaper summary: The paper proposes a \"soft-NLL\" loss that replaces the one-hot target in cross-entropy with a probability distribution derived from the WordNet/ImageNet class taxonomy, where probability mass decays with graph distance from the true class. The authors train ResNet50 and AlexNet on ILSVRC12 1K and evaluate (i) flat hit@k and hierarchical precision@k, (ii) a super-group retrieval algorithm for selective classification, and (iii) zero-shot super-group retrieval on a 2-hop subset of ImageNet 2011 21K. The headline claim is a large relative gain in hierarchical precision (e.g., 0.615 vs 0.423 at k=5 for ResNet50) with only a minor drop in flat top-k accuracy.\n\nDimension score (1-10): 5\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper targets a broadly relevant problem—making large-scale visual classifiers produce semantically meaningful errors rather than treating classes as disjoint—which is of interest beyond a single application area.\n  evidence_anchors: [SRC-001, SRC-002]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The core idea of softening targets by taxonomic distance is a relatively incremental modification of the standard cross-entropy objective, and the paper does not articulate a new paradigm or theoretical insight that would broadly reshape how the community approaches hierarchical classification.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: Position the contribution explicitly against prior hierarchical/soft-label objectives and clarify what conceptual advance (beyond re-weighting the target distribution) is being introduced.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: Within the image-classification domain, the method is shown to improve hierarchical precision across two architectures (AlexNet and ResNet50) and to beat the DeViSE baseline on the same metric, indicating a domain-relevant benefit.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is confined to a single dataset family (ILSVRC12 1K / ImageNet 2011 2-hop), so the generality of the claimed domain benefit to other taxonomies or modalities is unestablished.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add at least one additional hierarchical dataset (e.g., a different taxonomy or domain) to demonstrate the benefit is not specific to the ImageNet/WordNet structure.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The reported hierarchical-precision improvements over hard-NLL are large and consistent across k (e.g., ~45% relative at k=5 and ~63% at k=10 for ResNet50), and clearly exceed the modest gains attributed to DeViSE.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The state-of-the-art comparison is thin—only DeViSE (2013) and hard-NLL are used as baselines, with no comparison to more recent hierarchical or soft-label methods, and no statistical significance testing is reported for the gains.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Include stronger and more recent baselines and report variance/confidence intervals or significance tests for the headline metric differences.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The flat-accuracy trade-off is asserted to be \"minor\" but is not quantified with statistical support, and the selective-classification and zero-shot gains are presented only as curves without numeric summary or significance.\n  evidence_anchors: [SRC-009, SRC-013]\n  confidence: 3\n  actionable_suggestion: Provide tabulated numbers with error bars for the selective-classification and zero-shot super-group results, and quantify the flat-accuracy drop explicitly.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper contains no discussion of societal impact, fairness, or who benefits or may be harmed by semantically coarse predictions (e.g., in safety-critical deployment where returning a super-class instead of abstaining could mislead users).\n  evidence_anchors: [SRC-013, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a brief impact/fairness discussion covering risks of super-class predictions in deployment and any environmental cost of the training regime.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The selective-classification framing—returning a super-class rather than abstaining when top-1 confidence is low—has plausible practical value for risk-controlled deployment, which is a concrete real-world use case.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Strengthen this by demonstrating the mechanism on a downstream task or with a user-facing evaluation rather than only risk-coverage curves.\n\nKey questions for the authors:\n- How do the hierarchical-precision gains compare against more recent hierarchical/soft-label baselines beyond DeViSE, and are the differences statistically significant?\n- What is the exact magnitude of the flat top-k accuracy drop, and is it consistent across architectures and k?\n- Can the super-group retrieval benefit be demonstrated on a taxonomy or domain other than ImageNet/WordNet?\n- What are the practical risks of returning a super-class instead of abstaining in safety-critical settings, and how should users interpret such predictions?\n\nRecommendation: Borderline",
+      "reviewer_dimension": "SIGN",
+      "topic": ""
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "506de8a881d8353b2c631da7700d673adb89dd7bd0b5a96cb99c394194786eb7"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

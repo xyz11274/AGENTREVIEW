@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## QUAL Review Guidance (transferable)\n\n### MET (Methodological soundness)\n- Check whether the core stochastic update is actually unbiased: ask for the estimator's expectation derivation and whether any sampling/approximation step breaks unbiasedness. [782024b3f9d6]\n- Verify claimed asymptotic equivalence to the reference method (e.g., EigenGame) with a stated limit argument, not just empirical similarity. [782024b3f9d6]\n- Confirm the game-theoretic formulation is well-posed: define players, utilities, and equilibrium concept, and show the update follows from it. [782024b3f9d6]\n\n### EXP (Experimental design & evaluation)\n- Require all primary metrics in the main text; flag metrics deferred to appendix or degenerate datasets reported as ~0.00 without discussion. [0960e09e880c]\n- Ask for exact hyperparameters, embedding sizes, and structural statistics sufficient to reproduce the main configuration from the main text. [1256c258eecb]\n- Check ablations isolate the proposed components (e.g., unbiased update vs. game formulation) and that baselines include EigenGame and standard eigendecomposition/SVD methods. [0960e09e880c]\n\n### STA (Statistical rigor & validation)\n- Require variance across folds/runs (SD or CIs), not just average metrics or average ranks. [782024b3f9d6][3d7e1e1ea980]\n- Require significance testing (e.g., paired test across folds) for main comparisons, especially small gains. [1256c258eecb][3d7e1e1ea980]\n- Ask whether reported improvements are significant across multiple runs; single-run point estimates are insufficient. [6d28e566769c][3d7e1e1ea980]\n\n### REP (Reproducibility & implementation)\n- Check hyperparameters, code availability, and dataset splits are specified. [1256c258eecb]\n- Ask whether the main-text description alone suffices to reproduce reported numbers. [1256c258eecb]\n\n### CMP (Comparisons to prior work)\n- Verify baselines are tuned comparably and include the direct predecessor (EigenGame) plus SVD/eigendecomposition alternatives. [0960e09e880c]\n- Check comparisons use identical metrics, splits, and evaluation protocols. [0960e09e880c]\n\n### Explicit corrections to preserve\n- Original erroneous claim: results reported as average fold metrics/ranks are sufficient. Correction: without CIs, SDs, or significance tests, improvements cannot be judged statistically meaningful. [782024b3f9d6]\n- Original erroneous claim: single-run point estimates demonstrate gains. Correction: gains (often <1%) require mean/SD over multiple runs and significance tests. [3d7e1e1ea980]",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791545978,
+    "id": "021791545977543a26c038f02b678ab9b92d428aac71a32c89973",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 602,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 942,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1544
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## QUAL Review Guidance (transferable)\n\n### MET (Methodological soundness)\n- Check whether the core stochastic update is actually unbiased: ask for the estimator's expectation derivation and whether any sampling/approximation step breaks unbiasedness. [782024b3f9d6]\n- Verify claimed asymptotic equivalence to the reference method (e.g., EigenGame) with a stated limit argument, not just empirical similarity. [782024b3f9d6]\n- Confirm the game-theoretic formulation is well-posed: define players, utilities, and equilibrium concept, and show the update follows from it. [782024b3f9d6]\n\n### EXP (Experimental design & evaluation)\n- Require all primary metrics in the main text; flag metrics deferred to appendix or degenerate datasets reported as ~0.00 without discussion. [0960e09e880c]\n- Ask for exact hyperparameters, embedding sizes, and structural statistics sufficient to reproduce the main configuration from the main text. [1256c258eecb]\n- Check ablations isolate the proposed components (e.g., unbiased update vs. game formulation) and that baselines include EigenGame and standard eigendecomposition/SVD methods. [0960e09e880c]\n\n### STA (Statistical rigor & validation)\n- Require variance across folds/runs (SD or CIs), not just average metrics or average ranks. [782024b3f9d6][3d7e1e1ea980]\n- Require significance testing (e.g., paired test across folds) for main comparisons, especially small gains. [1256c258eecb][3d7e1e1ea980]\n- Ask whether reported improvements are significant across multiple runs; single-run point estimates are insufficient. [6d28e566769c][3d7e1e1ea980]\n\n### REP (Reproducibility & implementation)\n- Check hyperparameters, code availability, and dataset splits are specified. [1256c258eecb]\n- Ask whether the main-text description alone suffices to reproduce reported numbers. [1256c258eecb]\n\n### CMP (Comparisons to prior work)\n- Verify baselines are tuned comparably and include the direct predecessor (EigenGame) plus SVD/eigendecomposition alternatives. [0960e09e880c]\n- Check comparisons use identical metrics, splits, and evaluation protocols. [0960e09e880c]\n\n### Explicit corrections to preserve\n- Original erroneous claim: results reported as average fold metrics/ranks are sufficient. Correction: without CIs, SDs, or significance tests, improvements cannot be judged statistically meaningful. [782024b3f9d6]\n- Original erroneous claim: single-run point estimates demonstrate gains. Correction: gains (often <1%) require mean/SD over multiple runs and significance tests. [3d7e1e1ea980]",
+  "request_id": "9b3bca033d9703bcb5b87c2178f502a0e0fba150aa460700fb292f9518bf7ce1",
+  "response_sha256": "9938819039798e9a031679922499ea0d0520d7630ff3f521b105dba43abec9f1",
+  "tokens": {
+    "input_tokens": 942,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

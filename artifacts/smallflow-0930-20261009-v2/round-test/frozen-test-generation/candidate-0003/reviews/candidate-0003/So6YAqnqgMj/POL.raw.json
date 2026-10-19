@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:50:47.072434+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "980ed94fcc2433e3abb92d09e106e9c0f4724f854cc3e93f372795d25f0b7498",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper introduces μ-EigenGame, an unbiased, parallelizable reformulation of EigenGame for top-k eigendecomposition/SVD, with convergence and Nash-equilibrium theory plus experiments on MNIST, a 14-billion-sample Meena embedding dataset, and a Facebook social-network graph for spectral clustering. From the POL lens, the submission is properly anonymized, uses public/standard datasets, and contains no evident plagiarism or dual-submission signals, but it lacks any broader-impact/ethics statement, required checklists, or explicit data-licensing/consent discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper references the authors' own prior work (Gemp et al., 2021) in third person without self-identifying phrasing, which is consistent with double-blind norms.\n  evidence_anchors: [SRC-002]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The experiments rely on standard public datasets (MNIST, the Meena embedding subset, and the public SNAP Facebook graph), with no collection of new personally identifiable data described.\n  evidence_anchors: [SRC-015, SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing terms or consent basis for the Meena conversational-model embeddings or the Facebook graph, nor does it discuss any privacy handling of the underlying user data.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a short data-provenance statement specifying the licence/terms of use for each dataset (Meena embeddings, SNAP Facebook graph, MNIST) and confirming no personally identifiable information is exposed.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of potential harms, fairness, or misuse of efficient large-scale eigendecomposition/spectral clustering, despite applications to social-network data.\n  evidence_anchors: [SRC-017, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics discussion covering potential dual-use or privacy implications of large-scale spectral methods on social-network data and any mitigations.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of scalable eigendecomposition and spectral clustering.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original technical content with proper citations to prior work and shows no evidence of textual/figure overlap or simultaneous submission.\n  evidence_anchors: [SRC-002, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licence/terms of use and consent basis for the Meena embedding subset and the Facebook graph, and does your use comply with them?\n- Do the Meena embeddings or Facebook graph contain or risk exposing personally identifiable information, and how is this handled?\n- Will you complete the venue's required broader-impact/ethics checklist and add a broader-impact statement?\n- Are there dual-use or fairness concerns from applying scalable spectral clustering to social-network data, and how are they mitigated?\n\nRecommendation: Weak Accept",
+  "request_sha256": "388741ecea71fe64a3b50693c5922de665c56f964926aed16e23deda56a43456",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "9a180bb67b059effc1b846c15c8f6cadd6fd3554a5a3d90661e7de3db7b71181"
+  },
+  "review_plan_identity_sha256": "7ae2e0647527cf368b322c299c7b96aa06c37345949ac2108e6aab92eb7f6bce",
+  "role": "POL",
+  "run_id": "candidate-0003"
+}

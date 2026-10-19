@@ -1,0 +1,908 @@
+{
+  "aggregate": {
+    "absolute_scores": {
+      "Average": 3.627272727272727,
+      "BERT.": 81.65988326072693,
+      "BLEU": 0.6299423350085004,
+      "Clarity": 4.2727272727272725,
+      "Complete.": 176.9230769230769,
+      "Correct.": 3.272727272727273,
+      "Ground.": 4.636363636363637,
+      "Paper.": 4.0,
+      "ROUGE-L": 7.622971928920938,
+      "Thoro.": 2.5454545454545454,
+      "Verify.": 3.3
+    },
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "candidate_id": "candidate-0001",
+  "candidate_identity": {
+    "candidate": {
+      "candidate_id": "candidate-0001",
+      "change": "Title: Make review memory dimension-scoped, segment-granular, and budget-bounded\n- Diagnosis: retrieval returned off-topic whole-review blobs and the summarizer produced unbounded generic text (7k–23k chars) while judges still scored alignment/completeness 3 on every paper; no dedup, no subcategory conditioning, no in-domain fallback.\n- Memory design: KnowledgeBase gains a dimension→subcategory taxonomy; write splits reviews into tagged segments with batched embedding and content-hash dedup; read conditions the probe on the dimension, de-duplicates, prefers on-dimension subcategories, and caps hits.\n- Instruction change: the four interaction strings now require correction-preserving structured entries, dimension-consistent retrieval, and a bounded dimension-keyed guidance block that never asserts prior-paper facts about the current paper.\n- Fallback: a short static dimension checklist replaces the inflated cross-topic summary when no in-domain hit survives, generalizing across papers and dimensions.\n\n```python\n\"\"\"Dimension-scoped review memory: structured writes, fine-grained retrieval, bounded summaries.\"\"\"\n\nimport re\nfrom dataclasses import dataclass\nfrom hashlib import sha256\n\nINSTRUCTION_KNOWLEDGE_ITEM = (\n\"Store compact, self-contained Review Experience entries. Keep the reviewer \"\n\"dimension, a subcategory tag, the polarity, the claim, and any explicit correction \"\n\"that separates an original erroneous claim from its fix. Never store a prior-paper \"\n\"fact as if it applied to the current paper.\"\n)\nINSTRUCTION_QUERY = (\n\"The query carries the current paper's title/abstract and the reviewer dimension. \"\n\"Retrieve only dimension-consistent experience and treat it as reusable review \"\n\"practice, never as evidence about the current paper.\"\n)\nINSTRUCTION_RESPONSE = (\n\"Return a short, dimension-keyed guidance block grouped by the dimension's own \"\n\"subcategories, with concrete review checks and author questions, preserved \"\n\"corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character \"\n\"budget and assert no prior-paper fact about the current paper.\"\n)\nALWAYS_ON_KNOWLEDGE = (\n\"The summary is guidance, not evidence about the Frozen Paper; every current-paper \"\n\"claim and evidence anchor must be derived from the Frozen Paper itself.\"\n)\n\n\n@dataclass\nclass KnowledgeItem:\ntopic: str = \"\"\ncontent: str = \"\"\nreviewer_dimension: str = \"\"\n\n\n@dataclass\nclass Query:\nquery_text: str = \"\"\nreviewer_dimension: str = \"\"\n\n\ndef plan_review(toolkit, query, memory_context):\nevidence = toolkit.retrieve_current_s2(limit=5)\nselected_ids = []\nfor item in evidence:\nresult_id = str(\nitem.get(\"paperId\") or item.get(\"paper_id\") or item.get(\"id\") or \"\"\n)\nif result_id and result_id not in selected_ids:\nselected_ids.append(result_id)\nreturn {\n\"protocol\": \"evolvable-review-plan-v1\",\n\"s2_disposition\": \"use\" if selected_ids else \"consulted_no_use\",\n\"selected_s2_ids\": selected_ids,\n\"decision_label\": \"seed_always_consult_top5\",\n\"usage_instruction\": (\n\"Use selected frozen S2 evidence only for related-work context; cite its \"\n\"IDs and do not treat it as evidence for claims about the current paper.\"\n),\n\"context_order\": [\"memory\", \"s2\", \"strategy\"],\n\"review_strategy\": (\n\"Review the Frozen Paper for the assigned specialist dimension. Apply \"\n\"Memory conditionally and keep current-paper claims grounded in the paper.\"\n),\n}\n\n\nclass KnowledgeBase:\nTOP_K = 48\nMAX_HITS = 6\nMAX_SUMMARY_CHARS = 4200\nMIN_SEGMENT_CHARS = 48\nMAX_SEGMENT_CHARS = 900\n\nSUBPATTERNS = (\n(\"MET\", (\"theor\", \"proof\", \"lemma\", \"proposition\", \"theorem\", \"deriv\", \"formulat\",\n\"guarantee\", \"assumption\", \"bound\", \"identifiab\")),\n(\"EXP\", (\"experiment\", \"dataset\", \"ablation\", \"benchmark\", \"baseline\", \"evaluat\",\n\"hyperparam\", \"architect\", \"protocol\", \"empirical\")),\n(\"STA\", (\"significan\", \"confidence\", \"variance\", \"seed\", \"standard deviation\",\n\"error bar\", \"statistical\", \"point estimate\", \"repeated run\", \"multi-run\")),\n(\"REP\", (\"reproduc\", \"code release\", \"released\", \"implementa\", \"data split\",\n\"license\", \"supplement\", \"configur\", \"checkpoint\")),\n(\"CMP\", (\"compar\", \"prior work\", \"state of the art\", \"competit\", \"baseline\",\n\"outperform\")),\n(\"WRT\", (\"organiz\", \"flow\", \"readab\", \"prose\", \"grammar\", \"typograph\", \"narrati\",\n\"roadmap\", \"structure\", \"terminolog\")),\n(\"NOT\", (\"notat\", \"symbol\", \"defin\", \"index\", \"convent\", \"first use\", \"ambiguous\")),\n(\"FIG\", (\"figure\", \"caption\", \"table\", \"axis\", \"legend\", \"plot\", \"header\", \"row\",\n\"column\")),\n(\"BRD\", (\"broader\", \"generality\", \"transfer\", \"domain\", \"applica\", \"reusab\")),\n(\"DOM\", (\"domain\", \"real-world\", \"regime\", \"benefit\", \"condition\", \"practitioner\")),\n(\"SOT\", (\"state of the art\", \"margin\", \"gain\", \"superior\", \"leading\", \"sota\",\n\"beats\")),\n(\"IMP\", (\"impact\", \"ethic\", \"fair\", \"dual-use\", \"societal\", \"deploy\", \"risk\",\n\"harm\", \"privacy\", \"environment\")),\n(\"PROB\", (\"problem\", \"task\", \"first to\", \"novel problem\", \"problem formulation\")),\n(\"MTH\", (\"method\", \"algorithm\", \"architect\", \"model\", \"design\", \"mechanism\")),\n(\"COM\", (\"combin\", \"compon\", \"integr\", \"pipeline\", \"building block\")),\n(\"ANL\", (\"insight\", \"analys\", \"propert\", \"behav\", \"diagnos\", \"characteriz\",\n\"interpret\")),\n(\"NEG\", (\"negative result\", \"failure\", \"fail\", \"limitation\", \"underperform\",\n\"worse\", \"degrad\", \"counterexample\")),\n(\"ANO\", (\"anonym\", \"double-blind\", \"identif\", \"leak\", \"author block\")),\n(\"DAT\", (\"data provenance\", \"dataset\", \"license\", \"pii\", \"consent\", \"terms of use\")),\n(\"ETH\", (\"ethic\", \"responsib\", \"misuse\", \"harm\", \"dual-use\")),\n(\"PLG\", (\"plagiar\", \"dual submission\", \"duplicat\", \"attribut\", \"prior art\")),\n)\n\nMORPH = {\n\"QUAL\": (\"MET\", \"EXP\", \"STA\", \"REP\", \"CMP\"),\n\"CLAR\": (\"WRT\", \"NOT\", \"FIG\"),\n\"SIGN\": (\"BRD\", \"DOM\", \"SOT\", \"IMP\"),\n\"ORIG\": (\"PROB\", \"MTH\", \"COM\", \"ANL\", \"EXP\", \"NEG\"),\n\"POL\": (\"ANO\", \"DAT\", \"ETH\", \"IMP\", \"PLG\"),\n}\n\nFALLBACK = {\n\"QUAL\": (\n\"check theory assumptions and necessity, experimental coverage and ablation \"\n\"isolation, statistical variance, reproducibility and release, and comparison \"\n\"breadth under matched settings\"\n),\n\"CLAR\": (\n\"check organization and roadmap, notation defined at first use, and \"\n\"self-contained figures and tables\"\n),\n\"SIGN\": (\n\"check broad relevance and transferability, domain benefit across settings, \"\n\"state-of-the-art standing with variance, and impact, fairness, and dual-use\"\n),\n\"ORIG\": (\n\"check problem and method novelty beyond re-parameterization, combination \"\n\"rationale, analysis insight, new experimental resources, and negative results\"\n),\n\"POL\": (\n\"check anonymity across text and references, data provenance and licensing, \"\n\"ethics and dual-use, impact and reproducibility checklists, and plagiarism or \"\n\"dual submission\"\n),\n}\n\ndef __init__(self, toolkit):\nself.toolkit = toolkit\nself.collection = toolkit.create_vector_collection(\"review_experience_v4\")\nself.seen = set()\nself.role_counts = {}\n\n@staticmethod\ndef role_of(value):\ntext = str(value or \"\").upper()\nfor name in (\"QUAL\", \"CLAR\", \"SIGN\", \"ORIG\", \"POL\"):\nif name in text:\nreturn name\nreturn text\n\ndef tags_of(self, text):\nlow = str(text or \"\").lower()\nfound = []\nfor tag, keys in self.SUBPATTERNS:\nfor key in keys:\nif key in low:\nfound.append(tag)\nbreak\nreturn found\n\ndef segments_of(self, raw_text):\ntext = str(raw_text or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\nif not text.strip():\nreturn []\njoined = []\nfor line in text.split(\"\\n\"):\nstripped = line.strip()\nif not stripped:\njoined.append(\"\\n\\n\")\nelif stripped.startswith((\"- \", \"* \", \"• \")) or re.match(r\"^\\d+[\\.\\)]\\s\", stripped) is not None:\njoined.append(\"\\n\\n\" + stripped)\nelse:\njoined.append(stripped + \" \")\nblocks = [b.strip() for b in \"\".join(joined).split(\"\\n\\n\") if b.strip()]\nsegments = []\nfor block in blocks:\nif len(block) <= self.MAX_SEGMENT_CHARS:\nsegments.append(block)\ncontinue\nchunk = \"\"\nfor sentence in re.split(r\"(?<=[.;:!?])\\s+\", block):\nif chunk and len(chunk) + len(sentence) + 1 > self.MAX_SEGMENT_CHARS:\nsegments.append(chunk.strip())\nchunk = sentence\nelse:\nchunk = (chunk + \" \" + sentence).strip()\nif chunk.strip():\nsegments.append(chunk.strip())\nreturn [s for s in segments if len(s) >= self.MIN_SEGMENT_CHARS]\n\ndef write(self, item: KnowledgeItem, raw_text: str) -> None:\nrole = self.role_of(item.reviewer_dimension)\ntopic = str(item.topic or \"\").strip()\nsource = str(raw_text or item.content or \"\").strip()\nif not role or not source:\nreturn\nsegments = self.segments_of(source)\nif not segments:\nsegments = [source[: self.MAX_SEGMENT_CHARS]]\nentries = []\nids = []\nmetas = []\nfor segment in segments:\nbody = segment.strip()\nif not body:\ncontinue\ntags = self.tags_of(body)\ntag = tags[0] if tags else \"GEN\"\nentry = \"[REVIEW EXPERIENCE role={} subcategory={} topic={}]\\n{}\".format(\nrole, tag, topic, body\n)\nitem_id = sha256(entry.encode(\"utf-8\")).hexdigest()\nif item_id in self.seen:\ncontinue\nself.seen.add(item_id)\nentries.append(entry)\nids.append(item_id)\nmetas.append({\n\"role\": role,\n\"subcategory\": tag,\n\"topic\": topic,\n\"tags\": \",\".join(tags[:6]),\n\"chars\": len(entry),\n})\nif not entries:\nreturn\nself.collection.add(entries, self.toolkit.embed(entries), metas, ids)\nself.role_counts[role] = int(self.role_counts.get(role, 0)) + len(entries)\nself.toolkit.log(\"write_segments\", {\n\"role\": role,\n\"topic\": topic,\n\"stored\": len(entries),\n\"role_total\": self.role_counts.get(role, 0),\n})\n\ndef fallback(self, role):\nchecks = self.FALLBACK.get(role, \"check general rigor and grounding in the current paper\")\nreturn (\n\"[NO IN-DOMAIN REVIEW EXPERIENCE RETRIEVED]\\n\"\n\"No stored {} review was relevant to this paper. Apply these dimension checks \"\n\"directly to the Frozen Paper and ground every claim in the paper itself: {}.\"\n).format(role, checks)\n\ndef read(self, query: Query) -> str:\ntext = str(query.query_text or \"\").strip()\nif not text:\nreturn \"\"\nrole = self.role_of(query.reviewer_dimension)\nwants = list(self.MORPH.get(role, ()))\nfocus = \", \".join(wants) if wants else \"general rigor\"\nprobe = \"{} reviewer dimension for the current paper. {} Focus subcategories: {}.\".format(\nrole, text, focus\n)\nprobe_vectors = self.toolkit.embed([probe])\nif not probe_vectors:\nreturn \"\"\nresults = self.collection.query(probe_vectors[0], top_k=self.TOP_K)\ncandidates = []\nseen_keys = set()\nfor result in results:\nmeta = result.get(\"metadata\") or {}\nhit_role = self.role_of(meta.get(\"role\"))\nif role and hit_role and hit_role != role:\ncontinue\nbody = str(result.get(\"text\") or \"\").strip()\nif not body:\ncontinue\nkey = body[:200]\nif key in seen_keys:\ncontinue\nseen_keys.add(key)\ntag = str(meta.get(\"subcategory\") or \"\")\npreferred = 1 if (not wants or tag in wants) else 0\nscore = float(result.get(\"score\") or 0.0)\ncandidates.append((preferred, score, str(result.get(\"id\") or \"\"), tag, body))\ncandidates.sort(key=lambda row: (-row[0], -row[1]))\nchosen = candidates[: self.MAX_HITS]\nself.toolkit.log(\"retrieval_hits\", [\n{\"id\": row[2], \"score\": round(row[1], 4), \"subcategory\": row[3], \"role\": role}\nfor row in chosen\n])\nif not chosen:\nsummary = self.fallback(role)\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\nentries = [\n\"[{} | {}]\\n{}\".format(row[3] or \"GEN\", row[2][:12], row[4][: self.MAX_SEGMENT_CHARS])\nfor row in chosen\n]\nentries = self.toolkit.select_memory_entries(entries, purpose=\"summary_input\")\nif not entries:\nsummary = self.fallback(role)\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\nhistory = \"\\n\\n\".join(entries)\nprompt = (\n\"Convert the retrieved Review Experience below into reusable peer-review \"\n\"guidance for the {} dimension. The hits may come from papers on unrelated \"\n\"topics; extract only transferable review practice and never assert a \"\n\"prior-paper fact about the current paper.\\n\"\n\"Rules:\\n\"\n\"- Group guidance under these subcategories when present: {}.\\n\"\n\"- Give 1-3 concrete review checks or author questions per subcategory.\\n\"\n\"- Preserve every explicit correction, stating the original erroneous claim \"\n\"and the correction separately.\\n\"\n\"- Cite the originating REVIEW EXPERIENCE ids in square brackets.\\n\"\n\"- Keep the entire answer under {} characters.\\n\\n\"\n\"Current paper query:\\n{}\\n\\n\"\n\"Retrieved Review Experience:\\n{}\"\n).format(role, focus, self.MAX_SUMMARY_CHARS, text, history)\nsummary = str(self.toolkit.llm_completion(\n[{\"role\": \"user\", \"content\": prompt}],\nagent_name=\"Review Memory Summarizer\",\n))\nself.toolkit.log(\"summarizer_output\", summary)\nreturn summary\n```",
+      "lineage": [
+        "seed-llm_summarizer"
+      ],
+      "parent_id": "seed-llm_summarizer",
+      "program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+        "sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "reflection": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/mstar-trace.json",
+        "sha256": "e2fe082c4611750ca7b9d1ea93a336086c5437f8b95e593a86b733280df1956a"
+      },
+      "revision": 0,
+      "round": 1,
+      "seed": "llm_summarizer",
+      "seed_kind": "evolved"
+    },
+    "experiment_protocol_sha256": "efc09a417b0a6a3a80332a4002e9b09717387ab49b2cac7fd415d6fe704fc823",
+    "generation_identity": {
+      "host_generation_ast_sha256": "f5c96f99de153e22dadb3c863458438d369f21e4ed792100288edbe82fa8ab73",
+      "meta": {
+        "identity_version": "meta-synthesis-identity-v2",
+        "name": "Final Meta Synthesizer",
+        "output_protocol_version": "meta-synthesis-output-v2",
+        "rendering_protocol_version": "meta-opinion-markdown-v3",
+        "request_protocol_version": "meta-synthesis-request-v2",
+        "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+        "source_path": "META_SYNTHESIS_Request_v2.md",
+        "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+        "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+      },
+      "roles": {
+        "CLAR": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer CLAR",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+          "task_id": "CLAR"
+        },
+        "ORIG": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer ORIG",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+          "task_id": "ORIG"
+        },
+        "POL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer POL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+          "task_id": "POL"
+        },
+        "QUAL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer QUAL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+          "task_id": "QUAL"
+        },
+        "SIGN": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer SIGN",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+          "task_id": "SIGN"
+        }
+      },
+      "sources": [
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+          "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+          "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+          "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+          "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+          "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+          "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+          "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+          "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+          "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+          "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+          "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+          "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+          "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+          "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+          "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+          "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+          "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+          "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+          "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+          "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+          "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+          "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+          "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+          "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+          "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+          "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+          "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+          "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+          "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+          "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+          "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+          "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+          "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+          "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+          "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+          "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      ]
+    },
+    "memory_enabled": true,
+    "non_memory_conditions": {
+      "final_mode": "meta",
+      "frozen_s2": {},
+      "review_policy_program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/seeds/vector_search.py",
+        "sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "s2_mode": "off"
+    },
+    "role_reviews": {
+      "CLAR": [
+        {
+          "paper_id": "qf12cWVSksq",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/qf12cWVSksq/CLAR.json",
+          "sha256": "a460c1fa25983005bb8d4c2fa7bf63e6bd1a713babbd4da61904612796f4816f"
+        }
+      ],
+      "ORIG": [
+        {
+          "paper_id": "qf12cWVSksq",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/qf12cWVSksq/ORIG.json",
+          "sha256": "fb0e55b3db2c76b9f914ada4b61e94d550921443450ad756a0811f9a2b965044"
+        }
+      ],
+      "POL": [
+        {
+          "paper_id": "qf12cWVSksq",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/qf12cWVSksq/POL.json",
+          "sha256": "0342181957447af9d3867b3817e5aaaef9fb3d383d6dff729a9251766a4d7fb7"
+        }
+      ],
+      "QUAL": [
+        {
+          "paper_id": "qf12cWVSksq",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/qf12cWVSksq/QUAL.json",
+          "sha256": "367bf04982ceed874db17a7346307107699adf72d58a5a8016a4e538e6364577"
+        }
+      ],
+      "SIGN": [
+        {
+          "paper_id": "qf12cWVSksq",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/reviews/candidate-0001/qf12cWVSksq/SIGN.json",
+          "sha256": "7b7bb7aa7fe1b611e056cf82d73d02b19bdebb572fbdfc0d9602fd940b522f9a"
+        }
+      ]
+    },
+    "runtime": [
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/__init__.py",
+        "sha256": "f9cec16c509ecb2f0c957c0fc90e4dba2ec84a420aafb65537085e0c8e5bcf53"
+      },
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/codex_apply_patch.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "c01a5d946083872f33cf75e661b56f2f2097a43e95cbb9a93e1a16dc60b2a1e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+        "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__init__.py",
+        "sha256": "6d4c11a99ccbed2644c706446dea5f81874d7a8590fb1f9c83160e104557f5d9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__main__.py",
+        "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cli.py",
+        "sha256": "ef6e7dd3d38727d3dbb2011d6e0bde87b74e5a07dcd8a69c109e40504a5914ce"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_integrity.py",
+        "sha256": "9deef6ea8dd17eba4a011ba3868eecbd411ee84bb29fa79988e79c053b36d8f6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+        "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cohort_receipt.py",
+        "sha256": "e64d47e2ca8a6649522c6568229ab875dbffa1382df308483f3da2976f383192"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+        "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+        "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+        "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco.py",
+        "sha256": "415729f1eaf1201edceb4fa1e384b2b7db59dbaa1f8e62cffa9ed94fe593d5b0"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py",
+        "sha256": "cfffcd1097e201c78359629d1b0149fd90aa2501a9d023e210874248d9be6283"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+        "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+        "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_protocol.py",
+        "sha256": "e058a93a534a6b18607dcb3783c77c17a2bdb80409807e93156e49967bc0e42d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_report.py",
+        "sha256": "131609d6c307c4bd210264babfe61b4f15dd871ad99ee2d3203de5c8b90e4302"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+        "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/failure_policy.py",
+        "sha256": "554c6a6edd16c4b3afd66e21618e0cc3bd1089683b82a4d2cd7ef4d4709b17a6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+        "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+        "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+        "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+        "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+        "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/model_watch.py",
+        "sha256": "adcf80a987d2650b235b2bb02a3d7bf8f60e9d191185ed7cc1401f0162d0a6c5"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+        "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_adapter.py",
+        "sha256": "b134a6c2f67d7324b382c789e2b070cd26bed2c99416616d73e35e91ab27aa04"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_prompts.py",
+        "sha256": "f0c7152b7788c700bedd22d566b9cde9c60978930f927bebf871557e0472797f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+        "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_patch.py",
+        "sha256": "4440c021877583b7097bbdac9fb37ee605918b359be9ce0c4e7892e21a5c3d23"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+        "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/reflection_budget.py",
+        "sha256": "9ebfdc530a07e1113f49fd10778e7dc606e41aaa42dc04cbe29430d5df48be2a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+        "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+        "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+        "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+        "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+        "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+        "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_evolution.py",
+        "sha256": "11e87c411d005128467f0bfd3bf4a95e349aec8a53ad600aff189d85b7b15275"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_experiment.py",
+        "sha256": "42f59a49e07165035420a17c1b5def88c2212fb22c3db97643f593e7eca21d2e"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_model_guard.py",
+        "sha256": "8fa575d63e2c5cf25591c14bbdd0a25c3e41d1dc4370d31a6ea5d81499c977a1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_service.py",
+        "sha256": "e715cb056f33aec20a9c9b7e577b43102b8808e04a64d8e09abde0aa0be430cd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+        "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+        "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/transport_observer.py",
+        "sha256": "d3adb0a9abd1f9be7802bf2cb2d0a352dd6f667cd05c203d3914d9dc5956fe1a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+        "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+        "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/LICENSE",
+        "sha256": "9426c8f750a9609f9e6fb11cc4e2422e050d64fd88e2970134a265cb9939a668"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/manifest.json",
+        "sha256": "1e5c98215d5864dde937c5be96c5c7b28019eb2eb5cba2e5b093583c675f4ce9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+        "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+        "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+        "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+        "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+        "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+        "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+        "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+        "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+        "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+        "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+      }
+    ],
+    "snapshots": {
+      "CLAR": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/CLAR.json",
+        "sha256": "027c9d6822322a1a04595b6ec83f5bb0bda830c7fde94840e26589645b84954a"
+      },
+      "ORIG": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/ORIG.json",
+        "sha256": "fa408a64afcd8a8a756f4dd71b03379cb29e050c0d2dee1797d583e6661fff07"
+      },
+      "POL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/POL.json",
+        "sha256": "b978a88c354ff9bbf315c0b370e425f1ebcd176ad2c735d54df4174afeddf295"
+      },
+      "QUAL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/QUAL.json",
+        "sha256": "bed61a8df4170f52bb5e9fc58fb8909f7cdc34d080e0439f01c4f97f79638c69"
+      },
+      "SIGN": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0001/r0/enabled/SIGN.json",
+        "sha256": "25bd6f85a6d5dd2b7c4af13521c10b5ab1c301ec6ecf1c0cd3896e92790c9f78"
+      }
+    }
+  },
+  "complete_count": 1,
+  "evaluation_epoch": 0,
+  "expected_count": 1,
+  "inputs": {
+    "references": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/static/scoring-only/references.json",
+      "sha256": "3d9ee0bce658308f580aec88a0df65136dca9f5ec1b4acc53e46f15d5e41a5eb"
+    },
+    "reviews": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/reviews.json",
+      "sha256": "54a89cb45c5b53c918fba5dd50ed2c0de71a63082287a46bc773cc5ea060c993"
+    },
+    "scoring_config": {
+      "path": "/data/xyj/shengao/AgentReview_0930/config/0930-pilot-local/scoring.frozen.json",
+      "sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be"
+    }
+  },
+  "mean_score": 4.0,
+  "paper_ids": [
+    "qf12cWVSksq"
+  ],
+  "papers": [
+    {
+      "paper_id": "qf12cWVSksq",
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/papers/000000.json",
+      "sha256": "cd504b893b8c695ad194916b83c0188646f5ebb87e1a4c6046cadcd2338a81f7"
+    }
+  ],
+  "partition": "static",
+  "protocol": "research-v2-development-coco-receipt-v1",
+  "purpose": "development",
+  "receipt_id": "d9c6e0ba9191a8cb333efbb5beb5758253deb0ea54e24b141e54f94fc552af56",
+  "review_target": "final",
+  "rows": [
+    {
+      "applicability": {
+        "Average": "applicable",
+        "BERT.": "applicable",
+        "BLEU": "applicable",
+        "Clarity": "applicable",
+        "Complete.": "applicable",
+        "Correct.": "applicable",
+        "Ground.": "applicable",
+        "Paper.": "applicable",
+        "ROUGE-L": "applicable",
+        "Thoro.": "applicable",
+        "Verify.": "applicable"
+      },
+      "candidate_id": "candidate-0001",
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-FIG": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "- The authors are suggested to denote the symbols like X_{h1}, X_{h2}, Y_{h1}, and Y_{h2} in Fig. 3, which will make it much easier to relate Fig. 3 back to the text.",
+            "test_text": "- CLAR: Figure 2 (overall architecture and block details) and Figure 3 (Inception mixer) are used effectively to convey the architecture, with color coding (yellow/green for low/high frequency) explained in the caption. Evidence anchors: SRC-004, SRC-019.\n\n- CLAR: Figure 1's caption is not self-contained: it references Fourier spectrum of ViT and iFormer and relative log amplitudes without stating axes, units, or what the curves encode, and the subfigure labels (a)/(b)/(c) appear out of order in the extracted layout. Evidence anchors: SRC-003.\n\n- Suggested revision for CLAR opinion 10: Rewrite the Fig. 1 caption to define each panel's axes/units and the meaning of the plotted quantities, and ensure panel labels are ordered.\n\n- CLAR: Figure 4's caption describes Fourier spectra of the MaxPool, DwConv, and Attention branches but the figure is presented as separate unlabeled image panels without stated axes or a shared color scale, limiting interpretability. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for CLAR opinion 11: Add axis labels, a shared colorbar/legend, and per-panel branch labels to Fig. 4.\n\n- CLAR: Table 5's ablation is hard to parse: the Structure rows use only symbolic entries (C_l/C down, C_h/C up, etc.) without numeric ratios, and the Mixer rows use check/cross marks whose column meaning depends on the header, making the comparison non-self-contained. Evidence anchors: SRC-020.\n\n- Suggested revision for CLAR opinion 12: Add the numeric channel ratios for each Structure row and clarify the check/cross column semantics in the caption.\n\n- CLAR: Table 2's caption notes that models in gray color are trained with larger input size, but the gray encoding is not visible/verifiable in the table content, and the up-384 notation is not defined in the caption. Evidence anchors: SRC-014, SRC-015.\n\n- Suggested revision for CLAR opinion 13: Define the up-384 notation and the gray-shading convention explicitly in the Table 2 caption, or replace shading with an explicit column."
+          },
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "> Strengths\n👍 The motivation is clear and the presented idea is very simple and easy to follow.\n\n- The paper is well-written and easy to follow. I enjoy the writing style that starts from the detailed discussions and analysis on the derived observations and then accordingly elaborates the proposed method.\n[Weaknesses]\n\n- The punctuations for Eq. 1 and Eq. 5 are missing.",
+            "test_text": "- QUAL: The Inception mixer is clearly specified as a channel-split parallel design with explicit equations for the max-pooling, depthwise-convolution, attention, concatenation, and fusion operations, making the architecture internally consistent and implementable. Evidence anchors: SRC-008, SRC-009, SRC-004.\n\n- CLAR: The paper is organized along a conventional and easy-to-follow arc (Abstract, Introduction, Related work, Method, Experiments, Conclusion), and the core idea is stated early and repeated consistently. Evidence anchors: SRC-001, SRC-004, SRC-005.\n\n- CLAR: The motivation is restated at length across the Abstract, Introduction, and Sec. 3.1 (low-frequency bias of ViTs, high-frequency value of CNNs), producing redundancy that could be tightened. Evidence anchors: SRC-001, SRC-003, SRC-007.\n\n- Suggested revision for CLAR opinion 2: State the frequency-bias motivation once in the Introduction and in Sec. 3.1 only briefly reference it, removing duplicated sentences.\n\n- CLAR: The Method section contains a dangling forward reference: the text explains the upsample operation in Eq. (7) before Eq. (7) has been introduced, and Eq. (7) is only defined later under Low-frequency mixer. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 3: Move the fusion-module discussion after Eq. (7), or reorder so the low-frequency mixer (Eq. 7) is defined before it is referenced.\n\n- CLAR: The Inception mixer is described only in prose plus equations; there is no self-contained pseudocode or step-by-step algorithm listing inputs, outputs, and the channel-splitting/fusion order, which makes exact reproduction harder. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 4: Add a compact pseudocode block for the Inception token mixer specifying input X, split sizes C_h/C_l, branch operations, concatenation order, and fusion.\n\n- Suggested revision for CLAR opinion 7: Give a small table of per-stage pooling/upsample kernel sizes and strides, and specify the max-pooling kernel used in the high-frequency branch.\n\n- CLAR: The frequency ramp is defined only qualitatively (C_h/C gradually decreases, C_l/C gradually increases), with the actual per-stage ratios deferred to the appendix, so the central structural claim is not self-contained in the main text. Evidence anchors: SRC-010."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 3,
+              "alignment": 2,
+              "average": 2.5,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 3,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 3,\n  \"verifiability\": 1,\n  \"alignment\": 2,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 1
+            },
+            "ref_text": "2.\tSimple and efficient structure.\nInstead of applying different operations on the same feature maps, the high/low frequency mixer is applied on different channel slices in a parallel manner.\n\n[Strengths]\n- The proposed iFormer is very well-motivated. Deriving from the results of the Fourier spectrum and the relative log Fourier amplitudes, the authors accordingly develop the iFormer backbone to enhance the perception capability of the Transformer in the frequency spectrum.",
+            "test_text": "- Suggested revision for ORIG opinion 6: If a new protocol is not feasible, explicitly frame the contribution as an architectural/insight contribution and avoid implying experimental novelty;\n\n- Suggested revision for ORIG opinion 7: Clarify what specific gap this framing addresses beyond prior frequency-analysis work, and motivate why a new architecture (rather than a training or augmentation change) is the appropriate response."
+          },
+          "POL-IMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 4.333333333333333,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 4,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 4,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Yes, limitations have been discussed. I do not find the potential negative societal impact of this work.\nNo",
+            "test_text": "- POL: The paper lacks a broader-impact statement and any mention of the venue's required checklist; the conclusion and limitation sections address only technical matters such as manually defined channel ratios. Evidence anchors: SRC-021.\n\n- Suggested revision for POL opinion 6: Complete the NeurIPS broader-impact/ethics checklist and add a short broader-impact section on societal implications of a more efficient, more accurate general-purpose vision backbone (e.g., easier deployment in edge/surveillance contexts).\n\n- POL: The paper does not involve human subjects or sensitive data, so no IRB/ethics approval is required; the absence of an IRB statement is therefore not a compliance defect. Evidence anchors: SRC-021."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "👎 The proposed method does not provide any results under LARGE configurations. The authors should justify the position of the proposed iFormer on either a TINY configuration that pursues faster running speed & better efficiency or a LARGE configuration that pursues higher accuracy.\nHowever, the authors fail to show the proposed method is promising in both aspects.\nTherefore, it is necessary to present the comparisons to either [Mobile-Former, CVPR 2022](https://arxiv.org/pdf/2108.05895.pdf)/[MobileViT, ICLR 2022](https://openreview.net/pdf?id=vh-0sUt8HlG) or Swin-L/Focal-L/CSwin-L under the fair settings instead of only on an intermediate setting that the community does not care.\nPlease carefully address the above-listed weaknesses. I will increase the ratings if the proposed method shows advantages under either the TINY or  LARGE configuration.\n\nWeakness:\n1.\tLack of discussion with previous multi-branched network structure. Since the current paper focus on the design of a multi-branched block structure, a detailed comparison and discussion should be included, like ResNeXt[1], GoogleNet Family and Inception Family.\nAlthough they did not include self-attention in their branches, some of the networks do have the mixed kernel size (1x1 Vs 5x5), which is also another form of low/high frequency mixer.\nAlso, the multi-branched network seems to have better generalization and optimization properties [2] compared with the single-branched counter parts. A simple citation is insufficient to highlight your improvement over them.\n\nIn addition, as the paper is largely driven by the low/high pass filter design in signal processing, I would encourage the author incudes some reference on this topic.",
+            "test_text": "- QUAL: Comparisons cover a wide range of recent CNN, ViT, and hybrid baselines (e.g., ConvNeXt, Swin, CSwin, Focal, UniFormer, CoAtNet, ViTAEv2) across three tasks, and the related work discusses serial vs. parallel hybrid designs. Evidence anchors: SRC-006, SRC-012, SRC-013, SRC-016.\n\n- QUAL: The paper does not compare against the most closely related parallel hybrid methods (CoaT, ViTAE, GLiT) under matched training settings, even though it critiques their fusion mechanisms, so the claimed advantage of the proposed fusion is not directly validated. Evidence anchors: SRC-006.\n\n- Suggested revision for QUAL opinion 11: Add controlled comparisons against CoaT/ViTAE/GLiT-style parallel fusion under the same training recipe and model size.\n\n- Suggested revision for ORIG opinion 1: Strengthen the novelty claim by explicitly contrasting the channel-splitting mechanism against prior parallel conv/attention designs (CoaT, ViTAE, GLiT) in a controlled ablation that isolates channel splitting from the mere presence of conv/pooling branches."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.166666666666667,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "3.\tDown-sample and Up-sample Self-attention. To reduce the computational cost, the author proposes in Equation 7 to (1) down-sample the feature map with average pooling (2) Do self-attention (3) Up-sample to the full size. This operation is not mentioned in previous studies. I am curious about its computational complexity and performance, with the vanilla ViT structure.\n\n2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n2.\tProblems on ablation study. To be scientific, ablation study means quantifying the influence of each modular design by removal/changing of one component from the entire system.\nBut in table 5 row 1-4, the authors are accurately adding one component at each time. I know that a lot of paper take this style of ablation study, but scientifically, this is not a valid ablation study. Better fix this.\n\n- The experiments are comprehensive and convincing. Results across three challenging tasks show that the proposed iFormer outperforms existing Transformer architecture. Extensive ablation studies and visualizations also demonstrate the effectiveness of the devised two key modules of the Inception token mixer and the frequency ramp structure.\n\n- The design of a frequency ramp structure that uses a channel ratio to balance the high- and low-frequency components seems straightforward. I wonder if the authors have tried other designs for frequency information balancing and how they perform.",
+            "test_text": "- QUAL: The paper's central frequency interpretation is supported mainly by qualitative Fourier-spectrum and Grad-CAM visualizations rather than a quantitative frequency-domain metric tied to accuracy, so the claim that iFormer captures more high-frequency signals is not directly measured against task performance. Evidence anchors: SRC-003, SRC-007, SRC-019.\n\n- Suggested revision for QUAL opinion 2: Add a quantitative frequency-analysis metric (e.g., high-frequency energy ratio per layer/branch) and correlate it with accuracy across model variants.\n\n- QUAL: The experimental scope is broad, covering ImageNet-1K classification, COCO detection/instance segmentation with Mask R-CNN, and ADE20K semantic segmentation with Semantic FPN, using standard benchmarks and metrics. Evidence anchors: SRC-011, SRC-015, SRC-017, SRC-018.\n\n- QUAL: The ablation study isolates the Inception mixer components (attention, max-pooling, depthwise convolution) and the frequency ramp direction, showing monotonic gains from adding branches and from the proposed ramp ordering. Evidence anchors: SRC-019, SRC-020.\n\n- QUAL: The ablation is limited to a single small model and a single dataset (100-epoch ImageNet), so it is unclear whether the component contributions and ramp ordering hold for larger models or dense-prediction tasks. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for QUAL opinion 6: Repeat the mixer and ramp ablations for at least one larger model size and one dense task (e.g., COCO or ADE20K).\n\n- QUAL: Efficiency is reported only through parameter counts and FLOPs, with no measured latency, throughput, or memory, despite the paper emphasizing efficiency and computational savings. Evidence anchors: SRC-011, SRC-013, SRC-018.\n\n- Suggested revision for QUAL opinion 7: Report measured inference latency/throughput and peak memory on representative hardware for the main model sizes.\n\n- Suggested revision for SIGN opinion 1: Strengthen the broader claim by testing the frequency-splitting idea on at least one non-classification modality or a second task family beyond the three vision benchmarks, so general-purpose is empirically supported.\n\n- Suggested revision for SIGN opinion 2: Either temper the general-purpose language or add a transfer experiment (e.g., video, medical imaging, or a non-vision sequence task) to substantiate breadth.\n\n- Suggested revision for SIGN opinion 3: Add at least one additional domain-specific benchmark (e.g., fine-grained classification or a dense-prediction dataset beyond ADE20K) to show the benefit is not tied to these three datasets.\n\n- SIGN: The ablation shows only modest component contributions (attention-only 80.8% to +MaxPool 81.0% to +DwConv 81.2%; frequency-ramp variants 80.5/80.7/81.2), so the large headline gains are not clearly isolated from training-recipe, scaling, or baseline-choice confounds. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 5: Add an ablation under the full 300-epoch recipe with matched parameter/FLOP budgets isolating the Inception mixer and frequency ramp from baseline and scaling effects, and report per-component deltas with variance.\n\n- SIGN: The paper makes efficiency-oriented claims (fewer parameters/FLOPs) but provides no measured inference latency or energy on real hardware, and no discussion of societal, fairness, or environmental implications of making vision transformers more deployable. Evidence anchors: SRC-001, SRC-021.\n\n- Suggested revision for SIGN opinion 6: Add wall-clock latency/throughput and energy measurements on representative hardware, plus a brief impact statement covering benefits, potential harms, fairness, and environmental cost.\n\n- Suggested revision for SIGN opinion 7: Quantify the sensitivity of results to the channel-ratio choice and discuss how practitioners should set it, to improve practical usability.\n\n- Suggested revision for ORIG opinion 2: Provide a controlled comparison against serial hybrids and against parallel hybrids that process all channels in each branch, to demonstrate that the channel-splitting combination is the source of gains rather than the added conv/pooling capacity.\n\n- Suggested revision for ORIG opinion 3: Complement the qualitative Fourier/Grad-CAM visualizations with a quantitative experiment that correlates measured high-frequency energy with task accuracy across model variants, to move the insight beyond visualization.\n\n- ORIG: The frequency-ramp hypothesis (lower layers need more high-frequency capacity, higher layers more low-frequency capacity) is supported mainly by a single three-row ablation and by reference to prior observations, without a principled derivation or testing across multiple architectures. Evidence anchors: SRC-010, SRC-020.\n\n- Suggested revision for ORIG opinion 4: Add a principled analysis or a broader sweep of channel-ratio schedules across model sizes and tasks, and test whether the monotonic trend holds beyond the single backbone configuration.\n\n- ORIG: The evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K segmentation) with comparisons against CNNs, ViTs, and hybrid ViTs, and includes ablations of the mixer components and the frequency-ramp structure. Evidence anchors: SRC-011, SRC-013, SRC-017, SRC-018.\n\n- Suggested revision for ORIG opinion 5: Report variance across seeds and matched-setting efficiency comparisons (params/FLOPs) for the headline gains, since the experimental setup itself is derivative of existing benchmarks rather than a new protocol.\n\nalternatively, add a diagnostic benchmark that directly measures high- vs. low-frequency modeling capability."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 1,
+              "average": 3.0,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 1,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "1.\tStrong motivation. As the self-attention operation captures the long-range dependency (shown in Figure 1(a)(b)), a local branch with convolution and pooling operations is well-motivated to compensate the frequency preference of attention operation.\n\nAlso, the structure that gradually increases the global operation channel makes sense to me",
+            "test_text": "- QUAL: The frequency ramp structure requires manually defined per-block channel ratios, and the paper itself acknowledges this as a limitation without providing a principled selection rule. Evidence anchors: SRC-010, SRC-021."
+          },
+          "QUAL-REP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 4,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 3,
+              "completeness": 4,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 4,\n  \"clarity\": 3\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n- Do you plan to make your code publicly available for follow-up research?",
+            "test_text": "- Suggested revision for QUAL opinion 3: Report the exact channel-ratio schedule used for each model size and analyze sensitivity to those ratios, or provide an automated selection procedure.\n\n- QUAL: The paper states that code and models will be released but does not provide them, and key architectural details such as the per-block channel ratios and full model configurations are deferred to an appendix not included in the reviewed text. Evidence anchors: SRC-001, SRC-010, SRC-021.\n\n- Suggested revision for QUAL opinion 8: Release code/models and include the exact channel-ratio schedule and full configuration tables in the main paper or supplementary material.\n\n- QUAL: Training recipes for classification, detection, and segmentation are described with optimizer, learning rate, weight decay, batch size, epochs/iterations, input sizes, and codebases (timm, mmdetection, mmsegmentation), which supports reproduction. Evidence anchors: SRC-011, SRC-015, SRC-017.\n\n- CLAR: The pooling/upsampling configuration is under-specified: the text says kernel size and stride are set to 2 only at the first two stages, but does not state the values used at the remaining stages, nor the pooling type/kernel for the low-frequency branch beyond average pooling. Evidence anchors: SRC-009.\n\n- Suggested revision for CLAR opinion 8: Include the concrete per-stage C_h/C and C_l/C values for at least one model variant in the main text.\n\n- POL: The paper states that code and models will be released without providing an anonymized repository link, so no artifact-based identity leak is present, but also no anonymized artifact is available for verification. Evidence anchors: SRC-001."
+          },
+          "SIGN-BRD": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 3.1666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 2,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 2
+            },
+            "ref_text": "- It will be great if the authors could share some insights on the future work that can be derived from this work.",
+            "test_text": "- SIGN: The paper addresses a broadly relevant problem, equipping vision transformers with high-frequency/local modeling, and frames it via a frequency-spectrum analysis (Fourier spectrum and relative log amplitudes in Fig. 1) that is likely to interest the wider ViT/CNN-hybrid community. Evidence anchors: SRC-001, SRC-003, SRC-007.\n\n- SIGN: The general-purpose backbone framing is supported only by vision tasks (classification, detection, segmentation); no non-vision modality or cross-domain transfer is demonstrated, limiting evidence for broad research impact. Evidence anchors: SRC-005, SRC-021."
+          },
+          "SIGN-IMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 5,
+              "average": 4.5,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 5,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 5,\n  \"completeness\": 5,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Please put more discussions on societal impact.\nNo",
+            "test_text": "- SIGN: The paper makes efficiency-oriented claims (fewer parameters/FLOPs) but provides no measured inference latency or energy on real hardware, and no discussion of societal, fairness, or environmental implications of making vision transformers more deployable. Evidence anchors: SRC-001, SRC-021.\n\n- Suggested revision for SIGN opinion 6: Add wall-clock latency/throughput and energy measurements on representative hardware, plus a brief impact statement covering benefits, potential harms, fairness, and environmental cost.\n\n- SIGN: The authors acknowledge a practical limitation, manually defined channel ratios in the frequency ramp requiring experience and suggesting NAS as a fix, which is a useful honesty signal but does not address deployment or societal impact. Evidence anchors: SRC-021."
+          },
+          "SIGN-SOT": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 5,
+              "average": 4.5,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 5,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "👍 The proposed iFormer shows slightly better performance while enjoying smaller GFLOPs.\n\n3.\tPromising empirical results. On ImageNet, iFormer-S/iFormer-B surpass the current best performed architecture by 0.5 %/0.7% in accuracy on 224 resolution. The iFormer-B achieves 48.3 mAP on COCO2017 val and 48.6 mIOU on ADE20K. All results are surprisingly well.",
+            "test_text": "- SIGN: Reported improvements are consistent and non-trivial across model sizes and tasks, e.g., iFormer-S reaches 83.4% top-1 vs. DeiT-S 79.8% and slightly above Swin-B (83.3%) with about 1/4 parameters and 1/3 FLOPs, and iFormer-B reaches 84.6% top-1. Evidence anchors: SRC-001, SRC-011, SRC-013."
+          }
+        },
+        "only_ref_tag": [],
+        "only_test_tag": [
+          "CLAR-FIG",
+          "ORIG-ANL",
+          "ORIG-EXP",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-PLG",
+          "QUAL-STA",
+          "SIGN-DOM"
+        ]
+      },
+      "evaluation_epoch": 0,
+      "metric_counts": {
+        "Average": 1,
+        "BERT.": 1,
+        "BLEU": 1,
+        "Clarity": 1,
+        "Complete.": 1,
+        "Correct.": 1,
+        "Ground.": 1,
+        "Paper.": 1,
+        "ROUGE-L": 1,
+        "Thoro.": 1,
+        "Verify.": 1
+      },
+      "metrics": {
+        "Average": 3.627272727272727,
+        "BERT.": 81.65988326072693,
+        "BLEU": 0.6299423350085004,
+        "Clarity": 4.2727272727272725,
+        "Complete.": 176.9230769230769,
+        "Correct.": 3.272727272727273,
+        "Ground.": 4.636363636363637,
+        "Paper.": 4.0,
+        "ROUGE-L": 7.622971928920938,
+        "Thoro.": 2.5454545454545454,
+        "Verify.": 3.3
+      },
+      "paper_id": "qf12cWVSksq",
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.166666666666667,
+        "claim_extraction": "claim",
+        "clarity": 4,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "partition": "static",
+      "protocol": "research-v2-development-coco-paper-v1",
+      "raw": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/stages/evaluation/result-001.json",
+        "sha256": "5c5a10b620514f7363607ae275817d133a297eae44134c28cd2fc567456c5b1b"
+      },
+      "review": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/final_reviews/candidate-0001/qf12cWVSksq.json",
+        "sha256": "31c9c16e066603fd5ae6c057dc0f4d7871c7d174c5d4f7f47985c1290171df68"
+      },
+      "run_id": "0930-smallflow-20261009-v2",
+      "scoring_protocol": {
+        "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+        "protocol": "research-v2-coco-deepseek-judge-v2",
+        "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+      },
+      "status": "complete"
+    }
+  ],
+  "run_id": "0930-smallflow-20261009-v2",
+  "scoring_protocol": {
+    "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+    "protocol": "research-v2-coco-deepseek-judge-v2",
+    "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+  },
+  "stage_integrity": {
+    "classify": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/integrity/classify.json",
+      "sha256": "8a0d5fbd38871a6b65d41202cd443e9955ebb049b8da22eed44c2d30ca224bb3"
+    },
+    "evaluation": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/integrity/evaluation.json",
+      "sha256": "8bac8f30960096a2a6f2e988e94a935b47b5b43432ca9957b5de62236ba62d74"
+    },
+    "split": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/integrity/split.json",
+      "sha256": "28b3531fa75063a7a7ea5845349d956b6cda7c3fe510da1b01823faba3afc069"
+    }
+  },
+  "status": "complete"
+}

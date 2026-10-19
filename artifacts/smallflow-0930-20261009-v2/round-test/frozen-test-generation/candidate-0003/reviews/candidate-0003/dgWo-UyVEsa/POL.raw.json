@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:50:59.678907+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "980ed94fcc2433e3abb92d09e106e9c0f4724f854cc3e93f372795d25f0b7498",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a theoretical machine learning paper on Linear Label Ranking (LSF) with bounded (Massart-style) noise under Gaussian marginals. It provides non-proper and proper learning algorithms with sample complexity guarantees for Kendall's Tau distance and top-r disagreement, using a reduction to binary Massart halfspace learning plus a second-order conic program. The paper is purely theoretical, uses no human-subjects or scraped data, and includes a brief conclusion statement about social impact.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is anonymized, using \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying names, institutions, or URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper contains no acknowledgements section or self-identifying references that would compromise double-blind review.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only synthetic distributional assumptions (standard Gaussian marginals and abstract noisy ranking distributions) and does not rely on any personal, scraped, or licensed datasets, so there are no privacy or consent concerns.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper does not discuss fairness, bias, or potential harms to marginalized populations, but given its purely theoretical nature and abstract synthetic setting, no direct ethical harms arise.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: If the authors wish to strengthen the ethics discussion, they could briefly note that downstream applications (e.g., ad targeting) may inherit biases from training rankings, though this is not required for a theory paper.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no substantive consideration of downstream uses such as ad targeting mentioned in the introduction.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Expand the conclusion to acknowledge that ranking/ad-targeting applications could propagate or amplify biases in observed rankings, and note any limitations of the bounded-noise assumption.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not report IRB/ethics approvals or software/data licenses, which is expected and acceptable for a purely theoretical contribution with no data or code artifacts.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior work on Massart noise, label ranking, and convex geometry; no evidence of plagiarism or dual submission is present.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Will the broader-impact statement be expanded beyond the single boilerplate sentence, given the paper's own motivating example of ad targeting?\n- Are there any licensing or attribution obligations for the cited algorithms (e.g., MFAS approximation, MassartLTF) that should be noted?\n- Do the authors foresee any fairness or bias implications when LSFs are deployed on real ranking data, even though the analysis assumes synthetic Gaussian marginals?\n\nRecommendation: Accept",
+  "request_sha256": "3485b66904db72c3d98d894988d23a7a335ea235b69c70d4e67fc4e8971077db",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "6bdd0d0ac739e87d9279820d6112c03578989dce214d82d58ce149e9af2adee9"
+  },
+  "review_plan_identity_sha256": "4a68ced3312c8f8a0e10e9158d13d7e33aaa89cf155b48580c96732a38ad04db",
+  "role": "POL",
+  "run_id": "candidate-0003"
+}

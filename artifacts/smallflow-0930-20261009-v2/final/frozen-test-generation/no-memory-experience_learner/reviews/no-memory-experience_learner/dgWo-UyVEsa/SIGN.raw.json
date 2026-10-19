@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:33:51.099414+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e569140651378aba20f3654ef4adcb6bf2590055cfe2fa2e14000f342a4533e7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for the fundamental class of Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where each pairwise order is flipped with probability at most η<1/2. It provides the first efficient algorithms with provable guarantees for this noisy linear LR setting: a proper learner achieving ε normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner for top-r disagreement with Õ(dkr/ε) samples. Technically, it reduces LR to O(k²) Massart halfspace problems, aggregates them via a voting/MFAS scheme, then \"compresses\" the O(k²) classifiers into a k×d matrix via a second-order conic program; for top-r it proves a new geometric bound linking top-r disagreement to an angle metric via Gaussian surface area of homogeneous polyhedral cones.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper opens a new theoretically grounded direction by giving the first provable guarantees for noisy linear label ranking, connecting LR to the well-studied Massart halfspace literature and thereby likely to influence both learning-theory and ranking communities.\n  evidence_anchors: [SRC-005, SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: Explicitly articulate the transferable technical primitives (binary decomposition + convex compression; cone-disagreement bound) as reusable tools for other multiclass/structured prediction problems to broaden perceived impact.\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broader impact is somewhat constrained by strong distributional assumptions (standard Gaussian marginals, bounded noise η<1/2), which the paper itself acknowledges limit generality, so the paradigm's reach beyond Gaussian-marginal settings is currently unclear.\n  evidence_anchors: [SRC-004, SRC-011]\n  confidence: 3\n  actionable_suggestion: State precisely which results extend to isotropic log-concave or other marginals and quantify the gap, so readers can judge how broadly the framework transfers.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the LR domain, the work addresses an important gap: prior LR methods (probabilistic, tree-based, instance-based) largely lack provable guarantees and/or fail under noise, whereas this paper provides efficient, noise-tolerant, proper learners with compact O(kd) representations and O(kd + k log k) prediction.\n  evidence_anchors: [SRC-006, SRC-009, SRC-011]\n  confidence: 4\n  actionable_suggestion: Add a small empirical or synthetic validation on a standard LR benchmark to demonstrate the practical relevance of the proper representation and noise robustness, even if the contribution is primarily theoretical.\n- subcategory: SIGN-DOM\n  polarity: neutral\n  claim: The top-r disagreement formulation is well-motivated for applications such as ad targeting, but the paper provides no domain-specific benchmark or empirical demonstration, so domain benefits remain argued rather than shown.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: Either provide a concrete application-grounded experiment or clearly scope the claim as a theoretical guarantee, avoiding over-claiming practical domain impact.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexities are argued to be qualitatively optimal: Õ(d log(k)/ε) matches the Ω(d/ε) information-theoretic lower bound for k=2 (Massart halfspaces), and the top-r bound is essentially tight for r=O(1) via the Θ(kd) top-1 lower bound.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: Make the optimality argument more explicit (e.g., a short proposition mapping the k=2 reduction to the known lower bound) so the SOTA-improvement claim is self-contained.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement is established only in theory; there is no empirical comparison against existing LR baselines, so the magnitude of practical gains over state-of-the-art LR methods is not demonstrated.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Include experiments comparing against standard LR baselines (e.g., pairwise-preference and forest-based methods) under controlled noise to substantiate the practical improvement.\n- subcategory: SIGN-SOT\n  polarity: neutral\n  claim: The top-r result's dependence on k (O(k²d) for r=k) is acknowledged as potentially improvable, indicating the improvement over the best conceivable bound is not fully settled for large r.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: Clarify the gap between the achieved O(k²d) and the O(dk) information-theoretic sufficiency for full ranking, and discuss whether the convex-program approach can be sharpened.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The societal-impact discussion is minimal—a single sentence asserting no negative social impact—with no consideration of fairness, who benefits or may be harmed, or environmental/computational costs, despite applications like ad targeting being mentioned.\n  evidence_anchors: [SRC-011]\n  confidence: 4\n  actionable_suggestion: Add a brief broader-impact paragraph discussing potential fairness concerns in ranking/ad-targeting applications, data-collection assumptions, and the computational footprint of the algorithms.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The proper learner yields a compact, efficient representation (O(kd) memory, O(kd + k log k) inference), which is a practical accessibility/efficiency benefit over improper O(k²)-classifier alternatives.\n  evidence_anchors: [SRC-006, SRC-009]\n  confidence: 4\n  actionable_suggestion: Quantify the practical speed/memory advantage concretely (e.g., a table of inference cost vs. improper baseline) to strengthen the practical-impact case.\n\nKey questions for the authors:\n- Which of your guarantees extend beyond standard Gaussian marginals (e.g., isotropic log-concave), and how much do the sample complexities degrade?\n- Can you provide any empirical validation, even synthetic, showing the proper learner's noise robustness and efficiency versus standard LR baselines?\n- How tight is the top-r sample complexity for large r, and is the O(k²d) bound for r=k improvable with an efficient algorithm?\n- What are the concrete fairness and societal risks of deploying these ranking methods in applications like ad targeting, and how might they be mitigated?\n\nRecommendation: Weak Accept",
+  "request_sha256": "3346c93fd0140851867b2627f49ec74d9e47d6fa8a9f55825aebef4460f8b745",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "c00ab3205b4d388488201e5bcbca1585faaf095f9c4b11aec69214396622c96d"
+  },
+  "review_plan_identity_sha256": "075adf2f915da04fa8d2f09a144bd9a1f13c33d74a65a306933dd59837ec8c8d",
+  "role": "SIGN",
+  "run_id": "no-memory-experience_learner"
+}

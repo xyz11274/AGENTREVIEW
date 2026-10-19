@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T07:10:53.323780+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "8235ad69b18e6092565d0ca2aa7786ede274e3303c06cc7d567491fcd0a7bc52",
+    "request_sha256": "54699c66f86c645bb159aab17f02c61e24c31aece3af1b6fbe7873ef015f3a7d",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "723f021da995931944eba3bdb2aecc861cae6f94a40d34f9fa623ed30933e652",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus SLS initialization) and #SAT (via learning the Bethe approximation of the partition function). The paper is organized into Abstract, Introduction, Preliminaries, Methodology (BP rewriting, NSNet framework, SAT solving, model counting), Experiments, Related Work, and Discussion. The writing is generally clear and the pipeline is well motivated, but several notation and figure issues reduce reproducibility.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a logical flow from preliminaries (factor graphs, BP) through a BP rewriting, the NSNet framework, and separate SAT/#SAT sections, making the overall narrative easy to follow.\n  evidence_anchors: [SRC-004, SRC-005, SRC-008, SRC-010, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The motivation for marginal inference over single-assignment prediction is clearly articulated through Question 1 and the surrounding discussion, which helps the reader understand the design choice.\n  evidence_anchors: [SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The message passing scheme is presented with neural operators A1, A2, A3 but the paper does not specify their input/output dimensions, whether they share parameters across iterations, or how the flip-value term in A2 is constructed, which hinders step-by-step reproduction.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a short pseudocode block or explicit specification of A1/A2/A3 (input/output shapes, parameter sharing across iterations, and how m(1-x_i) is obtained) so the update is self-contained.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The enumeration subscript x_a* \\ x_i in Equations 5, 7, and 10 is described only in prose and remains ambiguous about exactly which assignments are enumerated and how the \"at least one satisfying edge\" constraint is enforced.\n  evidence_anchors: [SRC-007, SRC-009]\n  confidence: 4\n  actionable_suggestion: Define the enumeration set formally (e.g., as a set of assignments to clause a with x_i fixed) and give a small worked example on the Figure 2 formula.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The paper provides a clear probabilistic interpretation of the BP messages (variable-to-clause as log probability when the clause is ignored; clause-to-variable as log probability the clause is satisfied), which grounds the notation.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is inconsistent between the BP messages and the NSNet embeddings: the same symbols m_{i→a}(x_i) and m_{a→i}(x_i) are used for both scalar log-messages and d-dimensional edge embeddings, and the initial embeddings are named h_{c2a} and h_{a2c} while the messages are named m, without a mapping.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: Use distinct notation (e.g., scalar messages vs. bold vector embeddings) and explicitly state the correspondence between h_{c2a}/h_{a2c} and the m embeddings.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The normalization constant z_{i→a}^{(k)} in Equation 5 is introduced but its exact definition and how it is computed in the neural version (Equation 6) is not stated, leaving a gap between the BP rewriting and the NSNet update.\n  evidence_anchors: [SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: State the closed form of z_{i→a}^{(k)} and clarify whether A2 in Equation 6 plays the role of this normalization.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the unsupervised SAT loss jumps from the Bayesian framing to the product over clauses in Equation 9 without explaining the independence assumption that licenses factoring P_θ(S=1) into per-clause terms.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add a sentence stating the (approximate) independence assumption across clauses and justify why the product decomposition is valid.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 gives a clear high-level overview of the pipeline for both SAT and #SAT, and Figure 2 clearly illustrates the proposed graph representation with solid/dashed edges distinguishing satisfying/dissatisfying assignments.\n  evidence_anchors: [SRC-001, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3 (BIRD benchmark) is referenced only as \"Left\" and \"Right\" panels with RMSE and cactus plots, but the axes, units, and category labels are not described in the caption, making the plots hard to interpret from the text alone.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define axes, units, and the meaning of each curve/category, and ensure category labels are legible.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 reports T_best but the caption does not explain how T_best is selected (e.g., on validation vs. test), which affects interpretation of the reported accuracies.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Clarify in the Table 1 caption whether T_best is chosen on validation or test data and how ties are broken.\n\nKey questions for the authors:\n- Can you provide explicit input/output dimensions and parameter-sharing details for A1, A2, A3, and clarify how m(1-x_i) is computed?\n- How is the normalization constant z_{i→a}^{(k)} defined and computed in the neural update, and does A2 implement it?\n- What independence assumption justifies the per-clause product decomposition in Equation 9?\n- Can you disambiguate the notation between scalar BP messages and d-dimensional NSNet embeddings, and map h_{c2a}/h_{a2c} to the m embeddings?\n- How is T_best selected in Table 1, and can the Figure 3 caption be expanded to define axes and units?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "16dec739e606d065871aaffd6ed498cfa606097094d8612e22f671a629e14ea5",
+      "prompt_sha256": "54699c66f86c645bb159aab17f02c61e24c31aece3af1b6fbe7873ef015f3a7d"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems\nWe present the Neural Satisfiability Network (NSNet), a general neural framework that models satisfiability problems as probabilistic inference and meanwhile exhibits proper explainability. Inspired by the Belief Propagation (BP), NSNet uses a novel graph neural network (GNN) to parameterize BP in the latent space, where its hidden representations maintain the same probabilistic interpretation as BP.  NSNet can be flexibly configured to solve both SAT and #SAT problems by applying different learning objectives. For SAT, instead of directly predicting a satisfying assignment, NSNet performs marginal inference among all satisfying solutions, which we empirically find is more feasible for neural networks to learn. With the estimated marginals, a satisfying assignment can be efficiently generated by rounding and executing a stochastic local search. For #SAT, NSNet performs approximate model counting by learning the Bethe approximation of the partition function. Our evaluations show that NSNet achieves competitive results in terms of inference accuracy and time efficiency on multiple SAT and #SAT datasets.",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "723f021da995931944eba3bdb2aecc861cae6f94a40d34f9fa623ed30933e652",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "5a054c74a196a04590361abef888c4fdf995d9822ca2948303188d3b71d7c41f",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper introduces NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus SLS initialization) and #SAT (via learning the Bethe approximation of the partition function). The paper is organized into Abstract, Introduction, Preliminaries, Methodology (BP rewriting, NSNet framework, SAT solving, model counting), Experiments, Related Work, and Discussion. The writing is generally clear and the pipeline is well motivated, but several notation and figure issues reduce reproducibility.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a logical flow from preliminaries (factor graphs, BP) through a BP rewriting, the NSNet framework, and separate SAT/#SAT sections, making the overall narrative easy to follow.\n  evidence_anchors: [SRC-004, SRC-005, SRC-008, SRC-010, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The motivation for marginal inference over single-assignment prediction is clearly articulated through Question 1 and the surrounding discussion, which helps the reader understand the design choice.\n  evidence_anchors: [SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The message passing scheme is presented with neural operators A1, A2, A3 but the paper does not specify their input/output dimensions, whether they share parameters across iterations, or how the flip-value term in A2 is constructed, which hinders step-by-step reproduction.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a short pseudocode block or explicit specification of A1/A2/A3 (input/output shapes, parameter sharing across iterations, and how m(1-x_i) is obtained) so the update is self-contained.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The enumeration subscript x_a* \\ x_i in Equations 5, 7, and 10 is described only in prose and remains ambiguous about exactly which assignments are enumerated and how the \"at least one satisfying edge\" constraint is enforced.\n  evidence_anchors: [SRC-007, SRC-009]\n  confidence: 4\n  actionable_suggestion: Define the enumeration set formally (e.g., as a set of assignments to clause a with x_i fixed) and give a small worked example on the Figure 2 formula.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The paper provides a clear probabilistic interpretation of the BP messages (variable-to-clause as log probability when the clause is ignored; clause-to-variable as log probability the clause is satisfied), which grounds the notation.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is inconsistent between the BP messages and the NSNet embeddings: the same symbols m_{i→a}(x_i) and m_{a→i}(x_i) are used for both scalar log-messages and d-dimensional edge embeddings, and the initial embeddings are named h_{c2a} and h_{a2c} while the messages are named m, without a mapping.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: Use distinct notation (e.g., scalar messages vs. bold vector embeddings) and explicitly state the correspondence between h_{c2a}/h_{a2c} and the m embeddings.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The normalization constant z_{i→a}^{(k)} in Equation 5 is introduced but its exact definition and how it is computed in the neural version (Equation 6) is not stated, leaving a gap between the BP rewriting and the NSNet update.\n  evidence_anchors: [SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: State the closed form of z_{i→a}^{(k)} and clarify whether A2 in Equation 6 plays the role of this normalization.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the unsupervised SAT loss jumps from the Bayesian framing to the product over clauses in Equation 9 without explaining the independence assumption that licenses factoring P_θ(S=1) into per-clause terms.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add a sentence stating the (approximate) independence assumption across clauses and justify why the product decomposition is valid.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 gives a clear high-level overview of the pipeline for both SAT and #SAT, and Figure 2 clearly illustrates the proposed graph representation with solid/dashed edges distinguishing satisfying/dissatisfying assignments.\n  evidence_anchors: [SRC-001, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3 (BIRD benchmark) is referenced only as \"Left\" and \"Right\" panels with RMSE and cactus plots, but the axes, units, and category labels are not described in the caption, making the plots hard to interpret from the text alone.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define axes, units, and the meaning of each curve/category, and ensure category labels are legible.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 reports T_best but the caption does not explain how T_best is selected (e.g., on validation vs. test), which affects interpretation of the reported accuracies.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Clarify in the Table 1 caption whether T_best is chosen on validation or test data and how ties are broken.\n\nKey questions for the authors:\n- Can you provide explicit input/output dimensions and parameter-sharing details for A1, A2, A3, and clarify how m(1-x_i) is computed?\n- How is the normalization constant z_{i→a}^{(k)} defined and computed in the neural update, and does A2 implement it?\n- What independence assumption justifies the per-clause product decomposition in Equation 9?\n- Can you disambiguate the notation between scalar BP messages and d-dimensional NSNet embeddings, and map h_{c2a}/h_{a2c} to the m embeddings?\n- How is T_best selected in Table 1, and can the Figure 3 caption be expanded to define axes and units?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "no-memory-vector_search",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "4e2537478ae673750d083401c7bcce291bc4ae21a6dce4a9a0068c4dd6a9d419",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "ORIG",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "bbe5d8fb36e1940394219e26587772ed88071aa4a376de1997842f4fad24e8f6",
+      "review_sha256": "c760afec2bf333782fad0dcb1298106e08748d4f89e58fd96455aee40f1c629a"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "111576c230ae5e746442fae4ff10d5c709593b8fabce902af3cafb88d09d0771",
+    "item_id": "031d00404f84132317cb125beb57fe5d0883460782e116e99664ad52fe6e035a",
+    "payload": {
+      "evidence_to_check": "Look for: (1) explicit statements contrasting the proposed setting with standard autoencoder training and formal assumptions; (2) pseudocode/complexity analysis in the main text rather than only appendix; (3) citations to prior work for the encoding scheme and a clear statement of incremental novelty; (4) whether propositions/theorems apply to the model class used in experiments; (5) whether the evaluation protocol is new versus reused datasets/folds; (6) whether qualitative visualizations are backed by quantitative experiments; (7) honest limitations (e.g., near-perfect decoding only for small models, ambiguity with continuous leaves) and whether they are developed into systematic ablations.",
+      "failure_mode": "Over-crediting a paper for a new problem framing while under-crediting the inherited encoding mechanism, or conversely dismissing the work as incremental without recognizing the novel decoding/imputation components. Also failing to notice that theoretical guarantees apply only to idealized model classes not used in experiments, or treating qualitative insights as established without quantitative evidence.",
+      "review_heuristic": "Separate the encoding and decoding contributions: check whether the encoding mechanism is inherited from prior work (e.g., hidden activations as features) and whether the decoding/imputation components are genuinely new. Credit the new problem framing and algorithmic reuse of inference (e.g., MPE traversal as a decoder) as originality, but require explicit delineation of what is new versus inherited. For theoretical claims, verify whether the analysis covers the models actually used in experiments (e.g., non-selective SPNs) or only idealized cases. For experimental novelty, distinguish a new evaluation protocol from new datasets/benchmarks. For qualitative insights (e.g., abstraction level indexed by scope length), require quantitative support before treating them as established.",
+      "reviewer_dimension": "ORIG",
+      "trigger": "Reviewing an ORIG assessment of a paper that repurposes an existing probabilistic architecture (e.g., SPNs/MPNs) as an encoder-decoder or representation-learning framework, especially when the encoding step resembles prior work and the decoding step is the main novelty.",
+      "why_it_matters": "ORIG reviews must fairly weigh novel problem formulations, algorithmic reuse, and creative combinations against inherited components. Misjudging the boundary between new and prior work leads to inflated or deflated originality scores and misses actionable guidance for authors to clarify their contributions."
+    },
+    "role": "ORIG",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "bbe5d8fb36e1940394219e26587772ed88071aa4a376de1997842f4fad24e8f6"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

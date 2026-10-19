@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T08:53:11.237349+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "9313efee0e579f152d5ae45f81653feb17459da5b3209152af5fec26b8e4af61",
+    "request_sha256": "622c00d960a313cb6a0b1a7176186a3a523a34da4423978b05989c0e43db14e3",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: NSNet is a graph neural network framework that parameterizes Belief Propagation in a latent space for SAT and #SAT. It defines edge embeddings on a bipartite assignment-clause graph, uses BP-style aggregation (sum and LSE) with learnable MLPs, and provides two objectives: an unsupervised MLE loss for marginal inference (SAT) and an MSE loss on Bethe free energy for partition function estimation (#SAT). Experiments cover SATLIB for SAT and BIRD/SATLIB for #SAT, comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and Proposition 1 explicitly shows BP is recovered as a special case (d=1, identity A1/A3, normalization A2), grounding the \"neural extension of BP\" claim in a concrete reduction.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The unsupervised SAT loss in Equation 9 factorizes P(S=1) as a product over clauses, which assumes clause satisfiability events are independent; this independence assumption is not justified and may bias the estimated marginals, yet it is central to the training objective.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a discussion/derivation clarifying the independence assumption behind the product decomposition and, if possible, an ablation or analysis of how much this approximation affects marginal quality.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT objective trains directly on ground-truth log counts via MSE (Section 3.4), which means the model is supervised by a #SAT solver; the paper acknowledges this in Limitations but the method's \"standalone approximate solver\" framing is weakened by this dependence.\n  evidence_anchors: [SRC-013, SRC-022]\n  confidence: 4\n  actionable_suggestion: Report the source and cost of ground-truth labels used for training and quantify how label availability limits applicability to hard instances.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT evaluation is broad, spanning five SATLIB categories (RND3SAT, BMS, CBS, GCP, SW-GCP) with 46,200 instances and variable counts 100–600, and includes both initial-assignment accuracy and SLS-solver accuracy metrics.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The paper includes an ablation over training strategy (supervised vs. unsupervised) and over message-passing iterations T, showing unsupervised NSNet (27.9%) substantially outperforms supervised NSNet (9.4%) and NeuroSAT variants.\n  evidence_anchors: [SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: For #SAT on BIRD, NSNet's RMSE (0.94) is far worse than ApproxMC3 (0.03), and the paper's headline \"competitive precision\" claim rests on being better than BPNN/F2 rather than on parity with the strongest baseline; the accuracy gap is large and under-discussed.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a more explicit error analysis of where NSNet's counting estimates fail relative to ApproxMC3, and temper the \"competitive precision\" framing accordingly.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Core hyperparameters are stated (feature dimension d=64, T=10, 3 hidden layers of 64 units, ReLU, A100 GPU, 8 CPU cores), and dataset splits are given (60/20/20 for SATLIB, 70/30 for BIRD).\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key implementation details are deferred to an Appendix that is not included in the reviewed text, and no code release is mentioned; the exact MLP architectures for A1/A2/A3, the SLS initialization modification, and the LSE enumeration handling are not fully specified in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-014]\n  confidence: 3\n  actionable_suggestion: Provide the full architecture specification and the SLS-initialization modification in the main text or a linked repository to enable reproduction.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: Comparisons are made against directly relevant prior work, including BP, NeuroSAT, PDP, QuerySAT, BPNN, and the SOTA approximate counters ApproxMC3 and F2, with a related-work section distinguishing NSNet from NEBP, BPNN, FE-NBP, FGNN, and FE-GNN.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper notes the loss \"bears a resemblance\" to QuerySAT but does not provide a controlled comparison isolating the effect of the marginal-inference formulation versus the loss itself; the closest same-family baseline (QuerySAT) is compared only at the solver level.\n  evidence_anchors: [SRC-012, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an ablation that applies the same unsupervised loss to a NeuroSAT-style architecture to disentangle the contribution of the graph representation from the training objective.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is uneven: SLS-solver results report mean and standard deviation over 10 runs (Table 2), but the initial-assignment results (Table 1) and the #SAT RMSE results (Figure 3, Table 3) report single values without variance or significance tests, so improvements over BP/NeuroSAT cannot be judged statistically meaningful.\n  evidence_anchors: [SRC-015, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report standard deviations or confidence intervals across multiple training seeds for Tables 1 and 3 and Figure 3, and apply a paired significance test on the main comparisons.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The #SAT runtime comparison mixes GPU-batched neural inference against CPU sequential solvers, and the reported \"three orders of magnitude\" speedup is not normalized for hardware or batch parallelism, making the efficiency claim hard to interpret fairly.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Report per-instance wall-clock on comparable hardware or explicitly normalize for batching/GPU parallelism when claiming speedups.\n\nKey questions for the authors:\n- What justifies the clause-independence factorization in Equation 9, and how sensitive are the estimated marginals to this assumption?\n- How are ground-truth log counts obtained for #SAT training, and what is the cost/feasibility for hard instances?\n- Can you provide variance/confidence intervals and significance tests for Tables 1 and 3 and Figure 3?\n- How is the runtime comparison normalized given GPU-batched neural inference versus CPU sequential solvers?\n- Can you isolate the contribution of the marginal-inference formulation from the unsupervised loss via a controlled ablation?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "08eb3e37619bd7a0d5f700cf3a73e3e488b877a9e8561c3a948bd73a3339720d",
+      "prompt_sha256": "622c00d960a313cb6a0b1a7176186a3a523a34da4423978b05989c0e43db14e3"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "04ddd79ce156e8157dd3ffcf2bb2fff4d3fddf4235bd71e5c3c4f5d555add54b",
+              "tokens": 88
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "57ad291abfc41652942c114780ee1dfcfd4e46066eddc88264c1b8be2ce5ae9b",
+              "tokens": 79
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "8fce48291709bc978adcf01a3f46c9b232f2a0bbc181ad3d85297e81ce5752a9",
+              "tokens": 149
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "307389e3371e54c14f92fe70e3c3f3df6f48e4ffaaf2df87fcca5bd39768c7d5",
+              "tokens": 141
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "b23d16fd8a6b952e6133b50850376ff4db29b04c0ecabf3fe4786f15f4dedddb",
+              "tokens": 65
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "08345d8cca994c7f70397383f6687cb52194da2bd91ffc9f300699fc5058ab4c",
+              "tokens": 162
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 684
+        }
+      ],
+      "context": "## QUAL Review Guidance (transferable)\n\n### MET\n- Require the exact model/algorithm configuration needed to reproduce the core method: hyperparameters, resulting embedding/representation sizes, and structural statistics of any learned component. Ask: can these be reproduced from the main text alone? [1256c258eecb]\n- Check that the method specification is complete enough that an independent reader could re-implement it without guessing undisclosed settings. [1256c258eecb]\n\n### EXP\n- Verify the experimental design actually stresses the central claim across more than one axis (e.g., multiple architectures, evaluation families, hyperparameter sweeps, and downstream scenarios). If coverage is broad, note it as a strength; if narrow, flag the gap. [567535131ac0]\n- Ask whether reported gains hold across multiple runs, not just a single configuration. [6d28e566769c]\n- Check that any sweep over method-specific hyperparameters is reported and justified. [567535131ac0]\n\n### STA\n- Require variance reporting: confidence intervals or standard deviations across folds/runs, not only average metrics and average ranks. [782024b3f9d6]\n- Require significance testing on the main comparisons; ask whether improvements are statistically significant under an appropriate paired test across folds/runs. [782024b3f9d6][3cedc6646e3e][6d28e566769c]\n- Treat absence of CIs/SDs/significance tests as a rigor weakness that prevents judging whether improvements are meaningful. [782024b3f9d6]\n\n### REP\n- Check reproducibility of the main pipeline: are all hyperparameters, embedding sizes, and structural statistics of learned components stated and sufficient to reproduce results from the main text? [1256c258eecb]\n- Ask for enough specification of any algorithm/normalization procedure that reproduction does not depend on undisclosed details. [6d28e566769c]\n\n### CMP\n- Check comparisons against the most directly relevant prior line, not only generic baselines. For representation/encoding claims, require comparison to the closest same-family approaches (e.g., alternative training or feature-extraction variants of the same model class). [d2a8786adc72]\n- Ask authors to add the missing directly-relevant baselines and justify baseline selection. [d2a8786adc72]\n\n### Corrections to preserve\n- Original erroneous claim: results reported as average fold metrics and average ranks are sufficient to establish improvement. Correction: without confidence intervals, standard deviations, or significance tests, reported improvements cannot be judged statistically meaningful. [782024b3f9d6]\n- Original erroneous claim: comparing only to generic baselines suffices for an encoding/representation claim. Correction: the most directly relevant prior work is same-family SPN-based representation or discriminative approaches, and those comparisons are required. [d2a8786adc72]",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "1256c258eecbe6732cc416ab06aa46edb548a77256b1b5e6e4c9afb0487fcb88",
+              "role": "QUAL",
+              "score": 0.5844,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "3cedc6646e3e787e538f54bbe60d159367f842c4d9cc84207045e011b3e97d0b",
+              "role": "QUAL",
+              "score": 0.5661,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "d2a8786adc7255e0f4726fe3007889f1337500dd4a795f81f847f217b00f55de",
+              "role": "QUAL",
+              "score": 0.5497,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "782024b3f9d63c4078abcd3a3e2e7c614f4e66244b92cb76dd7c1e9d318ff1d1",
+              "role": "QUAL",
+              "score": 0.5493,
+              "subcategory": "STA"
+            },
+            {
+              "id": "6d28e566769cf193e2ca646fe8afd171f278c9818a950852bdc67042f882f660",
+              "role": "QUAL",
+              "score": 0.5468,
+              "subcategory": "STA"
+            },
+            {
+              "id": "567535131ac0b731bfa23df849a9b1247bb02b2c48511562753323b8f00d8da2",
+              "role": "QUAL",
+              "score": 0.5426,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## QUAL Review Guidance (transferable)\n\n### MET\n- Require the exact model/algorithm configuration needed to reproduce the core method: hyperparameters, resulting embedding/representation sizes, and structural statistics of any learned component. Ask: can these be reproduced from the main text alone? [1256c258eecb]\n- Check that the method specification is complete enough that an independent reader could re-implement it without guessing undisclosed settings. [1256c258eecb]\n\n### EXP\n- Verify the experimental design actually stresses the central claim across more than one axis (e.g., multiple architectures, evaluation families, hyperparameter sweeps, and downstream scenarios). If coverage is broad, note it as a strength; if narrow, flag the gap. [567535131ac0]\n- Ask whether reported gains hold across multiple runs, not just a single configuration. [6d28e566769c]\n- Check that any sweep over method-specific hyperparameters is reported and justified. [567535131ac0]\n\n### STA\n- Require variance reporting: confidence intervals or standard deviations across folds/runs, not only average metrics and average ranks. [782024b3f9d6]\n- Require significance testing on the main comparisons; ask whether improvements are statistically significant under an appropriate paired test across folds/runs. [782024b3f9d6][3cedc6646e3e][6d28e566769c]\n- Treat absence of CIs/SDs/significance tests as a rigor weakness that prevents judging whether improvements are meaningful. [782024b3f9d6]\n\n### REP\n- Check reproducibility of the main pipeline: are all hyperparameters, embedding sizes, and structural statistics of learned components stated and sufficient to reproduce results from the main text? [1256c258eecb]\n- Ask for enough specification of any algorithm/normalization procedure that reproduction does not depend on undisclosed details. [6d28e566769c]\n\n### CMP\n- Check comparisons against the most directly relevant prior line, not only generic baselines. For representation/encoding claims, require comparison to the closest same-family approaches (e.g., alternative training or feature-extraction variants of the same model class). [d2a8786adc72]\n- Ask authors to add the missing directly-relevant baselines and justify baseline selection. [d2a8786adc72]\n\n### Corrections to preserve\n- Original erroneous claim: results reported as average fold metrics and average ranks are sufficient to establish improvement. Correction: without confidence intervals, standard deviations, or significance tests, reported improvements cannot be judged statistically meaningful. [782024b3f9d6]\n- Original erroneous claim: comparing only to generic baselines suffices for an encoding/representation claim. Correction: the most directly relevant prior work is same-family SPN-based representation or discriminative approaches, and those comparisons are required. [d2a8786adc72]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems — review the technical quality, methodological soundness, experimental design, reproducibility, comparisons to prior work, and statistical rigor.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 3126,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 7.545264287851751,
+        "prompt_chars": 10161,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "e3c66ddf5809531ce33dce78bf7fcb24dd1bd675770f4d891a6c62c20deada1f",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: NSNet is a graph neural network framework that parameterizes Belief Propagation in a latent space for SAT and #SAT. It defines edge embeddings on a bipartite assignment-clause graph, uses BP-style aggregation (sum and LSE) with learnable MLPs, and provides two objectives: an unsupervised MLE loss for marginal inference (SAT) and an MSE loss on Bethe free energy for partition function estimation (#SAT). Experiments cover SATLIB for SAT and BIRD/SATLIB for #SAT, comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and Proposition 1 explicitly shows BP is recovered as a special case (d=1, identity A1/A3, normalization A2), grounding the \"neural extension of BP\" claim in a concrete reduction.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The unsupervised SAT loss in Equation 9 factorizes P(S=1) as a product over clauses, which assumes clause satisfiability events are independent; this independence assumption is not justified and may bias the estimated marginals, yet it is central to the training objective.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a discussion/derivation clarifying the independence assumption behind the product decomposition and, if possible, an ablation or analysis of how much this approximation affects marginal quality.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT objective trains directly on ground-truth log counts via MSE (Section 3.4), which means the model is supervised by a #SAT solver; the paper acknowledges this in Limitations but the method's \"standalone approximate solver\" framing is weakened by this dependence.\n  evidence_anchors: [SRC-013, SRC-022]\n  confidence: 4\n  actionable_suggestion: Report the source and cost of ground-truth labels used for training and quantify how label availability limits applicability to hard instances.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT evaluation is broad, spanning five SATLIB categories (RND3SAT, BMS, CBS, GCP, SW-GCP) with 46,200 instances and variable counts 100–600, and includes both initial-assignment accuracy and SLS-solver accuracy metrics.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The paper includes an ablation over training strategy (supervised vs. unsupervised) and over message-passing iterations T, showing unsupervised NSNet (27.9%) substantially outperforms supervised NSNet (9.4%) and NeuroSAT variants.\n  evidence_anchors: [SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: For #SAT on BIRD, NSNet's RMSE (0.94) is far worse than ApproxMC3 (0.03), and the paper's headline \"competitive precision\" claim rests on being better than BPNN/F2 rather than on parity with the strongest baseline; the accuracy gap is large and under-discussed.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a more explicit error analysis of where NSNet's counting estimates fail relative to ApproxMC3, and temper the \"competitive precision\" framing accordingly.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Core hyperparameters are stated (feature dimension d=64, T=10, 3 hidden layers of 64 units, ReLU, A100 GPU, 8 CPU cores), and dataset splits are given (60/20/20 for SATLIB, 70/30 for BIRD).\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key implementation details are deferred to an Appendix that is not included in the reviewed text, and no code release is mentioned; the exact MLP architectures for A1/A2/A3, the SLS initialization modification, and the LSE enumeration handling are not fully specified in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-014]\n  confidence: 3\n  actionable_suggestion: Provide the full architecture specification and the SLS-initialization modification in the main text or a linked repository to enable reproduction.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: Comparisons are made against directly relevant prior work, including BP, NeuroSAT, PDP, QuerySAT, BPNN, and the SOTA approximate counters ApproxMC3 and F2, with a related-work section distinguishing NSNet from NEBP, BPNN, FE-NBP, FGNN, and FE-GNN.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper notes the loss \"bears a resemblance\" to QuerySAT but does not provide a controlled comparison isolating the effect of the marginal-inference formulation versus the loss itself; the closest same-family baseline (QuerySAT) is compared only at the solver level.\n  evidence_anchors: [SRC-012, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an ablation that applies the same unsupervised loss to a NeuroSAT-style architecture to disentangle the contribution of the graph representation from the training objective.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is uneven: SLS-solver results report mean and standard deviation over 10 runs (Table 2), but the initial-assignment results (Table 1) and the #SAT RMSE results (Figure 3, Table 3) report single values without variance or significance tests, so improvements over BP/NeuroSAT cannot be judged statistically meaningful.\n  evidence_anchors: [SRC-015, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report standard deviations or confidence intervals across multiple training seeds for Tables 1 and 3 and Figure 3, and apply a paired significance test on the main comparisons.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The #SAT runtime comparison mixes GPU-batched neural inference against CPU sequential solvers, and the reported \"three orders of magnitude\" speedup is not normalized for hardware or batch parallelism, making the efficiency claim hard to interpret fairly.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Report per-instance wall-clock on comparable hardware or explicitly normalize for batching/GPU parallelism when claiming speedups.\n\nKey questions for the authors:\n- What justifies the clause-independence factorization in Equation 9, and how sensitive are the estimated marginals to this assumption?\n- How are ground-truth log counts obtained for #SAT training, and what is the cost/feasibility for hard instances?\n- Can you provide variance/confidence intervals and significance tests for Tables 1 and 3 and Figure 3?\n- How is the runtime comparison normalized given GPU-batched neural inference versus CPU sequential solvers?\n- Can you isolate the contribution of the marginal-inference formulation from the unsupervised loss via a controlled ablation?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

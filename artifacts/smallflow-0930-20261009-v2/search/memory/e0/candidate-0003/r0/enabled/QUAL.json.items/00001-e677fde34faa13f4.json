@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "b4280c109e94396008a122543b750dd468b894eb7a05ef3793b71fa7f3cbbd7f",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "cec04bc9e72af1a0d5718cd8b9fba7891dec8bc3cccb9af76909c29500124bab",
+      "review_sha256": "f47a93d9be02aebd56d7ffdbcee89b7c0f01f7aea26a7c148161b5a37d7472c6"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "42bbaf40366f456a1d5da8b93a425854836b172a1e973de5f26c8109eec0675b",
+    "item_id": "fa7aa7eee220ad7cc61dad5fbc7fbe2c13042fbba063eb68f46af820da2b5d1f",
+    "payload": {
+      "content": "Reusable QUAL review guidance for post-training quantization (PTQ) papers on vision transformers that optimize quantization intervals via output-similarity (Pearson correlation) and attention-map ranking losses, with bias correction and nuclear-norm sensitivity for mixed precision.\n\nMethodological soundness (QUAL-MET):\n- Strength pattern: coherent objective chain where interval search maximizes output similarity, a pairwise ranking loss preserves attention-map order, and bias correction is derived from expected output shift. Such formulations are typically well-posed and mathematically consistent.\n- Weakness pattern: mixed-precision selection criteria (e.g., a sensitivity score defined as nuclear norm times squared output error) are often under-specified. Reviewers should demand the exact per-candidate-configuration computation, the Pareto-frontier construction, and how a target model-size constraint is enforced.\n- Weakness pattern: ranking losses on attention maps frequently omit whether ranking is applied to pre-softmax scores or post-softmax probabilities, and how the hinge margin and trade-off weight interact with the similarity objective. Ask for clarification and sensitivity analysis.\n\nExperimental design (QUAL-EXP):\n- Strength pattern: broad scope across architectures (ViT-B/L, DeiT-S/B, DETR), datasets (CIFAR-10/100, ImageNet, COCO), and both fixed- and mixed-precision settings is a genuine plus.\n- Weakness pattern: ablations confined to a single model/dataset do not isolate the mixed-precision criterion from random or uniform bit allocation. Recommend additional model/dataset ablations and allocation-baseline comparisons.\n- Weakness pattern: reporting only top-1 accuracy/mAP and model size while motivating deployment on resource-constrained devices leaves latency, throughput, and energy unmeasured. Recommend measured hardware metrics or explicitly scoping claims to memory.\n\nReproducibility (QUAL-REP):\n- Strength pattern: explicit hyperparameters (e.g., alpha, beta, gamma, theta, iteration counts, calibration-set sizes, bit-width sets) support partial reproduction.\n- Weakness pattern: absence of code/model release plus missing details such as the number of candidate intervals, the search grid, and per-module bit-width mapping hinders reproduction. Recommend releasing code and specifying these.\n\nComparisons (QUAL-CMP):\n- Strength pattern: comparing against PTQ baselines (Percentile, EasyQuant, Bit-Split) and re-implementing CNN PTQ methods when no prior ViT PTQ exists is appropriate.\n- Weakness pattern: uneven baseline coverage (e.g., only Percentile for ViT-B/L while other baselines appear only for DeiT/DETR) weakens comparisons. Recommend adding all applicable baselines to every model table.\n\nStatistical rigor (QUAL-STA):\n- Weakness pattern: single-run point estimates with no significance tests, confidence intervals, or variance, especially when gains are under ~1%, do not establish statistical meaningfulness. Recommend multi-run mean/std and significance tests.\n- Weakness pattern: counterintuitive claims that quantized models can exceed full precision (e.g., 8-bit better than FP on some settings) require repeated-run evidence and analysis (e.g., calibration-set sensitivity) rather than speculation about redundancy.\n\nCorrection note: do not treat any specific numeric hyperparameter values, dataset/model combinations, or baseline names above as facts about a new paper; they are illustrative patterns from a prior review and must be re-verified against the current submission.",
+      "reviewer_dimension": "QUAL",
+      "topic": "PTQ for vision transformers: similarity/ranking-aware interval search with nuclear-norm mixed precision"
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "cec04bc9e72af1a0d5718cd8b9fba7891dec8bc3cccb9af76909c29500124bab"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-10-09T07:47:19.062481+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "466665ccff3dc00ce4c21b28cbf00d106190b966f4d152935c1413c68f0eba6e",
+    "request_sha256": "59e254f9b46362d4bdb3f7acb071bde46a5112bc0091a465e348c777cb4f8bb8",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "35f8dbf47d0f890ddb3f0a8068da990f29d1c31c37cd19e634afc96d911e437e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper studies \"dichotomous data difficulty\" (DDD) on ImageNet and beyond, showing that most validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), which masks model differences. It trains many ResNet-18 variants and evaluates SOTA models, performs a human psychophysical experiment, and includes an ethics statement, reproducibility statement, and discussion of dataset issues.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper references a public GitHub repository to be released upon acceptance and a public website (excavating.ai), but these are generic and do not reveal author identity.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper includes an explicit ethics statement addressing potential social harm, environmental impact (GPU/CO2 accounting), and psychophysical experiment consent, and it deliberately removes images containing humans and problematic ImageNet categories.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper engages with fairness/bias concerns in ImageNet, citing problematic and racist categories in the WordNet \"person\" subtree and prior work on filtering/balancing.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses ImageNet, CIFAR-100, and a self-generated Gaussian dataset but does not state licensing terms or usage conditions for the public datasets, nor provide explicit data-availability/licensing statements.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: Add explicit statements of dataset licenses/terms of use (e.g., ImageNet ILSVRC terms, CIFAR-100 license) and confirm usage complies with those terms.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: For the human psychophysical experiment, the paper reports written consent from all participants and describes compensation, and it removed images containing humans to avoid privacy concerns.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with consistent citations to prior work (e.g., error consistency, label errors, dataset bias) and shows no evidence of textual or figure duplication or dual submission.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides a reproducibility statement with code in supplementary material and a plan to publish a public GitHub repository, plus exemplary notebooks.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not include a venue-required broader-impact checklist or explicit software/data license for the released code, and the ethics statement is brief relative to the dataset-bias implications discussed.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Include the ICLR-required broader-impact/ethics checklist and specify the license under which code and any derived data will be released.\n\nKey questions for the authors:\n- What are the licensing terms under which ImageNet, CIFAR-100, and the SOTA model checkpoints were used, and do your uses comply with those terms?\n- Will the released code and any derived datasets be accompanied by an explicit open-source license?\n- Did the psychophysical experiment receive IRB/ethics-board approval, and what consent documentation was collected?\n- Have you completed the venue-required broader-impact/ethics checklist, and can you expand the ethics statement to cover dataset-bias implications more thoroughly?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "bb494f662052292574a6333df96976177cc33861871eac38acc5f2d7891d33ee",
+      "prompt_sha256": "59e254f9b46362d4bdb3f7acb071bde46a5112bc0091a465e348c777cb4f8bb8"
+    },
+    "memory": {
+      "always_on_knowledge": "Historical Review Experience is guidance, never current-paper evidence.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "9b70d5f25ba728cce3d4d01dda37f75dfb8fc182162239131a14b8af12767c99",
+              "tokens": 412
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "3aa806e6cdf1b39f7a3c324d2bfc0a2da968d2b7eb978802600506993e5b1c12",
+              "tokens": 623
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "60ccde99b52223c129f3c9ebfe262e8922d3a8ace46479a16a1026d1071a28c8",
+              "tokens": 466
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "0666272443c6cde3410b0feabb6062b066770c8853ae68ff796e46f5978b5e7f",
+              "tokens": 348
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 1849
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE POL:1 SOURCE fbe67077e950ea41af9fa0b236913eee13986c13b1080b09d736d18bda752143]\nTrigger: Reviewing a submission for policy/compliance (POL) issues, especially when the paper is anonymized but contains an Acknowledgments or other self-identifying section, and when it uses public datasets without explicit licensing or ethics statements.\nHeuristic: Check the entire PDF, including front matter, acknowledgments, footnotes, and appendix, for author names, institutions, or self-identifying URLs that break double-blind review; verify that public datasets are used under stated terms and that no PII/consent issues arise; confirm presence of venue-required broader-impact/ethics checklists and any discussion of harms, fairness, or bias; and scan for plagiarism/dual-submission signals via citations and positioning against prior art.\nEvidence to check: Anonymity placeholders on the title page and headers versus any named individuals or institutions in Acknowledgments; dataset names and citations (e.g., ILSVRC12, ImageNet 2011 21K) with or without licensing/usage statements; presence or absence of ethics, broader-impact, IRB, or checklist sections; and citation/positioning evidence relative to prior work (e.g., DeViSE, NLL, selective classification).\nFailure mode: A paper that appears anonymized in its title and body can still violate double-blind policy through a non-anonymized Acknowledgments section naming people and an institution; separately, using public datasets without licensing/consent statements and omitting required broader-impact/ethics checklists leaves policy and societal-impact requirements unmet, even when no plagiarism or dual-submission issue is evident.\nWhy it matters: Double-blind violations can compromise the integrity of peer review and may lead to desk rejection, while missing data-usage, ethics, and broader-impact disclosures violate conference and legal compliance expectations and can mask unaddressed harms or bias in taxonomy-driven predictions.\n\n[REVIEW EXPERIENCE POL:2 SOURCE e4db65691c3c3f94e970f2ec672811df8eb3d7b4c5d854cf43ac2f512a950dd1]\nTrigger: Reviewing a purely technical model-compression or efficiency paper (e.g., post-training quantization for vision transformers) that uses only public benchmark datasets and pretrained checkpoints, with no human-subjects data.\nHeuristic: Check the POL sub-dimensions systematically: (1) POL-ANO — confirm the submission uses anonymous author placeholders and contains no self-identifying text, acknowledgements, or author URLs; (2) POL-ETH — assess whether the paper discusses ethical/responsible-AI implications of making the model more deployable, especially when it motivates edge or safety-critical use; (3) POL-DAT — verify that datasets and pretrained checkpoints are public and that their licenses/terms and calibration-sampling compliance are stated; (4) POL-PLG — look for original methodology, consistent citations, and no textual/figure duplication or dual submission; (5) POL-IMP — check for a broader-impact statement, required conference checklists, ethics/IRB statements where applicable, and explicit software/data licensing or release plans. Calibrate severity: for a general compression method with no fairness-specific or dual-use harms beyond those of the underlying vision models, missing ethics discussion is a minor gap, not a severe violation.\nEvidence to check: Anonymity placeholders and absence of self-identifying text/URLs in the body and references; motivation text naming deployment targets such as mobile phones and intelligent cars; dataset and pretrained-model names (CIFAR-10/100, ImageNet, COCO2017, ViT/DeiT/DETR checkpoints) and any license/terms statements; calibration procedure description; citation apparatus and any overlap with prior work; presence or absence of broader-impact, ethics/IRB, and checklist sections; code/data release and licensing statements.\nFailure mode: Reviewers may either over-penalize a harmless technical compression paper for lacking an ethics section, or under-penalize it by ignoring missing licensing, checklist, and broader-impact disclosures. A common error is treating the absence of ethical discussion as a severe violation when the method is a general compression technique with no fairness-specific or dual-use harms beyond those of the underlying vision models; the correct treatment is a minor gap. Conversely, reviewers may miss that the paper never states dataset/checkpoint licenses or calibration-sampling compliance, and never provides code release/license information, which are genuine compliance-transparency weaknesses.\nWhy it matters: POL review ensures the submission complies with anonymity, data-use, licensing, plagiarism, and broader-impact policies. For technical efficiency papers, the key risks are implicit data-use compliance, missing required checklists/impact statements, and absent licensing/release information, while ethics discussion is often a minor gap. Correctly calibrating severity avoids both unfair rejection and overlooked compliance failures.\n\n[REVIEW EXPERIENCE POL:3 SOURCE 44a0fa16db4062946303f6d4555746ff6a8751a910d7503cfb09e5a671f7fb47]\nTrigger: Reviewing a methods/optimization paper (e.g., quantization, training algorithms) that uses only public benchmark datasets and involves no human subjects or user data, under the POL dimension.\nHeuristic: Verify each POL sub-dimension explicitly: confirm anonymization of main text and check reference lists for project-specific or self-identifying repository links; confirm datasets are public and cited, and note whether licensing terms are stated; check that prior work and reused methods are cited without textual/figure duplication; assess whether any ethics/responsible-AI discussion is warranted for a general-purpose method; and check for a broader-impact statement, required checklists, and code/license release. For low-risk methods papers, treat missing ethics discussion as neutral rather than a weakness, but treat missing broader-impact statements, checklists, and licensing as genuine gaps.\nEvidence to check: Anonymity markers and absence of author names/affiliations/self-URLs in the main text; reference list entries for framework-specific or project-specific repositories; dataset citations and any data-availability/licensing notes; citations of reused methods and prior work; presence/absence of ethics or responsible-AI statements; presence/absence of broader-impact statements and venue-required checklists; resource/reproducibility details (memory budgets, training times, hardware); code release and software license statements.\nFailure mode: Over-penalizing a low-risk methods paper for lacking an ethics discussion that is not clearly required, or conversely under-reporting genuine POL gaps such as missing broader-impact statements, incomplete checklists, unstated dataset licensing, or unlicensed code release; also failing to flag project-specific repository links that could narrow the author pool and weaken double-blind anonymity.\nWhy it matters: POL compliance is often orthogonal to technical merit, so reviewers must separate genuine policy gaps (anonymity leaks, missing impact/checklist documentation, licensing ambiguity) from non-issues (absence of ethics discussion for a method with no human-subjects or deployment claims), ensuring the dimension score reflects real compliance risk rather than boilerplate expectations.\n\n[REVIEW EXPERIENCE POL:4 SOURCE 005e2034fa7b62ef213cfa4c50c027ea628836604efe2a53b83d6bf53bbb6481]\nTrigger: Reviewing a submission for policy/compliance (POL) concerns, especially when the paper is a conference submission with author information, dataset usage, and broader-impact expectations.\nHeuristic: Check the submission for double-blind compliance by scanning the author block, acknowledgements, and self-identifying citations; verify presence of a broader-impact/ethics statement and required conference checklist; confirm dataset provenance, licensing, and privacy handling; assess whether ethical risks or dual-use are discussed; and check for plagiarism/dual submission and reliance on external companion reports for key details.\nEvidence to check: Author names, affiliations, and emails in the header; self-identifying phrases such as 'following the initial work of Vergari et al. (2016)'; presence/absence of broader-impact or ethics sections and checklists; dataset names, sources, and license/consent statements; citations to companion technical reports for experimental details; textual/figure overlap with prior work.\nFailure mode: Failing to flag an unanonymised submission that lists full author names, departments, institutions, and emails, which directly violates double-blind review policy; also missing absent broader-impact statements, missing dataset licensing/privacy statements, and unaddressed ethical or dual-use risks.\nWhy it matters: Double-blind violations can compromise the integrity of peer review and may lead to desk rejection; missing broader-impact, ethics, and data-compliance disclosures violate conference and legal expectations; unclear licensing or reliance on external reports undermines reproducibility and compliance transparency.",
+      "instruction_response": "Apply retrieved experience conditionally and verify against the Frozen Paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "POL:0",
+              "role": "POL",
+              "score": null
+            },
+            {
+              "id": "POL:1",
+              "role": "POL",
+              "score": null
+            },
+            {
+              "id": "POL:2",
+              "role": "POL",
+              "score": null
+            },
+            {
+              "id": "POL:3",
+              "role": "POL",
+              "score": null
+            }
+          ]
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 149,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.344187212176621,
+        "prompt_chars": 6421,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "35f8dbf47d0f890ddb3f0a8068da990f29d1c31c37cd19e634afc96d911e437e",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "fd5dcebe824b30257afe210bf6fa34542e67e295ccc22ed3caa89e66a0ec8514",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper studies \"dichotomous data difficulty\" (DDD) on ImageNet and beyond, showing that most validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), which masks model differences. It trains many ResNet-18 variants and evaluates SOTA models, performs a human psychophysical experiment, and includes an ethics statement, reproducibility statement, and discussion of dataset issues.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper references a public GitHub repository to be released upon acceptance and a public website (excavating.ai), but these are generic and do not reveal author identity.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper includes an explicit ethics statement addressing potential social harm, environmental impact (GPU/CO2 accounting), and psychophysical experiment consent, and it deliberately removes images containing humans and problematic ImageNet categories.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The paper engages with fairness/bias concerns in ImageNet, citing problematic and racist categories in the WordNet \"person\" subtree and prior work on filtering/balancing.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses ImageNet, CIFAR-100, and a self-generated Gaussian dataset but does not state licensing terms or usage conditions for the public datasets, nor provide explicit data-availability/licensing statements.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: Add explicit statements of dataset licenses/terms of use (e.g., ImageNet ILSVRC terms, CIFAR-100 license) and confirm usage complies with those terms.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: For the human psychophysical experiment, the paper reports written consent from all participants and describes compensation, and it removed images containing humans to avoid privacy concerns.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with consistent citations to prior work (e.g., error consistency, label errors, dataset bias) and shows no evidence of textual or figure duplication or dual submission.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides a reproducibility statement with code in supplementary material and a plan to publish a public GitHub repository, plus exemplary notebooks.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not include a venue-required broader-impact checklist or explicit software/data license for the released code, and the ethics statement is brief relative to the dataset-bias implications discussed.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Include the ICLR-required broader-impact/ethics checklist and specify the license under which code and any derived data will be released.\n\nKey questions for the authors:\n- What are the licensing terms under which ImageNet, CIFAR-100, and the SOTA model checkpoints were used, and do your uses comply with those terms?\n- Will the released code and any derived datasets be accompanied by an explicit open-source license?\n- Did the psychophysical experiment receive IRB/ethics-board approval, and what consent documentation was collected?\n- Have you completed the venue-required broader-impact/ethics checklist, and can you expand the ethics statement to cover dataset-bias implications more thoroughly?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "seed-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

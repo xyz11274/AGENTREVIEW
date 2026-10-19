@@ -1,0 +1,426 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-FIG",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "QUAL-REP",
+        "SIGN-BRD",
+        "SIGN-IMP"
+      ],
+      "paper_id": "qf12cWVSksq",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-FIG",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "QUAL-REP",
+        "SIGN-BRD",
+        "SIGN-IMP"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/coco-native/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/stages/classify/result-001.jsonl",
+    "sha256": "d0f423324ebf25e92e1ee87050e17c2fddd06f8f2eec2f7c70f6d826db548054"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/coco-native/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/integrity/evaluation.json",
+    "sha256": "88dc664f7ad68a1c3e9ac1ab0c5ab9af38dac30ccd1349decc4445d938fb8814"
+  },
+  "paper_ids": [
+    "qf12cWVSksq"
+  ],
+  "papers": {
+    "qf12cWVSksq": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-FIG": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 3,
+              "average": 3.25,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "- The authors are suggested to denote the symbols like X_{h1}, X_{h2}, Y_{h1}, and Y_{h2} in Fig. 3, which will make it much easier to relate Fig. 3 back to the text.",
+            "test_text": "5. The paper is generally well-written and clear, with helpful visualizations (Fourier spectra, Grad-CAM) that support the claims."
+          },
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 4,
+              "average": 3.75,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "> Strengths\n👍 The motivation is clear and the presented idea is very simple and easy to follow.\n\n- The paper is well-written and easy to follow. I enjoy the writing style that starts from the detailed discussions and analysis on the derived observations and then accordingly elaborates the proposed method.\n[Weaknesses]\n\n- The punctuations for Eq. 1 and Eq. 5 are missing.",
+            "test_text": "5. The paper is generally well-written and clear, with helpful visualizations (Fourier spectra, Grad-CAM) that support the claims."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 3,
+              "average": 3.1666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "2.\tSimple and efficient structure.\nInstead of applying different operations on the same feature maps, the high/low frequency mixer is applied on different channel slices in a parallel manner.\n\n[Strengths]\n- The proposed iFormer is very well-motivated. Deriving from the results of the Fourier spectrum and the relative log Fourier amplitudes, the authors accordingly develop the iFormer backbone to enhance the perception capability of the Transformer in the frequency spectrum.",
+            "test_text": "1. The novelty is somewhat incremental: the idea of combining convolution and attention in parallel is not new (e.g., CoaT, ViTAE), and channel splitting has been explored in other contexts. The specific frequency-based interpretation and the ramp structure are the main novel aspects, but the technical contribution may be considered moderate."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 4,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "👎 The proposed method does not provide any results under LARGE configurations. The authors should justify the position of the proposed iFormer on either a TINY configuration that pursues faster running speed & better efficiency or a LARGE configuration that pursues higher accuracy.\nHowever, the authors fail to show the proposed method is promising in both aspects.\nTherefore, it is necessary to present the comparisons to either [Mobile-Former, CVPR 2022](https://arxiv.org/pdf/2108.05895.pdf)/[MobileViT, ICLR 2022](https://openreview.net/pdf?id=vh-0sUt8HlG) or Swin-L/Focal-L/CSwin-L under the fair settings instead of only on an intermediate setting that the community does not care.\nPlease carefully address the above-listed weaknesses. I will increase the ratings if the proposed method shows advantages under either the TINY or  LARGE configuration.\n\nWeakness:\n1.\tLack of discussion with previous multi-branched network structure. Since the current paper focus on the design of a multi-branched block structure, a detailed comparison and discussion should be included, like ResNeXt[1], GoogleNet Family and Inception Family.\nAlthough they did not include self-attention in their branches, some of the networks do have the mixed kernel size (1x1 Vs 5x5), which is also another form of low/high frequency mixer.\nAlso, the multi-branched network seems to have better generalization and optimization properties [2] compared with the single-branched counter parts. A simple citation is insufficient to highlight your improvement over them.\n\nIn addition, as the paper is largely driven by the low/high pass filter design in signal processing, I would encourage the author incudes some reference on this topic.",
+            "test_text": "5. The paper does not compare against some recent strong hybrid models (e.g., Conformer, MobileViT) or provide results on larger datasets (e.g., ImageNet-21K pretraining) to fully assess scalability.\n\n7. The paper claims 'much higher than DeiT-S by 3.6%' but the comparison is not entirely fair since iFormer uses more advanced training techniques (e.g., LayerScale, Timm training) and a different architecture.\n\nHowever, the comparison to Swin and other recent models is more balanced.\n## Questions\n\n7. The paper compares to UniFormer, which also uses a parallel convolution-attention design. What are the key differences beyond channel splitting and frequency ramp? Could the authors provide a more detailed comparison?\n## Limitations"
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 4,
+              "average": 4.166666666666667,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "3.\tDown-sample and Up-sample Self-attention. To reduce the computational cost, the author proposes in Equation 7 to (1) down-sample the feature map with average pooling (2) Do self-attention (3) Up-sample to the full size. This operation is not mentioned in previous studies. I am curious about its computational complexity and performance, with the vanilla ViT structure.\n\n2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n2.\tProblems on ablation study. To be scientific, ablation study means quantifying the influence of each modular design by removal/changing of one component from the entire system.\nBut in table 5 row 1-4, the authors are accurately adding one component at each time. I know that a lot of paper take this style of ablation study, but scientifically, this is not a valid ablation study. Better fix this.\n\n- The experiments are comprehensive and convincing. Results across three challenging tasks show that the proposed iFormer outperforms existing Transformer architecture. Extensive ablation studies and visualizations also demonstrate the effectiveness of the devised two key modules of the Inception token mixer and the frequency ramp structure.\n\n- The design of a frequency ramp structure that uses a channel ratio to balance the high- and low-frequency components seems straightforward. I wonder if the authors have tried other designs for frequency information balancing and how they perform.",
+            "test_text": "2. The proposed Inception mixer is simple, efficient, and well-justified by frequency analysis and ablation studies.\n\n3. The frequency ramp structure is intuitive and supported by ablation results showing that increasing low-frequency channels in deeper layers improves performance.\n\n4. Extensive experiments on three major vision tasks (classification, detection, segmentation) demonstrate consistent gains over strong baselines with competitive model sizes and FLOPs.\n\n3. The ablation study is limited: it only compares three global channel ratio settings (increasing, equal, decreasing) and does not explore the impact of different ratios at each stage or the sensitivity to these hyperparameters.\n\n4. The efficiency claims are based on FLOPs and parameter counts, but actual runtime (throughput/latency) is not reported. The max-pooling and depthwise convolution branches may have different hardware efficiency than standard attention.\n\n5. The paper does not compare against some recent strong hybrid models (e.g., Conformer, MobileViT) or provide results on larger datasets (e.g., ImageNet-21K pretraining) to fully assess scalability.\n\n6. The Fourier spectrum analysis is qualitative; no quantitative metric is provided to measure the frequency content of learned representations.\n\n2. What is the actual inference speed (throughput) of iFormer compared to baselines like Swin and ConvNeXt on the same hardware? FLOPs alone may not reflect real-world efficiency.\n\n3. How sensitive is the performance to the channel ratios? Would a more gradual or aggressive ramp yield better results? Could the authors provide an ablation on the per-stage ratios?\n\n4. The paper mentions that the low-frequency mixer uses average pooling and upsampling to reduce computation. What is the impact of this design choice on accuracy and efficiency compared to using full-resolution attention?\n\n5. How does iFormer perform when pretrained on larger datasets (e.g., ImageNet-21K) or when scaled to even larger model sizes?\n\n6. The Grad-CAM visualizations show better localization, but is there a quantitative evaluation (e.g., pointing game) to support this claim?\n\n3. The efficiency claims are based on FLOPs, but actual latency and memory usage are not reported, which may be important for deployment.\n\n4. The method is evaluated only on standard vision benchmarks; its effectiveness on other modalities (e.g., video, medical imaging) is unknown."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 1,
+              "average": 2.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 1,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "1.\tStrong motivation. As the self-attention operation captures the long-range dependency (shown in Figure 1(a)(b)), a local branch with convolution and pooling operations is well-motivated to compensate the frequency preference of attention operation.\n\nAlso, the structure that gradually increases the global operation channel makes sense to me",
+            "test_text": "6. The authors acknowledge a limitation regarding manually defined channel ratios and suggest future work on NAS.\n## Weaknesses\n\n2. The frequency ramp structure requires manually tuned channel ratios per stage, which limits flexibility and may not generalize well across tasks. The authors acknowledge this but do not provide a principled method for setting these ratios.\n\n1. The frequency ramp structure requires manually defined channel ratios, which may need task-specific tuning and limits automation."
+          },
+          "QUAL-REP": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 4,
+              "average": 4.25,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n- Do you plan to make your code publicly available for follow-up research?",
+            "test_text": "1. How are the channel ratios (C_h/C and C_l/C) chosen for each stage in the frequency ramp structure? Is there a systematic way to set them, or are they manually tuned? Could the authors provide the exact ratios used for each model variant?"
+          },
+          "SIGN-BRD": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 3,
+              "average": 2.75,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 2,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 2,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "- It will be great if the authors could share some insights on the future work that can be derived from this work.",
+            "test_text": "1. The paper addresses a well-motivated problem: ViTs are biased towards low-frequency information, and explicitly incorporating high-frequency processing is a sensible direction."
+          },
+          "SIGN-IMP": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 5,
+              "average": 4.666666666666667,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 5,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 5,\n  \"completeness\": 5,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Please put more discussions on societal impact.\nNo",
+            "test_text": "2. The paper does not discuss potential negative societal impacts, such as the environmental cost of training large models or the risk of misuse in surveillance applications."
+          }
+        },
+        "only_ref_tag": [
+          "CLAR-NOT",
+          "ORIG-COM",
+          "POL-ETH",
+          "POL-IMP",
+          "SIGN-SOT"
+        ],
+        "only_test_tag": [
+          "CLAR-FIG"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8349970579147339,
+        "bertscore_precision": 0.8362457752227783,
+        "bertscore_recall": 0.8350557684898376,
+        "bleu": 0.011606101833386484,
+        "rougeL": 0.14414414414414414
+      },
+      "paper_judge_scores": {
+        "actionability": 4,
+        "alignment": 4,
+        "average": 4.166666666666667,
+        "claim_extraction": "claim",
+        "clarity": 5,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.644444444444444,
+          "BERT-F1": 83.49970579147339,
+          "BERT.": null,
+          "BLEU": 1.1606101833386484,
+          "Clarity": 4.777777777777778,
+          "Complete.": 69.23076923076923,
+          "Correct.": null,
+          "Correctness": 3.4444444444444446,
+          "Ground.": null,
+          "Grounding": 4.444444444444445,
+          "Paper.": 4.2,
+          "ROUGE-L": 14.414414414414415,
+          "Thoro.": null,
+          "Thoroughness": 2.111111111111111,
+          "Verifiability": 3.4,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 69.23076923076923
+          }
+        },
+        "input_label": "qf12cWVSksq",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.644444444444444,
+          "BERT.": 83.49970579147339,
+          "BLEU": 1.1606101833386484,
+          "Clarity": 4.777777777777778,
+          "Complete.": 69.23076923076923,
+          "Correct.": 3.4444444444444446,
+          "Ground.": 4.444444444444445,
+          "Paper.": 4.2,
+          "ROUGE-L": 14.414414414414415,
+          "Thoro.": 2.111111111111111,
+          "Verify.": 3.4
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 69.23076923076923
+          }
+        },
+        "input_label": "qf12cWVSksq",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.644444444444444,
+      "BERT-F1": 83.49970579147339,
+      "BERT.": null,
+      "BLEU": 1.1606101833386484,
+      "Clarity": 4.777777777777778,
+      "Complete.": 69.23076923076923,
+      "Correct.": null,
+      "Correctness": 3.4444444444444446,
+      "Ground.": null,
+      "Grounding": 4.444444444444445,
+      "Paper.": 4.2,
+      "ROUGE-L": 14.414414414414415,
+      "Thoro.": null,
+      "Thoroughness": 2.111111111111111,
+      "Verifiability": 3.4,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 69.23076923076923
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/coco-native/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/request.json",
+    "sha256": "b935b69adaa3fdb7a0cf190e37328e69910aed079765f000d467081cce5c9cc1"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.644444444444444,
+      "BERT.": 83.49970579147339,
+      "BLEU": 1.1606101833386484,
+      "Clarity": 4.777777777777778,
+      "Complete.": 69.23076923076923,
+      "Correct.": 3.4444444444444446,
+      "Ground.": 4.444444444444445,
+      "Paper.": 4.2,
+      "ROUGE-L": 14.414414414414415,
+      "Thoro.": 2.111111111111111,
+      "Verify.": 3.4
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 69.23076923076923
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 10,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

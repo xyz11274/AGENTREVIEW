@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T06:38:43.283131+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "d2acbf7e4ae4e6a1bb0e19dd64616c185802071238f20d5f7b1d09d9e9f88abd",
+    "request_sha256": "33626bb734c43d059a95d51475c03a7af1383e7fa2969b470791df8605135046",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "19111a8119e9390e5b2e50cf091aca53b4a940b7fcea8c72d3664adabd27fdb1",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "ByxkCj09Fm",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes a \"soft-NLL\" loss that replaces the one-hot target in cross-entropy with a graph-distance-based probability distribution over classes derived from a WordNet-style taxonomy, and applies the resulting model to (i) selective classification (returning a super-class on low-confidence cases) and (ii) zero-shot learning (returning a hierarchically related super-group for unseen classes). Experiments are on ILSVRC12 1K with Resnet50/Alexnet, comparing against hard-NLL and DeViSE.\n\nDimension score (1-10): 5\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper is organized into conventional sections, but the prose is riddled with grammatical errors and typos that repeatedly impede comprehension (e.g., \"each object instance may poses many visual forms\", \"we presents the results\", \"coconvolutional networks\", \"sotmax-NLL\", \"Shirk factor\", \"predicated label\", \"the hit meter\").\n  evidence_anchors: [SRC-001, SRC-003, SRC-007, SRC-008, SRC-014]\n  confidence: 5\n  actionable_suggestion: Perform a thorough language edit (native-speaker proofreading) before resubmission; fix the specific typos listed and standardize terminology (e.g., consistently \"soft-NLL\" vs \"softmax-NLL\" vs \"hard-NLL\").\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The super-group retrieval algorithm in Section 2.2 is presented as prose steps rather than self-contained pseudocode, and key quantities are introduced without definition—e.g., \"1-hCorrectSet\" is used before being defined, and the notation \"l-hCorrectSet\" vs \"1-hCorrectSet\" is ambiguous (lowercase L vs digit one).\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Provide a numbered pseudocode block with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, and clearly named variables; disambiguate the \"l\" (ell) hyper-parameter from the digit \"1\" throughout.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The selective-classification mechanism in Section 4.2 is described with undefined symbols: the selection function g(x) and the threshold θ are introduced, but \"SR_top-1(x)\" and \"θ_o\" appear without definition, and the relationship between θ and the desired risk is only gestured at.\n  evidence_anchors: [SRC-013]\n  confidence: 4\n  actionable_suggestion: Define SR_top-1(x) (top-1 softmax response) and θ explicitly, and state the procedure for setting θ from a target risk level.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is inconsistent and under-specified: the NLL loss is written with π(y|x) as the target in one place and Π_{y0,y} in Equation 1, the taxonomy probability map is defined as Π_{i,j} ≜ π(i|j) but then used as Π_{y0,y} in the loss, and the distance metric d_G is defined parenthetically mid-sentence.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: Introduce a dedicated notation table; consistently use one symbol for the target distribution and clearly state the index convention (row = true class) for Π.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The shrink-factor hyper-parameter description is confusing: Equation 2 defines Π_{i,i}/Π_{i,j} = f_d, but Table 1 mixes \"distance level\", \"shrink factor\", and \"probability weights\" without showing how the 61.9% normalization is derived, and the vector notation [f_2, f_{3,4}, f_{5,6}] is not explained.\n  evidence_anchors: [SRC-008]\n  confidence: 4\n  actionable_suggestion: Add a worked example showing the normalization computation for the 'tabby' row, and explain the grouped-index notation f_{3,4} explicitly.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 provides a clear, well-labelled taxonomy example that concretely illustrates the super-group retrieval steps (top-3 predictions 0,1,6; candidates A,B,D; LCA = D).\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Several figures are hard to interpret: Figure 2's caption admits the symbol-to-set mapping is only shown for one curve per figure, Figure 4 (taxonomy statistics) is referenced in the text but its two histograms are not described in the caption, and Figure 5's caption uses \"super-group hr\" (likely a typo for \"hit\").\n  evidence_anchors: [SRC-009, SRC-011, SRC-006]\n  confidence: 4\n  actionable_suggestion: Label all curves/symbols in every figure, add descriptive captions for Figure 4's histograms, and correct the \"hr\" typo in Figure 5.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 2 and Table 3 report flat hit@k and hierarchical precision@k, but the tables lack units/definitions inline and the \"Model name\" rows (e.g., \"[4] f2,f3,4,f5,6=0,100,1K\") are cryptic without cross-referencing the shrink-vector notation.\n  evidence_anchors: [SRC-008, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a legend or footnote defining the shrink-vector notation used in the model-name column, and state that hp@k is a fraction in [0,1].\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The abstract and introduction make claims that are not clearly supported by the presented exposition—e.g., \"significant improvement ... in an order of magnitude\" is asserted in the intro but the results section reports relative improvements of 45–63%, which is not an order of magnitude.\n  evidence_anchors: [SRC-002, SRC-012]\n  confidence: 4\n  actionable_suggestion: Align the quantitative claims in the abstract/intro with the actual reported numbers, or clarify what \"order of magnitude\" refers to.\n\nKey questions for the authors:\n- Can you provide explicit pseudocode for the super-group retrieval algorithm with all inputs, outputs, and variable definitions?\n- How exactly is the threshold θ in the selective-classification mechanism chosen from a target risk, and what is SR_top-1(x)?\n- Can you clarify the index convention and normalization for Π, and provide a worked example for the 'tabby' row in Table 1?\n- What does \"order of magnitude\" improvement refer to, given the reported 45–63% relative improvements?\n\nRecommendation: Borderline",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "ba2082e1f4e22f9a690c58f23d4e15049a592468567684166c1720f767d9ff5b",
+      "prompt_sha256": "33626bb734c43d059a95d51475c03a7af1383e7fa2969b470791df8605135046"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "DEEP HIERARCHICAL MODEL FOR HIERARCHICAL SELECTIVE CLASSIFICATION AND ZERO SHOT LEARNING\nObject recognition in real-world image scenes is still an open problem. With the growing number of classes, the similarity structures between them become complex and the distinction between classes blurs, which makes the classification problem particularly challenging. Standard N-way discrete classifiers treat all classes as disconnected and unrelated, and therefore unable to learn from their semantic relationships. In this work, we present a hierarchical inter-class relationship model and train it using a newly proposed probability-based loss function. Our hierarchical model provides significantly better semantic generalization ability compared to a regular N-way classifier. We further proposed an algorithm where given a probabilistic classification model it can return the input corresponding super-group based on classes hierarchy without any further learning. We deploy it in two scenarios in which super-group retrieval can be useful. The first one, selective classification, deals with the problem of low-confidence classification, wherein a model is unable to make a successful exact classification. \nThe second, zero-shot learning problem deals with making reasonable inferences on novel classes. Extensive experiments with the two scenarios show that our proposed hierarchical model yields more accurate and meaningful super-class predictions compared to a regular N-way classifier because of its significantly better semantic generalization ability.",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "19111a8119e9390e5b2e50cf091aca53b4a940b7fcea8c72d3664adabd27fdb1",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper proposes a \"soft-NLL\" loss that replaces the one-hot target in cross-entropy with a graph-distance-based probability distribution over classes derived from a WordNet-style taxonomy, and applies the resulting model to (i) selective classification (returning a super-class on low-confidence cases) and (ii) zero-shot learning (returning a hierarchically related super-group for unseen classes). Experiments are on ILSVRC12 1K with Resnet50/Alexnet, comparing against hard-NLL and DeViSE.\n\nDimension score (1-10): 5\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper is organized into conventional sections, but the prose is riddled with grammatical errors and typos that repeatedly impede comprehension (e.g., \"each object instance may poses many visual forms\", \"we presents the results\", \"coconvolutional networks\", \"sotmax-NLL\", \"Shirk factor\", \"predicated label\", \"the hit meter\").\n  evidence_anchors: [SRC-001, SRC-003, SRC-007, SRC-008, SRC-014]\n  confidence: 5\n  actionable_suggestion: Perform a thorough language edit (native-speaker proofreading) before resubmission; fix the specific typos listed and standardize terminology (e.g., consistently \"soft-NLL\" vs \"softmax-NLL\" vs \"hard-NLL\").\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The super-group retrieval algorithm in Section 2.2 is presented as prose steps rather than self-contained pseudocode, and key quantities are introduced without definition—e.g., \"1-hCorrectSet\" is used before being defined, and the notation \"l-hCorrectSet\" vs \"1-hCorrectSet\" is ambiguous (lowercase L vs digit one).\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Provide a numbered pseudocode block with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, and clearly named variables; disambiguate the \"l\" (ell) hyper-parameter from the digit \"1\" throughout.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The selective-classification mechanism in Section 4.2 is described with undefined symbols: the selection function g(x) and the threshold θ are introduced, but \"SR_top-1(x)\" and \"θ_o\" appear without definition, and the relationship between θ and the desired risk is only gestured at.\n  evidence_anchors: [SRC-013]\n  confidence: 4\n  actionable_suggestion: Define SR_top-1(x) (top-1 softmax response) and θ explicitly, and state the procedure for setting θ from a target risk level.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is inconsistent and under-specified: the NLL loss is written with π(y|x) as the target in one place and Π_{y0,y} in Equation 1, the taxonomy probability map is defined as Π_{i,j} ≜ π(i|j) but then used as Π_{y0,y} in the loss, and the distance metric d_G is defined parenthetically mid-sentence.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: Introduce a dedicated notation table; consistently use one symbol for the target distribution and clearly state the index convention (row = true class) for Π.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The shrink-factor hyper-parameter description is confusing: Equation 2 defines Π_{i,i}/Π_{i,j} = f_d, but Table 1 mixes \"distance level\", \"shrink factor\", and \"probability weights\" without showing how the 61.9% normalization is derived, and the vector notation [f_2, f_{3,4}, f_{5,6}] is not explained.\n  evidence_anchors: [SRC-008]\n  confidence: 4\n  actionable_suggestion: Add a worked example showing the normalization computation for the 'tabby' row, and explain the grouped-index notation f_{3,4} explicitly.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 provides a clear, well-labelled taxonomy example that concretely illustrates the super-group retrieval steps (top-3 predictions 0,1,6; candidates A,B,D; LCA = D).\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Several figures are hard to interpret: Figure 2's caption admits the symbol-to-set mapping is only shown for one curve per figure, Figure 4 (taxonomy statistics) is referenced in the text but its two histograms are not described in the caption, and Figure 5's caption uses \"super-group hr\" (likely a typo for \"hit\").\n  evidence_anchors: [SRC-009, SRC-011, SRC-006]\n  confidence: 4\n  actionable_suggestion: Label all curves/symbols in every figure, add descriptive captions for Figure 4's histograms, and correct the \"hr\" typo in Figure 5.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 2 and Table 3 report flat hit@k and hierarchical precision@k, but the tables lack units/definitions inline and the \"Model name\" rows (e.g., \"[4] f2,f3,4,f5,6=0,100,1K\") are cryptic without cross-referencing the shrink-vector notation.\n  evidence_anchors: [SRC-008, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a legend or footnote defining the shrink-vector notation used in the model-name column, and state that hp@k is a fraction in [0,1].\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The abstract and introduction make claims that are not clearly supported by the presented exposition—e.g., \"significant improvement ... in an order of magnitude\" is asserted in the intro but the results section reports relative improvements of 45–63%, which is not an order of magnitude.\n  evidence_anchors: [SRC-002, SRC-012]\n  confidence: 4\n  actionable_suggestion: Align the quantitative claims in the abstract/intro with the actual reported numbers, or clarify what \"order of magnitude\" refers to.\n\nKey questions for the authors:\n- Can you provide explicit pseudocode for the super-group retrieval algorithm with all inputs, outputs, and variable definitions?\n- How exactly is the threshold θ in the selective-classification mechanism chosen from a target risk, and what is SR_top-1(x)?\n- Can you clarify the index convention and normalization for Π, and provide a worked example for the 'tabby' row in Table 1?\n- What does \"order of magnitude\" improvement refer to, given the reported 45–63% relative improvements?\n\nRecommendation: Borderline",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "build",
+  "schema_version": "research-core-v2-artifact-v1"
+}

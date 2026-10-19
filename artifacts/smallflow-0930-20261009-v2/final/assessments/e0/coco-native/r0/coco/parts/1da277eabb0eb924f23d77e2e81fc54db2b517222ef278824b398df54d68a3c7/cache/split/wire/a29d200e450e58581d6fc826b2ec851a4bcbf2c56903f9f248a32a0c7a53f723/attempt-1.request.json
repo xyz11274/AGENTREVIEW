@@ -1,0 +1,25 @@
+{
+  "attempt": 1,
+  "payload": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "max_tokens": 32768,
+    "messages": [
+      {
+        "content": "You are given a peer-review discussion split into 45 parts, each prefixed with \"Part {id}:\". Each part is one comment in the discussion.\n\n    # GOAL\n    Assign numeric labels to EVERY part so that all parts about the same discussion Point share the same label.\n\n    Definitions and rules:\n    - A Point is one atomic strength, weakness, or question raised by a reviewer (or discussed in replies).\n    - Labels are integers starting from 1 (\"Label 1\", \"Label 2\", …).\n    - If a reviewer raises new Points later in the discussion, assign new labels to those Points. Try to avoid using the same label for Points that are very far apart in the discussion, even if they are related.\n    - For summary-only parts that are neither strengths nor weaknesses, treat the entire summary as one single Point and assign one label to the whole summary.\n\n    # OUTPUT FORMAT\n    Produce exactly 45 lines, one per part, in input order:\n    Part k: Label X",
+        "role": "system"
+      },
+      {
+        "content": "Part 1: ## Strengths\nPart 2: 1. Provides the first efficient algorithms with provable guarantees for learning linear label ranking under bounded noise, addressing an important and well-motivated problem.\nPart 3: 2. The sample complexity for KT distance is qualitatively optimal (up to log factors) as it matches known lower bounds for the k=2 case (Massart halfspaces).\nPart 4: 3. The proper learning algorithm yields a compact representation (O(kd) memory) and efficient prediction (O(kd + k log k) time), which is practically desirable.\nPart 5: 4. The reduction to binary classification with Massart noise is clean and leverages recent advances in that area.\nPart 6: 5. The novel geometric lemma bounding top-r disagreement via the angle metric is a general tool that may be of independent interest.\nPart 7:\n6. The paper is well-written and technically sound, with clear explanations of the main ideas and proof sketches.\n## Weaknesses\nPart 8: 1. The assumption of Gaussian marginals is strong, though the authors justify it by noting hardness results for distribution-independent learning. It would be interesting to see if the results extend to isotropic log-concave distributions, as the authors mention.\nPart 9: 2. The sample complexity for top-r disagreement has a factor of k, which may be suboptimal for large r. The authors acknowledge this and leave it as an open question.\nPart 10: 3. The proper learning algorithm relies on solving a convex program via the ellipsoid method, which may be impractical despite being polynomial-time. The paper does not provide an efficient separation oracle or discuss practical implementation.\nPart 11: 4. The noise model assumes a uniform bound η on pairwise flips, which may not capture all realistic noise patterns.\nPart 12: However, this is a standard and reasonable assumption.\nPart 13: 5. The paper does not include any experimental evaluation, even on synthetic data, to illustrate the practical performance of the algorithms.\nPart 14:\nWhile this is a theoretical paper, some empirical validation could strengthen the claims.\n## Questions\nPart 15: 1. Can the proper learning algorithm be made practical? Is there a more efficient separation oracle for the convex program than the ellipsoid method?\nPart 16: 2. The sample complexity for top-r disagreement is Õ(dkr/ε). Is this tight? Can the factor of k be improved for r > 1?\nPart 17: 3. The paper assumes Gaussian marginals. To what extent do the results extend to isotropic log-concave distributions? The authors mention this as an open question, but a discussion of potential obstacles would be helpful.\nPart 18: 4. How does the noise model compare to other common ranking noise models, such as the Mallows model? The paper claims the bounded noise model captures Mallows, but a more detailed comparison would be useful.\nPart 19: 5. The improper learning algorithm uses a 3-approximation for MFAS. Could a better approximation ratio lead to improved sample complexity or accuracy?\nPart 20: 6. Is the angle metric d_angle(W, W*) the right measure for other ranking losses, such as Spearman's footrule or top-r precision?\nPart 21:\n7. The paper does not discuss the computational complexity of the improper learning algorithm in detail. Is it polynomial in all parameters, including k and d?\n## Limitations\nPart 22: 1. T\nPart 23: 2. h\nPart 24: 3. e\nPart 25: 5. a\nPart 26: 6. u\nPart 27: 9. o\nPart 28: 10. r\nPart 29: 11. s\nPart 30: 14. c\nPart 31: 15. k\nPart 32: 16. n\nPart 33: 18. w\nPart 34: 19. l\nPart 35: 21. d\nPart 36: 22. g\nPart 37: 39. i\nPart 38: 43. m\nPart 39: 57. p\nPart 40: 83. x\nPart 41: 95. b\nPart 42: 135. q\nPart 43: 148. y\nPart 44: 187. f\nPart 45: 304. v\n",
+        "role": "user"
+      }
+    ],
+    "model": "Qwen3-8B-Split",
+    "presence_penalty": 0.5,
+    "temperature": 0.6
+  },
+  "status": "reserved"
+}

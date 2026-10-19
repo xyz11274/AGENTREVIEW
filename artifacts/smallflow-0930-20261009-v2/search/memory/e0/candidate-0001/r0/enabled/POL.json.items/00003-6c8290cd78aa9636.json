@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "8c37ea6c288d3d53e012100af21ca1a0eef8d3b7da2a66be1d9d085fa8196c54",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "645e63c4b7be95a1ffc430161355be6d06863e99a76785a1915872d6657c3498",
+      "review_sha256": "be69924a6a83ea86c2fac871f7dd52c373a7532f9d4fbb849ca850080eebac7f"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "005e2034fa7b62ef213cfa4c50c027ea628836604efe2a53b83d6bf53bbb6481",
+    "item_id": "738972ab0dcdd8e50ce8e2130a9b61d92e5631ac513bab76e2ad57da2c102c5f",
+    "payload": {
+      "content": "For POL-dimension reviews, key recurring findings and corrections:\n\n1. POL-ANO: A submission that lists full author names, departments, institutions, and emails in the author block is a direct double-blind violation. Flag as weakness with high confidence. Correction note: do not assume anonymisation from the paper's topic or venue; verify the actual author block text. Also check self-identifying phrasing (e.g., 'following the initial work of <Author> et al.') that uniquely identifies authors even if the block is scrubbed.\n\n2. POL-IMP: Absence of a broader-impact statement, ethics discussion, and required conference checklist is a weakness. Do not treat a methodological representation-learning paper as automatically exempt; ICLR expects disclosures regardless of human-subjects involvement.\n\n3. POL-DAT: Using standard public benchmarks (e.g., binarized MNIST, MLC datasets) without any explicit licensing/consent/privacy statement is typically neutral-to-weak, not a hard violation, unless the paper shows misuse of licensed data. Recommend a data-provenance statement.\n\n4. POL-ETH: Low direct ethical risk for pure methodology papers, but note absence of any discussion of foreseeable misuse (e.g., reconstructing sensitive inputs from embeddings).\n\n5. POL-PLG: Extensive appropriate citation of prior work with no textual/figure duplication or dual submission is a strength; confidence is usually moderate since full plagiarism checks are not possible from the text alone.\n\n6. POL-IMP (reproducibility/compliance): Deferring key experimental details to an external companion technical report limits reproducibility and compliance transparency; flag as weakness and recommend inlining essential configuration.\n\nCorrection to avoid: do not conflate a missing broader-impact statement with a data-privacy violation; they are distinct subcategories (POL-IMP vs POL-DAT).",
+      "reviewer_dimension": "POL",
+      "topic": "POL review of SPN/MPN generative autoencoder paper: anonymity violation, missing broader impact, data licensing, plagiarism"
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "645e63c4b7be95a1ffc430161355be6d06863e99a76785a1915872d6657c3498"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

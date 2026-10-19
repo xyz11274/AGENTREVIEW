@@ -1,0 +1,33 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_summarizer",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "Convert the retrieved Review Experience below into reusable peer-review guidance for the POL dimension. The hits may come from papers on unrelated topics; extract only transferable review practice and never assert a prior-paper fact about the current paper.\nRules:\n- Group guidance under these subcategories when present: ANO, DAT, ETH, IMP, PLG.\n- Give 1-3 concrete review checks or author questions per subcategory.\n- Preserve every explicit correction, stating the original erroneous claim and the correction separately.\n- Cite the originating REVIEW EXPERIENCE ids in square brackets.\n- Keep the entire answer under 4200 characters.\n\nCurrent paper query:\nTrivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond). The paper analyzes model decision boundaries and ImageNet validation set difficulty, finding 46.0% trivial and 11.5% impossible images, with humans predicting image difficulty at 81.4%.\n\nRetrieved Review Experience:\n[IMP | d9407cae9bd2]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of soft-NLL taxonomy-aware classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing gaps]\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n\n[IMP | 664a41e14b8a]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- Do the authors foresee any safety-critical or privacy-relevant deployment risks from making vision transformers more easily deployable on edge devices?\n\n[ANO | a5f36c3e7d95]\n[REVIEW EXPERIENCE role=POL subcategory=ANO topic=POL review of soft-NLL taxonomy-aware classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing gaps]\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n\n[MET | edf43d062340]\n[REVIEW EXPERIENCE role=POL subcategory=MET topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- subcategory: POL-DATpolarity: strength claim: The work uses only standard public benchmark datasets (CIFAR-10/100, ImageNet, COCO2017) with no personally identifiable information, and the calibration procedure draws a small number of images from existing training sets rather than collecting new data. evidence_anchors: [SRC-014] confidence: 4 actionable_suggestion: N/A\n\n[STA | f7e15338f36a]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- subcategory: POL-IMPpolarity: weakness claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results. evidence_anchors: [SRC-020] confidence: 4 actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.\n\n[STA | 43e99d154100]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of PTQ method for vision transformers: anonymity, ethics, data licensing, broader impact]\n- subcategory: POL-ETHpolarity: weakness claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications of deploying aggressively quantized vision transformers (e.g., in surveillance, autonomous vehicles, or other safety-critical perception systems), despite explicitly motivating deployment on \"mobile phones and intelligent cars.\" evidence_anchors: [SRC-002] confidence: 4 actionable_suggestion: Add a brief ethics/broader-impact paragraph noting that quantization lowers the barrier to deploying vision transformers in real-world and potentially sensitive applications, and discuss any accuracy/safety trade-offs relevant to such deployments.",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": null
+}

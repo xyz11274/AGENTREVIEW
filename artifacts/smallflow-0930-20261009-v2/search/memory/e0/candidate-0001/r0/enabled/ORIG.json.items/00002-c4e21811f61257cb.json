@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "af6f90f82f0d064a66d260d854b6283addc067a26dc92d35e48c320cb781db76",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "ORIG",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "85af518a1f2f23453c57c8eda6717bd5d7c97c87f7ba3ee3c89fac8c1b76a49f",
+      "review_sha256": "1ee4f8e0c156982f31325c22413bd2af2ec25868cc31453cb4a1900beafb3c43"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "38b6c9b284c570cb70d27ba07aa357ee9abdd1454d1967374f500cc2ceedc10c",
+    "item_id": "dee05f6f68fcef5d70afeec2f7f7c53a5d2d46aeba644e4a5790e68128566436",
+    "payload": {
+      "content": "ORIG review of a paper on differentiable quantization (DQ) for mixed-precision DNNs. Key ORIG findings: (1) ORIG-ANL strength — non-obvious analysis showing that among three mathematically equivalent uniform-quantization parametrizations, the step-size/dynamic-range one (U3/P3) yields bounded, decoupled gradients and an approximately diagonal Hessian, while bitwidth-based parametrizations (U1/U2, P2) yield unbounded and coupled gradients. (2) ORIG-MTH strength — learning quantization parameters via STE and inferring bitwidth from learned step size and dynamic range, rather than learning bitwidth directly, is a clean algorithmic contribution. (3) ORIG-COM strength — combines DQ with a penalty-based constrained optimization over weight/activation memory budgets for joint learning of weights and heterogeneous bitwidths. (4) ORIG-EXP strength — evaluates across controlled Gaussian-data quantization, CIFAR-10 ResNet-20, and ImageNet ResNet-18/MobileNetV2 with heterogeneous bitwidths under memory constraints. (5) ORIG-PROB neutral — mixed-precision quantization with learned bitwidths under memory constraints is a useful but incremental extension of existing learned-quantization tasks. (6) ORIG-NEG strength — critical comparative assessment effectively presents negative results for bitwidth-based parametrizations, challenging the intuitive choice of learning bitwidth directly. (7) ORIG-MTH weakness — method builds directly on existing STE-based differentiable quantization and per-tensor quantization, so novelty is concentrated in parametrization choice and constraint handling rather than a wholly new quantization mechanism. Suggested improvements: formal proposition/lemma for boundedness and decoupling; explicit contrast table vs Jain et al. (2019) and Esser et al. (2019); justify penalty method vs Lagrangian/dual/projection and discuss lambda sensitivity; controlled ablation isolating parametrization from memory-constraint penalty plus seed variance; extend negative-result analysis to recent bitwidth-learning methods; test generalization to per-channel/non-uniform quantizers. Recommendation: Weak Accept.",
+      "reviewer_dimension": "ORIG",
+      "topic": "Differentiable quantization parametrization and memory-constrained mixed-precision training"
+    },
+    "role": "ORIG",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "85af518a1f2f23453c57c8eda6717bd5d7c97c87f7ba3ee3c89fac8c1b76a49f"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

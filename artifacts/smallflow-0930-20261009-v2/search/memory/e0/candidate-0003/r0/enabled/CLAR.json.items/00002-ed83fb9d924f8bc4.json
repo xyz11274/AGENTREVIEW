@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "5f51e1db971ee4bfdc03c3a1ee247771786c7d14ec555fbe7c1521a2e6967829",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd",
+      "review_sha256": "e11bb39c7e071c08a5b05c67cd7d64e91313aec3eeba32935b046f76cdf351ea"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "d73bfb6787fa5f67c335831e82fce3ad1de92c3ac578be8d9738a3c5b7ace469",
+    "item_id": "ce619912b84dbf0bfac3dcc95777473403916a3a7245b0ecda05549b0116ccd9",
+    "payload": {
+      "content": "Reusable CLAR review guidance for papers on differentiable quantization (DQ) and quantizer parametrization.\n\nStrengths to look for and credit:\n- Clear logical organization from motivation to parametrization analysis to constrained training to experiments, with explicitly enumerated contributions (CLAR-WRT).\n- A central message stated repeatedly and consistently (e.g., that directly learning bitwidth is suboptimal and step size + dynamic range is preferred) makes the paper easy to follow (CLAR-WRT).\n- Upfront, consistently used notation definitions (scalars, vectors, matrices, tensors, floor/ceiling, Dirac delta) aid readability of derivations (CLAR-NOT).\n- Figures that directly support the central theoretical claim (e.g., max gradient norm across parametrizations, coupled vs. decoupled partial derivatives, MSE convergence) are strong visual aids (CLAR-FIG).\n\nCommon weaknesses to check for:\n- Inconsistent labeling between parallel parametrization families: if uniform cases are named U1-U3 but the power-of-two cases are only referred to as 'P3' without explicitly enumerating P1/P2, readers struggle to map the discussion. Fix: explicitly name and enumerate all cases in text and captions (CLAR-WRT).\n- Dense experimental setup paragraphs mixing initialization, LR schedules, and bitwidth initialization. Fix: break into a short bulleted list (initialization, schedule, initial bitwidth, constraints) for reproducibility (CLAR-WRT).\n- Gradient expressions presented with limited step-by-step derivation and only brief justification of the exact-derivative-to-STE transition. Fix: add a derivation appendix or inline intermediate steps (CLAR-NOT).\n- Hessian arguments relying on an outer-product approximation that is stated but not justified, and diagonal-Hessian claims asserted with only brief explanation. Fix: give the explicit approximation form and a short proof sketch (CLAR-NOT).\n- Bitwidth inference formulas and power-of-two parameter relationships (e.g., qmax = 2^{2^{b-1}-1} qmin) stated without derivation. Fix: provide brief derivation or intuition (CLAR-NOT).\n- Figures visualizing learned bitwidth assignment over layers described only briefly, with captions lacking axis meanings or color encoding. Fix: add axis labels, color legend, and clarify what each bar/color represents (CLAR-FIG).\n- Tables using compact notation defined only in captions/body with terse headers. Fix: expand headers or add a legend beneath the table (CLAR-FIG).\n- Information-dense tables packing many conditions into single rows. Fix: split tables or add a column naming the constraint used (e.g., '(8a)', '(8a)+(8b)') (CLAR-FIG).\n\nCorrection note: Do not assume any specific figure/table numbering, equation numbering, or parametrization labels apply to a new paper; verify against the current paper's own anchors before asserting them.",
+      "reviewer_dimension": "CLAR",
+      "topic": "CLAR review of differentiable quantization parametrization paper"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

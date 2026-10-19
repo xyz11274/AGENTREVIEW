@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:20:01.796299+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "fd78f2ead625891c5d0a5da57386ad2d3a6bb2dd65a43f214ac3510ca689a9db",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces μ-EigenGame, an unbiased reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. It shows α-EigenGame's gradient does not decompose cleanly over data partitions due to a ratio term, derives a linear update Δ_i^μ that decomposes and admits unbiased minibatch estimates, proves asymptotic equivalence (Lemma 1) and zero bias (Lemma 2), gives a global convergence theorem, recovers a pseudo-utility u_i^μ whose Nash is SVD, and demonstrates model+data parallelism on MNIST, a 14B-sample Meena embedding dataset, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear narrative arc: motivation (bias of α-EigenGame) → unbiased μ-EigenGame derivation → parallelism → theory (convergence, Nash) → experiments → discussion, and the contributions are explicitly enumerated in the introduction.\n  evidence_anchors: [SRC-001, SRC-002, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The central conceptual move—shifting from estimating a penalty coefficient to estimating a penalty direction—is explained clearly and motivated step by step, with the key simplification (C v_j = λ' v_j ⇒ penalty direction becomes v_j) stated explicitly.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained: the \"penalties ←\" line (line 6) is left blank in the pseudocode, so the reader cannot follow the update step-by-step from the algorithm box alone and must reconstruct it from equation (4).\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 4\n  actionable_suggestion: Fill in line 6 with the explicit penalty expression, e.g. penalties ← Σ_{j<i} (v̂_i^⊤ (1/n')X_t^⊤X_t v̂_j) v̂_j, and state the inputs/outputs and the meaning of each variable in the caption.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The parallelism description is split across the main text and appendices (Algorithm 2 and Jax pseudo-code in Appendix F), so the main-text account of the multi-device aggregation step is incomplete for a reader trying to reproduce the distributed procedure.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Include a compact main-text pseudocode block for the data-parallel aggregation (per-device update computation, averaging, broadcast) with clearly named inputs/outputs, rather than only referencing Appendix F.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally loose or inconsistent: the update is called Δ_i^μ in equation (4) and then renamed to ∇̃_i^μ in equation (7) with only a brief justification, and the paper alternates between \"μ-EigenGame\" and \"μ-EG\" without defining the abbreviation.\n  evidence_anchors: [SRC-013, SRC-004]\n  confidence: 3\n  actionable_suggestion: Define the \"μ-EG\" abbreviation at first use and add a one-line note at the renaming point clarifying that Δ_i^μ and ∇̃_i^μ denote the same quantity.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core notation is introduced carefully and consistently: hats distinguish approximations from true solutions, v_{j<i} denotes parents, Σ_{j<i} abbreviates Σ_{j=1}^{i-1}, v_{-i} denotes parents and children, and the inner product and sphere/simplex symbols are defined before use.\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the α-EigenGame gradient in equation (2) contains a notational slip: the denominator is written as v_j^⊤ C v̂_j (mixing the true v_j with the estimate v̂_j) whereas the utility in equation (1) uses ⟨v̂_j, C v̂_j⟩, which can confuse readers tracking which quantity is being estimated.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 3\n  actionable_suggestion: Make the hat notation consistent between equations (1) and (2) (use v̂_j throughout the denominator) or add a footnote explaining the intended quantity.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The stop-gradient operator \"•\" in the utility u_i^μ (equation (8)) is introduced with only a brief parenthetical explanation, and the surrounding discussion of the \"true gradient\" [A + A^⊤]v̂_i versus A v̂_i is compressed, requiring the reader to reconstruct the argument.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Expand the stop-gradient explanation with the explicit form of A and a short derivation showing why the true gradient is [A + A^⊤]v̂_i while the pseudo-gradient is A v̂_i.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof of Lemma 1 (equation (5)) introduces a symbol χ_j (apparently the eigenvalue λ_j) without definition, which interrupts the otherwise clean derivation.\n  evidence_anchors: [SRC-010]\n  confidence: 3\n  actionable_suggestion: Define χ_j explicitly (e.g., as the eigenvalue λ_j associated with v_j) or replace it with the already-introduced λ notation.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and well-integrated: panel (a) contrasts the expected trajectory and the distribution of stochastic trajectories for α-EG vs μ-EG, and panel (b) provides empirical support for Lemma 2 by showing utility sensitivity to mis-specified parents, with a detailed caption explaining the color coding and the Jensen's-inequality overestimation.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 clearly illustrates the two parallelism regimes (extreme model parallelism in α-EigenGame vs. model+data parallelism in μ-EigenGame) with color-coded copies of estimates and an explicit device count (M = 4), directly supporting the parallelism discussion.\n  evidence_anchors: [SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3 (MNIST) is dense: it packs three minibatch sizes, multiple algorithms, two metrics, and runtime in the legend, and the caption relies on the reader to map columns to minibatch sizes and to interpret the \"longest correct eigenvector streak\" metric, which is only defined in the main text.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Add sub-panel titles naming the minibatch size and metric per column, and restate the streak definition briefly in the caption.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 5b, which summarizes the relationships between utilities and updates, is described only briefly in the text and its arrow semantics (\"an arrow indicates the endpoint is reasonably derived from the origin\") are non-obvious, limiting its standalone interpretability.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add a legend or annotate each arrow with the derivation step it represents, and clarify in the caption what the nodes and edge directions denote.\n\nKey questions for the authors:\n- Can you fill in the blank \"penalties ←\" line in Algorithm 1 and make the pseudocode self-contained with explicit inputs, outputs, and variable definitions?\n- Can you include a compact main-text pseudocode block for the data-parallel aggregation step (currently only in Appendix F)?\n- Is the denominator in equation (2) intended to use v̂_j (as in equation (1)), and can the hat notation be made consistent?\n- What is χ_j in the proof of Lemma 1, and can it be defined or replaced with the existing λ notation?\n- Can Figure 3 and Figure 5b be made more self-contained via sub-panel titles, legends, and clearer captions?\n\nRecommendation: Weak Accept",
+  "request_sha256": "f3733ec3e58068ced00c54ad30fd2322b33f13855a37c2d73360df4d20299c46",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "c9c6bbb9a16cf95cf2dd6122f50fa3e8bc30093eb383d7611317d9d2ba7185e6"
+  },
+  "review_plan_identity_sha256": "e19e7d2d2dc6d5e54e83b439311f60bb9ef35ef0c86909e14d197b44b8fea662",
+  "role": "CLAR",
+  "run_id": "seed-vector_search"
+}

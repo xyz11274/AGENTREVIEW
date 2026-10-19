@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T06:38:50.619523+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f9735f84452c3e2b83db97400a4c13c833f1464ac9c6ec4bc0ec874b48ec963e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "wCrH0JBCFNm",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper proposes a post-training quantization (PTQ) method for vision transformers. It formulates quantization as optimizing per-layer weight/input quantization intervals to maximize output similarity (Pearson correlation), adds a ranking loss to preserve the relative order of self-attention values, applies bias correction, and uses nuclear-norm-based sensitivity to assign mixed-precision bit-widths. Experiments cover ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet, plus DETR on COCO, comparing against Percentile, EasyQuant, and Bit-Split.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper targets a broadly relevant and timely problem—compressing vision transformers for resource-constrained deployment—and is among the first to study PTQ specifically for ViTs, which is likely to interest both the quantization and vision-transformer communities.\n  evidence_anchors: [SRC-001, SRC-002, SRC-003]\n  confidence: 4\n  actionable_suggestion: Strengthen the broader framing by explicitly positioning PTQ-for-ViT as a distinct sub-problem from CNN PTQ and BERT quantization, and discuss which other transformer-based vision tasks (detection, segmentation) could adopt the recipe.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated across a meaningful set of domain benchmarks and architectures (ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet; DETR on COCO), showing domain relevance beyond a single model/dataset.\n  evidence_anchors: [SRC-014, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add at least one additional vision-transformer family (e.g., Swin) or a segmentation task to demonstrate the recipe is not tied to ViT/DeiT/DETR architectures.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The reported gains over strong PTQ baselines are consistent and non-trivial, e.g., DeiT-B 8-bit improves from 79.42 (Bit-Split) to 80.48 and 81.29 with mixed-precision, and DETR 8-bit mixed-precision reaches 41.7 mAP versus 40.6 (Bit-Split) and 42.0 full-precision.\n  evidence_anchors: [SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report variance/seed statistics and significance tests for the headline comparisons, and clarify whether the mixed-precision model-size differences (e.g., 86.0 vs 86.8 MB) are controlled when claiming superiority.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: Some improvements are marginal and could be within run-to-run noise, e.g., DETR 6-bit mixed-precision 40.5 vs 40.1 non-mixed, and ViT-B ImageNet 8-bit 76.98 vs 76.49 without mixed-precision, with no statistical support provided.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide multiple-run means and standard deviations, and mark differences that are not statistically significant rather than presenting all deltas as improvements.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has clear practical value for deployment: it reduces memory and compute (e.g., 6-bit models saving ~25% memory and ~44% compute versus 8-bit PTQ) without fine-tuning, which matters for edge/mobile inference.\n  evidence_anchors: [SRC-002, SRC-003, SRC-013]\n  confidence: 4\n  actionable_suggestion: Add measured latency/energy on actual hardware (or a realistic simulator) to substantiate the claimed deployment benefits, since the paper reports model size but not wall-clock speedups.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal or ethical ramifications, fairness, accessibility, or environmental impact of enabling broader vision-transformer deployment, nor who benefits or may be harmed.\n  evidence_anchors: [SRC-001, SRC-013]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering efficiency/energy benefits, potential dual-use or privacy implications of on-device vision models, and any fairness considerations from quantization-induced accuracy shifts across classes.\n\nKey questions for the authors:\n- Are the reported gains over EasyQuant/Bit-Split statistically significant across seeds, and can you provide variance estimates?\n- How much of the improvement comes from mixed-precision versus the similarity/ranking/bias-correction components, and are model sizes matched when making SOTA claims?\n- Does the method generalize to other vision-transformer families (e.g., Swin) and to dense prediction tasks beyond DETR detection?\n- Can you provide measured inference latency/energy on real hardware to support the practical deployment claims?\n- What are the societal, fairness, and environmental implications of making vision transformers more deployable via PTQ?\n\nRecommendation: Accept",
+  "request_sha256": "afb906fba2b548759c6560878b2a5b6a978b3cba9f7539e9abf8bdd3cd9f0e63",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "28c7ec839841bbbde32e314d85702a06e94a36de79b566700faed5d5ebc822e2"
+  },
+  "review_plan_identity_sha256": "773d1d427ef39758dd242672446155dea90be0a9eeb3af067ea1cf125ec35e87",
+  "role": "SIGN",
+  "run_id": "build"
+}

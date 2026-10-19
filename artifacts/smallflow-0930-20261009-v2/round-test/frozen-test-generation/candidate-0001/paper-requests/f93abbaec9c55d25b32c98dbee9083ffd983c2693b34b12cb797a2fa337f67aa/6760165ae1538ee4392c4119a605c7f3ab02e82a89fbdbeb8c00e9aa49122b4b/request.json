@@ -1,0 +1,33 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_summarizer",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "Convert the retrieved Review Experience below into reusable peer-review guidance for the CLAR dimension. The hits may come from papers on unrelated topics; extract only transferable review practice and never assert a prior-paper fact about the current paper.\nRules:\n- Group guidance under these subcategories when present: WRT, NOT, FIG.\n- Give 1-3 concrete review checks or author questions per subcategory.\n- Preserve every explicit correction, stating the original erroneous claim and the correction separately.\n- Cite the originating REVIEW EXPERIENCE ids in square brackets.\n- Keep the entire answer under 4200 characters.\n\nCurrent paper query:\nTrimmed Maximum Likelihood Estimation for Robust Generalized Linear Model\n\nRetrieved Review Experience:\n[NOT | 086268db47e7]\n[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- Can you clarify the index convention and normalization for Π, and provide a worked example for the 'tabby' row in Table 1?\n\n[NOT | 14523889c57f]\n[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- Can you provide explicit pseudocode for the super-group retrieval algorithm with all inputs, outputs, and variable definitions?\n\n[FIG | 8c5c1984dac9]\n[REVIEW EXPERIENCE role=CLAR subcategory=FIG topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you improve the captions and labels of Fig. 5 and Table 2 so they are self-contained?\n\n[MET | 0e0f6726ead2]\n[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- subcategory: CLAR-WRTpolarity: weakness claim: The paper is organized into conventional sections, but the prose is riddled with grammatical errors and typos that repeatedly impede comprehension (e.g., \"each object instance may poses many visual forms\", \"we presents the results\", \"coconvolutional networks\", \"sotmax-NLL\", \"Shirk factor\", \"predicated label\", \"the hit meter\"). evidence_anchors: [SRC-001, SRC-003, SRC-007, SRC-008, SRC-014] confidence: 5 actionable_suggestion: Perform a thorough language edit (native-speaker proofreading) before resubmission; fix the specific typos listed and standardize terminology (e.g., consistently \"soft-NLL\" vs \"softmax-NLL\" vs \"hard-NLL\").\n\n[GEN | f6f74094cd35]\n[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\nSOURCE REVIEW ID: 952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692 ROLE: CLAR\n\n[MET | f93e7f206120]\n[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- subcategory: CLAR-NOTpolarity: weakness claim: The shrink-factor hyper-parameter description is confusing: Equation 2 defines Π_{i,i}/Π_{i,j} = f_d, but Table 1 mixes \"distance level\", \"shrink factor\", and \"probability weights\" without showing how the 61.9% normalization is derived, and the vector notation [f_2, f_{3,4}, f_{5,6}] is not explained. evidence_anchors: [SRC-008] confidence: 4 actionable_suggestion: Add a worked example showing the normalization computation for the 'tabby' row, and explain the grouped-index notation f_{3,4} explicitly.",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": null
+}

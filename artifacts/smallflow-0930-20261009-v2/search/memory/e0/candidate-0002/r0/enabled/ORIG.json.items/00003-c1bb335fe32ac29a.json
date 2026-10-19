@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "3c5a60d1698b385fd1587c8a663eb222ae0c4b2fe8a15cd0eb90bd707ec2a615",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "ORIG",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "bbe5d8fb36e1940394219e26587772ed88071aa4a376de1997842f4fad24e8f6",
+      "review_sha256": "c760afec2bf333782fad0dcb1298106e08748d4f89e58fd96455aee40f1c629a"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0002",
+    "experience_sha256": "111576c230ae5e746442fae4ff10d5c709593b8fabce902af3cafb88d09d0771",
+    "item_id": "11a22528afb473e00da344a1c41dca0772f285d2b46383afb0f8c4dfcf4ec5d3",
+    "payload": {
+      "content": "Reusable ORIG review experience for papers reframing probabilistic graphical models (e.g., SPNs/MPNs) as autoencoders via node activations and MPE decoding.\n\nSubcategory guidance:\n- ORIG-PROB: Reframing an existing architecture (SPN/MPN) as a generative autoencoder and introducing encode/decode tasks is a meaningful new use, not a minor task variation. Strength when the problem statement contrasts the 'free' encoder-decoder setting with standard autoencoder training and states formal assumptions (selective SPNs, discrete leaves) up front.\n- ORIG-MTH: Reinterpreting top-down MPE traversal as a decoder driven by externally supplied activations, plus a leaf-level distance-minimizing decoder and imputation rule, is a genuinely new algorithmic use. Strength, but request pseudocode and complexity analysis in the main text rather than deferred to appendix. Weakness: collecting node activations as features is the standard 'hidden activations as representation' recipe applied to SPNs; if the paper itself cites prior work (e.g., Vergari et al. 2016) for this, the incremental step is modest. Ask authors to delineate new vs inherited components and quantify added value.\n- ORIG-ANL: Propositions linking perfect encoder-decoder behavior to determinism/selectivity are a nontrivial insight connecting structural properties to reconstruction guarantees. Strength. Suggest extending analysis to non-selective case by bounding reconstruction error vs MPE approximation gap, since most experiments use non-selective models. Weakness: claims supported only by qualitative visualizations (e.g., scope length as abstraction level) remain suggestive; request quantitative correlation with reconstruction/prediction quality.\n- ORIG-EXP: A systematic protocol across multiple settings (X->Y, E_X->Y, X->E_Y, E_X->E_Y), full vs inner embeddings, and kNN decoding variant goes beyond a single benchmark comparison. Strength. Weakness: reusing existing binarized MLC datasets/folds from prior work means the experimental contribution is a new evaluation angle, not new resources; suggest adding a reconstruction-focused benchmark. Also request full metrics (JACCARD, HAMMING) in main text if only EXACT MATCH is shown.\n- ORIG-COM: Combining SPNs, MPNs, and MPE inference into one encoder-decoder pipeline with a clear rationale (recursive probabilistic semantics make activations interpretable and MPE traversal invertible) is a creative combination. Strength. Ask for discussion of failure modes (non-selective SPNs, continuous leaves) and how imputation mitigates them.\n- ORIG-NEG: Honest limitations (only smaller MPNs near-perfect; ambiguous decoding for continuous leaves) are useful but not developed into rigorous critical assessment. Neutral; suggest systematic ablation of reconstruction error vs model size and leaf type.\n\nCorrection note: Do not treat prior-paper facts (e.g., Vergari et al. 2016 encoding) as evidence about the current paper; only cite them if the current paper itself references them.",
+      "reviewer_dimension": "ORIG",
+      "reviewer_name": "ORIG Specialist",
+      "topic": "ORIG review of SPN/MPN encoder-decoder paper"
+    },
+    "role": "ORIG",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "bbe5d8fb36e1940394219e26587772ed88071aa4a376de1997842f4fad24e8f6"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

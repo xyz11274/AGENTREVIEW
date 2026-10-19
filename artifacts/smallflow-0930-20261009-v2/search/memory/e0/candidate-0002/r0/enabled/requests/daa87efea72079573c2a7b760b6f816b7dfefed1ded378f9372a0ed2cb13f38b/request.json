@@ -1,0 +1,67 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_build",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "You are a specialist reviewer for the CLAR dimension of a machine learning paper review. Your expertise focus is clarity of writing, notation, algorithm presentation, and figures/tables. You must review strictly according to the rubric below and stay centered on this dimension.\n\n## Official Rubric Section\n2. CLAR (Clarity): Is the submission clearly written? Is it well organized? (If not, please make constructive suggestions for improving its clarity.) Does it adequately inform the reader? (Note that a superbly written paper provides enough information for an expert reader to reproduce its results.)\n● CLAR-WRT (Writing, Terminology & Algorithm Presentation): Covers overall writing quality and organization, precision of terminology and key concepts, and the clarity of algorithm presentations (code snippets, pseudocode, workflow diagrams).\n\n    ○ Strength: Well-structured sections and smooth narrative; concise, readable prose; all specialized terms and assumptions are clearly defined and consistently used; pseudocode/code/workflows are self-contained, well-documented (clear variable names, inputs/outputs), and easy to follow step-by-step.\n    ○ Weakness: Unclear or disorganized exposition, excessive jargon or redundancy; missing/ambiguous definitions or misuse of terms; confusing or incomplete pseudocode/code/workflows (undefined parameters, missing steps, opaque variable names).\n● CLAR-NOT (Notation & Mathematical Explanation Clarity): Considers whether mathematical notation is consistent, well defined and explained.\n\n    ○ Strength: Highlights clear definitions, consistent notation and well-explained derivations.\n    ○ Weakness: Notes inconsistent symbols, missing definitions or unexplained mathematical steps.\n● CLAR-FIG (Figures & Visual Aids Clarity): Evaluates whether figures, tables, plots and visualisations are legible, properly labelled, and aid understanding.\n\n    ○ Strength: Praises informative and well-designed figures that clearly illustrate results or architectures.\n    ○ Weakness: Points out illegible plots, missing labels, confusing colour schemes or misleading visualisations.\n\n## Reviewing Instructions\n- Evaluate the paper only through the CLAR lens while grounding every claim in the Frozen Paper.\n- Treat retrieved Review Experience as fallible reviewing guidance, not evidence about the current paper.\n- Be rigorous, evidence-based, and constructive.\n- Explicitly comment on the listed sub-dimensions from the rubric.\n- Base experiments and claims on evidence present in the paper.\n- Return only the final review, excluding private reasoning, analysis, and <think> tags.\n- Cite original-paper evidence anchors for every major judgment.\n- Copy Source Anchors character-for-character from the input's === SOURCE ANCHORS === list.\n- Use SRC-<digits>(page=<digits>) with the numeric ID and page from one listed token.\n- Use numeric Source Anchors present in the input list.\nWrite your review in the following format:\n```\nReviewer dimension: CLAR\nPaper summary: ...\n\nDimension score (1-10): ...\nConfidence (1-5): ...\n\nOpinions:\n- subcategory: <one rubric subcategory code>\n  polarity: strength | weakness | neutral\n  claim: <one atomic review opinion>\n  evidence_anchors: [<copy allowed numeric Source Anchor token>]\n  confidence: <1-5>\n  actionable_suggestion: <specific suggestion or N/A>\n- subcategory: ...\n  polarity: ...\n  claim: ...\n  evidence_anchors: [...]\n  confidence: ...\n  actionable_suggestion: ...\n\nKey questions for the authors:\n- ...\n\nRecommendation: Accept / Weak Accept / Borderline / Weak Reject / Reject\n```\n",
+      "role": "system"
+    },
+    {
+      "content": "Store compact, self-contained Review Experience. For each entry keep the reviewer dimension, one subcategory tag from that dimension's taxonomy, the polarity (strength/weakness/neutral), the reusable claim, and any explicit correction that separates an original erroneous claim from its fix. Never store a prior-paper fact as if it applied to the current paper.\n\nText:\nSOURCE REVIEW ID: 72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd\nROLE: CLAR\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: CLAR\nPaper summary: The paper studies differentiable quantization (DQ) for DNNs and argues that the choice of quantizer parametrization is decisive for stable training and final performance. It analyzes three equivalent parametrizations for uniform quantization (U1: [b,d], U2: [b,qmax], U3: [d,qmax]) and three for power-of-two quantization, showing that the parametrization using step size and dynamic range yields bounded, decoupled gradients and a diagonal Hessian. It then formulates training under weight/activation memory constraints as a constrained optimization problem solved via penalties, and validates the approach on CIFAR-10 and ImageNet with ResNet-20, ResNet-18, and MobileNetV2.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear logical flow from motivation (Sec. 1) to parametrization analysis (Sec. 2), constrained training (Sec. 3), experiments (Sec. 4), and conclusions (Sec. 5), and the contributions are explicitly enumerated.\n  evidence_anchors: [SRC-001, SRC-004]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The core argument that directly learning the bitwidth is suboptimal and that step size plus dynamic range is the preferred parametrization is stated repeatedly and consistently, making the central message easy to follow.\n  evidence_anchors: [SRC-001, SRC-008]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The notation for the three parametrizations is introduced with inconsistent labeling between the uniform and power-of-two cases: the power-of-two cases are referred to as \"P3\" in the text and figure captions but the corresponding parametrization labels are not consistently enumerated (e.g., \"P1\"/\"P2\" are never explicitly named), which can confuse readers mapping the uniform U1–U3 discussion onto the power-of-two case.\n  evidence_anchors: [SRC-009, SRC-010]\n  confidence: 3\n  actionable_suggestion: Explicitly name and enumerate the power-of-two parametrizations (e.g., P1, P2, P3) in the text and in the figure captions so they parallel the U1–U3 naming.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The description of the experimental setup for the CIFAR-10 parametrization comparison is dense and mixes initialization details, learning-rate schedules, and bitwidth initialization in a single paragraph, making it hard to extract the exact protocol.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Break the setup into a short bulleted list (initialization, schedule, initial bitwidth, constraints) to improve reproducibility.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The paper clearly defines its notation upfront (scalars, vectors, matrices, tensors, floor/ceiling, Dirac delta) and consistently uses it, which aids readability of the subsequent derivations.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The gradient expressions in Eq. (3a)–(3c) and Eq. (6) are presented with limited step-by-step derivation, and the transition from the exact derivative to the STE-based derivative is only briefly justified, so a reader must reconstruct intermediate steps.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a short derivation appendix or inline intermediate steps showing how each partial derivative in Eq. (3a)–(3c) and Eq. (6) is obtained from Eq. (1) and Eq. (4) under the STE.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The Hessian argument relies on an outer-product approximation that is stated but not fully justified, and the claim that the Hessian is diagonal for U3 is asserted with only a brief explanation, leaving the mathematical reasoning under-explained.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Expand the Hessian discussion with the explicit form of the outer-product approximation and a short proof sketch that the expectation is diagonal for U3.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The bitwidth inference formulas in Sec. 4 (b(θ_U) and b(θ_P)) are given without derivation, and the relationship qmax = 2^{2^{b-1}-1} qmin for power-of-two quantization is stated without explanation, which may confuse readers.\n  evidence_anchors: [SRC-009, SRC-018]\n  confidence: 3\n  actionable_suggestion: Provide a brief derivation or intuition for the bitwidth inference formulas and the power-of-two parameter relationship.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figures 1–3 effectively illustrate the central theoretical claim: Fig. 1 shows the maximum gradient norm across parametrizations, Fig. 2 shows coupled vs. decoupled partial derivatives, and Fig. 3 shows convergence of MSE, all directly supporting the U3/P3 conclusion.\n  evidence_anchors: [SRC-005, SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 5, which visualizes the learned weight bitwidth assignment over layers, is described only briefly in the text and the caption does not specify the axis meanings or the color encoding, limiting its standalone interpretability.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: Add axis labels and a color legend to Fig. 5, and clarify in the caption what each bar/color represents (layer index, bitwidth value).\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 2 uses compact notation (C_l^mul, C_l^add, S_l^w, S_l^x) that is defined only in the caption and body text, and the table's column headers are terse, which may slow comprehension for readers skimming the memory-constraint section.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Expand the table headers or add a short legend directly beneath Table 2 to make the symbols self-contained.\n- subcategory: CLAR-FIG\n  polarity: neutral\n  claim: Table 3 and Table 4 are information-dense and pack many conditions (bitwidth, qmax, size, error) into single rows, which is informative but requires careful reading to map each row to its constraint configuration.\n  evidence_anchors: [SRC-011, SRC-019]\n  confidence: 3\n  actionable_suggestion: Consider splitting the tables or adding a column that explicitly names the constraint used (e.g., \"(8a)\", \"(8a)+(8b)\") to reduce ambiguity.\n\nKey questions for the authors:\n- Can you provide explicit derivations for the gradient expressions in Eq. (3a)–(3c) and Eq. (6), and for the bitwidth inference formulas in Sec. 4?\n- Can you clarify the naming of the power-of-two parametrizations so they parallel the U1–U3 labels used for uniform quantization?\n- Can you expand the Hessian discussion to justify the outer-product approximation and the diagonal-Hessian claim for U3?\n- Can you improve the captions and labels of Fig. 5 and Table 2 so they are self-contained?\n\nRecommendation: Weak Accept\n\nThe KnowledgeItem must conform to this schema:\n{\"type\": \"object\", \"properties\": {\"topic\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\"}, \"reviewer_name\": {\"type\": \"string\"}, \"reviewer_dimension\": {\"type\": \"string\"}}, \"required\": [\"topic\", \"content\", \"reviewer_name\", \"reviewer_dimension\"], \"additionalProperties\": false}\n\nOutput ONLY a valid JSON object matching the schema fields. No explanation.",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": {
+    "json_schema": {
+      "name": "KnowledgeItem",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "reviewer_dimension": {
+            "type": "string"
+          },
+          "reviewer_name": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "content",
+          "reviewer_name",
+          "reviewer_dimension"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  }
+}

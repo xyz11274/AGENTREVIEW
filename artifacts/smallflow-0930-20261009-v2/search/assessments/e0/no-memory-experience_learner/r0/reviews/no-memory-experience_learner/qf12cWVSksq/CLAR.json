@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T08:02:03.803556+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "6fb480f070f097d16798aec827b9f645f89e8bd6c97810ff92002679d6b8428e",
+    "request_sha256": "2bb36f73f7a4aebf50629b83d31b1038b2f91bad2c65d8da39c572a6818beed0",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "175803ba99941393b643fb35e3c64459ad3f1ef80dc4c29aae41e18d1385292a",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes iFormer, an Inception Transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), combined with a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet classification, COCO detection/segmentation, and ADE20K segmentation results, plus ablations and Grad-CAM/Fourier visualizations.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized along a conventional and easy-to-follow arc (Abstract, Introduction, Related Work, Method, Experiments, Conclusion), and the core idea is stated early and repeated consistently.\n  evidence_anchors: [SRC-001, SRC-004, SRC-005]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Method section contains a dangling forward reference: Eq. (3) is immediately followed by \"The upsample operation in Eq. (7) selects the value of the nearest point...\" before Eq. (7) has been introduced, and the fusion module is motivated by an operation defined later in the text.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 5\n  actionable_suggestion: Move the low-frequency mixer definition (Eq. 7) before the fusion-module discussion, or rephrase the motivation so it does not cite an equation that has not yet appeared.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Inception mixer description is not self-contained: the high-frequency mixer is said to consist of \"a max-pooling operation and a parallel convolution operation,\" but the text never states the kernel size, stride, or padding of the depthwise convolution, nor the pooling window, and the \"parallel\" structure is only partially specified.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: Add a short configuration sentence (kernel size, stride, padding, pooling window, and whether the two high-frequency sub-branches are summed or concatenated) so an expert reader can reproduce the mixer.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The frequency ramp structure is described qualitatively (\"gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer\") but the actual per-stage channel ratios are deferred to the appendix, leaving the main text unable to reproduce the architecture.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Include a small table of C_h/C and C_l/C per stage for each model size in the main text, or at least state the concrete ratios used for iFormer-S/B/L.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are several typographical and grammatical slips that reduce polish, e.g., \"a leaner layer\" (linear), \"For each blocks,\" \"an no more than 1,333 pixels,\" and \"leaning discriminating vision representations.\"\n  evidence_anchors: [SRC-007, SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Proofread the manuscript for typos and subject-verb agreement before camera-ready.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The notation for the channel split is introduced cleanly and consistently: X ∈ R^{N×C} is factorized into X_h ∈ R^{N×C_h} and X_l ∈ R^{N×C_l} with C_h + C_l = C, and the sub-splits X_{h1}, X_{h2} ∈ R^{N×C_h/2} are explicitly dimensioned.\n  evidence_anchors: [SRC-008]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The equations are not fully self-explanatory: Eq. (1)-(2) use FC, MaxPool, DwConv without defining their parameters, and Eq. (4) applies FC to (Y_c + DwConv(Y_c)) without stating the output dimension or whether FC is shared across branches.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a notation table or inline definitions specifying the dimensions and parameters of FC, DwConv, MaxPool, and the fusion FC.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The pooling/upsampling in the low-frequency mixer is under-specified: the text says the kernel size and stride are \"set to 2 only at the first two stages,\" but does not state what they are at the remaining stages, nor the pooling type used for the upsample.\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: State the pooling/upsampling configuration for all four stages explicitly.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 uses Fourier spectra and relative log amplitudes to visually support the central high-/low-frequency claim, and Figure 2/3 provide architecture and mixer diagrams that aid understanding of the pipeline.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 1's caption is confusingly ordered and the subfigure labels are scrambled in the text (\"(a) Fourier spectrum... (b) Relative log amplitudes... (c) Performance... (a) and (b) show... (c)\"), making it hard to map panels to claims.\n  evidence_anchors: [SRC-003]\n  confidence: 4\n  actionable_suggestion: Rewrite the caption so each panel is described once, in order, with a clear statement of what the reader should conclude from each.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 4's caption and surrounding text are hard to parse: the caption says \"(a) (b) Fourier spectrum of iFormer-S for the MaxPool, DwConv and Attention branches,\" but the figure is referenced as showing the 4-th and 8-th layers, and the mapping between panels and branches is not clearly stated.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Label each panel with the layer and branch it corresponds to, and align the caption with the in-text description.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 5's ablation is presented with a single \"Structure\" block whose rows are labeled only by the direction of C_l/C and C_h/C, without stating the actual ratios used, which limits interpretability of the ablation.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Add the concrete C_l/C and C_h/C values for each ablation row.\n\nKey questions for the authors:\n- What are the exact kernel size, stride, and padding of the depthwise convolution and the pooling window in the high-frequency mixer, and how are the two high-frequency sub-branches combined?\n- What are the concrete per-stage C_h/C and C_l/C ratios for iFormer-S/B/L, and can these be included in the main text rather than the appendix?\n- In Eq. (4), what is the output dimension of the fusion FC, and is it shared across the concatenated branches?\n- What are the pooling/upsampling kernel sizes and strides at stages 3 and 4, given that the text only specifies \"2\" for the first two stages?\n- Can Figure 1 and Figure 4 captions be rewritten so that each panel is unambiguously mapped to a branch/layer and a claim?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "015959289305e9ab744b48b1e81ef03a4f351e747e51fb535eac7303edf9e67a",
+      "prompt_sha256": "2bb36f73f7a4aebf50629b83d31b1038b2f91bad2c65d8da39c572a6818beed0"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Inception Transformer\nRecent studies show that transformer has strong capability of building long-range dependencies, yet is incompetent in capturing high frequencies that predominantly convey local information. To tackle this issue, we present a novel and general-purpose $\\textit{Inception Transformer}$, or $\\textit{iFormer}$ for short, that effectively learns comprehensive features with both high- and low-frequency information in visual data. Specifically,  we design an Inception mixer to explicitly graft the advantages of convolution and max-pooling for capturing the high-frequency information to transformers. Different from recent hybrid frameworks, the Inception mixer brings greater efficiency through a channel splitting mechanism to adopt parallel convolution/max-pooling path and self-attention path as high- and low-frequency mixers, while having the flexibility to model discriminative information scattered within a wide frequency range. Considering that bottom layers play more roles in capturing high-frequency details while top layers more in modeling low-frequency global information, we further introduce a frequency ramp structure, i.e., gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer, which can effectively trade-off high- and low-frequency components across different layers. We benchmark the iFormer on a series of vision tasks, and showcase that it achieves impressive performance on  image classification, COCO detection and ADE20K segmentation. For example, our iFormer-S hits the top-1 accuracy of 83.4% on ImageNet-1K, much higher than DeiT-S by 3.6%, and even slightly better than much bigger model Swin-B (83.3%) with only 1/4 parameters and 1/3 FLOPs. Code and models are released at https://github.com/sail-sg/iFormer.",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "175803ba99941393b643fb35e3c64459ad3f1ef80dc4c29aae41e18d1385292a",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "ed1e7b1cd7c8250ee4c96096003db6837993ab0cb499b59c50c666e0f4ba13af",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper proposes iFormer, an Inception Transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), combined with a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet classification, COCO detection/segmentation, and ADE20K segmentation results, plus ablations and Grad-CAM/Fourier visualizations.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized along a conventional and easy-to-follow arc (Abstract, Introduction, Related Work, Method, Experiments, Conclusion), and the core idea is stated early and repeated consistently.\n  evidence_anchors: [SRC-001, SRC-004, SRC-005]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Method section contains a dangling forward reference: Eq. (3) is immediately followed by \"The upsample operation in Eq. (7) selects the value of the nearest point...\" before Eq. (7) has been introduced, and the fusion module is motivated by an operation defined later in the text.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 5\n  actionable_suggestion: Move the low-frequency mixer definition (Eq. 7) before the fusion-module discussion, or rephrase the motivation so it does not cite an equation that has not yet appeared.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Inception mixer description is not self-contained: the high-frequency mixer is said to consist of \"a max-pooling operation and a parallel convolution operation,\" but the text never states the kernel size, stride, or padding of the depthwise convolution, nor the pooling window, and the \"parallel\" structure is only partially specified.\n  evidence_anchors: [SRC-004, SRC-008]\n  confidence: 4\n  actionable_suggestion: Add a short configuration sentence (kernel size, stride, padding, pooling window, and whether the two high-frequency sub-branches are summed or concatenated) so an expert reader can reproduce the mixer.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The frequency ramp structure is described qualitatively (\"gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer\") but the actual per-stage channel ratios are deferred to the appendix, leaving the main text unable to reproduce the architecture.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Include a small table of C_h/C and C_l/C per stage for each model size in the main text, or at least state the concrete ratios used for iFormer-S/B/L.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are several typographical and grammatical slips that reduce polish, e.g., \"a leaner layer\" (linear), \"For each blocks,\" \"an no more than 1,333 pixels,\" and \"leaning discriminating vision representations.\"\n  evidence_anchors: [SRC-007, SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Proofread the manuscript for typos and subject-verb agreement before camera-ready.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The notation for the channel split is introduced cleanly and consistently: X ∈ R^{N×C} is factorized into X_h ∈ R^{N×C_h} and X_l ∈ R^{N×C_l} with C_h + C_l = C, and the sub-splits X_{h1}, X_{h2} ∈ R^{N×C_h/2} are explicitly dimensioned.\n  evidence_anchors: [SRC-008]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The equations are not fully self-explanatory: Eq. (1)-(2) use FC, MaxPool, DwConv without defining their parameters, and Eq. (4) applies FC to (Y_c + DwConv(Y_c)) without stating the output dimension or whether FC is shared across branches.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a notation table or inline definitions specifying the dimensions and parameters of FC, DwConv, MaxPool, and the fusion FC.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The pooling/upsampling in the low-frequency mixer is under-specified: the text says the kernel size and stride are \"set to 2 only at the first two stages,\" but does not state what they are at the remaining stages, nor the pooling type used for the upsample.\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: State the pooling/upsampling configuration for all four stages explicitly.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 uses Fourier spectra and relative log amplitudes to visually support the central high-/low-frequency claim, and Figure 2/3 provide architecture and mixer diagrams that aid understanding of the pipeline.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 1's caption is confusingly ordered and the subfigure labels are scrambled in the text (\"(a) Fourier spectrum... (b) Relative log amplitudes... (c) Performance... (a) and (b) show... (c)\"), making it hard to map panels to claims.\n  evidence_anchors: [SRC-003]\n  confidence: 4\n  actionable_suggestion: Rewrite the caption so each panel is described once, in order, with a clear statement of what the reader should conclude from each.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 4's caption and surrounding text are hard to parse: the caption says \"(a) (b) Fourier spectrum of iFormer-S for the MaxPool, DwConv and Attention branches,\" but the figure is referenced as showing the 4-th and 8-th layers, and the mapping between panels and branches is not clearly stated.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Label each panel with the layer and branch it corresponds to, and align the caption with the in-text description.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 5's ablation is presented with a single \"Structure\" block whose rows are labeled only by the direction of C_l/C and C_h/C, without stating the actual ratios used, which limits interpretability of the ablation.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Add the concrete C_l/C and C_h/C values for each ablation row.\n\nKey questions for the authors:\n- What are the exact kernel size, stride, and padding of the depthwise convolution and the pooling window in the high-frequency mixer, and how are the two high-frequency sub-branches combined?\n- What are the concrete per-stage C_h/C and C_l/C ratios for iFormer-S/B/L, and can these be included in the main text rather than the appendix?\n- In Eq. (4), what is the output dimension of the fusion FC, and is it shared across the concatenated branches?\n- What are the pooling/upsampling kernel sizes and strides at stages 3 and 4, given that the text only specifies \"2\" for the first two stages?\n- Can Figure 1 and Figure 4 captions be rewritten so that each panel is unambiguously mapped to a branch/layer and a claim?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "no-memory-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

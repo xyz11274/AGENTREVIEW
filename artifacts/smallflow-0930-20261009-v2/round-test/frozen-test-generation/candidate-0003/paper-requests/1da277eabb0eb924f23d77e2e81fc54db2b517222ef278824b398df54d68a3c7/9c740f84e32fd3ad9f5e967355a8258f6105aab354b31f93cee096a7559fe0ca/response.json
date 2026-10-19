@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "Reviewer dimension: POL\nPaper summary: This is a theoretical machine learning paper on Linear Label Ranking (LSF) with bounded (Massart-style) noise under Gaussian marginals. It provides non-proper and proper learning algorithms with sample complexity guarantees for Kendall's Tau distance and top-r disagreement, using a reduction to binary Massart halfspace learning plus a second-order conic program. The paper is purely theoretical, uses no human-subjects or scraped data, and includes a brief conclusion statement about social impact.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is anonymized, using \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying names, institutions, or URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper contains no acknowledgements section or self-identifying references that would compromise double-blind review.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only synthetic distributional assumptions (standard Gaussian marginals and abstract noisy ranking distributions) and does not rely on any personal, scraped, or licensed datasets, so there are no privacy or consent concerns.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper does not discuss fairness, bias, or potential harms to marginalized populations, but given its purely theoretical nature and abstract synthetic setting, no direct ethical harms arise.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: If the authors wish to strengthen the ethics discussion, they could briefly note that downstream applications (e.g., ad targeting) may inherit biases from training rankings, though this is not required for a theory paper.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no substantive consideration of downstream uses such as ad targeting mentioned in the introduction.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Expand the conclusion to acknowledge that ranking/ad-targeting applications could propagate or amplify biases in observed rankings, and note any limitations of the bounded-noise assumption.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not report IRB/ethics approvals or software/data licenses, which is expected and acceptable for a purely theoretical contribution with no data or code artifacts.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior work on Massart noise, label ranking, and convex geometry; no evidence of plagiarism or dual submission is present.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Will the broader-impact statement be expanded beyond the single boilerplate sentence, given the paper's own motivating example of ad targeting?\n- Are there any licensing or attribution obligations for the cited algorithms (e.g., MFAS approximation, MassartLTF) that should be noted?\n- Do the authors foresee any fairness or bias implications when LSFs are deployed on real ranking data, even though the analysis assumes synthetic Gaussian marginals?\n\nRecommendation: Accept",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791546655,
+    "id": "021791546654283e1d4082764930dbbed2aa61ee6ceaee45b0cdb",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 823,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 22335,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 20480
+      },
+      "total_tokens": 23158
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a theoretical machine learning paper on Linear Label Ranking (LSF) with bounded (Massart-style) noise under Gaussian marginals. It provides non-proper and proper learning algorithms with sample complexity guarantees for Kendall's Tau distance and top-r disagreement, using a reduction to binary Massart halfspace learning plus a second-order conic program. The paper is purely theoretical, uses no human-subjects or scraped data, and includes a brief conclusion statement about social impact.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is anonymized, using \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying names, institutions, or URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper contains no acknowledgements section or self-identifying references that would compromise double-blind review.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only synthetic distributional assumptions (standard Gaussian marginals and abstract noisy ranking distributions) and does not rely on any personal, scraped, or licensed datasets, so there are no privacy or consent concerns.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper does not discuss fairness, bias, or potential harms to marginalized populations, but given its purely theoretical nature and abstract synthetic setting, no direct ethical harms arise.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: If the authors wish to strengthen the ethics discussion, they could briefly note that downstream applications (e.g., ad targeting) may inherit biases from training rankings, though this is not required for a theory paper.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no substantive consideration of downstream uses such as ad targeting mentioned in the introduction.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: Expand the conclusion to acknowledge that ranking/ad-targeting applications could propagate or amplify biases in observed rankings, and note any limitations of the bounded-noise assumption.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not report IRB/ethics approvals or software/data licenses, which is expected and acceptable for a purely theoretical contribution with no data or code artifacts.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior work on Massart noise, label ranking, and convex geometry; no evidence of plagiarism or dual submission is present.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Will the broader-impact statement be expanded beyond the single boilerplate sentence, given the paper's own motivating example of ad targeting?\n- Are there any licensing or attribution obligations for the cited algorithms (e.g., MFAS approximation, MassartLTF) that should be noted?\n- Do the authors foresee any fairness or bias implications when LSFs are deployed on real ranking data, even though the analysis assumes synthetic Gaussian marginals?\n\nRecommendation: Accept",
+  "request_id": "9c740f84e32fd3ad9f5e967355a8258f6105aab354b31f93cee096a7559fe0ca",
+  "response_sha256": "d7a87ae4cfda70eaaed9cd7e635076b6c7f08efe48db79729e8916480a2c276a",
+  "tokens": {
+    "input_tokens": 22334,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

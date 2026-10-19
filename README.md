@@ -2,6 +2,8 @@
 
 AgentReview 使用五个固定审稿角色、共享记忆程序和 CoCo 评分完成离线自进化实验。当前代码采用方舟 API 生成评审和反思程序，M★ 负责记忆程序进化，CoCo 负责最终评审评分。
 
+2026-10-19 新增[实验汇报与证据入口](docs/experiment-sharing/README.md)：包含 2026-10-09 小流程的中文汇报、算法流程、真实论文案例、逐篇结果与图表，并将原先忽略的核心实验文本按原 `artifacts/` 路径发布。该小流程已完成，但仅有 3 篇最终测试论文且保留历史暴露，冻结 Champion 未超过最佳初始记忆策略。后文按日期记录的运行状态属于历史说明；本次整理未启动服务或重跑实验。
+
 2026-09-30 17:10 已按用户要求继续 15 篇、五轮小规模实验，当前选择文件 [config/active-pilot.json](config/active-pilot.json) 指向流式恢复协议。状态见 [pilot-state.json](artifacts/pilot-0930-streaming-resume/pilot-state.json)，结果见[自进化逐轮报告](artifacts/pilot-0930-streaming-resume/report/自进化逐轮报告.md)，实时进度见[流程耗时报告](artifacts/pilot-0930-streaming-resume/report/流程耗时报告.md)。本机 CoCo 与实验均由 systemd 托管。恢复先重评 9 个有效比较组，再继续第 4、5 轮；原检查点与评分保存在 `artifacts/pilot-0930-local/`。详情见[流式 API 与流程耗时](docs/STREAMING_TIMING_0930.md)。
 
 ## 架构

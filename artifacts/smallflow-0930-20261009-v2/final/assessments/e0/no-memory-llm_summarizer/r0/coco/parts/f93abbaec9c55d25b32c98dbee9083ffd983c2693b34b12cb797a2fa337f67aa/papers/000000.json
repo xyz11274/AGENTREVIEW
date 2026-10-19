@@ -1,0 +1,221 @@
+{
+  "applicability": {
+    "Average": "applicable",
+    "BERT.": "applicable",
+    "BLEU": "applicable",
+    "Clarity": "applicable",
+    "Complete.": "applicable",
+    "Correct.": "applicable",
+    "Ground.": "applicable",
+    "Paper.": "applicable",
+    "ROUGE-L": "applicable",
+    "Thoro.": "applicable",
+    "Verify.": "applicable"
+  },
+  "candidate_id": "no-memory-llm_summarizer",
+  "category_judge_scores": {
+    "category_scores": {
+      "CLAR-NOT": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.6666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.\n\n* Should there be an asumption that eps < 1?\n\n* If |S_hat| = (1 - eps)n, then how could you ensure that T\\S_hat has the same number of data points as S_hat \\intersect E?",
+        "test_text": "- Suggested revision for QUAL opinion 3: State the covariance assumption prominently in the theorem statements and discuss how the guarantee degrades or can be extended when Sigma is unknown or ill-conditioned.\n\n- QUAL: The main text defers full proofs to the appendix and does not provide code, dataset splits, or implementation details, which limits reproducibility of the theoretical and algorithmic claims. Evidence anchors: SRC-001, SRC-016.\n\n- Suggested revision for QUAL opinion 6: Release proof appendices with all constants made explicit, and if any experiments are added, release code and exact hyperparameter settings.\n\n- Suggested revision for QUAL opinion 10: Clarify the constants in the probability bounds and, if experiments are added, report confidence intervals and multiple random seeds.\n\n- Suggested revision for CLAR opinion 2: Fix the duplicated 'do,' clarify whether the returned iterate is beta-hat^(t) or beta-hat^(t+1), and add one sentence explaining why the inner trimming uses (1-2epsilon)n while the initialization uses (1-epsilon)n.\n\n- CLAR: Terminology and parameter naming are inconsistent across the paper: the corruption fraction is variously written as epsilon, varepsilon, and varepsilon_c (e.g., Theorem 4.2 uses 'varepsilon_c-fraction' but the bound is stated in varepsilon), and the algorithm is called both 'trimmed maximum likelihood estimator' and 'iterative trimmed MLE estimator' without a stated equivalence. Evidence anchors: SRC-003, SRC-010, SRC-016.\n\n- Suggested revision for CLAR opinion 4: Standardize on a single symbol for the true corruption level (e.g., varepsilon_c) and the algorithm's input trimming parameter (e.g., varepsilon), and state once that the 'iterative trimmed MLE' is the alternating-minimization approximation of the trimmed MLE.\n\n- CLAR: The proof sketch in Section 4.2 is dense and relies on undefined or under-explained objects, e.g., 'resilience property' is invoked with a single illustrative sample-mean example but no formal statement or pointer to where it is defined, and the 'proxy function' for Poisson/Binomial is mentioned without definition. Evidence anchors: SRC-011, SRC-013, SRC-015.\n\n- Suggested revision for CLAR opinion 5: Add a boxed definition or a forward reference for the resilience property and the proxy function, and state the key inequality each is used to establish.\n\n- CLAR: Mathematical notation is inconsistent and sometimes ambiguous: the same quantity is written with different symbols (e.g., beta vs. bold beta vs. beta*; beta-hat vs. bold beta-hat), and in the LHS decomposition the term b'(bold beta^T x_i) appears where beta* is intended, which is a notational error that obscures the argument. Evidence anchors: SRC-012, SRC-013.\n\n- Suggested revision for CLAR opinion 6: Normalize boldface usage for vectors, and correct the b'(bold beta^T x_i) term to b'(beta*^T x_i) so the decomposition is dimensionally and semantically consistent.\n\n- CLAR: Several displayed equations are missing or inconsistent in their definitions: the gamma-approximate stationary point definition is given as a projected-gradient inequality but the projection direction and the role of S-hat (largest log-likelihood under beta-hat) are stated only in prose, and the stationary-point condition is later restated with an extra ||beta* - beta-hat|| factor without explanation. Evidence anchors: SRC-011, SRC-012.\n\n- Suggested revision for CLAR opinion 7: Present the stationary-point definition as a single numbered display with all symbols defined, and explicitly note when the normalized and unnormalized forms are used.\n\n- CLAR: The informal Theorem 1.1 mixes error-rate expressions with unexplained constants and model-specific notation (e.g., O((1/m^(1/m)) epsilon sqrt(log(m/varepsilon) log(1/varepsilon))) for Binomial with m trials) without defining m or sigma at first use, and the claim that all studied GLMs achieve O(varepsilon^{1-delta}) is not reconciled with the stated per-model rates. Evidence anchors: SRC-003.\n\n- Suggested revision for CLAR opinion 8: Define m and sigma at first use in the theorem, and add a sentence explaining how the per-model rates imply the stated O(varepsilon^{1-delta}) unified bound."
+      },
+      "CLAR-WRT": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.8333333333333335,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "Strengths:\nThe studied setting, as a combination of the adopted estimator, the distributional assumption and the contamination models, is novel with respect to the cited literature in the manuscript. The asserted results and technical proofs seem solid. The paper is well-written and very easy to follow.\n\n3. Line 1 in Algorithm 1 filters out data points with large labels in terms of $\\ell_1$ norm. Does it still apply to nominal distributions? Some explanations or references will be appreciated.\n\n- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.\n\nBy the way, Online and Distribution-Free Robustness: Regression and Contextual Bandits with Huber Contamination has been accepted to FOCS so please revise the reference entry accordingly.\n\n* The writing is clear. Proof sketch is appreciated.\n## Weaknesses\n\n* In algorithm 1, |T| = (1 - 2eps) n is assigned to the new S_hat. Should it be (1-eps)n according to the description elsewhere and in [26]? This is related to my next question",
+        "test_text": "- CLAR: The paper is well organized with a clear high-level roadmap: the Introduction states the two main informal theorems and an explicit 'Outline of the paper,' and the body follows that structure (Sections 3–5) with proof sketches separated from full proofs deferred to the appendix. Evidence anchors: SRC-001, SRC-003, SRC-004.\n\n- CLAR: Algorithm 1's pseudocode is not self-contained: the loop header reads 'for t = 1 to infinity do do' (duplicated 'do'), the termination condition in line 6 is written as a strict '>' test that returns beta^(t) rather than the just-computed beta-hat^(t+1), and the roles of the two different trimming fractions ((1-epsilon)n in line 1 vs. (1-2epsilon)n in line 4) are never explained in the surrounding text. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 2: Fix the duplicated 'do,' clarify whether the returned iterate is beta-hat^(t) or beta-hat^(t+1), and add one sentence explaining why the inner trimming uses (1-2epsilon)n while the initialization uses (1-epsilon)n.\n\n- CLAR: Algorithm 2's pseudocode is incomplete and hard to follow: the SDP block is presented as an unformatted run-on of constraints, the final 'if ...\n\nthen' line has no body/return statement, and the loop header again contains the duplicated 'do do,' so a reader cannot reconstruct the exact stopping/output behavior. Evidence anchors: SRC-017, SRC-018.\n\n- Suggested revision for CLAR opinion 3: Reformat the SDP as a properly indented objective plus a bulleted constraint list, and complete the termination branch with an explicit return statement.\n\n- Suggested revision for CLAR opinion 9: Add a workflow diagram for Algorithms 1 and 2 and a summary table comparing the per-model error rates and their minimax lower bounds.\n\n- Suggested revision for CLAR opinion 10: Treat the algorithm blocks as figures: use consistent indentation, numbered lines, and clearly separated input/output/return sections.\n\n- Suggested revision for ORIG opinion 6: State more clearly the delta over prior trimmed-MLE and SDP-based robust methods, and highlight any algorithmic design choices that are non-obvious."
+      },
+      "ORIG-ANL": {
+        "judge_scores": {
+          "actionability": 1,
+          "alignment": 4,
+          "average": 3.6666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 5,
+          "completeness": 4,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 1,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 4,\n  \"completeness\": 4,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.\n\n* The result is a clear step beyond existing work towards the theoretical understanding of a heuristic but widely used algorithm.\n\n* Particularly, the results improved existing constant error bounds to ~O(eps) (the minimax optimal), with a dependence on the corruption level.",
+        "test_text": "- SIGN: The paper claims O(epsilon^{1-delta}) error for all studied GLMs, matching the minimax lower bound Omega(epsilon) up to a sub-polynomial factor, indicating consistent near-optimality across models. Evidence anchors: SRC-003, SRC-010.\n\n- ORIG: The paper provides a general theoretical analysis showing that the simple iterative trimmed MLE heuristic attains minimax near-optimal rates across a wide class of GLMs, substantially generalizing prior analysis that was restricted to Gaussian/least-squares regression. Evidence anchors: SRC-003, SRC-005, SRC-010.\n\n- ORIG: The analysis yields novel technical insights, notably handling the non-smooth Poisson case (unbounded b'') by exploiting b'=b'' to bound the second-order derivative along the beta* - beta-hat direction, and the use of resilience to control arbitrary subsets of good data. Evidence anchors: SRC-011, SRC-013, SRC-014.\n\n- ORIG: The core estimator (Algorithm 1) is a re-use of an existing alternating-minimization heuristic, and the SDP-based modification is described as building on prior robust-regression/mean-estimation techniques, so the methodological novelty is largely in the analysis rather than the algorithm design. Evidence anchors: SRC-008, SRC-009, SRC-017.\n\n- POL: The paper presents original theoretical contributions with a comprehensive related-work section and full reference list; there is no evidence of textual/figure overlap or dual submission. Evidence anchors: SRC-005, SRC-020, SRC-021."
+      },
+      "ORIG-COM": {
+        "judge_scores": {
+          "actionability": "X",
+          "alignment": 4,
+          "average": 3.75,
+          "claim_extraction": "normal",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": "X"
+        },
+        "ref_text": "Strengths:\nThe studied setting, as a combination of the adopted estimator, the distributional assumption and the contamination models, is novel with respect to the cited literature in the manuscript. The asserted results and technical proofs seem solid. The paper is well-written and very easy to follow.",
+        "test_text": "- ORIG: The paper creatively combines the trimmed-MLE heuristic with SDP-based bounded-covariance constraints (drawing on robust mean estimation and robust regression), and articulates the rationale that corrupted samples with small covariance remain resilient. Evidence anchors: SRC-017, SRC-019."
+      },
+      "ORIG-MTH": {
+        "judge_scores": {
+          "actionability": "X",
+          "alignment": 3,
+          "average": 3.25,
+          "claim_extraction": "normal",
+          "clarity": 5,
+          "completeness": 1,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": "X"
+        },
+        "ref_text": "The authors have partially addressed the limitations. Potential negative societal impact is not mentioned but unnecessary due to the theoretical nature of the work. The studied problem is interesting and results have rigorous technical proofs. If the authors can put this work  in a more clear position in the literature, I believe the paper can improve significantly.\nNo",
+        "test_text": "- ORIG: The extension to simultaneous label and covariate corruption via an SDP that enforces a PSD/bounded-covariance constraint to restore the resilience property is a conceptually meaningful algorithmic advance over the label-only alternating minimization. Evidence anchors: SRC-017, SRC-019, SRC-004."
+      },
+      "QUAL-CMP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.6666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "The authors have partially addressed the limitations. Potential negative societal impact is not mentioned but unnecessary due to the theoretical nature of the work. The studied problem is interesting and results have rigorous technical proofs. If the authors can put this work  in a more clear position in the literature, I believe the paper can improve significantly.\nNo",
+        "test_text": "- QUAL: The paper does not report empirical comparisons of the SDP-based sample-corruption algorithm, so its practical feasibility and runtime behavior remain unvalidated. Evidence anchors: SRC-017, SRC-018.\n\n- QUAL: The paper compares its rates against prior iterative trimming work and minimax lower bounds, arguing improved epsilon-dependence for Gaussian regression and near-optimal rates across GLMs. Evidence anchors: SRC-003, SRC-005.\n\n- QUAL: The comparison to prior work is largely qualitative in the main text, and the paper does not provide a table or systematic mapping of its rates against each cited baseline under matched assumptions. Evidence anchors: SRC-005, SRC-020.\n\n- Suggested revision for QUAL opinion 9: Add a comparison table listing each method, its assumptions, and its error rate to make the claimed improvements transparent.\n\n- Suggested revision for SIGN opinion 7: Add experiments comparing iterative trimmed MLE against prior robust GLM methods (e.g., robust gradient descent, reweighted MLE) on synthetic and real corrupted datasets to substantiate practical gains.\n\n- POL: The paper presents original theoretical contributions with a comprehensive related-work section and full reference list; there is no evidence of textual/figure overlap or dual submission. Evidence anchors: SRC-005, SRC-020, SRC-021."
+      },
+      "QUAL-EXP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.5,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "- Line 247, 'extends' -> 'extended'.\nReferences:\n[1] Shen, Yanyao, and Sujay Sanghavi. \"Learning with bad training data via iterative trimmed loss minimization.\" In International Conference on Machine Learning, pp. 5739-5748. PMLR, 2019.",
+        "test_text": "- QUAL: The paper is entirely theoretical and contains no synthetic or real-data experiments to validate the practical behavior of the proposed estimators, despite motivating the method as a practical heuristic. Evidence anchors: SRC-001, SRC-005.\n\n- Suggested revision for QUAL opinion 4: Add synthetic experiments comparing iterative trimmed MLE against standard MLE and robust baselines across corruption levels for Gaussian, Poisson, and Binomial GLMs, and report empirical error versus epsilon.\n\n- Suggested revision for QUAL opinion 5: Provide small-scale experiments or runtime analysis for the SDP-based algorithm, including how the PSD constraint affects solution quality and computation time.\n\n- SIGN: The improvements are primarily theoretical (asymptotic rates) with no empirical evaluation on synthetic or real datasets, so the practical magnitude of improvement over prior heuristics is not demonstrated. Evidence anchors: SRC-001, SRC-005.\n\n- Suggested revision for SIGN opinion 9: Quantify the computational cost of the SDP approach and discuss scalability to realistic problem sizes, or propose a practical approximation.\n\n- ORIG: The paper is entirely theoretical and introduces no new datasets, benchmarks, or empirical evaluation protocols; the 'experimental setup' dimension is essentially unaddressed. Evidence anchors: SRC-001, SRC-018.\n\n- Suggested revision for ORIG opinion 7: Add empirical validation on synthetic and/or real GLM data to demonstrate the practical robustness and optimality claimed, especially for the SDP-based sample-corruption algorithm."
+      },
+      "QUAL-MET": {
+        "judge_scores": {
+          "actionability": 3,
+          "alignment": 3,
+          "average": 3.1666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "Strengths:\nThe studied setting, as a combination of the adopted estimator, the distributional assumption and the contamination models, is novel with respect to the cited literature in the manuscript. The asserted results and technical proofs seem solid. The paper is well-written and very easy to follow.\n\nThe authors have remarked several limitations including sub-Gaussian covariates and a very limited assumption on the covariance for sample corruption model.\n\nLine 1 in Algorithm 1 is optional for theoretical results.\nIn practice, it yields good initialization. Does filtering out points with large label norms depend on the zero-mean assumption of x in Definition 3.3? If x has a non-zero mean, is Line 1 still applicable?\n\n* The proof relies on sub-gaussian data and its “resilience” property, which can be a strong assumption that the original data is from “nice” distribution.",
+        "test_text": "- QUAL: The paper provides a coherent theoretical framework for the iterative trimmed MLE, decomposing the analysis into (i) showing the alternating minimization returns an approximate stationary point and (ii) showing any approximate stationary point is close to the true coefficient, with a tailored argument for the non-smooth Poisson case. Evidence anchors: SRC-009, SRC-011, SRC-016.\n\n- QUAL: The algorithm is only guaranteed to return a first-order stationary point of a non-jointly-convex biconvex objective, and the paper does not establish that the alternating minimization avoids poor stationary points beyond the stated approximate-stationarity condition. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for QUAL opinion 2: Add a discussion or lemma clarifying conditions under which the approximate stationary point is unique or all such points are close to beta*, and discuss potential failure modes of alternating minimization.\n\n- QUAL: The sample-corruption algorithm relies on a PSD/covariance constraint and requires the covariate covariance to be identity or known, which the paper itself notes makes the result incomparable to general-covariance results. Evidence anchors: SRC-004, SRC-017, SRC-019.\n\n- SIGN: The sample corruption algorithm requires the covariate covariance to be identity or known, and the paper explicitly states the resulting error rate is incomparable to general covariance settings, limiting domain applicability. Evidence anchors: SRC-004, SRC-017.\n\n- Suggested revision for SIGN opinion 4: Extend the SDP-based algorithm to unknown or general covariance matrices, or clearly characterize the class of applications where the identity/known covariance assumption is realistic.\n\n- SIGN: The paper notes the SDP-based algorithm is polynomial-time but potentially impractical, and suggests exploring more practical variants, acknowledging a gap between theory and deployability. Evidence anchors: SRC-017, SRC-019.\n\n- POL: The corruption model assumes an adversary with full inspection and arbitrary replacement of an epsilon fraction of data, which is a standard theoretical abstraction; the paper does not discuss whether such threat models could be repurposed, but this is typical for theory papers. Evidence anchors: SRC-002, SRC-004."
+      }
+    },
+    "only_ref_tag": [],
+    "only_test_tag": [
+      "CLAR-FIG",
+      "ORIG-COM",
+      "ORIG-EXP",
+      "ORIG-NEG",
+      "POL-ANO",
+      "POL-DAT",
+      "POL-ETH",
+      "POL-IMP",
+      "QUAL-STA",
+      "SIGN-BRD",
+      "SIGN-DOM",
+      "SIGN-IMP",
+      "SIGN-SOT"
+    ]
+  },
+  "evaluation_epoch": 0,
+  "metric_counts": {
+    "Average": 1,
+    "BERT.": 1,
+    "BLEU": 1,
+    "Clarity": 1,
+    "Complete.": 1,
+    "Correct.": 1,
+    "Ground.": 1,
+    "Paper.": 1,
+    "ROUGE-L": 1,
+    "Thoro.": 1,
+    "Verify.": 1
+  },
+  "metrics": {
+    "Average": 3.5,
+    "BERT.": 80.39183616638184,
+    "BLEU": 0.2203772967304658,
+    "Clarity": 4.25,
+    "Complete.": 229.99999999999997,
+    "Correct.": 3.25,
+    "Ground.": 4.625,
+    "Paper.": 3.6,
+    "ROUGE-L": 8.850056369785793,
+    "Thoro.": 1.875,
+    "Verify.": 3.5
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "paper_judge_scores": {
+    "actionability": 5,
+    "alignment": 3,
+    "average": 3.8333333333333335,
+    "claim_extraction": "claim",
+    "clarity": 4,
+    "completeness": 2,
+    "grounding_specificity": 5,
+    "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+    "success": true,
+    "verifiability": 4
+  },
+  "partition": "sealed_test",
+  "protocol": "research-v2-development-coco-paper-v1",
+  "raw": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/no-memory-llm_summarizer/r0/coco/parts/f93abbaec9c55d25b32c98dbee9083ffd983c2693b34b12cb797a2fa337f67aa/stages/evaluation/result-001.json",
+    "sha256": "616555a1c6cace9077a8e02acef65715aa5dfa37fda14c0cab0133e839aa82b9"
+  },
+  "review": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/frozen-test-generation/no-memory-llm_summarizer/final_reviews/no-memory-llm_summarizer/VHmdFPy4U_u.json",
+    "sha256": "f1586ad3bbb67a20f66862d7701899d95d0d1df0c0bc1d67fdfc55fa24094664"
+  },
+  "run_id": "0930-smallflow-20261009-v2",
+  "scoring_protocol": {
+    "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+    "protocol": "research-v2-coco-deepseek-judge-v2",
+    "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+  },
+  "status": "complete"
+}

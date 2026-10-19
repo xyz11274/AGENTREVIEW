@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "932124834009ed09b01d0fb41ba093f872e8bf2bac40d2e7fed9b21728638990",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee",
+      "review_sha256": "356167f13fe408ba12db2ddd18085f8cb6fc64bb9c7d096ba48dd221a7b5fdb7"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "5d91659d3e5c59674b8f9586d32d463e44ba0f268c61129f7af5c9f1d9bae942",
+    "item_id": "2296d95b6392e074fcfe5f8001fd50ef9cbb9f8ecf45a9f7bde55ce50ef26915",
+    "payload": {
+      "evidence_to_check": "For SOTA claims: reported accuracy/mAP deltas versus strong baselines, multiple-run means and standard deviations, significance tests, and whether model sizes or compute budgets are matched when claiming superiority. For practical impact: measured latency/energy on real hardware, not just model size. For societal impact: presence of an impact statement covering benefits, harms, fairness, accessibility, and environmental effects. For domain generality: coverage of multiple architectures (e.g., ViT, DeiT, Swin) and tasks (classification, detection, segmentation).",
+      "failure_mode": "Reviewers may accept marginal improvements as significant without statistical support, or overlook that mixed-precision comparisons are confounded by differing model sizes. They may also fail to notice the absence of societal/ethical discussion and of measured hardware latency/energy, treating model-size reductions as sufficient evidence of deployment benefit.",
+      "review_heuristic": "Assess significance across four lenses: (1) Broad research impact—is the problem timely and likely to influence multiple communities? (2) Domain/applied impact—are results demonstrated on a meaningful set of domain benchmarks and architectures? (3) Improvement over state of the art—are gains substantial, consistent, and supported by variance/significance statistics, with controlled comparisons (e.g., matched model sizes)? (4) Real-world/societal impact—are practical deployment benefits (latency, energy, memory) measured, and are societal, fairness, accessibility, and environmental implications discussed?",
+      "reviewer_dimension": "SIGN",
+      "trigger": "Reviewing a paper that proposes a new method (e.g., post-training quantization for vision transformers) with benchmark comparisons against prior state-of-the-art baselines.",
+      "why_it_matters": "Significance judgments determine whether a paper is likely to be adopted and built upon. Requiring statistical rigor, controlled comparisons, and explicit impact discussion prevents overclaiming and ensures that practical and societal consequences are considered, leading to more reliable and responsible research."
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

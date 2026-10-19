@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:50:52.802707+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where each pairwise order is flipped with probability at most η < 1/2. It gives the first efficient algorithms with provable guarantees for this noisy linear LR setting: a non-proper and a proper learner achieving ε normalized Kendall's Tau error with Õ(d log(k)/ε) samples, and a proper learner for top-r disagreement with Õ(dkr/ε) samples. Technically, it reduces LR to O(k²) binary Massart halfspace problems, aggregates them via a Minimum Feedback Arc Set approximation, and then \"compresses\" the pairwise classifiers into a k×d matrix W via a second-order conic program controlling an angle metric d_angle(W, W*). A key geometric contribution is a sharp bound relating top-r disagreement to d_angle via Gaussian surface area of homogeneous polyhedral cones.\n\nDimension score (1-10): 8\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates a genuinely new theoretical problem — learning linear sorting functions under bounded ranking noise with Gaussian marginals — and motivates it carefully by noting that for k=2 it subsumes Massart halfspace learning, where distribution-free optimal learning is known to be hard.\n  evidence_anchors: [SRC-004, SRC-005]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The top-r ranking disagreement metric is a meaningful new evaluation target that differs from standard top-r classification loss by requiring the same elements in the same order, and the paper motivates it with an ad-targeting use case.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The proper learning algorithm introduces a novel convex (second-order conic) program that compresses O(k²) pairwise classifiers into a single k×d matrix by enforcing (W_i − W_j)·v_ij ≥ (1−φ)‖W_i − W_j‖₂, which is a conceptually new aggregation step rather than a minor tweak.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-MTH\n  polarity: neutral\n  claim: The reduction of LR to O(k²) binary Massart halfspace problems is itself acknowledged as previously used in the literature; the novelty lies in making the reduction noise-tolerant and in the subsequent compression, not in the decomposition per se.\n  evidence_anchors: [SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: Clarify explicitly in the main text which parts of the pipeline are inherited versus newly introduced, so readers can isolate the novel contribution.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Lemma 1 (top-r disagreement ≤ Õ(kr)·d_angle) is a sharp geometric result that improves the naive O(k²) bound, and its proof via Gaussian surface area of homogeneous polyhedral cones (using Nazarov's bound) is a non-trivial analytical contribution of independent interest.\n  evidence_anchors: [SRC-010, SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper establishes a clean connection between KT distance and the angle metric (Lemma 2) and shows the CP is feasible with φ = O(ε²) while controlling the feasible region's volume for ellipsoid runtime, which deepens understanding of how parameter-space geometry governs ranking loss.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is purely theoretical and provides no experimental setup, benchmarks, or empirical validation; while acceptable for a theory paper, it offers no new experimental protocol or dataset.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: If space permits, add a small synthetic experiment validating the sample-complexity and noise dependence (1−2η)^−6, or clearly state that empirical evaluation is out of scope.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The combination of Massart halfspace learners, MFAS-based ranking aggregation, and a second-order conic compression program is an original synergy whose rationale (controlling d_angle to bound KT and top-r loss) is well articulated.\n  evidence_anchors: [SRC-008, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it is a constructive theory contribution, so this sub-dimension is largely inapplicable.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Beyond the k=2 Massart halfspace reduction, what specific technical obstacles make the general k-label noisy LR problem harder than a direct application of existing Massart learners, and how does the compression CP overcome them?\n- Is the Õ(kr) factor in Lemma 1 tight, or could the top-r bound be improved further, and does the bound extend to isotropic log-concave marginals as you conjecture?\n- The sample complexity scales as (1−2η)^−6; is this dependence inherent to the reduction, or an artifact of the specific Massart learner invoked?\n- For r=k, the top-r result gives O(k²d) samples while O(dk) may suffice information-theoretically — what is the main barrier to closing this gap efficiently?\n\nRecommendation: Accept",
+  "request_sha256": "cc4d2f26765cf089735140bb3d65d0e210fc802a86504c52276432182b940911",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "6a0b5e1444a3023edcb2bde2be0e1c5f63214b8efe5bb654aa0c408161cd08d4"
+  },
+  "review_plan_identity_sha256": "78ce1b081bc30d7293149631563447b0eb506971ee712454ca5969a3cb2cb7fd",
+  "role": "ORIG",
+  "run_id": "no-memory-vector_search"
+}

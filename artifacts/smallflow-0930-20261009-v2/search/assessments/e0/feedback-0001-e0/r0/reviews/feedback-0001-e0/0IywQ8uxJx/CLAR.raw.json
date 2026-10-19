@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:20:31.157108+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0IywQ8uxJx",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes GRAFF, a gradient-flow framework for GNNs in which node features evolve by steepest descent of a learnable energy. The energy combines an external field, a pairwise bilinear interaction governed by a symmetric channel-mixing matrix W, and an optional source term. The authors analyze the interaction of the graph Laplacian spectrum with the spectrum of W, showing that negative eigenvalues of W can induce high-frequency-dominant (HFD) dynamics useful for heterophily, while dropping the residual connection forces low-frequency-dominant (LFD) behavior. They discretize the flow into a residual, weight-shared convolutional model and validate it on synthetic and real-world homophilic/heterophilic datasets.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with an explicit roadmap: Section 2 introduces the gradient-flow formalism, Section 3 the general pairwise energy, Section 4 the comparison with GNNs, and Section 5 experiments, and the contributions are enumerated as (i)-(iii) in the introduction.\n  evidence_anchors: [SRC-002, SRC-003]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The central narrative is stated repeatedly and consistently, e.g., the claim that negative eigenvalues of W induce HFD dynamics desirable for heterophily recurs in the abstract, introduction, Section 3, and Section 4.\n  evidence_anchors: [SRC-001, SRC-006, SRC-013, SRC-019]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper lacks a self-contained pseudocode or numbered step list for the central GRAFF procedure; the model is only described via equations (12) and the prose \"methodology\" paragraph, with details such as the (DD) parametrization of W deferred to prose and appendices.\n  evidence_anchors: [SRC-017, SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add a compact algorithm box in the main text listing inputs (F0, A, hyperparameters tau, m, beta), the update in eq. (12), the (DD)/(D) parametrization of W, and the stopping criterion T = m*tau.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Several key terms and design choices are introduced with limited definition in the main text, e.g., the \"diagonally-dominant (DD), diagonal (D) and time-dependent\" structures for W are named but their exact construction is compressed into a dense paragraph.\n  evidence_anchors: [SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Break the \"Methodology\" paragraph into a short bulleted list defining each W variant (DD, D, sum, prod, neg-prod) with its eigenvalue-sign property and trainable parameters.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Notation is defined upfront in a dedicated \"Notations adopted throughout the paper\" paragraph, covering F, f_i, f^r, vec(F), lambda_+/lambda_-, rho_B, gap(B), Kronecker product, and 'a.e.'.\n  evidence_anchors: [SRC-004]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Some symbols used in the main results are not defined at first use in the main text, e.g., epsilon_HFD and delta_HFD appear in Propositions/Theorem statements with the explicit value of delta_HFD deferred to Appendix C.3, and rho_- is defined only in the sentence preceding Theorem 4.3.\n  evidence_anchors: [SRC-013, SRC-019]\n  confidence: 4\n  actionable_suggestion: Define epsilon_HFD and delta_HFD inline (or in a small notation table) at their first appearance, and state rho_- explicitly before Proposition 3.1 rather than only before Theorem 4.3.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the gradient-flow equations is largely deferred to the appendix (e.g., \"with associated gradient flow of the form (see Appendix B)\"), so the main text states eq. (8) and eq. (10) without intermediate steps.\n  evidence_anchors: [SRC-011, SRC-012, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short derivation sketch in the main text showing how the gradient of E^tot yields eq. (8), and note the symmetry requirement on Omega and W explicitly at that point.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 provides an intuitive visual of the GRAFF dynamics with attractive and repulsive forces leading to a non-smoothing process, and Figure 2 reports synthetic homophily experiments that directly support the spectral claims.\n  evidence_anchors: [SRC-001, SRC-023]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 2 is referenced as evidence for multiple distinct claims (prod-curve, neg-prod-curve, GCN-curve, top/bottom panels) but the caption is minimal (\"Experiments on synthetic datasets with controlled homophily\"), leaving axes, curve identities, and the meaning of the cross/circle markers to be inferred from the text.\n  evidence_anchors: [SRC-023, SRC-026]\n  confidence: 4\n  actionable_suggestion: Expand the Figure 2 caption to label axes, define each curve (prod, neg-prod, sum, DD, GCN), and explain the cross/circle homophily markers so the figure is self-contained.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 is dense and mixes homophilic and heterophilic datasets in a single block without sub-headers or a column indicating the setting, and the model-name rows (e.g., GRAFF (DD), GRAFF (D), GRAFF-timedep (DD)) require the reader to cross-reference the methodology text.\n  evidence_anchors: [SRC-024, SRC-025]\n  confidence: 4\n  actionable_suggestion: Split Table 1 into homophilic and heterophilic sub-blocks with sub-headers, and add a footnote defining the (DD)/(D)/timedep suffixes and the \"Hom level\" column.\n\nKey questions for the authors:\n- Can you add a self-contained algorithm box for the GRAFF update (eq. 12) with explicit inputs, the W parametrization, and the stopping criterion?\n- Can epsilon_HFD, delta_HFD, and rho_- be defined inline at their first appearance rather than deferred to the appendix?\n- Can Figure 2's caption be expanded to label axes, curves, and the cross/circle markers so it stands alone as evidence?\n- Can Table 1 be split by homophily setting with sub-headers and a footnote defining the GRAFF variant suffixes?\n\nRecommendation: Weak Accept",
+  "request_sha256": "5b9c6e0af3a60cc8c16422f81e0b5d05abae432cba9c5182c14f072785ac7f9c",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "e9042ec9ad73d36934c57a148f291d61c46d6f09ba64a4c3b0f2fc55ce849dc6"
+  },
+  "review_plan_identity_sha256": "25b0490856006f7176461d68602e7b2cdcf642d81d54d4666565b46ac7123084",
+  "role": "CLAR",
+  "run_id": "feedback-0001-e0"
+}

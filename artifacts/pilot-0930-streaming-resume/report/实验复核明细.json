@@ -1,0 +1,1074 @@
+{
+  "schema": "pilot-0930-result-audit-v1",
+  "audited_at": "2026-10-08T10:20:03+08:00",
+  "verification_status": "ANALYZED",
+  "scope": "Existing result audit; no model experiment rerun and no production code change",
+  "overall_conclusion": "Incomplete; epoch 1 failed before any complete comparison group; no demonstrated evolution gain or statistical significance",
+  "run_root": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume",
+  "systemd_snapshot": {
+    "Result": "exit-code",
+    "ExecMainStartTimestamp": "Wed 2026-09-30 17:10:55 CST",
+    "ExecMainExitTimestamp": "Wed 2026-09-30 17:32:09 CST",
+    "ExecMainStatus": "2",
+    "ActiveState": "failed",
+    "SubState": "failed"
+  },
+  "pilot_state": {
+    "finished_at": 1790760720.113247,
+    "phase": "search",
+    "pid": 980661,
+    "process_start_ticks": "624116245",
+    "protocol": {
+      "path": "/data/xyj/shengao/AgentReview_0930/config/0930-pilot-streaming-resume/protocol.frozen.json",
+      "sha256": "829da519531a010238bdccf30098664721f0d70c6a2b2beed3c4468ea03b8caa"
+    },
+    "reason": "Search awaits a validated frozen winner",
+    "status": "paused",
+    "updated_at": 1790760720.1132488
+  },
+  "completion": {
+    "planned_rounds": 5,
+    "successfully_scored_rounds": [
+      1,
+      3
+    ],
+    "failed_rounds": [
+      2
+    ],
+    "pending_rounds": [
+      4
+    ],
+    "not_started_rounds": [
+      5
+    ],
+    "settled_attempts_including_failed": 3,
+    "current_evaluation_epoch": 1,
+    "pending_reevaluations": [
+      "candidate-0001",
+      "candidate-0003",
+      "coco-native",
+      "no-memory-experience_learner",
+      "no-memory-llm_summarizer",
+      "no-memory-vector_search",
+      "seed-experience_learner",
+      "seed-llm_summarizer",
+      "seed-vector_search"
+    ],
+    "committed_epoch_1_groups": 0,
+    "winner": null,
+    "missing_final_artifacts": [
+      "search/winner.json",
+      "final/final-test.json",
+      "round-test/final-rounds.json",
+      "report/paired-summary.json"
+    ]
+  },
+  "historical_complete_receipt_validation": {
+    "validated": 13,
+    "failed": 0,
+    "function": "agentreview.research_v2.development_coco.validate_evaluation_receipt",
+    "python_executable": "/data/xyj/envs/coco-original/bin/python",
+    "receipts": [
+      {
+        "key": "candidate-0001",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/candidate-0001/r0/coco/assessment.json",
+          "sha256": "620acb9ebb0f1b6da6037807b3d0e27ae8b0e048a6fd389e4daa593000d4ff3d"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.0,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "candidate-0003",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/candidate-0003/r0/coco/assessment.json",
+          "sha256": "ee7c5d7abce479e67f201e6d1c571e4fb3232f5534632907d19e5f9021b6cfd8"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.0,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "coco-native",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/coco-native/r0/coco/assessment.json",
+          "sha256": "9370fa70744531db029378a952fcdb87f0a37b9e255882c6685b61c52a948fe5"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 3.6666666666666665,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "feedback-0001-e0",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/feedback-0001-e0/r0/coco/assessment.json",
+          "sha256": "d4df00a558c2d7e72a1645fbfe0d5d8b577df3fbc7ed8c513b1e8604007d969b"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 3.8666666666666667,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "feedback-0002-e0",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/feedback-0002-e0/r0/coco/assessment.json",
+          "sha256": "0f311591a35d071f8a3c866f149349f0613e84fd60ed924800ad872aecfeba7f"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 3.8000000000000003,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "feedback-0003-e0",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/feedback-0003-e0/r0/coco/assessment.json",
+          "sha256": "f5ca3f16ac15f389eb5dd9d69cdbf1523efdeaf047297ddeb7bb6c0a6e1e5197"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 3.8666666666666667,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "feedback-0004-e0",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/feedback-0004-e0/r0/coco/assessment.json",
+          "sha256": "f20247bcf75ff98eaf1179afef01594be0d83ed268d725f539691003cf433b7f"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.0,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "no-memory-experience_learner",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/no-memory-experience_learner/r0/coco/assessment.json",
+          "sha256": "4c281331549a84a37dbeaafa01977a39f4494e5037712e9cb66a9717b2e69a14"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.0,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "no-memory-llm_summarizer",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/no-memory-llm_summarizer/r0/coco/assessment.json",
+          "sha256": "8f4ad117570f4eb9f7f7aa4b4f68f0f17ef9a354fbd81a0ad7c4a5028a7b0279"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.066666666666666,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "no-memory-vector_search",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/no-memory-vector_search/r0/coco/assessment.json",
+          "sha256": "59edcb9d77c5955cf3d016440ed2a88f984cc45c498a6fd6847c0e4aa10446cb"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.066666666666666,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "seed-experience_learner",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/seed-experience_learner/r0/coco/assessment.json",
+          "sha256": "756c851691c76059546a3cb3023f334bc47e8081cf0b8ef65f997ded18cfa6fc"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.0,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "seed-llm_summarizer",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/seed-llm_summarizer/r0/coco/assessment.json",
+          "sha256": "b9b494c559a42da34fa4e3e9b396f310f578eb9ff5bdb5b87d7a63ff63c35425"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 4.066666666666666,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      },
+      {
+        "key": "seed-vector_search",
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/assessments/e0/seed-vector_search/r0/coco/assessment.json",
+          "sha256": "43c4b229e31b61f56eea8c7c59a37859cc426702a998e3d2a20ed9fed7f90ade"
+        },
+        "status": "complete",
+        "epoch": 0,
+        "expected_count": 3,
+        "complete_count": 3,
+        "mean_score": 3.8000000000000003,
+        "validation": "PASS: validate_evaluation_receipt with expected paper order and epoch 0, executed during this audit"
+      }
+    ]
+  },
+  "static_scores_by_paper": {
+    "candidate-0001": {
+      "f-FQE1fjPK": 4.2,
+      "C_vsGwEIjAr": 4.0,
+      "qf12cWVSksq": 3.8
+    },
+    "candidate-0003": {
+      "f-FQE1fjPK": 4.0,
+      "C_vsGwEIjAr": 3.8,
+      "qf12cWVSksq": 4.2
+    },
+    "coco-native": {
+      "f-FQE1fjPK": 3.4,
+      "C_vsGwEIjAr": 3.8,
+      "qf12cWVSksq": 3.8
+    },
+    "no-memory-experience_learner": {
+      "f-FQE1fjPK": 3.8,
+      "C_vsGwEIjAr": 4.2,
+      "qf12cWVSksq": 4.0
+    },
+    "no-memory-llm_summarizer": {
+      "f-FQE1fjPK": 4.4,
+      "C_vsGwEIjAr": 3.8,
+      "qf12cWVSksq": 4.0
+    },
+    "no-memory-vector_search": {
+      "f-FQE1fjPK": 4.0,
+      "C_vsGwEIjAr": 4.0,
+      "qf12cWVSksq": 4.2
+    },
+    "seed-experience_learner": {
+      "f-FQE1fjPK": 4.2,
+      "C_vsGwEIjAr": 3.8,
+      "qf12cWVSksq": 4.0
+    },
+    "seed-llm_summarizer": {
+      "f-FQE1fjPK": 4.0,
+      "C_vsGwEIjAr": 4.4,
+      "qf12cWVSksq": 3.8
+    },
+    "seed-vector_search": {
+      "f-FQE1fjPK": 4.0,
+      "C_vsGwEIjAr": 3.6,
+      "qf12cWVSksq": 3.8
+    }
+  },
+  "statistics": {
+    "metric": "Paper. (raw 1-5)",
+    "analysis_unit": "paper; n=3 distinct work families",
+    "search_repetitions": 1,
+    "search_random_seed": 0,
+    "method": "Post hoc exploratory exact paired sign-flip, absolute mean statistic, 8 equally weighted assignments; rational arithmetic",
+    "formula": "p = count(abs(mean(sign * difference)) >= abs(mean(difference))) / 8",
+    "assumptions": "Independent papers and sign exchangeability under the null; selection set reused, so these are not confirmatory p-values",
+    "method_source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html",
+    "comparisons": [
+      {
+        "left": "seed-llm_summarizer",
+        "right": "coco-native",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          0.6,
+          0.6,
+          0.0
+        ],
+        "mean_difference": 0.4,
+        "wins": 2,
+        "ties": 1,
+        "losses": 0,
+        "p_two_sided_exact": 0.5,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          -0.4,
+          -0.4,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4,
+          0.4
+        ]
+      },
+      {
+        "left": "seed-experience_learner",
+        "right": "no-memory-experience_learner",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          0.4,
+          -0.4,
+          0.0
+        ],
+        "mean_difference": 0.0,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1,
+        "p_two_sided_exact": 1.0,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          0.0,
+          0.0,
+          -0.26666666666666666,
+          -0.26666666666666666,
+          0.26666666666666666,
+          0.26666666666666666,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "left": "seed-llm_summarizer",
+        "right": "no-memory-llm_summarizer",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          -0.4,
+          0.6,
+          -0.2
+        ],
+        "mean_difference": 0.0,
+        "wins": 1,
+        "ties": 0,
+        "losses": 2,
+        "p_two_sided_exact": 1.0,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          0.0,
+          -0.13333333333333333,
+          0.4,
+          0.26666666666666666,
+          -0.26666666666666666,
+          -0.4,
+          0.13333333333333333,
+          0.0
+        ]
+      },
+      {
+        "left": "seed-vector_search",
+        "right": "no-memory-vector_search",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          0.0,
+          -0.4,
+          -0.4
+        ],
+        "mean_difference": -0.26666666666666666,
+        "wins": 0,
+        "ties": 1,
+        "losses": 2,
+        "p_two_sided_exact": 0.5,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          0.26666666666666666,
+          0.0,
+          0.0,
+          -0.26666666666666666,
+          0.26666666666666666,
+          0.0,
+          0.0,
+          -0.26666666666666666
+        ]
+      },
+      {
+        "left": "candidate-0001",
+        "right": "seed-llm_summarizer",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          0.2,
+          -0.4,
+          0.0
+        ],
+        "mean_difference": -0.06666666666666667,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1,
+        "p_two_sided_exact": 1.0,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          0.06666666666666667,
+          0.06666666666666667,
+          -0.2,
+          -0.2,
+          0.2,
+          0.2,
+          -0.06666666666666667,
+          -0.06666666666666667
+        ]
+      },
+      {
+        "left": "candidate-0003",
+        "right": "seed-llm_summarizer",
+        "paper_ids": [
+          "f-FQE1fjPK",
+          "C_vsGwEIjAr",
+          "qf12cWVSksq"
+        ],
+        "differences": [
+          0.0,
+          -0.6,
+          0.4
+        ],
+        "mean_difference": -0.06666666666666667,
+        "wins": 1,
+        "ties": 1,
+        "losses": 1,
+        "p_two_sided_exact": 1.0,
+        "p_bonferroni_six": 1.0,
+        "sign_assignments": 8,
+        "null_distribution": [
+          0.06666666666666667,
+          0.3333333333333333,
+          -0.3333333333333333,
+          -0.06666666666666667,
+          0.06666666666666667,
+          0.3333333333333333,
+          -0.3333333333333333,
+          -0.06666666666666667
+        ]
+      }
+    ],
+    "final_protocol_confidence_interval": null,
+    "minimum_possible_two_sided_p_for_three_pairs": 0.25
+  },
+  "judge_failure": {
+    "wire_attempts": 48,
+    "unique_requests": 16,
+    "repeated_attempts": 32,
+    "attempt_counts_per_request": {
+      "3": 16
+    },
+    "errors": [
+      {
+        "status": "failed",
+        "type": "ImportError",
+        "message": "attempted relative import with no known parent package",
+        "count": 48
+      }
+    ],
+    "wire_bindings": [
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/076367f8480a77505a88de743409fc5a59058a8823c3bb54706eefbbda9684e1/attempt-1.result.json",
+        "sha256": "cc06cd1a2cda6904adc8ab9ef62ec264b031d92c825cca99886afdfcdbcb23f3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/076367f8480a77505a88de743409fc5a59058a8823c3bb54706eefbbda9684e1/attempt-2.result.json",
+        "sha256": "7634f4747aad0fe2f4c0820d90257231dc9b17dffe347cde2b26f680edab3894"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/076367f8480a77505a88de743409fc5a59058a8823c3bb54706eefbbda9684e1/attempt-3.result.json",
+        "sha256": "8fbaa1087c1e93b9a3ed82a5ca42ee4aa7dff321b6d6d8b12e9596a909b2fc83"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/16c6ba4003d0d285d29a3418b92fba6b263bd302eb8b892c131f909fd3882df7/attempt-1.result.json",
+        "sha256": "09ecdbb423b5cffa1a2962049644b1534d5c0221172ec25965e855f69b5f8d2e"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/16c6ba4003d0d285d29a3418b92fba6b263bd302eb8b892c131f909fd3882df7/attempt-2.result.json",
+        "sha256": "7e0a28c279c797b282b5b9b2f22ba4f751648c4be478fdc545642a06259ca34b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/16c6ba4003d0d285d29a3418b92fba6b263bd302eb8b892c131f909fd3882df7/attempt-3.result.json",
+        "sha256": "8b488917a78cc4921da43515dd40d95d0e0682d57e39f6d634256030b1593694"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/2bb029dc041cdf063876aa3049c098f4cd1e0ac68ec18945370e58625bf9dac8/attempt-1.result.json",
+        "sha256": "d784a29d7e72baa259ee1ce35737f1cd78291717d7d817030249fe3a528f653a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/2bb029dc041cdf063876aa3049c098f4cd1e0ac68ec18945370e58625bf9dac8/attempt-2.result.json",
+        "sha256": "f5cb6194699059f0c6d9d87252af96e335ee6119b28a0697e8a46bc380136e0c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/2bb029dc041cdf063876aa3049c098f4cd1e0ac68ec18945370e58625bf9dac8/attempt-3.result.json",
+        "sha256": "a3230c830664774f703a70a003af4ad7e5b1d128ef45013f8517fe2b7f880db5"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/42e7cfea56e5dd404411411fb9b0d8b5bdd1954852b839b4950471bf036c7692/attempt-1.result.json",
+        "sha256": "e7a163eb4ab6cde7d4448ba7e2f67dfb181b8d0a5534952b9e3dac593ab9fc1d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/42e7cfea56e5dd404411411fb9b0d8b5bdd1954852b839b4950471bf036c7692/attempt-2.result.json",
+        "sha256": "f830a509ee75b6765cd7125ee174e5cb9a7dd86b8a745bb90702dc8210a4a02b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/42e7cfea56e5dd404411411fb9b0d8b5bdd1954852b839b4950471bf036c7692/attempt-3.result.json",
+        "sha256": "99f32b6dc7c74ba68dfe03b83fb42c83f87ab3f055f2e9604804212cb302bba3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/5a7fee3f401cd7ef44b205ebf5cdc78d73be83302e8d23a2c8dcdbd760af5640/attempt-1.result.json",
+        "sha256": "bcac1c0d8cd723f8fb08036259ca27f0e99b34ae7577173744c337a606d4e2c6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/5a7fee3f401cd7ef44b205ebf5cdc78d73be83302e8d23a2c8dcdbd760af5640/attempt-2.result.json",
+        "sha256": "a898a8cb0c43b296051a0947b67b55da103c9f5e50a55ee4b7d48d18df275014"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/5a7fee3f401cd7ef44b205ebf5cdc78d73be83302e8d23a2c8dcdbd760af5640/attempt-3.result.json",
+        "sha256": "6d94876bafe84d27e6f0c8b3e1beb8134433e4af004f40d439a348c6642b2a33"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/aad255a6b97dafec7f2e3437dd2300f464218158c04d2867e4cf116c1af9d8ea/attempt-1.result.json",
+        "sha256": "fa041302b2c69f8d24d3e92d2697129a97451c5618006a502f8bce29486abe0a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/aad255a6b97dafec7f2e3437dd2300f464218158c04d2867e4cf116c1af9d8ea/attempt-2.result.json",
+        "sha256": "7698334a0be5f4472c56fddaeb42dc4d839aaaf8ea48d6d276f4f85dd749f320"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/aad255a6b97dafec7f2e3437dd2300f464218158c04d2867e4cf116c1af9d8ea/attempt-3.result.json",
+        "sha256": "d845c38a85ecb5c8db704fe9e0a0ac367a7d8a1f987aa0c65df8b7fd2a4846c1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/bb628ea7d2872a2cde838e3399716f3b2040708c84ae9a2b23a590dbce9dbaef/attempt-1.result.json",
+        "sha256": "76b57ffc838ce1bac5baee35b5614006d2a39aae23ad4a5f1ee7c394714fb3af"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/bb628ea7d2872a2cde838e3399716f3b2040708c84ae9a2b23a590dbce9dbaef/attempt-2.result.json",
+        "sha256": "28cb7ef5fba3af666b566cb682851a0658d4221bc4603357e208397bcd1e678f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/cache/judge/wire/bb628ea7d2872a2cde838e3399716f3b2040708c84ae9a2b23a590dbce9dbaef/attempt-3.result.json",
+        "sha256": "3b6dcb3ded81633e9e1fc4e0d3ecf243e39b9588fafce3f80f6cb1ee9e37c9f8"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/15ea1ed089f11077fd628ca4cd79ada278e64adc12f20194a2fa2397b98c8eeb/attempt-1.result.json",
+        "sha256": "bcf1f556199f6094d7e6179a57c0d48d16f2910e893f01e0535027cc3f8fa321"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/15ea1ed089f11077fd628ca4cd79ada278e64adc12f20194a2fa2397b98c8eeb/attempt-2.result.json",
+        "sha256": "f57fb32e2cce66c220ea99616fe0142dfd6b1c04aa2f6880187dcf1c8699a21f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/15ea1ed089f11077fd628ca4cd79ada278e64adc12f20194a2fa2397b98c8eeb/attempt-3.result.json",
+        "sha256": "b091ed515600e3bd7096091348c831319bb0203fdc50a6eeb3b028adc9430f82"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/2acbea67ecebd9b9c166d9c1c98872a88d2957643992f7e5c5ecfe51e80c8a71/attempt-1.result.json",
+        "sha256": "c2aad1a0b4d181f76eeb9dc0ea9e65e12f17a3c3609602a218683e20d9806c45"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/2acbea67ecebd9b9c166d9c1c98872a88d2957643992f7e5c5ecfe51e80c8a71/attempt-2.result.json",
+        "sha256": "3aa321de533e349f94aa17e45bb5eb6af7372b29bdf5f8cb521808eedd38900a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/2acbea67ecebd9b9c166d9c1c98872a88d2957643992f7e5c5ecfe51e80c8a71/attempt-3.result.json",
+        "sha256": "11ef558b110b53fa6625f4b591e6fa1f3dc9964eba2605acc311f94854a68ff8"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/35717db02da63bf96e234c6317eb5d043f22d284929f7372e2f827fb444ad39a/attempt-1.result.json",
+        "sha256": "0127d91f92491232231015736636d92ce559a954e107ca3c9b2b172ae6a201c9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/35717db02da63bf96e234c6317eb5d043f22d284929f7372e2f827fb444ad39a/attempt-2.result.json",
+        "sha256": "1589ff8da71a4dc4734982289736d9c79ad609f840dcf4f5258f48edec3bdf41"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/35717db02da63bf96e234c6317eb5d043f22d284929f7372e2f827fb444ad39a/attempt-3.result.json",
+        "sha256": "0bdc308ddb408a606a0cc84f9dbb917833c2290a710db5cf16fd28c12c3c4ae1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/372c284091002332d104d248a05672ad32f28a9264902013bb5f0cb7d3106c61/attempt-1.result.json",
+        "sha256": "51432c59dc32248217e3ebf24bbe98202d5e814575e7130c45aa3e888e60102e"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/372c284091002332d104d248a05672ad32f28a9264902013bb5f0cb7d3106c61/attempt-2.result.json",
+        "sha256": "01200a9e5f32ccff56eb8247f4f158ceb06e3a205bbaa377de414cece6dda826"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/372c284091002332d104d248a05672ad32f28a9264902013bb5f0cb7d3106c61/attempt-3.result.json",
+        "sha256": "d7f6e1c8e36b1eb42ddb6a97e72575a3e80f2706db7dd01fae7222d4bf9f6d06"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/43f69b0e909037144fcc050404fc1a52a49e3f6c28f1346f96586a6bd5f9c05a/attempt-1.result.json",
+        "sha256": "21d6ea5571713a887fbac3bbb5511527ad703e68bbc31e387aa50ce56a2749e0"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/43f69b0e909037144fcc050404fc1a52a49e3f6c28f1346f96586a6bd5f9c05a/attempt-2.result.json",
+        "sha256": "a91307313c26d1297e0a2cb4a906aeb92c824c925ac0520c28b59687bb56858a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/43f69b0e909037144fcc050404fc1a52a49e3f6c28f1346f96586a6bd5f9c05a/attempt-3.result.json",
+        "sha256": "f3dcfe26121c694a9af83de97f2fdd4c6dfa32b1b6e009c3b79bf4bafd6957c7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/456b25aceae4179948559da05abd51a2eb5e2e33e53cc677ada50922b15e726f/attempt-1.result.json",
+        "sha256": "6d0aaaa5fd0ee8a61b7418e85fffe4d952c97581684a76f2f5472672da29c032"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/456b25aceae4179948559da05abd51a2eb5e2e33e53cc677ada50922b15e726f/attempt-2.result.json",
+        "sha256": "5f3ecd90e664eab91841b0b76db1bc0d2f90cd5192968f418120bd39ee9793a3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/456b25aceae4179948559da05abd51a2eb5e2e33e53cc677ada50922b15e726f/attempt-3.result.json",
+        "sha256": "49488c5039971ed3d21b1eb32ea746d65e31e8d1ea79ebeeb277e3b027164c43"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/487b6fe0e93f3be45605a73cc9f4695fc454b466fae65d1ec02737e10ca941b9/attempt-1.result.json",
+        "sha256": "73dc7cb1eb720d0a99c23578435f732ae4528782424cb57fc0504cd892a9ef2d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/487b6fe0e93f3be45605a73cc9f4695fc454b466fae65d1ec02737e10ca941b9/attempt-2.result.json",
+        "sha256": "14e2ddce6026a57aff5037f16c7d15afbffeeb18ef69e9f850a53fb6a451d34c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/487b6fe0e93f3be45605a73cc9f4695fc454b466fae65d1ec02737e10ca941b9/attempt-3.result.json",
+        "sha256": "fa14f877f9a4b4db93ad131f60e095e4ca6b4c31b4c243933e6c70bccba7e72a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/68dcf84cf873037c158309c5c275b2563594ce9f6b58da50c154ae2f3ae1eaf7/attempt-1.result.json",
+        "sha256": "c776be4c9f2d29afafcb22b2057781fea86d330eef39e17e6467fc8f8e9a655b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/68dcf84cf873037c158309c5c275b2563594ce9f6b58da50c154ae2f3ae1eaf7/attempt-2.result.json",
+        "sha256": "37228f6f0a491584c0c13079aa25d4c82a76c5a50c1ab917bd95ea5f7bb2682c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/68dcf84cf873037c158309c5c275b2563594ce9f6b58da50c154ae2f3ae1eaf7/attempt-3.result.json",
+        "sha256": "5f6e7ed68080a5269ffb949b39bf22d65be1c5d6c04da889d6a6cb4bd90ce824"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/7ed3a735821b833fc30278c4a663d58298a6d3895b93aeb63bf30ed3f513fed6/attempt-1.result.json",
+        "sha256": "274be7baa78cc18cef61b28aec5a0a5b0dfc563f1930baabe7b7f63faf8f9af6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/7ed3a735821b833fc30278c4a663d58298a6d3895b93aeb63bf30ed3f513fed6/attempt-2.result.json",
+        "sha256": "1bb47d381b77b602b5e6a11de4ef66199b5431d15e7f6d33bec98cafd720ca0b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/cache/judge/wire/7ed3a735821b833fc30278c4a663d58298a6d3895b93aeb63bf30ed3f513fed6/attempt-3.result.json",
+        "sha256": "4da15b99293eb2bf6b5938561fbdc0ccef7915ded1565f11347367925c284cc1"
+      }
+    ],
+    "paused_paper_receipts": [
+      {
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/assessment.json",
+          "sha256": "24cf9f72962b1ac52b598298f682a6269d0cecfb17c9fbbd23dd222e54a0d855"
+        },
+        "paper_ids": [
+          "f-FQE1fjPK"
+        ],
+        "status": "paused",
+        "complete_count": 0,
+        "failure": {
+          "category": "shared_evaluation",
+          "error_type": "ValueError",
+          "fingerprint": "f4695af8c6faf768ccfe2127ce9bb899ca2babeb3281ba9b710b66c78521dab8",
+          "message": "Standard CoCo judging requires complete cohort coverage",
+          "retryable": false,
+          "stage": "evaluation"
+        }
+      },
+      {
+        "binding": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/assessment.json",
+          "sha256": "d34187cc988d2f7fd330d0651764a5b81c89f68e54386ce76d89cb0ab66aa4cf"
+        },
+        "paper_ids": [
+          "C_vsGwEIjAr"
+        ],
+        "status": "paused",
+        "complete_count": 0,
+        "failure": {
+          "category": "shared_evaluation",
+          "error_type": "ValueError",
+          "fingerprint": "f4695af8c6faf768ccfe2127ce9bb899ca2babeb3281ba9b710b66c78521dab8",
+          "message": "Standard CoCo judging requires complete cohort coverage",
+          "retryable": false,
+          "stage": "evaluation"
+        }
+      }
+    ],
+    "offline_reproduction": {
+      "method": "runpy.run_path(run_name=audit_worker_no_main), extract original nested _perform_completion code, invoke with dummy self and empty payload",
+      "package_context": "",
+      "exception_type": "ImportError",
+      "exception_message": "attempted relative import with no known parent package",
+      "model_requests": 0,
+      "worker_binding_matches_frozen_protocol": true
+    }
+  },
+  "split_check": {
+    "counts": {
+      "build": 4,
+      "rotating": 5,
+      "sealed_test": 3,
+      "static": 3
+    },
+    "pairwise_overlaps": {
+      "paper_id": {
+        "build versus rotating": [],
+        "build versus sealed_test": [],
+        "build versus static": [],
+        "rotating versus sealed_test": [],
+        "rotating versus static": [],
+        "sealed_test versus static": []
+      },
+      "work_family": {
+        "build versus rotating": [],
+        "build versus sealed_test": [],
+        "build versus static": [],
+        "rotating versus sealed_test": [],
+        "rotating versus static": [],
+        "sealed_test versus static": []
+      },
+      "normalized_content_sha256": {
+        "build versus rotating": [],
+        "build versus sealed_test": [],
+        "build versus static": [],
+        "rotating versus sealed_test": [],
+        "rotating versus static": [],
+        "sealed_test versus static": []
+      }
+    },
+    "heldout_source": {
+      "paper_ids": [
+        "dgWo-UyVEsa",
+        "So6YAqnqgMj",
+        "VHmdFPy4U_u"
+      ],
+      "purpose": "Pilot held-out cohort drawn from original rotating development, never the 1300-paper test",
+      "strictly_unseen_claim": false
+    },
+    "heldout_full_text_or_reviews_read": false
+  },
+  "timing": {
+    "systemd_wall_seconds_from_displayed_timestamps": 1274,
+    "phases": {
+      "preflight_seconds": 15.667675413191319,
+      "search_seconds": 1248.391510692425
+    },
+    "runtime_snapshot": {
+      "active": [],
+      "phase": "search",
+      "retries": [],
+      "stages": {
+        "api_admission": {
+          "complete": 102,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 0.10998938046395779,
+          "seconds": 0.2946441853418946
+        },
+        "api_request": {
+          "complete": 297,
+          "failed": 48,
+          "interrupted": 0,
+          "max_seconds": 131.51437995489687,
+          "seconds": 11576.976539647207
+        },
+        "build_paper": {
+          "complete": 4,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 53.652389055117965,
+          "seconds": 196.399387428537
+        },
+        "candidate_evaluation": {
+          "complete": 0,
+          "failed": 1,
+          "interrupted": 0,
+          "max_seconds": 1248.2059677364305,
+          "seconds": 1248.2059677364305
+        },
+        "coco_category_judge": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 16.022610375657678,
+          "seconds": 31.866922138258815
+        },
+        "coco_classify": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 132.6911673946306,
+          "seconds": 247.64231634698808
+        },
+        "coco_cpu_full_text_metrics": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 8.032657366245985,
+          "seconds": 16.033775644376874
+        },
+        "coco_evaluation": {
+          "complete": 0,
+          "failed": 2,
+          "interrupted": 0,
+          "max_seconds": 225.08917955029756,
+          "seconds": 411.9008175153285
+        },
+        "coco_model_request": {
+          "complete": 195,
+          "failed": 48,
+          "interrupted": 0,
+          "max_seconds": 43.49919935781509,
+          "seconds": 2315.7978272717446
+        },
+        "coco_paper_judge": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 15.385043766349554,
+          "seconds": 30.69066036492586
+        },
+        "coco_split": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 49.016725591383874,
+          "seconds": 77.56567885633558
+        },
+        "embedding": {
+          "complete": 44,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 38.20444958936423,
+          "seconds": 624.7899856111035
+        },
+        "experience_build": {
+          "complete": 1,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 107.26968211866915,
+          "seconds": 107.26968211866915
+        },
+        "memory_build": {
+          "complete": 10,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 174.08048603497446,
+          "seconds": 714.0542745217681
+        },
+        "memory_retrieval": {
+          "complete": 30,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 43.66082767397165,
+          "seconds": 236.42704959213734
+        },
+        "meta_review": {
+          "complete": 2,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 28.6960142692551,
+          "seconds": 52.385885275900364
+        },
+        "paper_full_flow": {
+          "complete": 0,
+          "failed": 2,
+          "interrupted": 0,
+          "max_seconds": 426.82909222878516,
+          "seconds": 811.2486078618094
+        },
+        "pilot_preflight": {
+          "complete": 1,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 15.667435991577804,
+          "seconds": 15.667435991577804
+        },
+        "pilot_search": {
+          "complete": 1,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 1248.3912997646257,
+          "seconds": 1248.3912997646257
+        },
+        "program_validation": {
+          "complete": 1,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 0.61790382117033,
+          "seconds": 0.61790382117033
+        },
+        "specialist_review": {
+          "complete": 30,
+          "failed": 0,
+          "interrupted": 0,
+          "max_seconds": 55.830178554169834,
+          "seconds": 543.0782266706228
+        }
+      },
+      "status": "paused",
+      "updated_at": 1790760720.1501017
+    },
+    "scope": "This streaming resume only; nested and concurrent stage totals must not be summed"
+  },
+  "original_report_sha256": {
+    "自进化逐轮报告.md": "ef4ba242fd6d8f0dca8af8d8ede35f46b3f1cec660e9386d60a905ee6c1b80f9",
+    "流程耗时报告.md": "850246e08001a44d8d51c3716f771f56b8e280be2d35f988952be8e834a4cf36"
+  },
+  "evidence_bindings": [
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/pilot-state.json",
+      "sha256": "dd56992161690028694e547fa3f54bfedf39f0d9c2a7bc745c5344759488a81f"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/search.json",
+      "sha256": "8cd9d7116f54f73747d142ce8b43835a75908ee29e79e0ce3ed7591fb90e4322"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/failure-policy.json",
+      "sha256": "104da9e9f8c2b32130748adf5e09a5864e5632d150beaf9c76d200c12ff43bdd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/protocol.frozen.json",
+      "sha256": "829da519531a010238bdccf30098664721f0d70c6a2b2beed3c4468ea03b8caa"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/phase-timings.json",
+      "sha256": "4eb34824cb872bd1e3866b7a37687c01935b2bcf9bcb2713e46737b811d47e4a"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/launched.json",
+      "sha256": "a3468c7a6cdb8adf287d35b7a09a41312c22f9f8e8347cf9dcf48845dd3c59b7"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/report/evolution-rounds.json",
+      "sha256": "567fa3ddb1d013e59a66482777174def7bc6c73ea2ae14d3d9b0573f7ccd89d6"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/report/runtime.json",
+      "sha256": "bc01841a9ab13254e234e1a4a2d3a9a8322f89035a3fdb8f9b227b03e38720d2"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/telemetry/worker-events.jsonl",
+      "sha256": "d796bdff6c0216540189d3359736c7fda10ed3d973f94ba46334e96dcf3f7cdd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/config/active-pilot.json",
+      "sha256": "ece2a50b32158f8a61e1bf32b9fe98f95524df0476af5f4cc57edcf31d4ef73a"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/metadata/streaming-0930/resume/migration.json",
+      "sha256": "4bf8577cd263e8da49e43eb1f342d32b22ad58b945c1b69fa845e95d67548e73"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco.py",
+      "sha256": "c95254e27b9b32a5e8d0ec8e0a6a616f83db633af2a8d4d0628bddf055abee68"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py",
+      "sha256": "45055c435d6b6cc1b79f3100ad9ffc51404362849476a683ea6a3f4a9665ee03"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/deployment/evolution_round_report.py",
+      "sha256": "c1f06342a4d5ccc13108f15b7912d13ff5caea7ac8d222b72cce257ca477f741"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/deployment/pilot_0930.py",
+      "sha256": "027df95daf27781a330c41644e28dd286c53c29285fd008400b2afb665cacc78"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/deployment/runtime_report.py",
+      "sha256": "e3d2a264532cd17ec4f21017293f36f7137138dc1081d652bb74a9feca654904"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/cohort.json",
+      "sha256": "efef811eda7717cb553f70c960f9975181921a64fb45352ae2946ae45fde9df9"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/repairs/e0/candidate-0002/r1/reflection-input.json",
+      "sha256": "754d8a4272e362f72273a0788fd5832debf44865657a5013646fbe3915ab56e6"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/repairs/e0/candidate-0002/r1/mstar-trace.json",
+      "sha256": "df341b44c786ffc93ff96febe0033db5fff95729e05760226bb3110a0157785d"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/build/manifest.json",
+      "sha256": "8f7cc1e27d211130f78d638e380a704d26aa31ed67468294467061310954f3b9"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/rotating/manifest.json",
+      "sha256": "89a0ca20f55889691c1e366ed4f21c4f8dff45c9e7b724603a69972d3d8b4684"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/sealed_test/manifest.json",
+      "sha256": "ce0116cae5fa066548146e7316ed107025bb40e77a5cef235a93a9bf3ac889ef"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/static/manifest.json",
+      "sha256": "ee937ae197586ab847665dfc25594e2d02251f31cd5230787d830100aca745f6"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/stages/evaluation/attempt-001.log",
+      "sha256": "6e80546b9302051961f2f37ab1013544eff1819b0218fd3dde9daa4fbd42c6c8"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-streaming-resume/search/assessments/e1/candidate-0001/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/stages/evaluation/attempt-001.log",
+      "sha256": "a8bead518e63c5cbb98039453dce23b5082a5dda9f83d56f6a175edc1f088c28"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/proposals/a4-e0/requests/eb480512f5cd46c43ceee91904799ff3ba7d2b0f71ee981eeb0f0d3cc7f6867f/attempt-2.error.json",
+      "sha256": "2e25ac07bd406500846df4a754bd67c0ae9c5a240986450eef08549b08f13a99"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/proposals/a4-e0/requests/eb480512f5cd46c43ceee91904799ff3ba7d2b0f71ee981eeb0f0d3cc7f6867f/attempt-3.error.json",
+      "sha256": "2e25ac07bd406500846df4a754bd67c0ae9c5a240986450eef08549b08f13a99"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/proposals/a4-e0/requests/eb480512f5cd46c43ceee91904799ff3ba7d2b0f71ee981eeb0f0d3cc7f6867f/attempt-1.error.json",
+      "sha256": "2e25ac07bd406500846df4a754bd67c0ae9c5a240986450eef08549b08f13a99"
+    }
+  ]
+}

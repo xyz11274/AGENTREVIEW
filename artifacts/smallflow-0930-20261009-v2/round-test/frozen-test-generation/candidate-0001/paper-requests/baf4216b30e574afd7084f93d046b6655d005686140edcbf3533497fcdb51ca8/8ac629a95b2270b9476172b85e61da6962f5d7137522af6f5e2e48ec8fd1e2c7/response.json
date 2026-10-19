@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## SIGN Review Guidance\n\n### BRD (Broad Research Impact)\n- Ask whether the claimed benefit generalizes beyond the paper's headline benchmarks: can the method be demonstrated on a different domain, dataset family, or taxonomy than the one used for the main results? [03fde79cb00b]\n- Prompt authors to discuss foreseeable fairness, privacy, or environmental implications of downstream use of the proposed representations/method. [ae709dc3957a]\n- Check whether the paper's framing of \"broad relevance\" is supported by evidence across more than one application area, rather than a single task. [03fde79cb00b]\n\n### DOM (Domain / Applied Impact)\n- Require domain-relevant benchmarks, not just generic ones, to substantiate applied impact claims. [eddc21175dc3]\n- Ask whether the method has been tested on the specific downstream tasks it claims to enable (e.g., large-scale PCA, spectral clustering) with realistic data scales. [eddc21175dc3]\n- Verify that comparisons to prior domain methods use matched settings (model sizes, compute budgets) when asserting superiority. [eddc21175dc3]\n\n### SOT (Improvement Over State of the Art)\n- Ask how much of the reported improvement comes from the proposed unbiased stochastic update versus other components (e.g., parallelism, tuning), and whether baselines were matched in compute/data. [eddc21175dc3]\n- Check whether SOTA claims are supported by controlled comparisons with matched model sizes and identical evaluation protocols. [eddc21175dc3]\n- Request an ablation isolating the contribution of the new update rule from engineering or implementation gains. [eddc21175dc3]\n\n### IMP (Real-World / Societal Impact)\n- Ask for measured runtime, latency, or energy on real hardware to support practical deployment and scalability claims. [e552227cb455]\n- Request an impact statement covering societal, fairness, and environmental effects of making the method more deployable or scalable. [4316720b4aa7] [817a5037c5b8]\n- Prompt authors to discuss who benefits and who may be harmed by broader adoption, including fairness concerns in downstream applications. [817a5037c5b8]\n\n### Explicit Corrections\n- Original erroneous claim: SOTA improvement can be asserted without matching model sizes. Correction: model sizes must be matched when making SOTA claims. [eddc21175dc3]\n- Original erroneous claim: practical deployment claims need no hardware measurements. Correction: measured inference latency/energy on real hardware is required to support practical deployment claims. [e552227cb455]\n- Original erroneous claim: impact statements are optional for quantization/deployability work. Correction: an impact statement addressing societal/environmental effects and fairness concerns should be added. [4316720b4aa7]",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791546020,
+    "id": "021791546019020f2aa58d54c9d99740e93421e20223e302087d9",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 583,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 635,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1218
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## SIGN Review Guidance\n\n### BRD (Broad Research Impact)\n- Ask whether the claimed benefit generalizes beyond the paper's headline benchmarks: can the method be demonstrated on a different domain, dataset family, or taxonomy than the one used for the main results? [03fde79cb00b]\n- Prompt authors to discuss foreseeable fairness, privacy, or environmental implications of downstream use of the proposed representations/method. [ae709dc3957a]\n- Check whether the paper's framing of \"broad relevance\" is supported by evidence across more than one application area, rather than a single task. [03fde79cb00b]\n\n### DOM (Domain / Applied Impact)\n- Require domain-relevant benchmarks, not just generic ones, to substantiate applied impact claims. [eddc21175dc3]\n- Ask whether the method has been tested on the specific downstream tasks it claims to enable (e.g., large-scale PCA, spectral clustering) with realistic data scales. [eddc21175dc3]\n- Verify that comparisons to prior domain methods use matched settings (model sizes, compute budgets) when asserting superiority. [eddc21175dc3]\n\n### SOT (Improvement Over State of the Art)\n- Ask how much of the reported improvement comes from the proposed unbiased stochastic update versus other components (e.g., parallelism, tuning), and whether baselines were matched in compute/data. [eddc21175dc3]\n- Check whether SOTA claims are supported by controlled comparisons with matched model sizes and identical evaluation protocols. [eddc21175dc3]\n- Request an ablation isolating the contribution of the new update rule from engineering or implementation gains. [eddc21175dc3]\n\n### IMP (Real-World / Societal Impact)\n- Ask for measured runtime, latency, or energy on real hardware to support practical deployment and scalability claims. [e552227cb455]\n- Request an impact statement covering societal, fairness, and environmental effects of making the method more deployable or scalable. [4316720b4aa7] [817a5037c5b8]\n- Prompt authors to discuss who benefits and who may be harmed by broader adoption, including fairness concerns in downstream applications. [817a5037c5b8]\n\n### Explicit Corrections\n- Original erroneous claim: SOTA improvement can be asserted without matching model sizes. Correction: model sizes must be matched when making SOTA claims. [eddc21175dc3]\n- Original erroneous claim: practical deployment claims need no hardware measurements. Correction: measured inference latency/energy on real hardware is required to support practical deployment claims. [e552227cb455]\n- Original erroneous claim: impact statements are optional for quantization/deployability work. Correction: an impact statement addressing societal/environmental effects and fairness concerns should be added. [4316720b4aa7]",
+  "request_id": "8ac629a95b2270b9476172b85e61da6962f5d7137522af6f5e2e48ec8fd1e2c7",
+  "response_sha256": "01af11eac03ea85f309bd3f5cd647942b4298492dab2bbc2dc51330166530eb9",
+  "tokens": {
+    "input_tokens": 635,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

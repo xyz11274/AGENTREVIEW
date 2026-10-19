@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-10-09T11:26:00.191093+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "0381e8872a5a8f4c79a909eac2a7d4601ac30e7cebe1ed663f89e33bbbf7e469",
+    "request_sha256": "447e34e305d5ed77a129785a6bc85faf63e0750613542eac0da568212aaf324f",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "36434743adc583a97e094403fbd88e19dd138be2f692722e5b9c71975e4f7d6f",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper provides a theoretical analysis of the iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via a semidefinite-programming-based algorithm to the joint label-and-covariate corruption setting. It proves near-minimax parameter estimation rates for Gaussian, Poisson, and Binomial regression, and for a general class of smooth GLMs. The work is a purely theoretical/methodological statistics-and-optimization contribution with no human-subjects data, no user data collection, and no deployment claims. The submission is anonymized as \"Anonymous Author(s) / Affiliation / Address / email.\"\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using the \"Anonymous Author(s)\" placeholder with generic \"Affiliation / Address / email\" fields and no author names, affiliations, acknowledgements, or self-identifying URLs in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a theoretical robustness contribution with no direct human-subjects involvement and no obvious fairness, bias, or dual-use harms, but the paper contains no explicit ethics or responsible-AI discussion.\n  evidence_anchors: [SRC-001, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a brief statement noting that the estimator is a general-purpose robust statistics method and that any downstream fairness/bias properties derive from the data and model class, not the trimming procedure itself.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses no real-world or personal data; all analysis is on synthetic samples drawn from idealized GLM generative processes (Gaussian, Poisson, Binomial) with sub-Gaussian designs, so privacy and consent concerns are minimal, but no data-provenance or licensing statement is provided.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a one-line statement confirming that no real, personal, or licensed data are used and that all experiments are on synthetic distributions.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original theoretical methodology with a consistent and extensive citation apparatus positioning it against prior robust-estimation and trimmed-MLE work, and there is no evidence of textual or figure duplication or of dual submission within the provided content.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the paper ends with a technical conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 4\n  actionable_suggestion: Complete the venue-required broader-impact/ethics checklist and add a short broader-impact paragraph covering potential misuse of robust estimators (e.g., adversarial-robustness arms races) and the limitations of the corruption model.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not provide explicit software licensing or code-release information for the proposed algorithms, limiting reproducibility and reuse compliance transparency.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: State whether code will be released and under what license, and clarify any licensing constraints on the SDP solvers referenced.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides concrete, verifiable theoretical guarantees with explicit sample-complexity, iteration-count, and parameter-setting conditions for each theorem, which supports transparent and reproducible impact assessment.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- Will the proposed algorithms be released as code, and under what license?\n- Do the authors foresee any dual-use or societal risks from making robust GLM estimation more accessible (e.g., adversarial-robustness arms races)?\n- Can you confirm that no author-identifying information (names, affiliations, acknowledgements, or self-referential URLs) appears in the main text or supplementary material?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "fe03f2b2ba49e34d1f7220375b87ed6fef92fed0aad099df7497d3a10f709260",
+      "prompt_sha256": "447e34e305d5ed77a129785a6bc85faf63e0750613542eac0da568212aaf324f"
+    },
+    "memory": {
+      "always_on_knowledge": "Ground every judgment in the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "69d8b420cd104270c914bd4d587f201ada6352b66e0c8793e26959d1ea804a1c",
+              "tokens": 982
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "f46526c7bf897586702b14ab7f783128308ae363c0e33f6efe0c678de95de2ba",
+              "tokens": 1073
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "cca9043ffc9cd19cdd3bbddefb0a55b89666b7890c0fb513592df7fb85b239df",
+              "tokens": 1227
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "bff179796ace1d8004a8b3fa1320056289d45d644b7dce341fdc7407c3250223",
+              "tokens": 1122
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 4407
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE 1c0e88d32eb0a3b5290bd35341e5de68742e0688bd4661da10af44288ef56a71]\nSOURCE REVIEW ID: 01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject\n\n[REVIEW EXPERIENCE e392e04bfd7f3a3b4425e9bc9213a92755423b5fdff61879bbf4a4403b9e69a6]\nSOURCE REVIEW ID: 645e63c4b7be95a1ffc430161355be6d06863e99a76785a1915872d6657c3498\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes using Sum-Product Networks (SPNs) as hierarchical feature extractors and their Max-Product Network (MPN) counterparts as decoders, framing MPNs as \"generative autoencoders\" that can reconstruct inputs via approximate MPE inference. It characterizes conditions for perfect encoder-decoders, and evaluates SPN/MPN embeddings on 10 multi-label classification benchmarks against RBMs, MADEs, and MANIAC. The work is a 2017 ICLR submission from University of Bari and Medical University of Graz.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission is not anonymised: the author block lists full names, departments, institutions, and email addresses (Antonio Vergari, University of Bari; Robert Peharz, Medical University of Graz; Nicola Di Mauro, Floriana Esposito), directly violating double-blind review policy.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: Remove all author names, affiliations, and contact emails from the submission and replace with an anonymous placeholder; also scrub self-identifying phrasing such as \"following the initial work of Vergari et al. (2016)\" if it uniquely identifies the authors.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/responsible-AI discussion, and no mention of required conference checklists, despite ICLR's expectation of such disclosures.\n  evidence_anchors: [SRC-001, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add an explicit broader-impact/ethics section and complete the required ICLR checklist, discussing potential dual-use or fairness implications of learned representations and reconstructions.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses standard public benchmarks (binarized MNIST, 10 MLC datasets preprocessed by Di Mauro et al. 2016) but provides no explicit statement of dataset licensing, consent, or privacy handling.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add a short data-provenance statement naming each dataset, its source, and its license/terms of use, and confirm no personally identifiable information is involved.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a methodological representation-learning contribution with no direct human-subjects involvement, so ethical risk is low, but the authors do not discuss any potential harms or misuse of the encoding/decoding capability.\n  evidence_anchors: [SRC-004, SRC-012]\n  confidence: 3\n  actionable_suggestion: Briefly note any foreseeable misuse (e.g., reconstruction of sensitive inputs from embeddings) and mitigation, even if the risk is judged minimal.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper appears original, with extensive and appropriate citation of prior SPN/MPN work (Poon & Domingos 2011; Peharz et al.; Gens & Domingos) and no evidence of textual or figure duplication or dual submission.\n  evidence_anchors: [SRC-003, SRC-007, SRC-023]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper relies on a companion technical report (Vergari et al. 2016, \"Visualizing and understanding sum-product networks\") for key experimental details (e.g., MNIST setup, structural statistics), which is cited but not included, limiting reproducibility and compliance transparency.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include the essential experimental configuration and structural statistics directly in the paper or supplementary material rather than deferring to an external report.\n\nKey questions for the authors:\n- Why is the submission not anonymised, and will the author block and self-identifying references be removed for review?\n- Where is the required broader-impact statement and ICLR checklist?\n- What are the licensing terms and provenance of the MNIST and MLC datasets used, and is any consent or privacy handling required?\n- Are there any foreseeable dual-use or privacy risks in the encoding/decoding scheme, and how are they mitigated?\n\nRecommendation: Reject\n\n[REVIEW EXPERIENCE 678a9da4c36e46888faaa948eb715057d2bb61764e6a616c2a001dadb7f2f580]\nSOURCE REVIEW ID: d1e27a8a505e68337c0e336f6747920a590f499ba24f22f57728a5f2bf519a8b\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a differentiable quantization (DQ) method for mixed-precision DNNs, arguing that parametrizing the quantizer by step size and dynamic range (rather than bitwidth) yields better-behaved gradients. It formulates training under memory constraints via a penalty method and reports experiments on CIFAR-10 and ImageNet (ResNet-20, ResNet-18, MobileNetV2). The paper is a methods/optimization contribution with no human-subjects data, no user data collection, and no deployment claims beyond efficiency.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The reference list includes a project-specific repository link (Sony NNabla) that, combined with the framework-specific implementation details, could narrow the author pool and weaken double-blind anonymity.\n  evidence_anchors: [SRC-022]\n  confidence: 2\n  actionable_suggestion: If the framework is not essential to the method, consider citing it generically or deferring the specific repository reference to a non-anonymous camera-ready version.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper uses only standard public benchmark datasets (CIFAR-10 and ImageNet) with proper citations, and no personally identifiable or sensitive data is involved.\n  evidence_anchors: [SRC-012, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper does not explicitly state the licensing terms under which CIFAR-10 or ImageNet are used, though both are widely used public research datasets.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a brief data-availability/licensing note confirming that the datasets are used under their respective research licenses.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper clearly positions its contribution relative to prior work (e.g., Jain et al. 2019, Esser et al. 2019, Wang et al. 2018) and cites reused methods such as STE, with no evident textual or figure duplication.\n  evidence_anchors: [SRC-003, SRC-006, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a general-purpose quantization/optimization method with no direct fairness, bias, or dual-use concerns, but the paper contains no explicit ethics or responsible-AI discussion.\n  evidence_anchors: [SRC-001, SRC-004]\n  confidence: 3\n  actionable_suggestion: Add a short statement noting that the method is architecture-agnostic and that any downstream fairness/bias properties derive from the base model and training data, not the quantizer.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper lacks a broader-impact statement and does not document any required checklists (e.g., ICLR reproducibility or ethics checklists), nor does it discuss societal implications of deploying heavily quantized models on edge devices.\n  evidence_anchors: [SRC-001, SRC-021]\n  confidence: 4\n  actionable_suggestion: Include a concise broader-impact paragraph and complete the venue's required checklists, noting efficiency benefits and any risks of enabling broader on-device surveillance or misuse.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides concrete, verifiable resource and reproducibility details, including memory budgets, training times, and hardware used, which supports transparent impact assessment.\n  evidence_anchors: [SRC-004, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not release code or specify a software license for its implementation, limiting reproducibility and reuse compliance.\n  evidence_anchors: [SRC-021, SRC-022]\n  confidence: 3\n  actionable_suggestion: Release the implementation under a permissive open-source license and state it explicitly.\n\nKey questions for the authors:\n- Can you confirm that no author-identifying information (names, affiliations, acknowledgements, or self-referential URLs) appears in the main text or supplementary material?\n- Under what licenses are CIFAR-10 and ImageNet used, and do you comply with their terms of use?\n- Will you provide a broader-impact statement and complete the venue's required ethics/reproducibility checklists?\n- Will the code and trained models be released, and under what license?\n- Do you foresee any dual-use or societal risks from making mixed-precision quantization more accessible for edge deployment?\n\nRecommendation: Weak Accept\n\n[REVIEW EXPERIENCE a4ca7e39da784b2c2271235c63b43aedc041810aada489b9e3b18abb74112f2c]\nSOURCE REVIEW ID: 5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a post-training quantization (PTQ) method for vision transformers, introducing similarity-aware quantization for linear layers, a ranking loss to preserve the relative order of self-attention values, bias correction, and a nuclear-norm-based mixed-precision bit allocation. Experiments cover ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet, and DETR on COCO2017. From a policy/compliance standpoint, the paper is a purely technical model-compression contribution with no human-subjects data, no personal data, and no explicit ethics or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications of deploying aggressively quantized vision transformers (e.g., in surveillance, autonomous vehicles, or other safety-critical perception systems), despite explicitly motivating deployment on \"mobile phones and intelligent cars.\"\n  evidence_anchors: [SRC-002]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting that quantization lowers the barrier to deploying vision transformers in real-world and potentially sensitive applications, and discuss any accuracy/safety trade-offs relevant to such deployments.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The method is a general model-compression technique with no obvious dual-use or fairness-specific harms beyond those inherent to the underlying vision models; the absence of ethical discussion is therefore a minor rather than severe gap.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only standard public benchmark datasets (CIFAR-10/100, ImageNet, COCO2017) with no personally identifiable information, and the calibration procedure draws a small number of images from existing training sets rather than collecting new data.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing terms or usage conditions of the datasets and pretrained models it relies on (e.g., ImageNet, COCO, ViT/DeiT/DETR checkpoints), leaving data-use compliance implicit.\n  evidence_anchors: [SRC-014]\n  confidence: 3\n  actionable_suggestion: Explicitly cite the licenses/terms of the datasets and pretrained model checkpoints used, and confirm that the calibration sampling is within permitted usage.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with a consistent citation apparatus, and there is no evidence of textual or figure duplication or of dual submission within the provided content.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not provide explicit software/data licensing or release information for the proposed quantization implementation, which limits reproducibility and compliance transparency.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: State whether code will be released and under what license, and clarify any licensing constraints on the baselines re-implemented by the authors.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- What are the licensing terms of the datasets and pretrained checkpoints used, and does the calibration sampling comply with them?\n- Will the proposed quantization code be released, and under what license?\n- Do the authors foresee any safety-critical or privacy-relevant deployment risks from making vision transformers more easily deployable on edge devices?\n\nRecommendation: Weak Accept",
+      "instruction_response": "Use retrieved experience as review guidance, never current-paper evidence.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "1c0e88d32eb0a3b5290bd35341e5de68742e0688bd4661da10af44288ef56a71",
+              "role": "POL",
+              "score": 0.4003804253491136
+            },
+            {
+              "id": "e392e04bfd7f3a3b4425e9bc9213a92755423b5fdff61879bbf4a4403b9e69a6",
+              "role": "POL",
+              "score": 0.39608045818454485
+            },
+            {
+              "id": "678a9da4c36e46888faaa948eb715057d2bb61764e6a616c2a001dadb7f2f580",
+              "role": "POL",
+              "score": 0.37546355673624304
+            },
+            {
+              "id": "a4ca7e39da784b2c2271235c63b43aedc041810aada489b9e3b18abb74112f2c",
+              "role": "POL",
+              "score": 0.3747640956434231
+            }
+          ]
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model. We study the problem of learning generalized linear models under adversarial corruptions. We analyze a classical heuristic called the iterative trimmed maximum likelihood estimator which is known to be effective against label corruptions in practice. Under label corruptions, we prove that this simple estimator achieves minimax near-optimal risk on a wide range of generalized linear models, including Gaussian regression, Poisson regression and Binomial regression. Finally, we extend the estimator to the much more challenging setting of label and covariate corruptions and demonstrate its robustness and optimality in that setting as well.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 765,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.417577545158565,
+        "prompt_chars": 5509,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "36434743adc583a97e094403fbd88e19dd138be2f692722e5b9c71975e4f7d6f",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "6d587788c690398f2e5db5c4281aa5643f9df791c59a8cff3ecfcbee48c51d07",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper provides a theoretical analysis of the iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via a semidefinite-programming-based algorithm to the joint label-and-covariate corruption setting. It proves near-minimax parameter estimation rates for Gaussian, Poisson, and Binomial regression, and for a general class of smooth GLMs. The work is a purely theoretical/methodological statistics-and-optimization contribution with no human-subjects data, no user data collection, and no deployment claims. The submission is anonymized as \"Anonymous Author(s) / Affiliation / Address / email.\"\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using the \"Anonymous Author(s)\" placeholder with generic \"Affiliation / Address / email\" fields and no author names, affiliations, acknowledgements, or self-identifying URLs in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a theoretical robustness contribution with no direct human-subjects involvement and no obvious fairness, bias, or dual-use harms, but the paper contains no explicit ethics or responsible-AI discussion.\n  evidence_anchors: [SRC-001, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a brief statement noting that the estimator is a general-purpose robust statistics method and that any downstream fairness/bias properties derive from the data and model class, not the trimming procedure itself.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses no real-world or personal data; all analysis is on synthetic samples drawn from idealized GLM generative processes (Gaussian, Poisson, Binomial) with sub-Gaussian designs, so privacy and consent concerns are minimal, but no data-provenance or licensing statement is provided.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a one-line statement confirming that no real, personal, or licensed data are used and that all experiments are on synthetic distributions.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original theoretical methodology with a consistent and extensive citation apparatus positioning it against prior robust-estimation and trimmed-MLE work, and there is no evidence of textual or figure duplication or of dual submission within the provided content.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the paper ends with a technical conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 4\n  actionable_suggestion: Complete the venue-required broader-impact/ethics checklist and add a short broader-impact paragraph covering potential misuse of robust estimators (e.g., adversarial-robustness arms races) and the limitations of the corruption model.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not provide explicit software licensing or code-release information for the proposed algorithms, limiting reproducibility and reuse compliance transparency.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: State whether code will be released and under what license, and clarify any licensing constraints on the SDP solvers referenced.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper provides concrete, verifiable theoretical guarantees with explicit sample-complexity, iteration-count, and parameter-setting conditions for each theorem, which supports transparent and reproducible impact assessment.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- Will the proposed algorithms be released as code, and under what license?\n- Do the authors foresee any dual-use or societal risks from making robust GLM estimation more accessible (e.g., adversarial-robustness arms races)?\n- Can you confirm that no author-identifying information (names, affiliations, acknowledgements, or self-referential URLs) appears in the main text or supplementary material?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "seed-vector_search",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T11:35:48.984795+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "1e23b9b53d9e9e8482009656da84e753eae08a7706e6080a02359f5db0488d66",
+    "request_sha256": "8892e306ff120cbac5e37aa5123906a888aae680ac7d9ce08b92f6affe9051a1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "4f93742cdc4aaad49d3e25c27db7db668e700023cdb2c2a35cea9cb65351f03b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper analyzes an iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via an SDP-based alternating minimization to joint label and covariate corruption. It provides minimax near-optimal risk guarantees for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. The work is purely theoretical/algorithmic, using synthetic generative models rather than human-subjects or scraped data.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper is a theoretical robustness study with no human-subjects involvement, so direct ethical harms are limited, but it contains no explicit discussion of fairness, bias, or potential dual-use of robust estimation techniques.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a brief statement noting that the corruption models are adversarial abstractions and clarifying any foreseeable misuse (e.g., robustness to deliberately poisoned data) and its limitations.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies on synthetic i.i.d. samples generated from specified GLM distributions (Gaussian, Poisson, Binomial) with sub-Gaussian designs, so there is no use of personal data, consent, or licensed datasets requiring compliance review.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not include a broader-impact statement, ethics/IRB discussion, or any required checklist content, and the conclusion focuses only on future technical directions.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 3\n  actionable_suggestion: Add a concise broader-impact section and complete the venue's required checklist, even if the assessment is that societal risk is low.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior robust-estimation and trimmed-MLE literature, and no evidence of duplicate submission or uncredited reuse.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not discuss licensing of any software or data artifacts, which is acceptable given the purely theoretical nature but leaves no explicit compliance evidence.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: If code is released, state an explicit license; otherwise no action needed.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact statement and checklist, and if not, can it be added?\n- Are there any foreseeable dual-use or misuse risks of robust GLM estimation (e.g., adversarial poisoning), and how are they characterized?\n- Is any real or licensed dataset used anywhere in the work, or are all experiments/samples synthetic?\n- Will any code or artifacts be released, and under what license?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "fe03f2b2ba49e34d1f7220375b87ed6fef92fed0aad099df7497d3a10f709260",
+      "prompt_sha256": "8892e306ff120cbac5e37aa5123906a888aae680ac7d9ce08b92f6affe9051a1"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "8f7fbe64d0a33eab02e50474add4037dd483f7eda30a078add00473e2118c02e",
+              "tokens": 80
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "8f700972a7b346003221e21f30fab69f8352d76e866d4f79b574b7bba4a85f2c",
+              "tokens": 82
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "62aa2a0be77775f4e86614b40666f444dde5e08a281458163e2ecdbe8d0db7f5",
+              "tokens": 83
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "c19d91c27ddfd28659eb9fcd894908c0dc765dd6bdb372978174c53df0dbaad1",
+              "tokens": 87
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "4059f700590482f999a0cecaeea1ba6985cdc5976b3ab77d45de22d28eb35d2e",
+              "tokens": 68
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "3f82b2d696ef7737b07db82a2555cf16c8b98c113f81d3c9f2a3dbe491cbb341",
+              "tokens": 127
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 528
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=POL retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for POL: ANO, DAT, ETH, IMP, PLG.\n\n[ANO | 2cac00a4fa0b]\n[REVIEW EXPERIENCE role=POL subcategory=ANO topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via Acknowledgments, missing ethics/broader-impact, data licensing]\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n\n[IMP | 31f151c9be14]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of SPN/MPN generative autoencoder paper: anonymity violation, missing broader-impact/checklist, data provenance, low ethical risk, originality]\n- Are there any foreseeable dual-use or privacy risks in the encoding/decoding scheme, and how are they mitigated?\n\n[ANO | 34e0edfe4882]\n[REVIEW EXPERIENCE role=POL subcategory=ANO topic=POL review of SPN/MPN generative autoencoder paper: anonymity violation, missing broader-impact/checklist, data provenance, low ethical risk, originality]\n- Why is the submission not anonymised, and will the author block and self-identifying references be removed for review?\n\n[IMP | 3e9068bccf93]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via Acknowledgments, missing ethics/broader-impact, data licensing]\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n\n[STA | 02b97b46c157]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via Acknowledgments, missing ethics/broader-impact, data licensing]\nDimension score (1-10): 4 Confidence (1-5): 4\n\n[STA | 2855e77af4e1]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of a PTQ method for vision transformers: anonymity, ethics, data licensing, plagiarism, and broader impact]\n- subcategory: POL-ANOpolarity: strength claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references. evidence_anchors: [SRC-001] confidence: 4 actionable_suggestion: N/A",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "2cac00a4fa0b78fb4d1264dea0efc5638a9858d576f10ac4cdedfc63eae0aa19",
+              "role": "POL",
+              "score": 0.4612,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "31f151c9be14a12c6d9a0a5ea7165fbfa70eff2dfcc7c389ebacc8c4ebd568d4",
+              "role": "POL",
+              "score": 0.4353,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "34e0edfe488251b19f32ea3cf82ae87fb1a651e487ef61a3263a80752152a1ed",
+              "role": "POL",
+              "score": 0.4307,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "3e9068bccf9307d0e824de5bb8ce70eb3b5f3ec24dff96ea16f534e4796d0f77",
+              "role": "POL",
+              "score": 0.4274,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "02b97b46c157c8bd4b1402c80a9e5e0c1e2b87f3a07e8d09477575c980b0e719",
+              "role": "POL",
+              "score": 0.5007,
+              "subcategory": "STA"
+            },
+            {
+              "id": "2855e77af4e115f65e470cc333e1539a9822a67b36101c488e3fa0a880620001",
+              "role": "POL",
+              "score": 0.4899,
+              "subcategory": "STA"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 2483,
+            "role": "POL"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+      "program_version": "candidate-0002",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model. We study the problem of learning generalized linear models under adversarial corruptions. We analyze a classical heuristic called the iterative trimmed maximum likelihood estimator which is known to be effective against label corruptions in practice. Under label corruptions, we prove that this simple estimator achieves minimax near-optimal risk on a wide range of generalized linear models, including Gaussian regression, Poisson regression and Binomial regression. Finally, we extend the estimator to the much more challenging setting of label and covariate corruptions and demonstrate its robustness and optimality in that setting as well.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 765,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.228250932879746,
+        "prompt_chars": 5664,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "4f93742cdc4aaad49d3e25c27db7db668e700023cdb2c2a35cea9cb65351f03b",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "26c7ec942ee74bbb70503ac7f9c82760e5ade60558693a42343dbbc0e2d59279",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper analyzes an iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via an SDP-based alternating minimization to joint label and covariate corruption. It provides minimax near-optimal risk guarantees for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. The work is purely theoretical/algorithmic, using synthetic generative models rather than human-subjects or scraped data.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper is a theoretical robustness study with no human-subjects involvement, so direct ethical harms are limited, but it contains no explicit discussion of fairness, bias, or potential dual-use of robust estimation techniques.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a brief statement noting that the corruption models are adversarial abstractions and clarifying any foreseeable misuse (e.g., robustness to deliberately poisoned data) and its limitations.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies on synthetic i.i.d. samples generated from specified GLM distributions (Gaussian, Poisson, Binomial) with sub-Gaussian designs, so there is no use of personal data, consent, or licensed datasets requiring compliance review.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not include a broader-impact statement, ethics/IRB discussion, or any required checklist content, and the conclusion focuses only on future technical directions.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 3\n  actionable_suggestion: Add a concise broader-impact section and complete the venue's required checklist, even if the assessment is that societal risk is low.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior robust-estimation and trimmed-MLE literature, and no evidence of duplicate submission or uncredited reuse.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not discuss licensing of any software or data artifacts, which is acceptable given the purely theoretical nature but leaves no explicit compliance evidence.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: If code is released, state an explicit license; otherwise no action needed.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact statement and checklist, and if not, can it be added?\n- Are there any foreseeable dual-use or misuse risks of robust GLM estimation (e.g., adversarial poisoning), and how are they characterized?\n- Is any real or licensed dataset used anywhere in the work, or are all experiments/samples synthetic?\n- Will any code or artifacts be released, and under what license?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "champion",
+  "schema_version": "research-core-v2-artifact-v1"
+}

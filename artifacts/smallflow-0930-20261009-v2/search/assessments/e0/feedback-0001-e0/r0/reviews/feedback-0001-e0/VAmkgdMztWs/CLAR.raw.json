@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:13:23.515681+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper argues that robustness should be treated as a stand-alone mathematical property and compares four definitions—standard robustness (SR), classification robustness (CR), Lipschitz robustness (LR), and strong classification robustness (SCR)—in terms of their logical relationships, dataset assumptions, interpretability, and use as training constraints, evaluation metrics, and attacks. It then reports experiments on FASHION-MNIST and GTSRB comparing baseline training, data augmentation, adversarial training, and constraint-loss training under SR/SCR/LR.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized into a clear motivation → background techniques → abstract comparison → experiments → conclusion flow, and the introduction explicitly enumerates contributions and the questions the paper will answer.\n  evidence_anchors: [SRC-001, SRC-002, SRC-003, SRC-004]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The experimental section is compressed into dense prose (\"Settings\", \"Results\", \"Experiment set E1–E4\") that mixes setup, metric definitions, and findings, making the protocol hard to follow and reproduce without the appendix.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Break the setup into short bulleted lists (architecture, optimizer, schedule, constraint parameters, sampling method) and give each experiment set a compact structured description (goal, training constraint, attack, metric, expected outcome).\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally inconsistent or imprecise: the metric defined as \"Constraint security\" is labeled with the symbol CR in Definition 6, colliding with the CR abbreviation for classification robustness, and the text later refers to \"SL\" attacks where SR/SCR/LR are otherwise used.\n  evidence_anchors: [SRC-015, SRC-019]\n  confidence: 4\n  actionable_suggestion: Rename the constraint-security symbol (e.g., CSec) to avoid collision with CR, and standardize the attack labels (SR/SCR/LR) throughout, including in the experiment descriptions.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper states that constraint accuracy experiments are relegated to Appendix A and that constraint satisfaction experiments are out of scope, so the main text is not self-contained for two of the three proposed evaluation metrics.\n  evidence_anchors: [SRC-014, SRC-016]\n  confidence: 4\n  actionable_suggestion: Include at least a compact summary table of constraint-accuracy results in the main text and briefly report the preliminary Marabou constraint-satisfaction findings rather than deferring them entirely.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The four robustness definitions are presented as numbered, self-contained formal definitions (Definitions 1–4) with explicit quantifiers and parameters, which makes the core mathematical objects easy to reference.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is not fully consistent: the input-space distance is written as $|\\mathbf{x}-\\hat{\\mathbf{x}}|$ in the definitions but the output-space distance is introduced as $||\\cdot-\\cdot||$, and the text later writes the output distance as $||\\mathbf{x}-\\mathbf{y}||$ when comparing to the loss, conflating input and output symbols.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a short notation table distinguishing input-space and output-space distances, and correct the sentence equating $||\\mathbf{x}-\\mathbf{y}||$ with $\\mathcal{L}(\\mathbf{x},\\mathbf{y})$ to use the output-space symbols consistently.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The evaluation metrics are defined with symbols that are not fully reconciled: Definition 5 uses CS, Definition 6 uses CR, and Definition 7 uses CL, while the surrounding prose calls them constraint satisfaction, constraint security, and constraint accuracy, and the indicator $\\mathbb{I}_P(A(\\hat{\\mathbf{x}}))$ is written without explaining the argument convention.\n  evidence_anchors: [SRC-014, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: Align each metric name with a single unambiguous symbol and define the indicator notation and the attack operator $A$ explicitly at first use.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The relationship claims (e.g., LR implies SR with parameter $\\epsilon L$, SCR implies CR only for $\\eta>0.5$) are stated but the supporting reasoning is terse, with the SR-vs-CR disagreement illustrated only by a verbal MNIST example rather than a formal argument.\n  evidence_anchors: [SRC-009, SRC-010, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add short proof sketches or a compact table of implications with the parameter mappings (e.g., LR(ε,L) ⇒ SR(ε,εL)) to make the ordering claims verifiable at a glance.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figures 2–4 are referenced in the text but their captions are fragmentary and the plots lack clearly described axes, legends, and units; the caption text for Figure 4 is split and reads as incomplete (\"The different lines show performance of different neural networks trained with:\").\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Rewrite each figure caption to state the x-axis (ε values), y-axis (metric and units), what each line/color represents, and the dataset, so the figures are self-contained.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Table 1 provides a useful at-a-glance comparison of the four robustness definitions across interpretability, global desirability, loss availability, and training-method applicability, which aids the conceptual comparison.\n  evidence_anchors: [SRC-008]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 uses check/cross symbols and compact headers without a legend, and Table 2 reports accuracies without stating the metric definition or uncertainty, so both tables require extra interpretation.\n  evidence_anchors: [SRC-008, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a short legend beneath Table 1 defining ✓/X, and add a footnote to Table 2 clarifying that values are standard test-set accuracy percentages and whether they are single runs.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper contains several grammatical/typographical issues that impede reading, e.g., \"This method looks deceivingly as a generalisation on the previous approaches\" and \"the classification stays in the same.\"\n  evidence_anchors: [SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: Perform a thorough proofreading pass to fix grammar and awkward phrasing before submission.\n\nKey questions for the authors:\n- Can you provide a notation table that disambiguates input-space vs. output-space distances and assigns one symbol per metric (CS/CSec/CL) to avoid the CR collision?\n- Can the experimental setup and each experiment set (E1–E4) be restructured into compact, self-contained descriptions with all hyperparameters and sampling choices in the main text?\n- Can the figure captions for Figures 2–4 be made self-contained with explicit axes, units, and legends?\n- Can the implication claims (LR⇒SR, SCR⇒CR) be supported with brief proof sketches or a parameter-mapping table?\n- Can at least a summary of the constraint-accuracy and constraint-satisfaction results be moved into the main text so the evaluation section is self-contained?\n\nRecommendation: Weak Accept",
+  "request_sha256": "5d4032524843ed969323908ea53a37fc1a424d3c307994acd4bee7fd44a45ea8",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "b29eb0ac7d67af6f9868c8fa57cc2128944d82bbcc6b4fca5daf34a855b81f6f"
+  },
+  "review_plan_identity_sha256": "bd52d4ffc8435733d5c03dc9c60d2ea4b1a53326c1d0fd4addb098b9b0eb508b",
+  "role": "CLAR",
+  "run_id": "feedback-0001-e0"
+}

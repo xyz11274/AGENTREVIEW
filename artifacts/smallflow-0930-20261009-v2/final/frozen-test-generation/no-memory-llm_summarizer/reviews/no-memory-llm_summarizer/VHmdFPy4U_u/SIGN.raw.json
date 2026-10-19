@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:46:41.872916+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (MLE) for robust learning in generalized linear models (GLMs) under adversarial label corruption, proving minimax near-optimal rates for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. It then extends the approach to simultaneous label and covariate corruption via a polynomial-time SDP-based alternating minimization algorithm, achieving comparable recovery bounds under identity/known covariance.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses the broadly important problem of robust estimation under adversarial corruption, a topic spanning statistics, machine learning, and theoretical computer science, and its general analysis of trimmed MLE across a wide family of GLMs is likely to influence multiple research areas.\n  evidence_anchors: [SRC-001, SRC-002, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work advances understanding by showing that a simple, classical heuristic (iterative trimmed MLE) achieves minimax near-optimal rates for a broad class of GLMs, which is a conceptually notable unification of practical heuristics and optimal theory.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The paper provides concrete domain-relevant guarantees for Gaussian, Poisson, and Binomial regression, which are core GLM application domains, with explicit error rates and sample complexity conditions.\n  evidence_anchors: [SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The sample corruption algorithm requires the covariate covariance to be identity or known, and the paper explicitly states the resulting error rate is incomparable to general covariance settings, limiting domain applicability.\n  evidence_anchors: [SRC-004, SRC-017]\n  confidence: 4\n  actionable_suggestion: Extend the SDP-based algorithm to unknown or general covariance matrices, or clearly characterize the class of applications where the identity/known covariance assumption is realistic.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: For Gaussian regression under label corruption, the paper improves the corruption-level dependence from prior O(σ) bounds to O(σ ε log(1/ε)), nearly matching the minimax lower bound of σ ε, a substantial and theoretically meaningful improvement.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The paper claims O(ε^{1-δ}) error for all studied GLMs, matching the minimax lower bound Ω(ε) up to a sub-polynomial factor, indicating consistent near-optimality across models.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 3\n  actionable_suggestion: Provide a consolidated table comparing each GLM's rate against its known minimax lower bound to make the near-optimality claim transparent and verifiable.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvements are primarily theoretical (asymptotic rates) with no empirical evaluation on synthetic or real datasets, so the practical magnitude of improvement over prior heuristics is not demonstrated.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add experiments comparing iterative trimmed MLE against prior robust GLM methods (e.g., robust gradient descent, reweighted MLE) on synthetic and real corrupted datasets to substantiate practical gains.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal impact, fairness, potential harms, or who benefits from robust GLM estimation, despite the relevance of robustness to high-stakes applications.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add a discussion of practical and societal implications, including potential misuse of robustness guarantees and fairness considerations in downstream applications.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The paper notes the SDP-based algorithm is polynomial-time but potentially impractical, and suggests exploring more practical variants, acknowledging a gap between theory and deployability.\n  evidence_anchors: [SRC-017, SRC-019]\n  confidence: 3\n  actionable_suggestion: Quantify the computational cost of the SDP approach and discuss scalability to realistic problem sizes, or propose a practical approximation.\n\nKey questions for the authors:\n- Can the SDP-based sample corruption algorithm be extended beyond identity/known covariance, and how would the error rates change?\n- What is the empirical performance of the iterative trimmed MLE relative to prior robust GLM methods on real or synthetic corrupted data?\n- How sensitive are the theoretical guarantees to the sub-Gaussian design and bounded-norm assumptions in practical settings?\n- Are there fairness or societal considerations in applying these robust estimators to sensitive domains (e.g., healthcare, finance)?\n\nRecommendation: Weak Accept",
+  "request_sha256": "c85faacf690efd477b8b2d7015a47b290c467f4062ac5c7aa23982a952b2a9c4",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "787b7f06ec1b981efb4a36aebac5ec2a9483c9ec3ae4e670abfe0d550a2a2dc9"
+  },
+  "review_plan_identity_sha256": "25b5f80451bb0d45c0cb4045b777dc8524c1650af7c919c79fa4108f4695afda",
+  "role": "SIGN",
+  "run_id": "no-memory-llm_summarizer"
+}

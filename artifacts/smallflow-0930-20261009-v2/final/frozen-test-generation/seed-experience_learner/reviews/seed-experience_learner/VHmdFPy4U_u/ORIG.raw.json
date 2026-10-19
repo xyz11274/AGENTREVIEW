@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:03:53.625007+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial corruptions. It analyzes the classical iterative trimmed maximum likelihood estimator (MLE) heuristic, proving that under label-only corruption it achieves minimax near-optimal risk for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. It then extends the estimator to simultaneous label and covariate corruption via a semidefinite-programming (SDP) based alternating minimization algorithm, with a PSD covariance constraint restoring the resilience property. The main novelty claims are: (i) a general theoretical analysis of trimmed MLE across a broad GLM family with improved ε-dependence, and (ii) an SDP-based extension handling covariate corruption.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The paper provides a general theoretical analysis of the iterative trimmed MLE estimator across a broad family of GLMs (Gaussian, Poisson, Binomial, and general smooth GLMs), extending prior analysis that was restricted to Gaussian regression/least squares.\n  evidence_anchors: [SRC-003, SRC-005, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add an explicit table contrasting the new per-model error rates and assumptions against the closest prior trimmed-MLE analysis [26] and robust-gradient [25] results, so the generality claim is directly verifiable.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The proof technique for Poisson regression, exploiting the special property b'(θ)=b''(θ)=exp(θ) to handle unbounded curvature and still recover an approximate stationary point, is a non-obvious analytical insight beyond a routine application of existing resilience arguments.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: State explicitly which step of the Poisson argument fails for general GLMs with unbounded b''(θ), and characterize the class of link functions for which the same trick applies.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The extension to covariate corruption creatively combines the trimmed-MLE alternating minimization with an SDP/PSD covariance constraint, importing the resilience-restoration idea from robust mean estimation and robust regression into the GLM trimming loop.\n  evidence_anchors: [SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: Clarify the precise novelty relative to [7] and [9]: which parts of the SDP formulation are inherited and which are new for the GLM trimming setting, ideally with a side-by-side formulation.\n- subcategory: ORIG-PROB\n  polarity: weakness\n  claim: The problem formulation is not new: label corruption and Huber-style ε-contamination for GLMs are well-established, and the paper itself frames its contribution as analyzing an existing heuristic rather than introducing a new task or dataset.\n  evidence_anchors: [SRC-002, SRC-005, SRC-007]\n  confidence: 4\n  actionable_suggestion: Either explicitly position the work as an analysis/insight contribution (not a new problem) or identify a genuinely new problem aspect, e.g., a corruption model or GLM regime not previously studied.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The core algorithm (Algorithm 1) is essentially the existing iterative trimmed MLE / alternating minimization heuristic, and Algorithm 2 is a modification of it; the paper does not claim a fundamentally new estimator, so methodological novelty is concentrated in the analysis and the SDP constraint rather than a new algorithm.\n  evidence_anchors: [SRC-008, SRC-009, SRC-017]\n  confidence: 4\n  actionable_suggestion: Make the incremental nature explicit and quantify what the SDP constraint adds beyond prior robust-regression SDPs (e.g., a marginal-benefit or ablation-style comparison under identical corruption budgets).\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is purely theoretical with no experimental setup, benchmark, or dataset; there is no empirical validation of the claimed robustness or of the practical behavior of the SDP-based algorithm, despite the conclusion noting that more practical variants would be interesting.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add at least a synthetic simulation study comparing trimmed MLE against baselines (e.g., [25], [26]) across corruption levels and GLM families to substantiate the practical relevance of the theoretical rates.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it is a constructive analysis, so this sub-dimension is largely inapplicable.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The general-GLM result is stated informally as O(ε log(1/ε)) for \"a general class of smooth and continuous GLMs,\" but the precise class and the conditions under which the rate holds are not specified in the main text, weakening the claimed generality.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 3\n  actionable_suggestion: State the formal assumptions defining the \"general class\" of GLMs in the main text and give the exact rate and its dependence on model parameters.\n\nKey questions for the authors:\n- What precisely is new in the SDP-based Algorithm 2 relative to the robust-regression SDP of [7] and robust mean estimation of [9], beyond applying it inside the trimming loop?\n- Can you characterize the class of GLMs for which the Poisson-style unbounded-curvature argument works, and where it provably fails?\n- Since the estimator is an existing heuristic, what is the single most important new insight the analysis delivers that was not known before?\n- Why is no empirical validation provided, and how would the SDP algorithm behave in practice on moderate-scale problems?\n- How does the improved ε log(1/ε) rate compare quantitatively to the minimax lower bound across each GLM family, and is the gap sub-polynomial in all cases?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d8f0a6e7103256fbecfc7b80e3b56e2f24be7512e28a8410c70bd635a3c6e808",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "cf3640120a8ead3e36243c48aa426af0ce69f642844d253393056a8cda5e15f8"
+  },
+  "review_plan_identity_sha256": "61e430ad20ea6baf9cea49379df5d8be11c590b67fe5922b19eda27ab337d392",
+  "role": "ORIG",
+  "run_id": "seed-experience_learner"
+}

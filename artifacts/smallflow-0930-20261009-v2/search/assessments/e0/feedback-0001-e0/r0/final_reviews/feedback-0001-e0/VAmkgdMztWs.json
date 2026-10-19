@@ -1,0 +1,926 @@
+{
+  "created_at": "2026-10-09T08:15:36.559471+00:00",
+  "final_review_id": "07cf0ef6a78f59a9f6789e280ef0a9d650cb3eaaa0b4ccee244bc0b3ab3a0836",
+  "generation_config": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "temperature": 0.0
+  },
+  "meta_identity": {
+    "identity_version": "meta-synthesis-identity-v2",
+    "name": "Final Meta Synthesizer",
+    "output_protocol_version": "meta-synthesis-output-v2",
+    "rendering_protocol_version": "meta-opinion-markdown-v3",
+    "request_protocol_version": "meta-synthesis-request-v2",
+    "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+    "source_path": "META_SYNTHESIS_Request_v2.md",
+    "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+    "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+  },
+  "mode": "meta",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "review_text": "- QUAL: The paper gives a coherent formalization of four robustness notions and derives non-trivial logical relationships, e.g. LR implies SR and SCR implies CR, with a clear counterexample showing SR and CR disagree on low-confidence inputs. Evidence anchors: SRC-005, SRC-009, SRC-010, SRC-011.\n\n- QUAL: The claimed ordering results are stated informally without proofs or precise conditions; for example 'LR implies SR' is asserted but the dependence on the choice of output distance and on δ = εL is not rigorously established. Evidence anchors: SRC-009.\n\n- Suggested revision for QUAL opinion 2: Add formal propositions with proofs and explicit assumptions (distance functions, parameter relations) for each claimed implication and non-implication.\n\n- QUAL: The constraint-loss objective mixes accuracy and robustness semantics because L_C compares against the true label y rather than the network output f(x̂), which the authors themselves flag as a semantic problem, yet the experiments still use this formulation. Evidence anchors: SRC-013, SRC-014.\n\n- Suggested revision for QUAL opinion 3: Either implement the proposed output-relative constraint variant and compare it empirically, or clearly scope the claims to the label-relative formulation actually used.\n\n- QUAL: The evaluation metrics are defined with inconsistent notation: Definition 6 (constraint security) is labeled CR(X), colliding with the classification-robustness acronym, and Definition 7 (constraint accuracy) is labeled CL(X), which is confusing and error-prone. Evidence anchors: SRC-015.\n\n- Suggested revision for QUAL opinion 4: Rename the metric symbols (e.g. CSat, CSec, CAcc) to avoid collision with the robustness-definition acronyms.\n\n- QUAL: The experimental design covers multiple training regimes (baseline, two data-augmentation variants, adversarial training, and SR/SCR/LR constraint losses) across two datasets and reports standard accuracy alongside robustness curves. Evidence anchors: SRC-018, SRC-019.\n\n- QUAL: The main experiments use only a small two-layer fully connected network, and the larger 18-layer CNN replication is relegated to the appendix, so the central claims are not demonstrated at scale in the main text. Evidence anchors: SRC-017, SRC-020.\n\n- Suggested revision for QUAL opinion 6: Move the large-network results into the main text and add at least one standard robust-classification benchmark (e.g. CIFAR-10) with a ResNet-scale architecture.\n\n- QUAL: Constraint satisfaction is explicitly not evaluated ('out of scope'), so the paper's own first and strongest evaluation measure is left untested, weakening the completeness of the empirical validation. Evidence anchors: SRC-014, SRC-016.\n\n- Suggested revision for QUAL opinion 7: Report at least a small-scale constraint-satisfaction study with a verifier (Marabou/ERAN) on a subset of inputs, or clearly justify why the claims do not depend on it.\n\n- QUAL: Hyperparameters such as α, β, ε, δ, η, L are fixed to single values with no ablation or sensitivity analysis, despite the paper's own argument that these choices determine the semantics of the constraint. Evidence anchors: SRC-018.\n\n- Suggested revision for QUAL opinion 8: Add ablations over β (constraint weight) and over ε, δ, η, L to show the reported trends are not artifacts of one configuration.\n\n- QUAL: The paper provides the optimizer, learning rate, epoch count, batch size, architecture, and the specific constraint hyperparameter values, which is a reasonable level of implementation detail. Evidence anchors: SRC-017, SRC-018.\n\n- QUAL: There is no code release statement, no dataset split details, and no specification of the PGD attack parameters (step count, step size) used for training sampling and evaluation, hindering exact reproduction. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for QUAL opinion 10: Release code and specify PGD attack hyperparameters, data splits, and the exact sampling procedure used in training and evaluation.\n\n- QUAL: The paper positions its four robustness notions against the corresponding prior training families (data augmentation, adversarial training, Lipschitz training, logical-constraint training) and uses the DL2 implementation of Fischer et al. (2019) for comparability. Evidence anchors: SRC-002, SRC-003, SRC-008.\n\n- QUAL: Comparisons to state-of-the-art robust-training methods are limited: adversarial training is only instantiated with FGSM sampling, and no comparison is made to PGD-based adversarial training or certified defenses, so the 'almost as good as adversarial training' claim is against a weak baseline. Evidence anchors: SRC-006, SRC-019.\n\n- Suggested revision for QUAL opinion 12: Add PGD-based adversarial training (Madry et al., 2018) and at least one certified/verification-based defense as baselines under matched settings.\n\n- QUAL: Results are reported as single-run point estimates (accuracy table and robustness curves) with no seeds, variance, confidence intervals, or significance tests, so the reported differences cannot be judged statistically meaningful. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for QUAL opinion 13: Report mean and standard deviation over multiple seeds and add significance tests for the key comparisons (e.g. constraint loss vs. adversarial training).\n\n- QUAL: The claim that unstable constraint-driven training reported by Ayers et al. (2020) is 'not observed' is asserted without repeated-run evidence, making it an unsupported negative result. Evidence anchors: SRC-003.\n\n- Suggested revision for QUAL opinion 14: Support the stability claim with multi-seed runs and report variance, or temper the claim.\n\n- CLAR: The paper is organized into a clear motivation → background techniques → abstract comparison → experiments → conclusion flow, and the introduction explicitly enumerates contributions and the questions the paper will answer. Evidence anchors: SRC-001, SRC-002, SRC-003, SRC-004.\n\n- CLAR: The experimental section is compressed into dense prose ('Settings', 'Results', 'Experiment set E1–E4') that mixes setup, metric definitions, and findings, making the protocol hard to follow and reproduce without the appendix. Evidence anchors: SRC-016, SRC-017, SRC-018, SRC-019, SRC-020.\n\n- Suggested revision for CLAR opinion 2: Break the setup into short bulleted lists (architecture, optimizer, schedule, constraint parameters, sampling method) and give each experiment set a compact structured description (goal, training constraint, attack, metric, expected outcome).\n\n- CLAR: Terminology is occasionally inconsistent or imprecise: the metric defined as 'Constraint security' is labeled with the symbol CR in Definition 6, colliding with the CR abbreviation for classification robustness, and the text later refers to 'SL' attacks where SR/SCR/LR are otherwise used. Evidence anchors: SRC-015, SRC-019.\n\n- Suggested revision for CLAR opinion 3: Rename the constraint-security symbol (e.g., CSec) to avoid collision with CR, and standardize the attack labels (SR/SCR/LR) throughout, including in the experiment descriptions.\n\n- CLAR: The paper states that constraint accuracy experiments are relegated to Appendix A and that constraint satisfaction experiments are out of scope, so the main text is not self-contained for two of the three proposed evaluation metrics. Evidence anchors: SRC-014, SRC-016.\n\n- Suggested revision for CLAR opinion 4: Include at least a compact summary table of constraint-accuracy results in the main text and briefly report the preliminary Marabou constraint-satisfaction findings rather than deferring them entirely.\n\n- CLAR: The four robustness definitions are presented as numbered, self-contained formal definitions (Definitions 1–4) with explicit quantifiers and parameters, which makes the core mathematical objects easy to reference. Evidence anchors: SRC-005, SRC-006, SRC-007.\n\n- CLAR: Notation is not fully consistent: the input-space distance is written as |x−x̂| in the definitions but the output-space distance is introduced as ||·−·||, and the text later writes the output distance as ||x−y|| when comparing to the loss, conflating input and output symbols. Evidence anchors: SRC-005, SRC-006, SRC-007.\n\n- Suggested revision for CLAR opinion 6: Add a short notation table distinguishing input-space and output-space distances, and correct the sentence equating ||x−y|| with L(x,y) to use the output-space symbols consistently.\n\n- CLAR: The evaluation metrics are defined with symbols that are not fully reconciled: Definition 5 uses CS, Definition 6 uses CR, and Definition 7 uses CL, while the surrounding prose calls them constraint satisfaction, constraint security, and constraint accuracy, and the indicator I_P(A(x̂)) is written without explaining the argument convention. Evidence anchors: SRC-014, SRC-015, SRC-016.\n\n- Suggested revision for CLAR opinion 7: Align each metric name with a single unambiguous symbol and define the indicator notation and the attack operator A explicitly at first use.\n\n- CLAR: The relationship claims (e.g., LR implies SR with parameter εL, SCR implies CR only for η>0.5) are stated but the supporting reasoning is terse, with the SR-vs-CR disagreement illustrated only by a verbal MNIST example rather than a formal argument. Evidence anchors: SRC-009, SRC-010, SRC-011.\n\n- Suggested revision for CLAR opinion 8: Add short proof sketches or a compact table of implications with the parameter mappings (e.g., LR(ε,L) ⇒ SR(ε,εL)) to make the ordering claims verifiable at a glance.\n\n- CLAR: Figures 2–4 are referenced in the text but their captions are fragmentary and the plots lack clearly described axes, legends, and units; the caption text for Figure 4 is split and reads as incomplete ('The different lines show performance of different neural networks trained with:'). Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for CLAR opinion 9: Rewrite each figure caption to state the x-axis (ε values), y-axis (metric and units), what each line/color represents, and the dataset, so the figures are self-contained.\n\n- CLAR: Table 1 provides a useful at-a-glance comparison of the four robustness definitions across interpretability, global desirability, loss availability, and training-method applicability, which aids the conceptual comparison. Evidence anchors: SRC-008.\n\n- CLAR: Table 1 uses check/cross symbols and compact headers without a legend, and Table 2 reports accuracies without stating the metric definition or uncertainty, so both tables require extra interpretation. Evidence anchors: SRC-008, SRC-018.\n\n- Suggested revision for CLAR opinion 11: Add a short legend beneath Table 1 defining ✓/X, and add a footnote to Table 2 clarifying that values are standard test-set accuracy percentages and whether they are single runs.\n\n- CLAR: The paper contains several grammatical/typographical issues that impede reading, e.g., 'This method looks deceivingly as a generalisation on the previous approaches' and 'the classification stays in the same.' Evidence anchors: SRC-008, SRC-011.\n\n- Suggested revision for CLAR opinion 12: Perform a thorough proofreading pass to fix grammar and awkward phrasing before submission.\n\n- SIGN: The paper addresses a broadly relevant conceptual gap by systematically comparing competing formalizations of robustness that are often used implicitly and inconsistently across the adversarial robustness literature. Evidence anchors: SRC-001, SRC-003, SRC-004.\n\n- Suggested revision for SIGN opinion 1: Strengthen the broad-impact framing by explicitly mapping each of the four definitions to the specific prior methods that implicitly optimize for it, so readers outside the constraint-training subfield can see the general relevance.\n\n- SIGN: The broad-impact claim is demonstrated only on two small image-classification datasets with a two-layer fully connected network, so the generality of the conceptual framework beyond this setting is asserted rather than shown. Evidence anchors: SRC-017, SRC-018, SRC-019.\n\n- Suggested revision for SIGN opinion 2: Add at least one non-image or non-classification task, or explicitly scope the broad-impact claim to classification robustness and constraint-driven training.\n\n- SIGN: For the robustness domain, the paper provides a useful conceptual contribution by showing that training and attack constraints can be chosen independently and that stronger constraints (LR over SR, SCR over CR) protect against corresponding attacks. Evidence anchors: SRC-009, SRC-010, SRC-016.\n\n- Suggested revision for SIGN opinion 3: Provide a compact decision table mapping desired deployment threat model to recommended training constraint and evaluation metric.\n\n- SIGN: Domain evidence is confined to FASHION-MNIST and GTSRB with a small fully connected architecture, and the paper itself notes that constraint satisfaction experiments with verifiers such as Marabou/ERAN are left to future work, so the domain benefit for verification-oriented users is not demonstrated. Evidence anchors: SRC-014, SRC-017, SRC-018.\n\n- Suggested revision for SIGN opinion 4: Include at least one verification-based constraint-satisfaction result, or clearly delimit the claims to sampled/attack-based evaluation.\n\n- SIGN: The paper does not claim or demonstrate substantial improvement over state-of-the-art robust training; it reports that Constraint Loss (SR) is 'almost as good as adversarial training' while adversarial training incurs an 11% accuracy drop, which is a trade-off observation rather than a SOTA gain. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 5: Report multiple-run means and standard deviations or significance tests for the headline comparisons, and clarify whether any method improves over strong adversarial-training baselines rather than merely matching them.\n\n- SIGN: The empirical comparisons rely on a limited set of baselines (baseline cross-entropy, data augmentation, FGSM adversarial training, and constraint losses) without comparison to more recent robust-training methods, and results are presented largely as curves without numeric summaries or statistical support. Evidence anchors: SRC-018, SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 6: Add stronger and more recent robust-training baselines and provide tabulated numbers with error bars for the key figures.\n\n- SIGN: The paper does not discuss societal impact, fairness, dual-use risks of improved robustness or of the proposed attacks, or who benefits and who may be harmed, despite operating in the safety/security space. Evidence anchors: SRC-001, SRC-002, SRC-014.\n\n- Suggested revision for SIGN opinion 7: Add a brief impact statement covering safety-critical deployment implications, potential dual-use of the attack definitions, and fairness considerations across classes/datasets.\n\n- SIGN: The paper offers practical value by clarifying interpretability trade-offs (CR most interpretable, LR least) and by providing evaluation metrics (constraint satisfaction, security, accuracy) that practitioners can use to assess robustness claims. Evidence anchors: SRC-013, SRC-014, SRC-015.\n\n- Suggested revision for SIGN opinion 8: Demonstrate the proposed evaluation metrics on a downstream or user-facing robustness assessment to make the practical value concrete.\n\n- ORIG: The paper introduces a meaningful new framing by treating robustness as a stand-alone mathematical property and systematically comparing SR, CR, LR, and SCR as distinct formal specifications, which the authors claim is the first systematic study of robustness training from the perspective of precise formalisation. Evidence anchors: SRC-001, SRC-003, SRC-004.\n\n- Suggested revision for ORIG opinion 1: Strengthen the 'first systematic study' claim by explicitly enumerating which prior works touched on subsets of these definitions (e.g., Fischer et al. 2019, Pauli et al. 2021) and stating precisely which comparison dimensions were previously unaddressed.\n\n- ORIG: The individual robustness definitions (SR, CR, LR, SCR) are not newly introduced by this paper; they are attributed to prior work (adversarial training, Balan et al. 2018, Fischer et al. 2019), so the problem formulation novelty lies in the comparative framing rather than in new definitions. Evidence anchors: SRC-005, SRC-007, SRC-008.\n\n- Suggested revision for ORIG opinion 2: Clarify explicitly which definitions are inherited verbatim versus reformulated, and highlight any definitional refinements (e.g., the η>0.5 recommendation for SCR) as the paper's own contribution.\n\n- ORIG: The paper does not introduce a genuinely new training algorithm; it reuses the DL2 constraint-to-loss translation of Fischer et al. (2019) and standard PGD/FGSM sampling, so the methodological contribution is the modular separation of constraint definition from training/evaluation/attack rather than a new algorithm. Evidence anchors: SRC-006, SRC-014, SRC-018.\n\n- Suggested revision for ORIG opinion 3: State clearly that the methodological novelty is the modular decomposition (constraint vs. loss vs. attack), and demonstrate its utility by instantiating at least one non-robustness constraint to show generality beyond the robustness case.\n\n- ORIG: The paper provides useful formal insights, notably the ordering LR⇒SR and SCR⇒CR, the incomparability of the two groups, and the concrete SR-vs-CR disagreement on high-uncertainty examples illustrated with the MNIST 7/9 example. Evidence anchors: SRC-009, SRC-010, SRC-011.\n\n- Suggested revision for ORIG opinion 4: Formalise the ordering and incomparability claims as propositions with proofs (even short ones) rather than prose arguments, and state the exact conditions (e.g., η>0.5) under which each implication holds.\n\n- ORIG: The analysis of dataset assumptions and interpretability yields a non-obvious practical insight: (S)CR implicitly assumes training points lie away from decision boundaries, and LR, while most desirable, is least interpretable because it requires relating input and output distances. Evidence anchors: SRC-012, SRC-013.\n\n- Suggested revision for ORIG opinion 5: Turn the interpretability ranking into a more operational criterion (e.g., a checklist or user study) so the claim is not purely qualitative.\n\n- ORIG: The paper proposes a structured evaluation framework with three distinct metrics — constraint satisfaction, constraint security, and constraint accuracy — that separate verifiability, attackability, and average-user exposure, which is a useful conceptual contribution to robustness evaluation. Evidence anchors: SRC-014, SRC-015, SRC-016.\n\n- Suggested revision for ORIG opinion 6: Report constraint satisfaction results (even partial, via Marabou/ERAN) in the main text rather than deferring them, since this is the metric that most distinguishes the framework from standard adversarial accuracy.\n\n- ORIG: The experimental setup is derivative: it reuses FASHION-MNIST and GTSRB with a small fully-connected architecture and standard PGD/FGSM attacks, adding no new dataset or benchmark, and constraint satisfaction experiments are explicitly left to future work. Evidence anchors: SRC-017, SRC-018, SRC-020.\n\n- Suggested revision for ORIG opinion 7: Add at least one new evaluation resource — e.g., a released benchmark suite of trained networks across the four constraints with standardized attack protocols — to make the evaluation contribution reusable.\n\n- ORIG: The paper's central creative combination is the modular decoupling of robustness definition from training mode, evaluation metric, and attack type, enabling cross-combinations such as training with SCR while attacking with SR, with a clear rationale that the definition determines the nature of the attack. Evidence anchors: SRC-003, SRC-016, SRC-019.\n\n- Suggested revision for ORIG opinion 8: Make the modularity claim more compelling by presenting a design-principle table mapping each robustness definition to its induced loss, metric, and attack, and by showing at least one combination not explored in prior work.\n\n- ORIG: The paper offers a critical assessment of existing methods, including the observation that data augmentation can perform worse than the baseline network and that the DL2 method of Fischer et al. (2019) is not a strict generalisation of the other techniques. Evidence anchors: SRC-019, SRC-020, SRC-022.\n\n- Suggested revision for ORIG opinion 9: Develop these negative findings into a systematic failure analysis, quantifying when and why data augmentation underperforms and under what conditions the DL2 non-generality matters in practice.\n\n- ORIG: The critical assessment is not fully rigorous: the claim that unstable constraint-driven training reported by Ayers et al. (2020) is 'not observed' is asserted without a controlled comparison, and the negative results are not backed by variance estimates or multi-seed runs. Evidence anchors: SRC-003, SRC-021.\n\n- Suggested revision for ORIG opinion 10: Report results across multiple seeds with variance, and directly reproduce the Ayers et al. (2020) setting to substantiate the claim that instability is not observed.\n\n- POL: The submission is properly anonymized: the title page uses 'Anonymous authors' and 'Paper under double-blind review,' and no author names, affiliations, emails, or self-identifying URLs appear in the body or reference list. Evidence anchors: SRC-001, SRC-021, SRC-022.\n\n- POL: The paper uses only standard public benchmarks (FASHION-MNIST and GTSRB) with no personally identifiable or sensitive data, but it provides no explicit licensing, terms-of-use, or data-provenance statement for these datasets. Evidence anchors: SRC-017, SRC-018, SRC-022.\n\n- Suggested revision for POL opinion 2: Add a short data-provenance statement naming each dataset, its source, and its license/terms of use, and confirm that no PII or sensitive data are involved.\n\n- POL: The paper contains no ethics or responsible-AI discussion, despite being directly about adversarial robustness and attacks, which is a dual-use area where misuse (e.g., stronger attacks) and safety-critical deployment trade-offs merit explicit treatment. Evidence anchors: SRC-001, SRC-002, SRC-014.\n\n- Suggested revision for POL opinion 3: Add a brief ethics/dual-use paragraph discussing how the attack and evaluation methodology could be misused and how the accuracy-robustness trade-off affects safety-critical deployments.\n\n- POL: There is no broader-impact statement and no evidence of the venue's required ethics/reproducibility checklists being completed, and the paper does not state whether code or models will be released or under what license. Evidence anchors: SRC-001, SRC-014, SRC-020.\n\n- Suggested revision for POL opinion 4: Complete the required checklists, add a broader-impact statement, and state code/model release plans with an explicit license.\n\n- POL: Reproducibility is weakened because key experimental details (full experiment descriptions, additional attack/constraint results, and the larger-network replication) are deferred to an appendix rather than included in the main text. Evidence anchors: SRC-018, SRC-019, SRC-020.\n\n- Suggested revision for POL opinion 5: Summarize the deferred experimental settings and results in the main text, or ensure the appendix is self-contained with all hyperparameters and hardware details.\n\n- POL: The paper positions itself clearly against prior work with appropriate citations (e.g., Fischer et al., 2019; Madry et al., 2018; Pauli et al., 2021), and there is no evidence of textual/figure duplication or dual submission. Evidence anchors: SRC-003, SRC-004, SRC-021.\n\nFinal recommendation: Borderline",
+  "run_id": "feedback-0001-e0",
+  "schema_version": "research-core-v2-artifact-v1",
+  "source_review_ids": [
+    "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22",
+    "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c",
+    "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2",
+    "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef",
+    "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+  ],
+  "structured_meta": {
+    "paper_context_sha256": "5528605001f7566d069c64d00f3ba9a1e079599266c46cd9a3501503349f926d",
+    "protocol": "meta-synthesis-output-v2",
+    "recommendation": "Borderline",
+    "rendering_protocol": "meta-opinion-markdown-v3",
+    "sections": [
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-009",
+              "SRC-010",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper gives a coherent formalization of four robustness notions and derives non-trivial logical relationships, e.g. LR implies SR and SCR implies CR, with a clear counterexample showing SR and CR disagree on low-confidence inputs.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The claimed ordering results are stated informally without proofs or precise conditions; for example 'LR implies SR' is asserted but the dependence on the choice of output distance and on δ = εL is not rigorously established.",
+            "suggestions": [
+              "Add formal propositions with proofs and explicit assumptions (distance functions, parameter relations) for each claimed implication and non-implication."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The constraint-loss objective mixes accuracy and robustness semantics because L_C compares against the true label y rather than the network output f(x̂), which the authors themselves flag as a semantic problem, yet the experiments still use this formulation.",
+            "suggestions": [
+              "Either implement the proposed output-relative constraint variant and compare it empirically, or clearly scope the claims to the label-relative formulation actually used."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The evaluation metrics are defined with inconsistent notation: Definition 6 (constraint security) is labeled CR(X), colliding with the classification-robustness acronym, and Definition 7 (constraint accuracy) is labeled CL(X), which is confusing and error-prone.",
+            "suggestions": [
+              "Rename the metric symbols (e.g. CSat, CSec, CAcc) to avoid collision with the robustness-definition acronyms."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The experimental design covers multiple training regimes (baseline, two data-augmentation variants, adversarial training, and SR/SCR/LR constraint losses) across two datasets and reports standard accuracy alongside robustness curves.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The main experiments use only a small two-layer fully connected network, and the larger 18-layer CNN replication is relegated to the appendix, so the central claims are not demonstrated at scale in the main text.",
+            "suggestions": [
+              "Move the large-network results into the main text and add at least one standard robust-classification benchmark (e.g. CIFAR-10) with a ResNet-scale architecture."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Constraint satisfaction is explicitly not evaluated ('out of scope'), so the paper's own first and strongest evaluation measure is left untested, weakening the completeness of the empirical validation.",
+            "suggestions": [
+              "Report at least a small-scale constraint-satisfaction study with a verifier (Marabou/ERAN) on a subset of inputs, or clearly justify why the claims do not depend on it."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Hyperparameters such as α, β, ε, δ, η, L are fixed to single values with no ablation or sensitivity analysis, despite the paper's own argument that these choices determine the semantics of the constraint.",
+            "suggestions": [
+              "Add ablations over β (constraint weight) and over ε, δ, η, L to show the reported trends are not artifacts of one configuration."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper provides the optimizer, learning rate, epoch count, batch size, architecture, and the specific constraint hyperparameter values, which is a reasonable level of implementation detail.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "There is no code release statement, no dataset split details, and no specification of the PGD attack parameters (step count, step size) used for training sampling and evaluation, hindering exact reproduction.",
+            "suggestions": [
+              "Release code and specify PGD attack hyperparameters, data splits, and the exact sampling procedure used in training and evaluation."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-002",
+              "SRC-003",
+              "SRC-008"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper positions its four robustness notions against the corresponding prior training families (data augmentation, adversarial training, Lipschitz training, logical-constraint training) and uses the DL2 implementation of Fischer et al. (2019) for comparability.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Comparisons to state-of-the-art robust-training methods are limited: adversarial training is only instantiated with FGSM sampling, and no comparison is made to PGD-based adversarial training or certified defenses, so the 'almost as good as adversarial training' claim is against a weak baseline.",
+            "suggestions": [
+              "Add PGD-based adversarial training (Madry et al., 2018) and at least one certified/verification-based defense as baselines under matched settings."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Results are reported as single-run point estimates (accuracy table and robustness curves) with no seeds, variance, confidence intervals, or significance tests, so the reported differences cannot be judged statistically meaningful.",
+            "suggestions": [
+              "Report mean and standard deviation over multiple seeds and add significance tests for the key comparisons (e.g. constraint loss vs. adversarial training)."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003"
+            ],
+            "source_review_ids": [
+              "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The claim that unstable constraint-driven training reported by Ayers et al. (2020) is 'not observed' is asserted without repeated-run evidence, making it an unsupported negative result.",
+            "suggestions": [
+              "Support the stability claim with multi-seed runs and report variance, or temper the claim."
+            ]
+          }
+        ],
+        "role": "QUAL"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-003",
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper is organized into a clear motivation → background techniques → abstract comparison → experiments → conclusion flow, and the introduction explicitly enumerates contributions and the questions the paper will answer.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-017",
+              "SRC-018",
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The experimental section is compressed into dense prose ('Settings', 'Results', 'Experiment set E1–E4') that mixes setup, metric definitions, and findings, making the protocol hard to follow and reproduce without the appendix.",
+            "suggestions": [
+              "Break the setup into short bulleted lists (architecture, optimizer, schedule, constraint parameters, sampling method) and give each experiment set a compact structured description (goal, training constraint, attack, metric, expected outcome)."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Terminology is occasionally inconsistent or imprecise: the metric defined as 'Constraint security' is labeled with the symbol CR in Definition 6, colliding with the CR abbreviation for classification robustness, and the text later refers to 'SL' attacks where SR/SCR/LR are otherwise used.",
+            "suggestions": [
+              "Rename the constraint-security symbol (e.g., CSec) to avoid collision with CR, and standardize the attack labels (SR/SCR/LR) throughout, including in the experiment descriptions."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper states that constraint accuracy experiments are relegated to Appendix A and that constraint satisfaction experiments are out of scope, so the main text is not self-contained for two of the three proposed evaluation metrics.",
+            "suggestions": [
+              "Include at least a compact summary table of constraint-accuracy results in the main text and briefly report the preliminary Marabou constraint-satisfaction findings rather than deferring them entirely."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-006",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The four robustness definitions are presented as numbered, self-contained formal definitions (Definitions 1–4) with explicit quantifiers and parameters, which makes the core mathematical objects easy to reference.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-006",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Notation is not fully consistent: the input-space distance is written as |x−x̂| in the definitions but the output-space distance is introduced as ||·−·||, and the text later writes the output distance as ||x−y|| when comparing to the loss, conflating input and output symbols.",
+            "suggestions": [
+              "Add a short notation table distinguishing input-space and output-space distances, and correct the sentence equating ||x−y|| with L(x,y) to use the output-space symbols consistently."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-015",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The evaluation metrics are defined with symbols that are not fully reconciled: Definition 5 uses CS, Definition 6 uses CR, and Definition 7 uses CL, while the surrounding prose calls them constraint satisfaction, constraint security, and constraint accuracy, and the indicator I_P(A(x̂)) is written without explaining the argument convention.",
+            "suggestions": [
+              "Align each metric name with a single unambiguous symbol and define the indicator notation and the attack operator A explicitly at first use."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-010",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The relationship claims (e.g., LR implies SR with parameter εL, SCR implies CR only for η>0.5) are stated but the supporting reasoning is terse, with the SR-vs-CR disagreement illustrated only by a verbal MNIST example rather than a formal argument.",
+            "suggestions": [
+              "Add short proof sketches or a compact table of implications with the parameter mappings (e.g., LR(ε,L) ⇒ SR(ε,εL)) to make the ordering claims verifiable at a glance."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figures 2–4 are referenced in the text but their captions are fragmentary and the plots lack clearly described axes, legends, and units; the caption text for Figure 4 is split and reads as incomplete ('The different lines show performance of different neural networks trained with:').",
+            "suggestions": [
+              "Rewrite each figure caption to state the x-axis (ε values), y-axis (metric and units), what each line/color represents, and the dataset, so the figures are self-contained."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Table 1 provides a useful at-a-glance comparison of the four robustness definitions across interpretability, global desirability, loss availability, and training-method applicability, which aids the conceptual comparison.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Table 1 uses check/cross symbols and compact headers without a legend, and Table 2 reports accuracies without stating the metric definition or uncertainty, so both tables require extra interpretation.",
+            "suggestions": [
+              "Add a short legend beneath Table 1 defining ✓/X, and add a footnote to Table 2 clarifying that values are standard test-set accuracy percentages and whether they are single runs."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper contains several grammatical/typographical issues that impede reading, e.g., 'This method looks deceivingly as a generalisation on the previous approaches' and 'the classification stays in the same.'",
+            "suggestions": [
+              "Perform a thorough proofreading pass to fix grammar and awkward phrasing before submission."
+            ]
+          }
+        ],
+        "role": "CLAR"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-003",
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper addresses a broadly relevant conceptual gap by systematically comparing competing formalizations of robustness that are often used implicitly and inconsistently across the adversarial robustness literature.",
+            "suggestions": [
+              "Strengthen the broad-impact framing by explicitly mapping each of the four definitions to the specific prior methods that implicitly optimize for it, so readers outside the constraint-training subfield can see the general relevance."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The broad-impact claim is demonstrated only on two small image-classification datasets with a two-layer fully connected network, so the generality of the conceptual framework beyond this setting is asserted rather than shown.",
+            "suggestions": [
+              "Add at least one non-image or non-classification task, or explicitly scope the broad-impact claim to classification robustness and constraint-driven training."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-010",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "For the robustness domain, the paper provides a useful conceptual contribution by showing that training and attack constraints can be chosen independently and that stronger constraints (LR over SR, SCR over CR) protect against corresponding attacks.",
+            "suggestions": [
+              "Provide a compact decision table mapping desired deployment threat model to recommended training constraint and evaluation metric."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-017",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Domain evidence is confined to FASHION-MNIST and GTSRB with a small fully connected architecture, and the paper itself notes that constraint satisfaction experiments with verifiers such as Marabou/ERAN are left to future work, so the domain benefit for verification-oriented users is not demonstrated.",
+            "suggestions": [
+              "Include at least one verification-based constraint-satisfaction result, or clearly delimit the claims to sampled/attack-based evaluation."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper does not claim or demonstrate substantial improvement over state-of-the-art robust training; it reports that Constraint Loss (SR) is 'almost as good as adversarial training' while adversarial training incurs an 11% accuracy drop, which is a trade-off observation rather than a SOTA gain.",
+            "suggestions": [
+              "Report multiple-run means and standard deviations or significance tests for the headline comparisons, and clarify whether any method improves over strong adversarial-training baselines rather than merely matching them."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The empirical comparisons rely on a limited set of baselines (baseline cross-entropy, data augmentation, FGSM adversarial training, and constraint losses) without comparison to more recent robust-training methods, and results are presented largely as curves without numeric summaries or statistical support.",
+            "suggestions": [
+              "Add stronger and more recent robust-training baselines and provide tabulated numbers with error bars for the key figures."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper does not discuss societal impact, fairness, dual-use risks of improved robustness or of the proposed attacks, or who benefits and who may be harmed, despite operating in the safety/security space.",
+            "suggestions": [
+              "Add a brief impact statement covering safety-critical deployment implications, potential dual-use of the attack definitions, and fairness considerations across classes/datasets."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-014",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper offers practical value by clarifying interpretability trade-offs (CR most interpretable, LR least) and by providing evaluation metrics (constraint satisfaction, security, accuracy) that practitioners can use to assess robustness claims.",
+            "suggestions": [
+              "Demonstrate the proposed evaluation metrics on a downstream or user-facing robustness assessment to make the practical value concrete."
+            ]
+          }
+        ],
+        "role": "SIGN"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-003",
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper introduces a meaningful new framing by treating robustness as a stand-alone mathematical property and systematically comparing SR, CR, LR, and SCR as distinct formal specifications, which the authors claim is the first systematic study of robustness training from the perspective of precise formalisation.",
+            "suggestions": [
+              "Strengthen the 'first systematic study' claim by explicitly enumerating which prior works touched on subsets of these definitions (e.g., Fischer et al. 2019, Pauli et al. 2021) and stating precisely which comparison dimensions were previously unaddressed."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-007",
+              "SRC-008"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The individual robustness definitions (SR, CR, LR, SCR) are not newly introduced by this paper; they are attributed to prior work (adversarial training, Balan et al. 2018, Fischer et al. 2019), so the problem formulation novelty lies in the comparative framing rather than in new definitions.",
+            "suggestions": [
+              "Clarify explicitly which definitions are inherited verbatim versus reformulated, and highlight any definitional refinements (e.g., the η>0.5 recommendation for SCR) as the paper's own contribution."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-014",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper does not introduce a genuinely new training algorithm; it reuses the DL2 constraint-to-loss translation of Fischer et al. (2019) and standard PGD/FGSM sampling, so the methodological contribution is the modular separation of constraint definition from training/evaluation/attack rather than a new algorithm.",
+            "suggestions": [
+              "State clearly that the methodological novelty is the modular decomposition (constraint vs. loss vs. attack), and demonstrate its utility by instantiating at least one non-robustness constraint to show generality beyond the robustness case."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-010",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper provides useful formal insights, notably the ordering LR⇒SR and SCR⇒CR, the incomparability of the two groups, and the concrete SR-vs-CR disagreement on high-uncertainty examples illustrated with the MNIST 7/9 example.",
+            "suggestions": [
+              "Formalise the ordering and incomparability claims as propositions with proofs (even short ones) rather than prose arguments, and state the exact conditions (e.g., η>0.5) under which each implication holds."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The analysis of dataset assumptions and interpretability yields a non-obvious practical insight: (S)CR implicitly assumes training points lie away from decision boundaries, and LR, while most desirable, is least interpretable because it requires relating input and output distances.",
+            "suggestions": [
+              "Turn the interpretability ranking into a more operational criterion (e.g., a checklist or user study) so the claim is not purely qualitative."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-015",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper proposes a structured evaluation framework with three distinct metrics — constraint satisfaction, constraint security, and constraint accuracy — that separate verifiability, attackability, and average-user exposure, which is a useful conceptual contribution to robustness evaluation.",
+            "suggestions": [
+              "Report constraint satisfaction results (even partial, via Marabou/ERAN) in the main text rather than deferring them, since this is the metric that most distinguishes the framework from standard adversarial accuracy."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The experimental setup is derivative: it reuses FASHION-MNIST and GTSRB with a small fully-connected architecture and standard PGD/FGSM attacks, adding no new dataset or benchmark, and constraint satisfaction experiments are explicitly left to future work.",
+            "suggestions": [
+              "Add at least one new evaluation resource — e.g., a released benchmark suite of trained networks across the four constraints with standardized attack protocols — to make the evaluation contribution reusable."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-016",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper's central creative combination is the modular decoupling of robustness definition from training mode, evaluation metric, and attack type, enabling cross-combinations such as training with SCR while attacking with SR, with a clear rationale that the definition determines the nature of the attack.",
+            "suggestions": [
+              "Make the modularity claim more compelling by presenting a design-principle table mapping each robustness definition to its induced loss, metric, and attack, and by showing at least one combination not explored in prior work."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper offers a critical assessment of existing methods, including the observation that data augmentation can perform worse than the baseline network and that the DL2 method of Fischer et al. (2019) is not a strict generalisation of the other techniques.",
+            "suggestions": [
+              "Develop these negative findings into a systematic failure analysis, quantifying when and why data augmentation underperforms and under what conditions the DL2 non-generality matters in practice."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The critical assessment is not fully rigorous: the claim that unstable constraint-driven training reported by Ayers et al. (2020) is 'not observed' is asserted without a controlled comparison, and the negative results are not backed by variance estimates or multi-seed runs.",
+            "suggestions": [
+              "Report results across multiple seeds with variance, and directly reproduce the Ayers et al. (2020) setting to substantiate the claim that instability is not observed."
+            ]
+          }
+        ],
+        "role": "ORIG"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The submission is properly anonymized: the title page uses 'Anonymous authors' and 'Paper under double-blind review,' and no author names, affiliations, emails, or self-identifying URLs appear in the body or reference list.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper uses only standard public benchmarks (FASHION-MNIST and GTSRB) with no personally identifiable or sensitive data, but it provides no explicit licensing, terms-of-use, or data-provenance statement for these datasets.",
+            "suggestions": [
+              "Add a short data-provenance statement naming each dataset, its source, and its license/terms of use, and confirm that no PII or sensitive data are involved."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper contains no ethics or responsible-AI discussion, despite being directly about adversarial robustness and attacks, which is a dual-use area where misuse (e.g., stronger attacks) and safety-critical deployment trade-offs merit explicit treatment.",
+            "suggestions": [
+              "Add a brief ethics/dual-use paragraph discussing how the attack and evaluation methodology could be misused and how the accuracy-robustness trade-off affects safety-critical deployments."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-014",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "There is no broader-impact statement and no evidence of the venue's required ethics/reproducibility checklists being completed, and the paper does not state whether code or models will be released or under what license.",
+            "suggestions": [
+              "Complete the required checklists, add a broader-impact statement, and state code/model release plans with an explicit license."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "Reproducibility is weakened because key experimental details (full experiment descriptions, additional attack/constraint results, and the larger-network replication) are deferred to an appendix rather than included in the main text.",
+            "suggestions": [
+              "Summarize the deferred experimental settings and results in the main text, or ensure the appendix is self-contained with all hyperparameters and hardware details."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-004",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper positions itself clearly against prior work with appropriate citations (e.g., Fischer et al., 2019; Madry et al., 2018; Pauli et al., 2021), and there is no evidence of textual/figure duplication or dual submission.",
+            "suggestions": []
+          }
+        ],
+        "role": "POL"
+      }
+    ],
+    "source_anchors": {
+      "SRC-001": "SRC-001 | chars=[0,2000) | type=text | text=# NETWORK ROBUSTNESS AS A MATHEMATICAL PROPERTY: TRAINING, EVALUATION AND ATTACK Anonymous authors Paper under double-bl",
+      "SRC-002": "SRC-002 | chars=[2000,4000) | type=text | text=rk with robustness specifically in mind. Such training can be seen as a way to impose a formal specification, and so may",
+      "SRC-003": "SRC-003 | chars=[4000,6000) | type=text | text=of others. For example, adversarial training known in the literature can be seen as a form of training with SR constrain",
+      "SRC-004": "SRC-004 | chars=[6000,8000) | type=text | text=tly analyses these robustness definitions, establishing their relative strength, interpretability and applicability. Sec",
+      "SRC-005": "SRC-005 | chars=[8000,10000) | type=text | text=$y$ has the largest score in output $f(\\mathbf{x})$ . In other words: # Definition 1 (Classification robustness) $$ C R",
+      "SRC-006": "SRC-006 | chars=[10000,12000) | type=text | text=M some number of times: $$ \\mathrm {P G D} _ {0} (\\hat {\\mathbf {x}}) = \\hat {\\mathbf {x}}; \\quad \\mathrm {P G D} _ {t +",
+      "SRC-007": "SRC-007 | chars=[12000,14000) | type=text | text=tz robustness asserts that the distance between the original output and the perturbed output is at most a constant $L$ t",
+      "SRC-008": "SRC-008 | chars=[14000,16000) | type=text | text=d>Data augmentation</td><td>X</td><td>X</td><td>✓</td><td>X</td></tr><tr><td>Logical-constraint training</td><td>✓</td><",
+      "SRC-009": "SRC-009 | chars=[16000,18000) | type=text | text=disagree. Standard and Lipschitz robustness. The easiest relationship to quantify is the one between standard robustness",
+      "SRC-010": "SRC-010 | chars=[18000,20000) | type=text | text=whether a network is robust around images with low confidence. We illustrate this with an example, comparing SR against",
+      "SRC-011": "SRC-011 | chars=[20000,22000) | type=text | text=ication from 7 to 9. Now, the definitions of SR and CR disagree. In the first case, adding a small amount of noise has e",
+      "SRC-012": "SRC-012 | chars=[22000,24000) | type=text | text=old. In practice, most datasets for classification problems assign a single label instead of an entire probability distr",
+      "SRC-013": "SRC-013 | chars=[24000,26000) | type=text | text=xample, what does allowing the distance between the output probability distributions being no more than twice the distan",
+      "SRC-014": "SRC-014 | chars=[26000,28000) | type=text | text=on SCR seeks to avoid using. This is another argument why (S)CR should be avoided if possible. # 4 EXPERIMENTS Evaluatio",
+      "SRC-015": "SRC-015 | chars=[28000,30000) | type=text | text=strong attack can be used. # Definition 6 (Constraint security) $$ \\operatorname {C R} (\\mathcal {X}) = \\frac {1}{| \\mat",
+      "SRC-016": "SRC-016 | chars=[30000,32000) | type=text | text=ge as defined by SCR, or is it a violation of the more nuanced metrics defined by SR and LR? Therefore we will evaluate",
+      "SRC-017": "SRC-017 | chars=[32000,34000) | type=text | text=b{R}^{100}$ and $F_0: \\mathbb{R}^{100} \\to \\mathbb{R}^{10}$ , $\\alpha_0 = \\text{ReLU}$ and $\\alpha_1(x) = \\text{clamp}(x",
+      "SRC-018": "SRC-018 | chars=[34000,36000) | type=text | text=efined in Section 2 with $\\alpha = 1$ , $\\beta = 0.2$ , $\\epsilon = 0.1$ , $\\delta = 10$ , $\\eta = 0.52$ , $L = 10$ and",
+      "SRC-019": "SRC-019 | chars=[36000,38000) | type=text | text=h data augmentation, and training with constraint loss affect standard robustness of neural networks, for PGD attacks wi",
+      "SRC-020": "SRC-020 | chars=[38000,40000) | type=text | text=heuristics. Indeed, Figure 4 shows this effect for data augmentation, but similar trends are expected for any form of tr",
+      "SRC-021": "SRC-021 | chars=[40000,42000) | type=text | text=oximation. In International Conference on Machine Learning, pp. 291-301. PMLR, 2019. Edward W. Ayers, Francisco Eiras, M",
+      "SRC-022": "SRC-022 | chars=[42000,43620) | type=text | text=hurt generalization. arXiv preprint arXiv:1906.06032, 2019. Connor Shorten and Taghi M. Khoshgoftaar. A survey on image"
+    },
+    "source_review_ids_by_role": {
+      "CLAR": "91585d3022aaa13f95ae35d495b333269713043bad52af3c6b3ba9624762762c",
+      "ORIG": "1ce57b2ebcadfe201639c76e1c2934a30aead91604791e9933bb5a62e34b7aef",
+      "POL": "798d9ebbd8e46f352d1abc7217d79faaf6d374091fc90e029faa07a4b6912976",
+      "QUAL": "f329daa42a1acb1165beccdd5f7c7226a624ece80f40b70f9755d8b4adb18b22",
+      "SIGN": "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2"
+    }
+  }
+}

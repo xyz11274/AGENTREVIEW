@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:20:12.622880+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "76c1a7fab728c569b885e50e2623afe478132906ff1b9db18d93f2e6c0afc3ec",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. By shifting from estimating a penalty coefficient to estimating a penalty direction, the update becomes linear in C and decomposes cleanly over data partitions, enabling unbiased minibatch estimates, data parallelism, and a new game whose unique Nash equilibrium is the SVD. The authors prove asymptotic equivalence to α-EigenGame, zero bias, global stochastic convergence, and the Nash property, and evaluate on MNIST, a 14-billion-sample Meena embedding dataset (131TB), and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important and long-standing problem—scalable eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and many dimensionality-reduction pipelines, so the contribution is relevant across multiple research areas.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Explicitly enumerate the downstream sub-communities (distributed optimization, spectral methods, deep-learning spectral regularization) that can adopt the unbiased-update recipe, to sharpen the broad-impact claim.\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The conceptual reframing from optimization to games—designing updates directly and reverse-engineering pseudo-utilities via stop-gradient—is a paradigm-level idea that may influence how researchers design convergent learning rules beyond eigendecomposition.\n  evidence_anchors: [SRC-013, SRC-019]\n  confidence: 3\n  actionable_suggestion: Provide a concrete example of applying the \"updates-to-utilities\" design pattern to a second problem class to demonstrate the paradigm generalizes.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the large-scale numerical linear algebra / distributed PCA domain, the method delivers a concrete, demonstrated capability: data-parallel scaling on a 14-billion-sample, 131TB dataset where α-EigenGame cannot benefit from added parallelism.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Report wall-clock and hardware-efficiency numbers (e.g., throughput per TPU, communication overhead) to make the domain-level scaling benefit more concrete.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral-clustering application on the Facebook graph is a convincing domain demonstration, recovering ground-truth clusters with 99.92% accuracy on a single CPU.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Compare against a standard spectral-clustering baseline (e.g., ARPACK/Lanczos) on the same graph to contextualize the 99.92% result.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The improvement over the direct predecessor is substantial and mechanistically explained: μ-EigenGame scales with effective batch size while α-EigenGame shows no benefit from added data parallelism, and μ-EigenGame (8×) recovers 256 eigenvectors in under 40,000 iterations (~2h45m, ~0.5 epochs).\n  evidence_anchors: [SRC-016, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add statistical support (the paper reports standard errors over 5 seeds) and a direct comparison to a strong non-EigenGame baseline (e.g., randomized SVD) on the Meena dataset.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: On the smaller-scale MNIST benchmark, the advantage is more modest and mixed—μ-EigenGame performs best on the longest-streak metric and better than α-EigenGame on subspace distance, but the paper attributes part of the gain to \"additional acceleration effects,\" and improvements are not uniformly dominant across all baselines.\n  evidence_anchors: [SRC-015, SRC-012]\n  confidence: 3\n  actionable_suggestion: Report per-baseline, per-metric significance and clearly delineate regimes where μ-EigenGame wins versus ties, rather than summarizing as general outperformance.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline SOTA claim is primarily against the authors' own predecessor (α-EigenGame); comparisons to other scalable SVD/PCA methods (randomized/sketching, Oja, GHA) are limited to MNIST and lack statistical significance testing.\n  evidence_anchors: [SRC-005, SRC-015]\n  confidence: 3\n  actionable_suggestion: Include randomized/sketching SVD baselines on the large-scale Meena and graph experiments, with variance estimates, to substantiate the broader SOTA positioning.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has clear practical value: unbiased updates enable data parallelism on commodity multi-device systems, making eigendecomposition of datasets too large to fit in memory tractable, and the authors note relevance to deep-learning spectral regularization and graph representation learning.\n  evidence_anchors: [SRC-011, SRC-020]\n  confidence: 4\n  actionable_suggestion: Quantify resource savings (energy, cost, or time-to-solution versus single-machine covariance accumulation) to make the practical benefit concrete.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper contains no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by making large-scale spectral methods more accessible.\n  evidence_anchors: [SRC-001, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering the environmental cost of large-scale training/compute, potential privacy implications of spectral analysis on social-network graphs, and any fairness considerations.\n\nKey questions for the authors:\n- How does μ-EigenGame compare against strong non-EigenGame scalable SVD baselines (randomized/sketching methods, Oja, GHA) on the large-scale Meena and graph experiments, with statistical significance?\n- Can you separate the contribution of unbiasedness from the \"additional acceleration effects\" on MNIST to clarify the source of the gains?\n- What are the wall-clock, energy, and communication-overhead trade-offs of the data-parallel scheme versus single-machine covariance accumulation?\n- Does the \"updates-to-utilities\" design paradigm extend to problem classes beyond eigendecomposition, and can you demonstrate one such case?\n- What societal, fairness, privacy, or environmental considerations arise from enabling spectral analysis of massive (potentially sensitive) datasets?\n\nRecommendation: Weak Accept",
+  "request_sha256": "1796cb860d515fda773c2e11001e43a53a3ac14ef92a9cdd26a55a3b25a41ea0",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "51b9cbd44844667b66cf936279566d7d2f8b2321bf0544a963dc913ec9f6a7a6"
+  },
+  "review_plan_identity_sha256": "f902f3f3850ddacce4aa55b882ee813ad65e79fac9fa675f76106d777eec6284",
+  "role": "SIGN",
+  "run_id": "seed-vector_search"
+}

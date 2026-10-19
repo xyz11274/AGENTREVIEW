@@ -1,0 +1,124 @@
+{
+  "identity": {
+    "native": {
+      "fewshot_assets": [],
+      "mode": "ai-scientist",
+      "num_fewshot": 0,
+      "source_files": [
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/perform_llm_review.py",
+          "sha256": "342e0d5a29c1468732f5b23b2869897d62d216b50ea8b92e9519a02fc51f2ffb"
+        },
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/llm.py",
+          "sha256": "73ed5e450897867d7a72526d3db409a311db6844b33cde7dd2ddc7c54a94f9f3"
+        },
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/_1_query_ai_reviewer.py",
+          "sha256": "c44af965a0b1101df053567a858c37871358c211b1e1726325c03cb04143f1e2"
+        }
+      ]
+    },
+    "request_id": "a751b42aa40905305dee65d29086c2254cbb92b698a992b961139c0fca0fc89e"
+  },
+  "input_policy": "complete_paper_text",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "native_identity": {
+    "fewshot_assets": [],
+    "mode": "ai-scientist",
+    "num_fewshot": 0,
+    "source_files": [
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/perform_llm_review.py",
+        "sha256": "342e0d5a29c1468732f5b23b2869897d62d216b50ea8b92e9519a02fc51f2ffb"
+      },
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/llm.py",
+        "sha256": "73ed5e450897867d7a72526d3db409a311db6844b33cde7dd2ddc7c54a94f9f3"
+      },
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/_1_query_ai_reviewer.py",
+        "sha256": "c44af965a0b1101df053567a858c37871358c211b1e1726325c03cb04143f1e2"
+      }
+    ]
+  },
+  "paper_id": "qf12cWVSksq",
+  "protocol": "research-v2-coco-native-review-v1",
+  "raw": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/coco-native/r0/native-raw/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/raw.json",
+    "sha256": "2fe1476a23835e9381afcb4b86a7f9f88763efdaeab9dae8c648cb61980e6889"
+  },
+  "raw_model_output": "```json\n{\n  \"Summary\": \"The paper introduces Inception Transformer (iFormer), a new vision transformer backbone that aims to capture both high- and low-frequency information in visual data. The key contributions are: (1) an Inception token mixer that splits channels into a high-frequency branch (max-pooling and depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling for efficiency), and fuses their outputs; (2) a frequency ramp structure that gradually decreases the channel ratio allocated to the high-frequency mixer and increases that to the low-frequency mixer from shallow to deep layers. The authors evaluate iFormer on ImageNet classification, COCO object detection, and ADE20K semantic segmentation, showing consistent improvements over state-of-the-art ViTs, CNNs, and hybrid models with comparable or lower computational cost. Ablation studies and Fourier spectrum visualizations support the design choices.\",\n  \"Strengths\": [\n    \"The paper addresses a well-motivated problem: ViTs are biased towards low-frequency information, and explicitly incorporating high-frequency processing is a sensible direction.\",\n    \"The proposed Inception mixer is simple, efficient, and well-justified by frequency analysis and ablation studies.\",\n    \"The frequency ramp structure is intuitive and supported by ablation results showing that increasing low-frequency channels in deeper layers improves performance.\",\n    \"Extensive experiments on three major vision tasks (classification, detection, segmentation) demonstrate consistent gains over strong baselines with competitive model sizes and FLOPs.\",\n    \"The paper is generally well-written and clear, with helpful visualizations (Fourier spectra, Grad-CAM) that support the claims.\",\n    \"The authors acknowledge a limitation regarding manually defined channel ratios and suggest future work on NAS.\"\n  ],\n  \"Weaknesses\": [\n    \"The novelty is somewhat incremental: the idea of combining convolution and attention in parallel is not new (e.g., CoaT, ViTAE), and channel splitting has been explored in other contexts. The specific frequency-based interpretation and the ramp structure are the main novel aspects, but the technical contribution may be considered moderate.\",\n    \"The frequency ramp structure requires manually tuned channel ratios per stage, which limits flexibility and may not generalize well across tasks. The authors acknowledge this but do not provide a principled method for setting these ratios.\",\n    \"The ablation study is limited: it only compares three global channel ratio settings (increasing, equal, decreasing) and does not explore the impact of different ratios at each stage or the sensitivity to these hyperparameters.\",\n    \"The efficiency claims are based on FLOPs and parameter counts, but actual runtime (throughput/latency) is not reported. The max-pooling and depthwise convolution branches may have different hardware efficiency than standard attention.\",\n    \"The paper does not compare against some recent strong hybrid models (e.g., Conformer, MobileViT) or provide results on larger datasets (e.g., ImageNet-21K pretraining) to fully assess scalability.\",\n    \"The Fourier spectrum analysis is qualitative; no quantitative metric is provided to measure the frequency content of learned representations.\",\n    \"The paper claims 'much higher than DeiT-S by 3.6%' but the comparison is not entirely fair since iFormer uses more advanced training techniques (e.g., LayerScale, Timm training) and a different architecture. However, the comparison to Swin and other recent models is more balanced.\"\n  ],\n  \"Originality\": 3,\n  \"Quality\": 3,\n  \"Clarity\": 3,\n  \"Significance\": 3,\n  \"Questions\": [\n    \"How are the channel ratios (C_h/C and C_l/C) chosen for each stage in the frequency ramp structure? Is there a systematic way to set them, or are they manually tuned? Could the authors provide the exact ratios used for each model variant?\",\n    \"What is the actual inference speed (throughput) of iFormer compared to baselines like Swin and ConvNeXt on the same hardware? FLOPs alone may not reflect real-world efficiency.\",\n    \"How sensitive is the performance to the channel ratios? Would a more gradual or aggressive ramp yield better results? Could the authors provide an ablation on the per-stage ratios?\",\n    \"The paper mentions that the low-frequency mixer uses average pooling and upsampling to reduce computation. What is the impact of this design choice on accuracy and efficiency compared to using full-resolution attention?\",\n    \"How does iFormer perform when pretrained on larger datasets (e.g., ImageNet-21K) or when scaled to even larger model sizes?\",\n    \"The Grad-CAM visualizations show better localization, but is there a quantitative evaluation (e.g., pointing game) to support this claim?\",\n    \"The paper compares to UniFormer, which also uses a parallel convolution-attention design. What are the key differences beyond channel splitting and frequency ramp? Could the authors provide a more detailed comparison?\"\n  ],\n  \"Limitations\": [\n    \"The frequency ramp structure requires manually defined channel ratios, which may need task-specific tuning and limits automation.\",\n    \"The paper does not discuss potential negative societal impacts, such as the environmental cost of training large models or the risk of misuse in surveillance applications.\",\n    \"The efficiency claims are based on FLOPs, but actual latency and memory usage are not reported, which may be important for deployment.\",\n    \"The method is evaluated only on standard vision benchmarks; its effectiveness on other modalities (e.g., video, medical imaging) is unknown.\"\n  ],\n  \"Ethical Concerns\": false,\n  \"Soundness\": 3,\n  \"Presentation\": 3,\n  \"Contribution\": 3,\n  \"Overall\": 6,\n  \"Confidence\": 4,\n  \"Decision\": \"Accept\"\n}\n```",
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/coco-native/r0/native-raw/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/request.json",
+    "sha256": "daf971d23c3a31070dfdd9b11f9a986842dddf75a0df8c4db9dfb38d18d3ff44"
+  },
+  "request_id": "a751b42aa40905305dee65d29086c2254cbb92b698a992b961139c0fca0fc89e",
+  "review_text": "## Strengths\n1. The paper addresses a well-motivated problem: ViTs are biased towards low-frequency information, and explicitly incorporating high-frequency processing is a sensible direction.\n\n2. The proposed Inception mixer is simple, efficient, and well-justified by frequency analysis and ablation studies.\n\n3. The frequency ramp structure is intuitive and supported by ablation results showing that increasing low-frequency channels in deeper layers improves performance.\n\n4. Extensive experiments on three major vision tasks (classification, detection, segmentation) demonstrate consistent gains over strong baselines with competitive model sizes and FLOPs.\n\n5. The paper is generally well-written and clear, with helpful visualizations (Fourier spectra, Grad-CAM) that support the claims.\n\n6. The authors acknowledge a limitation regarding manually defined channel ratios and suggest future work on NAS.\n\n\n## Weaknesses\n1. The novelty is somewhat incremental: the idea of combining convolution and attention in parallel is not new (e.g., CoaT, ViTAE), and channel splitting has been explored in other contexts. The specific frequency-based interpretation and the ramp structure are the main novel aspects, but the technical contribution may be considered moderate.\n\n2. The frequency ramp structure requires manually tuned channel ratios per stage, which limits flexibility and may not generalize well across tasks. The authors acknowledge this but do not provide a principled method for setting these ratios.\n\n3. The ablation study is limited: it only compares three global channel ratio settings (increasing, equal, decreasing) and does not explore the impact of different ratios at each stage or the sensitivity to these hyperparameters.\n\n4. The efficiency claims are based on FLOPs and parameter counts, but actual runtime (throughput/latency) is not reported. The max-pooling and depthwise convolution branches may have different hardware efficiency than standard attention.\n\n5. The paper does not compare against some recent strong hybrid models (e.g., Conformer, MobileViT) or provide results on larger datasets (e.g., ImageNet-21K pretraining) to fully assess scalability.\n\n6. The Fourier spectrum analysis is qualitative; no quantitative metric is provided to measure the frequency content of learned representations.\n\n7. The paper claims 'much higher than DeiT-S by 3.6%' but the comparison is not entirely fair since iFormer uses more advanced training techniques (e.g., LayerScale, Timm training) and a different architecture. However, the comparison to Swin and other recent models is more balanced.\n\n\n## Questions\n1. How are the channel ratios (C_h/C and C_l/C) chosen for each stage in the frequency ramp structure? Is there a systematic way to set them, or are they manually tuned? Could the authors provide the exact ratios used for each model variant?\n\n2. What is the actual inference speed (throughput) of iFormer compared to baselines like Swin and ConvNeXt on the same hardware? FLOPs alone may not reflect real-world efficiency.\n\n3. How sensitive is the performance to the channel ratios? Would a more gradual or aggressive ramp yield better results? Could the authors provide an ablation on the per-stage ratios?\n\n4. The paper mentions that the low-frequency mixer uses average pooling and upsampling to reduce computation. What is the impact of this design choice on accuracy and efficiency compared to using full-resolution attention?\n\n5. How does iFormer perform when pretrained on larger datasets (e.g., ImageNet-21K) or when scaled to even larger model sizes?\n\n6. The Grad-CAM visualizations show better localization, but is there a quantitative evaluation (e.g., pointing game) to support this claim?\n\n7. The paper compares to UniFormer, which also uses a parallel convolution-attention design. What are the key differences beyond channel splitting and frequency ramp? Could the authors provide a more detailed comparison?\n\n\n## Limitations\n1. The frequency ramp structure requires manually defined channel ratios, which may need task-specific tuning and limits automation.\n\n2. The paper does not discuss potential negative societal impacts, such as the environmental cost of training large models or the risk of misuse in surveillance applications.\n\n3. The efficiency claims are based on FLOPs, but actual latency and memory usage are not reported, which may be important for deployment.\n\n4. The method is evaluated only on standard vision benchmarks; its effectiveness on other modalities (e.g., video, medical imaging) is unknown.\n\n",
+  "run_id": "coco-native",
+  "structured_review": {
+    "Clarity": 3,
+    "Confidence": 4,
+    "Contribution": 3,
+    "Decision": "Accept",
+    "Ethical Concerns": false,
+    "Limitations": [
+      "The frequency ramp structure requires manually defined channel ratios, which may need task-specific tuning and limits automation.",
+      "The paper does not discuss potential negative societal impacts, such as the environmental cost of training large models or the risk of misuse in surveillance applications.",
+      "The efficiency claims are based on FLOPs, but actual latency and memory usage are not reported, which may be important for deployment.",
+      "The method is evaluated only on standard vision benchmarks; its effectiveness on other modalities (e.g., video, medical imaging) is unknown."
+    ],
+    "Originality": 3,
+    "Overall": 6,
+    "Presentation": 3,
+    "Quality": 3,
+    "Questions": [
+      "How are the channel ratios (C_h/C and C_l/C) chosen for each stage in the frequency ramp structure? Is there a systematic way to set them, or are they manually tuned? Could the authors provide the exact ratios used for each model variant?",
+      "What is the actual inference speed (throughput) of iFormer compared to baselines like Swin and ConvNeXt on the same hardware? FLOPs alone may not reflect real-world efficiency.",
+      "How sensitive is the performance to the channel ratios? Would a more gradual or aggressive ramp yield better results? Could the authors provide an ablation on the per-stage ratios?",
+      "The paper mentions that the low-frequency mixer uses average pooling and upsampling to reduce computation. What is the impact of this design choice on accuracy and efficiency compared to using full-resolution attention?",
+      "How does iFormer perform when pretrained on larger datasets (e.g., ImageNet-21K) or when scaled to even larger model sizes?",
+      "The Grad-CAM visualizations show better localization, but is there a quantitative evaluation (e.g., pointing game) to support this claim?",
+      "The paper compares to UniFormer, which also uses a parallel convolution-attention design. What are the key differences beyond channel splitting and frequency ramp? Could the authors provide a more detailed comparison?"
+    ],
+    "Significance": 3,
+    "Soundness": 3,
+    "Strengths": [
+      "The paper addresses a well-motivated problem: ViTs are biased towards low-frequency information, and explicitly incorporating high-frequency processing is a sensible direction.",
+      "The proposed Inception mixer is simple, efficient, and well-justified by frequency analysis and ablation studies.",
+      "The frequency ramp structure is intuitive and supported by ablation results showing that increasing low-frequency channels in deeper layers improves performance.",
+      "Extensive experiments on three major vision tasks (classification, detection, segmentation) demonstrate consistent gains over strong baselines with competitive model sizes and FLOPs.",
+      "The paper is generally well-written and clear, with helpful visualizations (Fourier spectra, Grad-CAM) that support the claims.",
+      "The authors acknowledge a limitation regarding manually defined channel ratios and suggest future work on NAS."
+    ],
+    "Summary": "The paper introduces Inception Transformer (iFormer), a new vision transformer backbone that aims to capture both high- and low-frequency information in visual data. The key contributions are: (1) an Inception token mixer that splits channels into a high-frequency branch (max-pooling and depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling for efficiency), and fuses their outputs; (2) a frequency ramp structure that gradually decreases the channel ratio allocated to the high-frequency mixer and increases that to the low-frequency mixer from shallow to deep layers. The authors evaluate iFormer on ImageNet classification, COCO object detection, and ADE20K semantic segmentation, showing consistent improvements over state-of-the-art ViTs, CNNs, and hybrid models with comparable or lower computational cost. Ablation studies and Fourier spectrum visualizations support the design choices.",
+    "Weaknesses": [
+      "The novelty is somewhat incremental: the idea of combining convolution and attention in parallel is not new (e.g., CoaT, ViTAE), and channel splitting has been explored in other contexts. The specific frequency-based interpretation and the ramp structure are the main novel aspects, but the technical contribution may be considered moderate.",
+      "The frequency ramp structure requires manually tuned channel ratios per stage, which limits flexibility and may not generalize well across tasks. The authors acknowledge this but do not provide a principled method for setting these ratios.",
+      "The ablation study is limited: it only compares three global channel ratio settings (increasing, equal, decreasing) and does not explore the impact of different ratios at each stage or the sensitivity to these hyperparameters.",
+      "The efficiency claims are based on FLOPs and parameter counts, but actual runtime (throughput/latency) is not reported. The max-pooling and depthwise convolution branches may have different hardware efficiency than standard attention.",
+      "The paper does not compare against some recent strong hybrid models (e.g., Conformer, MobileViT) or provide results on larger datasets (e.g., ImageNet-21K pretraining) to fully assess scalability.",
+      "The Fourier spectrum analysis is qualitative; no quantitative metric is provided to measure the frequency content of learned representations.",
+      "The paper claims 'much higher than DeiT-S by 3.6%' but the comparison is not entirely fair since iFormer uses more advanced training techniques (e.g., LayerScale, Timm training) and a different architecture. However, the comparison to Swin and other recent models is more balanced."
+    ]
+  },
+  "variant_kind": "coco_native"
+}

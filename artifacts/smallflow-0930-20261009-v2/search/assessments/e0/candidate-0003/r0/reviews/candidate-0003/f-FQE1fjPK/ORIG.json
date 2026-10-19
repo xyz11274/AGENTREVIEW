@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T10:17:03.378378+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "3b6fe9e1b8f8b838bf231f3d59375086e710170966c9d1c535c4500603977449",
+    "request_sha256": "cf349aeac431302e20c1767ecde6285889ed388f30d2143e6675ebf615414b62",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "8ae4b5abe79262ec00f4c1207b5094d93d08e3ba0af9bab81112039a4ed4caef",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: NSNet is a graph neural network framework that models SAT and #SAT as probabilistic inference. It rewrites Belief Propagation (BP) for satisfiability, then parameterizes BP's message-passing rules with learnable MLPs operating on directed-edge embeddings, so that BP becomes a special case (Proposition 1). For SAT, NSNet performs marginal inference over satisfying assignments and uses the estimated marginals to initialize a stochastic local search (Sparrow); for #SAT, it learns the Bethe approximation of the partition function. Experiments cover SATLIB (SAT and #SAT) and BIRD (#SAT), comparing against BP, NeuroSAT, BPNN, PDP, QuerySAT, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological idea—recasting BP's variable-to-factor and factor-to-variable updates as learnable MLP operators over directed-edge embeddings, with BP recovered as a special case—is a genuine conceptual advance over node-level GNNs for SAT, and the paper states the subsumption formally.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Strengthen the claim by empirically demonstrating the BP special case (e.g., initialize/constrain NSNet to the identity/normalization setting and show it reproduces BP outputs), rather than relying only on the analytical Proposition 1.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines BP-style probabilistic inference with GNN message passing and then couples the learned marginals to an SLS solver (Sparrow) for SAT and to the Bethe free energy for #SAT, yielding a unified framework for two distinct tasks.\n  evidence_anchors: [SRC-001, SRC-003, SRC-013]\n  confidence: 4\n  actionable_suggestion: Articulate more explicitly why this particular combination (edge-level BP parameterization + SLS initialization + Bethe approximation) is necessary, and ablate the components to show each contributes.\n\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: Reframing SAT solving as marginal inference over the solution space, rather than direct assignment prediction, is a meaningful problem-formulation shift that the paper motivates with a clear question about which satisfying solution a network should produce.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: Formalize the claim that marginals are \"more feasible to learn\" with a controlled experiment isolating the target (marginals vs. single assignment) while holding architecture fixed.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper offers an insightful probabilistic interpretation of the rewritten BP messages (variable-to-clause as log-probability of a value when the clause is ignored; clause-to-variable as log-probability the clause is satisfied) and derives an unsupervised MLE objective from a Bayesian view.\n  evidence_anchors: [SRC-007, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Provide a more rigorous derivation or analysis connecting the unsupervised loss to the true marginal objective, and discuss when the clause-independence factorization in Eq. 9 is a good approximation.\n\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The negation-equivariance and permutation-invariance properties (Proposition 2) are asserted with proofs deferred to the appendix and are not empirically validated, so their practical significance for the reported gains is not established.\n  evidence_anchors: [SRC-009]\n  confidence: 3\n  actionable_suggestion: Add an experiment or ablation showing that violating these symmetries degrades performance, to substantiate that the property matters.\n\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The evaluation moves beyond small synthetic datasets used by prior neural SAT solvers to the more diverse and challenging SATLIB suite (100–600 variables, five distributions) and the BIRD benchmark, and it introduces a hybrid SLS-initialization evaluation protocol with multiple baselines.\n  evidence_anchors: [SRC-014, SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report per-category variance and statistical significance for the headline comparisons, and clarify the fairness of the 1000-assignment cap across neural and SLS solvers.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup largely reuses existing benchmarks (SATLIB, BIRD) and existing baselines rather than introducing a new dataset, benchmark, or evaluation protocol specific to the probabilistic-inference framing.\n  evidence_anchors: [SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: Consider releasing a benchmark or protocol that directly measures marginal-estimation quality (e.g., against exact marginals on tractable instances) to complement the downstream solving metrics.\n\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a useful critical assessment of existing neural SAT solvers, arguing that predicting a single satisfying assignment leads to poor generalization, and supports this with supervised-vs-unsupervised comparisons where supervised training underperforms.\n  evidence_anchors: [SRC-010, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Extend the critical analysis to explain the mechanism (e.g., via solution-space coverage or loss-landscape diagnostics) rather than inferring it from accuracy gaps alone.\n\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The unsupervised training loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation rests on framing (Bayesian derivation, training-only use) rather than a fundamentally new objective, which somewhat limits the methodological novelty of the SAT component.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Clarify precisely how the derived objective differs in behavior from QuerySAT's and demonstrate the difference empirically (e.g., same architecture with each loss).\n\nKey questions for the authors:\n- Can you empirically verify Proposition 1 by constraining NSNet to the BP special case and reproducing BP's outputs?\n- What is the marginal-estimation accuracy of NSNet against exact marginals on tractable instances, independent of downstream SAT/SLS performance?\n- How much of the reported gain comes from the edge-level BP parameterization versus the SLS initialization versus the unsupervised loss? Please provide a component ablation.\n- Does enforcing negation equivariance (Proposition 2) measurably improve results, and can you show a variant that violates it?\n- How does the unsupervised objective differ behaviorally from QuerySAT's loss when applied to the same architecture?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "8bcc12ab2fa5692d286108d69ee255e0330a11faf43da267ec0e420e52a48905",
+      "prompt_sha256": "cf349aeac431302e20c1767ecde6285889ed388f30d2143e6675ebf615414b62"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "6afb0b7e89787e7ec637159b5911ed80abe8bd230df5f3c7bc0f60ba30555982",
+              "tokens": 184
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "7d372db040e86ca3d465c639367fe737b0cf1547fc400e4246089aab77d93f01",
+              "tokens": 144
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "f911d2a01b241af57a5886acccdd361b8227e1150be3f6e36d0918f88bed895c",
+              "tokens": 158
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "aec34da595b14b16337c7153e3c7e15685026a0c71885a3218d653a26bace91d",
+              "tokens": 163
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "b88fab26614acfac47a05292e3625cb950805fab7ba57070c42cc3e35c6c5164",
+              "tokens": 69
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "7993e0da052efbe6a5fa790ea734bab90ee55a4663d4ea9094b1e45fd66c8147",
+              "tokens": 157
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 875
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=ORIG retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for ORIG subcategories: PROB, MTH, COM, ANL, EXP, NEG.\n\n[EXP | cda7d5016105]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of SPN/MPN encoder-decoder representation learning]\n- subcategory: ORIG-EXPpolarity: strength claim: The paper introduces a systematic evaluation protocol for representation learning with SPNs/MPNs across four settings (X→Y, E_X→Y, X→E_Y, E_X→E_Y), including full vs. inner embeddings and a kNN-based decoding variant, which goes beyond a single benchmark comparison. evidence_anchors: [SRC-017, SRC-018, SRC-022] confidence: 4 actionable_suggestion: Report the full set of metrics (JACCARD, HAMMING) in the main text or clearly summarize them, since only EXACT MATCH is shown in the main table.\n\n[EXP | d79a634cfcb7]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of SPN/MPN encoder-decoder representation learning]\n- subcategory: ORIG-ANLpolarity: weakness claim: The claim that scope length rather than depth indexes abstraction level is supported mainly by qualitative filter visualizations (Figure 2) and is not backed by a quantitative analysis, so the insight remains suggestive rather than established. evidence_anchors: [SRC-010, SRC-011] confidence: 3 actionable_suggestion: Add a quantitative experiment correlating scope length with reconstruction/prediction quality to substantiate the abstraction-level conjecture.\n\n[EXP | d7150c3d2ce5]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of SPN/MPN encoder-decoder representation learning]\n- subcategory: ORIG-EXPpolarity: weakness claim: The experimental setup reuses existing binarized MLC datasets and folds from Di Mauro et al. (2016) rather than introducing new data or benchmarks, so the experimental contribution is primarily a new evaluation angle rather than new resources. evidence_anchors: [SRC-016] confidence: 4 actionable_suggestion: Consider adding a reconstruction-focused benchmark (e.g., image or density datasets) where the encoder-decoder property can be measured directly, to complement the MLC proxy evaluation.\n\n[EXP | 15f3c3629a55]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of soft-NLL hierarchical classification with super-group retrieval]\n- subcategory: ORIG-PROBpolarity: weakness claim: The zero-shot learning setup is a minor variation of the DeViSE \"2-hop\" evaluation protocol rather than a new task; the paper reuses the same 2-hop construction and only changes the output to a super-group. evidence_anchors: [SRC-014] confidence: 4 actionable_suggestion: Clarify how the proposed zero-shot super-group task differs from standard zero-shot classification and from hierarchical zero-shot protocols, and motivate why returning a super-group is the right target rather than a true unseen class.\n\n[EXP | d4b0ba74110c]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of soft-NLL hierarchical classification with super-group retrieval]\n- Is the 1,548-label zero-shot subset a reusable benchmark, and if so, what are its documented statistics and construction details?\n\n[EXP | aca1a3b1f2a5]\n[REVIEW EXPERIENCE role=ORIG subcategory=EXP topic=ORIG review of SPN/MPN encoder-decoder representation learning]\n- subcategory: ORIG-NEGpolarity: neutral claim: The paper reports that only smaller MPNs tend to be near-perfect encoder-decoders and that decoding is ambiguous for continuous leaves, which is a useful honest limitation, but it is not developed into a rigorous critical assessment of existing methods. evidence_anchors: [SRC-014, SRC-015] confidence: 3 actionable_suggestion: Turn these observations into a more systematic ablation quantifying reconstruction error versus model size and leaf type, to give the negative findings more weight.",
+      "instruction_response": "Return a short dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "cda7d50161058e8ab34b06c70b24156d4766132ca6aedbfbb985e4318196c031",
+              "role": "ORIG",
+              "score": 0.479,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "d79a634cfcb773807d1bb640ccc619e0de8af5b6851fa1fd7bbab2214a70f793",
+              "role": "ORIG",
+              "score": 0.4468,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "d7150c3d2ce5f2d450b021d20128789cc132cc097d347c90c9f9a5ae7fcd1bc5",
+              "role": "ORIG",
+              "score": 0.4283,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "15f3c3629a551d3ca9bd1887f6b42f8b8edd3c6200ad63e96b617c548a90f2ee",
+              "role": "ORIG",
+              "score": 0.4275,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "d4b0ba74110c1ea565189569e67f975338d5b1d1a9dfd2545f3f5a36a9623c4c",
+              "role": "ORIG",
+              "score": 0.4186,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "aca1a3b1f2a59a6bc68774684d3a837777e9b1f7898566843e66ec9484ce3b10",
+              "role": "ORIG",
+              "score": 0.4161,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 3988,
+            "role": "ORIG"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+      "program_version": "candidate-0003",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems. We present the Neural Satisfiability Network (NSNet), a general neural framework that models satisfiability problems as probabilistic inference and meanwhile exhibits proper explainability. Inspired by the Belief Propagation (BP), NSNet uses a novel graph neural network (GNN) to parameterize BP in the latent space, where its hidden representations maintain the same probabilistic interpretation as BP. NSNet can be flexibly configured to solve both SAT and #SAT problems by applying different learning objectives. For SAT, instead of directly predicting a satisfying assignment, NSNet performs marginal inference among all satisfying solutions, which we empirically find is more feasible for neural networks to learn. With the estimated marginals, a satisfying assignment can be efficiently generated by rounding and executing a stochastic local search. For #SAT, NSNet performs approximate model counting by learning the Bethe approximation of the partition function. Our evaluations show that NSNet achieves competitive results in terms of inference accuracy and time efficiency on multiple SAT and #SAT datasets.",
+        "reviewer_dimension": "ORIG"
+      },
+      "resources": {
+        "completion_chars": 1242,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.739107308909297,
+        "prompt_chars": 6647,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "8ae4b5abe79262ec00f4c1207b5094d93d08e3ba0af9bab81112039a4ed4caef",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244",
+  "review_text": "Reviewer dimension: ORIG\nPaper summary: NSNet is a graph neural network framework that models SAT and #SAT as probabilistic inference. It rewrites Belief Propagation (BP) for satisfiability, then parameterizes BP's message-passing rules with learnable MLPs operating on directed-edge embeddings, so that BP becomes a special case (Proposition 1). For SAT, NSNet performs marginal inference over satisfying assignments and uses the estimated marginals to initialize a stochastic local search (Sparrow); for #SAT, it learns the Bethe approximation of the partition function. Experiments cover SATLIB (SAT and #SAT) and BIRD (#SAT), comparing against BP, NeuroSAT, BPNN, PDP, QuerySAT, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological idea—recasting BP's variable-to-factor and factor-to-variable updates as learnable MLP operators over directed-edge embeddings, with BP recovered as a special case—is a genuine conceptual advance over node-level GNNs for SAT, and the paper states the subsumption formally.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Strengthen the claim by empirically demonstrating the BP special case (e.g., initialize/constrain NSNet to the identity/normalization setting and show it reproduces BP outputs), rather than relying only on the analytical Proposition 1.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines BP-style probabilistic inference with GNN message passing and then couples the learned marginals to an SLS solver (Sparrow) for SAT and to the Bethe free energy for #SAT, yielding a unified framework for two distinct tasks.\n  evidence_anchors: [SRC-001, SRC-003, SRC-013]\n  confidence: 4\n  actionable_suggestion: Articulate more explicitly why this particular combination (edge-level BP parameterization + SLS initialization + Bethe approximation) is necessary, and ablate the components to show each contributes.\n\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: Reframing SAT solving as marginal inference over the solution space, rather than direct assignment prediction, is a meaningful problem-formulation shift that the paper motivates with a clear question about which satisfying solution a network should produce.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: Formalize the claim that marginals are \"more feasible to learn\" with a controlled experiment isolating the target (marginals vs. single assignment) while holding architecture fixed.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper offers an insightful probabilistic interpretation of the rewritten BP messages (variable-to-clause as log-probability of a value when the clause is ignored; clause-to-variable as log-probability the clause is satisfied) and derives an unsupervised MLE objective from a Bayesian view.\n  evidence_anchors: [SRC-007, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Provide a more rigorous derivation or analysis connecting the unsupervised loss to the true marginal objective, and discuss when the clause-independence factorization in Eq. 9 is a good approximation.\n\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The negation-equivariance and permutation-invariance properties (Proposition 2) are asserted with proofs deferred to the appendix and are not empirically validated, so their practical significance for the reported gains is not established.\n  evidence_anchors: [SRC-009]\n  confidence: 3\n  actionable_suggestion: Add an experiment or ablation showing that violating these symmetries degrades performance, to substantiate that the property matters.\n\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The evaluation moves beyond small synthetic datasets used by prior neural SAT solvers to the more diverse and challenging SATLIB suite (100–600 variables, five distributions) and the BIRD benchmark, and it introduces a hybrid SLS-initialization evaluation protocol with multiple baselines.\n  evidence_anchors: [SRC-014, SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report per-category variance and statistical significance for the headline comparisons, and clarify the fairness of the 1000-assignment cap across neural and SLS solvers.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup largely reuses existing benchmarks (SATLIB, BIRD) and existing baselines rather than introducing a new dataset, benchmark, or evaluation protocol specific to the probabilistic-inference framing.\n  evidence_anchors: [SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: Consider releasing a benchmark or protocol that directly measures marginal-estimation quality (e.g., against exact marginals on tractable instances) to complement the downstream solving metrics.\n\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a useful critical assessment of existing neural SAT solvers, arguing that predicting a single satisfying assignment leads to poor generalization, and supports this with supervised-vs-unsupervised comparisons where supervised training underperforms.\n  evidence_anchors: [SRC-010, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Extend the critical analysis to explain the mechanism (e.g., via solution-space coverage or loss-landscape diagnostics) rather than inferring it from accuracy gaps alone.\n\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The unsupervised training loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation rests on framing (Bayesian derivation, training-only use) rather than a fundamentally new objective, which somewhat limits the methodological novelty of the SAT component.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Clarify precisely how the derived objective differs in behavior from QuerySAT's and demonstrate the difference empirically (e.g., same architecture with each loss).\n\nKey questions for the authors:\n- Can you empirically verify Proposition 1 by constraining NSNet to the BP special case and reproducing BP's outputs?\n- What is the marginal-estimation accuracy of NSNet against exact marginals on tractable instances, independent of downstream SAT/SLS performance?\n- How much of the reported gain comes from the edge-level BP parameterization versus the SLS initialization versus the unsupervised loss? Please provide a component ablation.\n- Does enforcing negation equivariance (Proposition 2) measurably improve results, and can you show a variant that violates it?\n- How does the unsupervised objective differ behaviorally from QuerySAT's loss when applied to the same architecture?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer ORIG",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+    "task_id": "ORIG"
+  },
+  "role": "ORIG",
+  "run_id": "candidate-0003",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\"topic\": \"PTQ for vision transformers: similarity/ranking-aware interval search with nuclear-norm mixed precision\", \"content\": \"Reusable QUAL review guidance for post-training quantization (PTQ) papers on vision transformers that optimize quantization intervals via output-similarity (Pearson correlation) and attention-map ranking losses, with bias correction and nuclear-norm sensitivity for mixed precision.\\n\\nMethodological soundness (QUAL-MET):\\n- Strength pattern: coherent objective chain where interval search maximizes output similarity, a pairwise ranking loss preserves attention-map order, and bias correction is derived from expected output shift. Such formulations are typically well-posed and mathematically consistent.\\n- Weakness pattern: mixed-precision selection criteria (e.g., a sensitivity score defined as nuclear norm times squared output error) are often under-specified. Reviewers should demand the exact per-candidate-configuration computation, the Pareto-frontier construction, and how a target model-size constraint is enforced.\\n- Weakness pattern: ranking losses on attention maps frequently omit whether ranking is applied to pre-softmax scores or post-softmax probabilities, and how the hinge margin and trade-off weight interact with the similarity objective. Ask for clarification and sensitivity analysis.\\n\\nExperimental design (QUAL-EXP):\\n- Strength pattern: broad scope across architectures (ViT-B/L, DeiT-S/B, DETR), datasets (CIFAR-10/100, ImageNet, COCO), and both fixed- and mixed-precision settings is a genuine plus.\\n- Weakness pattern: ablations confined to a single model/dataset do not isolate the mixed-precision criterion from random or uniform bit allocation. Recommend additional model/dataset ablations and allocation-baseline comparisons.\\n- Weakness pattern: reporting only top-1 accuracy/mAP and model size while motivating deployment on resource-constrained devices leaves latency, throughput, and energy unmeasured. Recommend measured hardware metrics or explicitly scoping claims to memory.\\n\\nReproducibility (QUAL-REP):\\n- Strength pattern: explicit hyperparameters (e.g., alpha, beta, gamma, theta, iteration counts, calibration-set sizes, bit-width sets) support partial reproduction.\\n- Weakness pattern: absence of code/model release plus missing details such as the number of candidate intervals, the search grid, and per-module bit-width mapping hinders reproduction. Recommend releasing code and specifying these.\\n\\nComparisons (QUAL-CMP):\\n- Strength pattern: comparing against PTQ baselines (Percentile, EasyQuant, Bit-Split) and re-implementing CNN PTQ methods when no prior ViT PTQ exists is appropriate.\\n- Weakness pattern: uneven baseline coverage (e.g., only Percentile for ViT-B/L while other baselines appear only for DeiT/DETR) weakens comparisons. Recommend adding all applicable baselines to every model table.\\n\\nStatistical rigor (QUAL-STA):\\n- Weakness pattern: single-run point estimates with no significance tests, confidence intervals, or variance, especially when gains are under ~1%, do not establish statistical meaningfulness. Recommend multi-run mean/std and significance tests.\\n- Weakness pattern: counterintuitive claims that quantized models can exceed full precision (e.g., 8-bit better than FP on some settings) require repeated-run evidence and analysis (e.g., calibration-set sensitivity) rather than speculation about redundancy.\\n\\nCorrection note: do not treat any specific numeric hyperparameter values, dataset/model combinations, or baseline names above as facts about a new paper; they are illustrative patterns from a prior review and must be re-verified against the current submission.\", \"reviewer_dimension\": \"QUAL\"}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791540158,
+    "id": "021791540157780ad573fde1d3a0c584eb2d5cd74b76b3f2fe77a",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 761,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2810,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3571
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\"topic\": \"PTQ for vision transformers: similarity/ranking-aware interval search with nuclear-norm mixed precision\", \"content\": \"Reusable QUAL review guidance for post-training quantization (PTQ) papers on vision transformers that optimize quantization intervals via output-similarity (Pearson correlation) and attention-map ranking losses, with bias correction and nuclear-norm sensitivity for mixed precision.\\n\\nMethodological soundness (QUAL-MET):\\n- Strength pattern: coherent objective chain where interval search maximizes output similarity, a pairwise ranking loss preserves attention-map order, and bias correction is derived from expected output shift. Such formulations are typically well-posed and mathematically consistent.\\n- Weakness pattern: mixed-precision selection criteria (e.g., a sensitivity score defined as nuclear norm times squared output error) are often under-specified. Reviewers should demand the exact per-candidate-configuration computation, the Pareto-frontier construction, and how a target model-size constraint is enforced.\\n- Weakness pattern: ranking losses on attention maps frequently omit whether ranking is applied to pre-softmax scores or post-softmax probabilities, and how the hinge margin and trade-off weight interact with the similarity objective. Ask for clarification and sensitivity analysis.\\n\\nExperimental design (QUAL-EXP):\\n- Strength pattern: broad scope across architectures (ViT-B/L, DeiT-S/B, DETR), datasets (CIFAR-10/100, ImageNet, COCO), and both fixed- and mixed-precision settings is a genuine plus.\\n- Weakness pattern: ablations confined to a single model/dataset do not isolate the mixed-precision criterion from random or uniform bit allocation. Recommend additional model/dataset ablations and allocation-baseline comparisons.\\n- Weakness pattern: reporting only top-1 accuracy/mAP and model size while motivating deployment on resource-constrained devices leaves latency, throughput, and energy unmeasured. Recommend measured hardware metrics or explicitly scoping claims to memory.\\n\\nReproducibility (QUAL-REP):\\n- Strength pattern: explicit hyperparameters (e.g., alpha, beta, gamma, theta, iteration counts, calibration-set sizes, bit-width sets) support partial reproduction.\\n- Weakness pattern: absence of code/model release plus missing details such as the number of candidate intervals, the search grid, and per-module bit-width mapping hinders reproduction. Recommend releasing code and specifying these.\\n\\nComparisons (QUAL-CMP):\\n- Strength pattern: comparing against PTQ baselines (Percentile, EasyQuant, Bit-Split) and re-implementing CNN PTQ methods when no prior ViT PTQ exists is appropriate.\\n- Weakness pattern: uneven baseline coverage (e.g., only Percentile for ViT-B/L while other baselines appear only for DeiT/DETR) weakens comparisons. Recommend adding all applicable baselines to every model table.\\n\\nStatistical rigor (QUAL-STA):\\n- Weakness pattern: single-run point estimates with no significance tests, confidence intervals, or variance, especially when gains are under ~1%, do not establish statistical meaningfulness. Recommend multi-run mean/std and significance tests.\\n- Weakness pattern: counterintuitive claims that quantized models can exceed full precision (e.g., 8-bit better than FP on some settings) require repeated-run evidence and analysis (e.g., calibration-set sensitivity) rather than speculation about redundancy.\\n\\nCorrection note: do not treat any specific numeric hyperparameter values, dataset/model combinations, or baseline names above as facts about a new paper; they are illustrative patterns from a prior review and must be re-verified against the current submission.\", \"reviewer_dimension\": \"QUAL\"}",
+  "request_id": "865994e6eb5a5d0db0c81f1f7c59842f35f23c6bd2796ce83a855720dd618c2c",
+  "response_sha256": "ddbe974cab297d9a404a32824a93f5e18d427293a1c472111491b5dfcd604ef9",
+  "tokens": {
+    "input_tokens": 2809,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

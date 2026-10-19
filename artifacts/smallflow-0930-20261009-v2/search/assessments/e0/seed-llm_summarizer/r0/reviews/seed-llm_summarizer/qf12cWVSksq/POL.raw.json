@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:31:20.965510+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "a3764ddd9d1a367a9bcdc6bfffa2769fe97e379dfc7e5f8ad3afe7cdf6b8cfe7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper proposes the Inception Transformer (iFormer), a vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), plus a \"frequency ramp\" schedule that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, with ablations and Grad-CAM/Fourier visualizations. The submission is anonymized (\"Anonymous Author(s) / Affiliation / Address / email\") and uses only standard public benchmarks.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using an \"Anonymous Author(s)\" placeholder with generic \"Affiliation / Address / email\" fields and no visible author names, institutional acknowledgements, or self-identifying URLs in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A — maintain this anonymization in any supplementary material and avoid adding acknowledgements before camera-ready.\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper states \"Code and models will be released\" without a repository link, and the implementation is tied to specific external codebases (Timm, mmdetection, mmsegmentation), which is a minor indirect anonymity risk if a project-specific URL is later added.\n  evidence_anchors: [SRC-001, SRC-011]\n  confidence: 2\n  actionable_suggestion: If a code link is added, use an anonymized repository (e.g., anonymous.4open.science) and avoid framework-specific phrasing that narrows the author pool.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies exclusively on standard public benchmarks (ImageNet-1K, COCO val2017, ADE20K) with no new data collection and no personally identifiable information, which is a favorable data-compliance posture.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A — but add an explicit data-provenance statement naming each dataset and its license/terms.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state licensing or usage terms for the datasets or for the pretrained checkpoints/backbones it builds on, leaving compliance implicit.\n  evidence_anchors: [SRC-011, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add a short data-usage statement citing the license/terms for ImageNet, COCO, and ADE20K, and confirm that pretrained initialization checkpoints are used within their permitted terms.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no ethics, fairness, bias, or misuse discussion, despite positioning iFormer as a general-purpose backbone for broad vision deployment; the conclusion and limitation sections address only technical matters (e.g., manual channel-ratio definition).\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting that downstream fairness and bias derive from the base training data and task, and that the architecture itself introduces no new data-collection harms.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no visible completion of the venue-required checklists; the conclusion focuses solely on technical contributions and a single technical limitation.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Complete the NeurIPS broader-impact/ethics checklist and add a concise broader-impact section covering potential dual-use and deployment considerations.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: Reproducibility/compliance transparency is limited: key configuration details (e.g., the per-block channel ratios of the frequency ramp) are deferred to the appendix, and code/models are only promised rather than released with a stated license.\n  evidence_anchors: [SRC-010, SRC-001]\n  confidence: 3\n  actionable_suggestion: Include the channel-ratio configuration in-paper or supplementary and state the intended code/model release license.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The methodology is original and the citation apparatus is consistent and extensive, with no evidence of textual/figure duplication or dual submission.\n  evidence_anchors: [SRC-006, SRC-022]\n  confidence: 3\n  actionable_suggestion: N/A — continue to position the work against prior hybrid CNN-transformer art with citations.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and where can reviewers find them?\n- What are the licensing terms of the datasets (ImageNet, COCO, ADE20K) and any pretrained checkpoints used for initialization, and does your usage comply?\n- Will code and models be released, and under what license?\n- Are there foreseeable safety-critical, privacy, or dual-use risks from making this backbone more efficient/deployable?\n- Can you confirm no author-identifying information appears in the main text or supplementary material?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Accept",
+  "request_sha256": "22c53ea85b95b511c74062927bc9d224ccc379ed449ac700b467b7840834c285",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "36813d95b48e841a1741bbbe9203fcdcbef302716ef538550c33c5b811cf496f"
+  },
+  "review_plan_identity_sha256": "eb44759e80bb6cc3b37440598001f779377d5b4076eb918582fc273ca19a5439",
+  "role": "POL",
+  "run_id": "seed-llm_summarizer"
+}

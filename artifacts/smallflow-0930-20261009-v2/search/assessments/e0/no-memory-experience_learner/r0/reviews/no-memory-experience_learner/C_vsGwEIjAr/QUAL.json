@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T07:56:34.785352+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "c832d62181bb20463be4c9811635baf3c04f54c4bda001b22af797d6fc0daeac",
+    "request_sha256": "4be1c8a34899f9150c7b79fbeb7d65eb0df1db0cfe04e2a6d201c601f7b80734",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper argues that ImageNet (and CIFAR-100, and a synthetic Gaussian dataset) exhibits \"dichotomous data difficulty\" (DDD): most validation images are either classified correctly by essentially all models (\"trivial\") or incorrectly by essentially all models (\"impossible\"), leaving only ~42.5% of images that could distinguish models. The authors support this with a controlled study of 13 ResNet-18 variants and 11 radically different SOTA models, epoch-by-epoch decision analysis, a subsampling experiment showing that removing trivial/impossible images reveals model differences, and a human psychophysical experiment showing humans predict CNN difficulty at 81.4%.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological apparatus is well-formulated: error consistency (Cohen's κ) is an appropriate behavioural agreement measure, and the controlled variation of one factor at a time (architecture, optimiser, batch size, seed, learning rate, hardware randomness, data order, disjoint sampling) is a sound design for isolating inductive-bias effects.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by a subsampling intervention, and the paper does not fully rule out the alternative that the remaining \"in-between\" images are simply harder/noisier, which could also lower κ without implying independent decision boundaries.\n  evidence_anchors: [SRC-010, SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a control where an equal number of randomly selected images (matched for accuracy) is removed, to show the κ drop is specific to removing trivial/impossible images rather than to reducing dataset size or difficulty.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental scope is unusually broad for a behavioural study: 30 networks per dataset plus 60 control networks, epoch-by-epoch storage of all states and responses, and a deliberately diverse SOTA set (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarial ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP).\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The DDD quantification is inconsistent across the paper: the abstract reports 46.0% trivial / 11.5% impossible / 42.5% in-between for the SOTA set, while the ResNet-18-variant analysis reports 48.2% / 14.3% / 37.5%, and the introduction states \"nearly 60%\" trivial-or-impossible; these numbers are not reconciled or clearly attributed to their respective model sets.\n  evidence_anchors: [SRC-012, SRC-010, SRC-003]\n  confidence: 4\n  actionable_suggestion: Present a single table mapping each model set (ResNet-18 variants, SOTA models, CIFAR-100, Gaussian) to its trivial/impossible/in-between percentages, and state explicitly which figure each headline number comes from.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The \"impossible\" category is defined by all-but-one model failing, yet the paper does not report per-image agreement statistics or confidence intervals on the trivial/impossible proportions, so it is unclear how sensitive the headline percentages are to the all-but-one threshold.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Report the trivial/impossible fractions as a function of the agreement threshold (e.g., all, all-but-one, all-but-two) and include bootstrap confidence intervals.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is addressed explicitly: code is provided in the supplementary material and promised as a public GitHub repository, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction details (Gaussian: 100 classes, 20000 train / 50 test per class, class means 128 with σ=i) are specified.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key training details needed to reproduce the controlled comparison are deferred to Appendix A.1 and not summarized in the main text, and the paper notes that not all trained models can be distributed due to supplementary size limits, limiting full replication of the SOTA comparison.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include a compact hyperparameter table (epochs, LR schedule, batch size, augmentation) in the main text and provide a persistent external link for all model checkpoints.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a) and dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and explicitly distinguishes DDD from label errors.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most closely related behavioural-agreement work (Geirhos et al. 2020a; 2021) is used mainly as a consistency check rather than a quantitative head-to-head; the paper does not report how its κ values compare numerically to those prior reported values under matched conditions.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 3\n  actionable_suggestion: Add a table comparing the paper's κ values to those reported in Geirhos et al. (2020a) for overlapping model pairs and datasets.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The human psychophysical result (81.36% mean, range 71.81–88.59%, SD 6.29%, n=9) is reported with descriptive statistics but no significance test against chance (50%) or against a model-based baseline, and the small-n design is not statistically justified in the main text.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Report a formal test against chance (e.g., a mixed-effects logistic model or one-sample t-test on per-subject accuracies) and justify the sample size, referencing the small-n design literature already cited.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The main model-agreement results appear to be reported as means over models without variance estimates or significance tests, so it is not established that, e.g., architecture changes produce κ values statistically indistinguishable from hardware-randomness changes.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Add confidence intervals or bootstrapped error bars to the κ values in Figure 3 and test the key pairwise comparisons (architecture vs. hardware randomness).\n\nKey questions for the authors:\n- Can you provide a control showing that the κ drop after removing trivial/impossible images is specific to those images rather than an artifact of reduced dataset size or increased average difficulty?\n- How sensitive are the headline DDD percentages (46.0%/11.5%/42.5% vs. 48.2%/14.3%/37.5%) to the all-but-one agreement threshold, and can you report them with confidence intervals?\n- What statistical test supports the claim that humans perform above chance at 81.4%, and is the n=9 sample size adequate for the reported effect?\n- Are the κ values for architecture changes statistically distinguishable from those for hardware-randomness changes, and can you report variance across seeds/models?\n- Will all trained model checkpoints be made available despite the supplementary size limit?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "9a8eb137f6665fffc9ae32b99b16ab1fef76de4660f77c5d13de5a40d86d02f7",
+      "prompt_sha256": "4be1c8a34899f9150c7b79fbeb7d65eb0df1db0cfe04e2a6d201c601f7b80734"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)\n\"The power of a generalization system follows directly from its biases\" (Mitchell 1980). Today, CNNs are incredibly powerful generalisation systems---but to what degree have we understood how their inductive bias influences model decisions? We here attempt to disentangle the various aspects that determine how a model decides. In particular, we ask: what makes one model decide differently from another? In a meticulously controlled setting, we find that (1.) irrespective of the network architecture or objective (e.g. self-supervised, semi-supervised, vision transformers, recurrent models) all models end up with a similar decision boundary. (2.) To understand these findings, we analysed model decisions on the ImageNet validation set from epoch to epoch and image by image. We find that the ImageNet validation set, among others, suffers from dichotomous data difficulty (DDD): For the range of investigated models and their accuracies, it is dominated by 46.0% \"trivial\" and 11.5% \"impossible\" images (beyond label errors). Only 42.5%  of the images could possibly be responsible for the differences between two models' decision boundaries. (3.) Only removing the \"impossible\" and \"trivial\" images allows us to see pronounced differences between models. (4.) Humans are highly accurate at predicting which images are \"trivial\" and \"impossible\" for CNNs (81.4%). This implies that in future comparisons of brains, machines and behaviour, much may be gained from investigating the decisive role of images and the distribution of their difficulties.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "708489540ad1aef8ce3415ac0fe1a619738548fc335da07504bbe6a79a537e29",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper argues that ImageNet (and CIFAR-100, and a synthetic Gaussian dataset) exhibits \"dichotomous data difficulty\" (DDD): most validation images are either classified correctly by essentially all models (\"trivial\") or incorrectly by essentially all models (\"impossible\"), leaving only ~42.5% of images that could distinguish models. The authors support this with a controlled study of 13 ResNet-18 variants and 11 radically different SOTA models, epoch-by-epoch decision analysis, a subsampling experiment showing that removing trivial/impossible images reveals model differences, and a human psychophysical experiment showing humans predict CNN difficulty at 81.4%.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological apparatus is well-formulated: error consistency (Cohen's κ) is an appropriate behavioural agreement measure, and the controlled variation of one factor at a time (architecture, optimiser, batch size, seed, learning rate, hardware randomness, data order, disjoint sampling) is a sound design for isolating inductive-bias effects.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by a subsampling intervention, and the paper does not fully rule out the alternative that the remaining \"in-between\" images are simply harder/noisier, which could also lower κ without implying independent decision boundaries.\n  evidence_anchors: [SRC-010, SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a control where an equal number of randomly selected images (matched for accuracy) is removed, to show the κ drop is specific to removing trivial/impossible images rather than to reducing dataset size or difficulty.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental scope is unusually broad for a behavioural study: 30 networks per dataset plus 60 control networks, epoch-by-epoch storage of all states and responses, and a deliberately diverse SOTA set (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarial ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP).\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The DDD quantification is inconsistent across the paper: the abstract reports 46.0% trivial / 11.5% impossible / 42.5% in-between for the SOTA set, while the ResNet-18-variant analysis reports 48.2% / 14.3% / 37.5%, and the introduction states \"nearly 60%\" trivial-or-impossible; these numbers are not reconciled or clearly attributed to their respective model sets.\n  evidence_anchors: [SRC-012, SRC-010, SRC-003]\n  confidence: 4\n  actionable_suggestion: Present a single table mapping each model set (ResNet-18 variants, SOTA models, CIFAR-100, Gaussian) to its trivial/impossible/in-between percentages, and state explicitly which figure each headline number comes from.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The \"impossible\" category is defined by all-but-one model failing, yet the paper does not report per-image agreement statistics or confidence intervals on the trivial/impossible proportions, so it is unclear how sensitive the headline percentages are to the all-but-one threshold.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Report the trivial/impossible fractions as a function of the agreement threshold (e.g., all, all-but-one, all-but-two) and include bootstrap confidence intervals.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is addressed explicitly: code is provided in the supplementary material and promised as a public GitHub repository, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction details (Gaussian: 100 classes, 20000 train / 50 test per class, class means 128 with σ=i) are specified.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key training details needed to reproduce the controlled comparison are deferred to Appendix A.1 and not summarized in the main text, and the paper notes that not all trained models can be distributed due to supplementary size limits, limiting full replication of the SOTA comparison.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include a compact hyperparameter table (epochs, LR schedule, batch size, augmentation) in the main text and provide a persistent external link for all model checkpoints.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a) and dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and explicitly distinguishes DDD from label errors.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most closely related behavioural-agreement work (Geirhos et al. 2020a; 2021) is used mainly as a consistency check rather than a quantitative head-to-head; the paper does not report how its κ values compare numerically to those prior reported values under matched conditions.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 3\n  actionable_suggestion: Add a table comparing the paper's κ values to those reported in Geirhos et al. (2020a) for overlapping model pairs and datasets.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The human psychophysical result (81.36% mean, range 71.81–88.59%, SD 6.29%, n=9) is reported with descriptive statistics but no significance test against chance (50%) or against a model-based baseline, and the small-n design is not statistically justified in the main text.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Report a formal test against chance (e.g., a mixed-effects logistic model or one-sample t-test on per-subject accuracies) and justify the sample size, referencing the small-n design literature already cited.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The main model-agreement results appear to be reported as means over models without variance estimates or significance tests, so it is not established that, e.g., architecture changes produce κ values statistically indistinguishable from hardware-randomness changes.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Add confidence intervals or bootstrapped error bars to the κ values in Figure 3 and test the key pairwise comparisons (architecture vs. hardware randomness).\n\nKey questions for the authors:\n- Can you provide a control showing that the κ drop after removing trivial/impossible images is specific to those images rather than an artifact of reduced dataset size or increased average difficulty?\n- How sensitive are the headline DDD percentages (46.0%/11.5%/42.5% vs. 48.2%/14.3%/37.5%) to the all-but-one agreement threshold, and can you report them with confidence intervals?\n- What statistical test supports the claim that humans perform above chance at 81.4%, and is the n=9 sample size adequate for the reported effect?\n- Are the κ values for architecture changes statistically distinguishable from those for hardware-randomness changes, and can you report variance across seeds/models?\n- Will all trained model checkpoints be made available despite the supplementary size limit?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "no-memory-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

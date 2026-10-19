@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "d9d3773dd7c815059bbc4f6b6acd1989586d218212da32242420d898efa464fb",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287",
+      "review_sha256": "f0470bd521c1fc3e1bb9c5a38b18959b111c0b9014403f54367043713c7aba4a"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "d1bdf13a9af4813839616f3dfe72c12c961e1d90f0af58cab3b58be58dd29088",
+    "item_id": "4cb053643955d4aa32b300292799ad805918bbf96021f40e8b3628af21d14f87",
+    "payload": {
+      "evidence_to_check": "Presence/absence of pseudocode or step-by-step algorithm blocks; definitions and consistent use of symbols across equations and prose; stated values for all introduced hyperparameters and initialization rules; explicit definitions of variables in loss and sensitivity equations; figure captions, axes, color scales, and quantitative plots backing visual claims; consistency between model names in text and tables.",
+      "failure_mode": "The paper reads as organized and logical at the section level, but exact reproduction is blocked by missing pseudocode, undefined or inconsistent symbols, unstated hyperparameter values, vague initialization descriptions, and figures that are referenced for claims they do not quantitatively show.",
+      "review_heuristic": "Check whether the algorithm can be reproduced from the text alone: require a self-contained algorithm box with inputs, update order, stopping criterion, and outputs; verify every symbol in each equation is defined at first use and used consistently; confirm all hyperparameters (e.g., search-space constants) have stated values; and check that figures/tables are described and labeled enough to verify the claims they support.",
+      "reviewer_dimension": "CLAR",
+      "trigger": "Reviewing a methods paper whose core algorithm is presented only in prose, with equations and figures that carry key claims but are not fully self-contained.",
+      "why_it_matters": "Clarity of algorithm presentation, notation, and visual aids determines whether an expert reader can reproduce the method and trust the reported results; prose-only descriptions and ambiguous equations force guesswork and undermine the paper's empirical claims."
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

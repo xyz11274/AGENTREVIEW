@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:06:06.387372+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0tpZgkAKVjB",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper studies multiscale online learning with expert advice, where each expert k has its own known loss range σ_k and the regret w.r.t. each expert must scale with σ_k rather than σ_max. The authors introduce MUSCADA, a Follow-the-Regularized-Leader algorithm built on the multiscale entropy of Bubeck et al. (2019), whose key novelty is a second-order variance-like adaptation: a data-dependent process v_t defined implicitly via a potential-equality condition, with additive corrections Δμ_{t,k} = σ_k²η_{t-1,k}Δv_t. They prove worst-case multiscale regret bounds (Theorem 1.1), bound v_t by a tilted-variance quantity (Theorem 1.2), prove constant expected pseudoregret under Massart's margin condition (Theorems 3.1–3.2), give an optimistic variant applied to multiscale zero-sum games, and discuss the relationship to Freund's 2016 open problem.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates a genuinely new and well-motivated problem: combining multiscale worst-case regret (scaling with each expert's own range) with constant pseudoregret under stochastic margin conditions, a combination the authors argue no prior multiscale algorithm achieves.\n  evidence_anchors: [SRC-001, SRC-002, SRC-005]\n  confidence: 4\n  actionable_suggestion: State the problem formulation more formally as a single objective (e.g., a target bound of the form σ_k√(v_t ln(1/π_k)) + O(1) under Massart) and explicitly enumerate which prior algorithms provably fail it, to sharpen the novelty claim.\n- subcategory: ORIG-PROB\n  polarity: weakness\n  claim: The multiscale experts setting itself is inherited from Bubeck et al. (2019) and Foster et al. (2017); the new element is the luckiness requirement rather than a new task, dataset, or environment.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: Clarify that the contribution is a new guarantee regime rather than a new problem class, and motivate why the luckiness requirement is the natural next question (e.g., by citing the failure of Chen et al. (2021)'s single-scale tuning in the multiscale case).\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological innovation—a second-order variance-like adaptation where Δv_t is defined implicitly by a potential-equality condition (6) and corrections are set as Δμ_{t,k} = σ_k²η_{t-1,k}Δv_t—is a conceptually novel algorithmic design, not a minor tweak of AdaHedge or Chen et al. (2021).\n  evidence_anchors: [SRC-003, SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: Add a short derivation or intuition box in the main text explaining why the implicit definition (6) is the tightest correction the multiscale-entropy analysis admits, since this is the paper's central technical claim.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The algorithm reuses the multiscale entropy regularizer of Bubeck et al. (2019) and the FTRL template, so the architectural novelty is concentrated in the correction/tuning scheme rather than in a wholly new learning mechanism.\n  evidence_anchors: [SRC-010, SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: Provide a table contrasting MUSCADA against Bubeck et al. (2019), Chen et al. (2021), and AdaHedge along axes of regularizer, correction, tuning, and guarantee, to isolate exactly what is new.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Theorem 1.2 provides a nontrivial and insightful analysis: v_t is bounded by a tilted-distribution variance var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ with w̃_{t,k} ∝ w_{t,k}η_{t-1,k}, and the paper argues this is the tightest second-order quantity the analysis admits, giving a scale-free internal notion of time.\n  evidence_anchors: [SRC-007, SRC-017]\n  confidence: 4\n  actionable_suggestion: Make explicit which step of the proof requires the multiscale analogue of Bernstein's inequality and why it is only available when learning rates are below 1/(2σ_max), since this is a key technical bottleneck the paper itself flags.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The single-scale uniform-prior specialization (Section 2.1) yields a clean closed form that recovers and refines AdaHedge's mixability-gap analysis, with the last two terms of the regret bound vanishing and a tighter v_t-based bound.\n  evidence_anchors: [SRC-016, SRC-015]\n  confidence: 4\n  actionable_suggestion: State explicitly in what sense the resulting bound is a strict improvement over AdaHedge's (e.g., a side-by-side bound comparison) so the analytical contribution is unambiguous.\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The discussion of Freund's 2016 open problem is honest but ultimately reports a negative/partial result: the tuning does not yield quantile bounds, and relating Δv_t to var_{w_t}(ℓ_t) incurs a √(ln K) factor that turns a prior-in-the-square-root bound into a prior-outside-the-square-root bound.\n  evidence_anchors: [SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Frame this more explicitly as a critical assessment contribution (why Freund's problem is hard) and, if possible, state a formal proposition capturing the obstruction rather than leaving it as a discussion.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The experiments demonstrate the central qualitative claims: constant regret for easy Massart i.i.d. data versus Ω(√t) for a hard distribution, and a multiscale zero-sum game where Optimistic MUSCADA achieves a σ_real/t saddle-point gap versus σ_max/t for baselines.\n  evidence_anchors: [SRC-020, SRC-019]\n  confidence: 3\n  actionable_suggestion: Report the number of seeds, error bars, and the exact game construction in the main text, and add a baseline comparison against Chen et al. (2021) and Bubeck et al. (2019) tunings to substantiate the claimed superiority.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is synthetic and derivative: it uses i.i.d. Massart data and a synthetic multiscale game, with no new benchmark, dataset, or evaluation protocol introduced.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Add at least one non-synthetic application (e.g., online model selection or multiscale auction/pricing as in Bubeck et al. (2019)) to demonstrate practical relevance beyond the synthetic demonstration.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines multiscale entropy regularization, FTRL with additive second-order corrections, and an optimistic (predictable-sequence) modification, with the rationale for each combination articulated (e.g., optimism yields faster game convergence).\n  evidence_anchors: [SRC-003, SRC-019]\n  confidence: 4\n  actionable_suggestion: Justify more explicitly why the optimistic variant requires halved starting learning rates (η_{0,k}=1/(4σ_max)) and doubled scales, since this is a non-obvious design choice.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical assessment of the limits of its own approach and of prior work, notably that Chen et al. (2021)'s stochastic-luckiness technique cannot extend to the multiscale case because its guesses may violate expert loss ranges, and that intuitive upgrades would violate recent lower bounds.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: Turn these observations into a short formal impossibility or obstruction statement (e.g., a proposition showing why the natural guess m_{t,k}=⟨w_t,ℓ_t⟩ fails when σ_k differ) to give the negative result more weight.\n\nKey questions for the authors:\n- Beyond the implicit definition of Δv_t in (6) and the additive corrections Δμ_{t,k}=σ_k²η_{t-1,k}Δv_t, what is the essential algorithmic novelty relative to Bubeck et al. (2019) and Chen et al. (2021), and can you isolate it with an ablation?\n- Why is the tilted-variance quantity var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ the tightest second-order quantity the multiscale-entropy analysis admits, and can you state this as a formal proposition?\n- Can the obstruction to Freund's problem (the √(ln K) factor) be stated as a formal negative result rather than a discussion, and does it hold for fixed K as t grows?\n- What is the precise reason the multiscale analogue of Bernstein's inequality is only available when learning rates are below 1/(2σ_max), and does this limit the practical applicability of Tuning 1?\n- Do the synthetic experiments include baselines from Bubeck et al. (2019) and Chen et al. (2021), and how many seeds/error bars support the claimed σ_real/t versus σ_max/t separation?\n\nRecommendation: Weak Accept",
+  "request_sha256": "0119104b9cc90993311a31f502d6b25c582da862e00b80286f89054102f3fdc6",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "6864ce3b8dd5c486c527def96f81be5da919b50debf51225c0f73dd60a1227b0"
+  },
+  "review_plan_identity_sha256": "d1286fd404179b893f98d62ed36cca52872a0d50c4712b6023f55d3fd3db3322",
+  "role": "ORIG",
+  "run_id": "feedback-0002-e0"
+}

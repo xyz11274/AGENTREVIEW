@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "19b52542a4af4733516fd57948f532d019c22052c6a1db19a75ec7348dba88b3",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-vector_search/program.py",
+    "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+    "program_version": "seed-vector_search",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "vector_search",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 0,
+      "review_id": "01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5",
+      "review_sha256": "96f30c2d2d6179a2155d9cb897c96c2880b1a1e175b987574ad7debad428db13"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-vector_search",
+    "experience_sha256": "fbe67077e950ea41af9fa0b236913eee13986c13b1080b09d736d18bda752143",
+    "item_id": "57c483d00c0bf7ac386dfef02a82c107f0b3dfb3582b592b010f05fec0933525",
+    "payload": {
+      "content": "SOURCE REVIEW ID: 01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject",
+      "reviewer_dimension": "POL",
+      "reviewer_name": "Reviewer POL",
+      "topic": ""
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "Reviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791527949,
+    "id": "0217915279478407e14afc8d1777a38a3974c741b2d4538df9beb",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 881,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 10052,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 10933
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper proposes a \"soft-NLL\" loss that incorporates WordNet/ImageNet class-taxonomy distances into the training objective, and uses the resulting model for (a) hierarchical selective classification (returning a super-class when top-1 is unreliable) and (b) zero-shot super-group retrieval. Experiments are on ILSVRC12 1K (ImageNet) with ResNet50/AlexNet, plus a zero-shot set drawn from ImageNet 2011 21K. The paper is anonymized as \"Anonymous authors / Paper under double-blind review,\" but the Acknowledgments section names specific individuals and an institution.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The submission violates double-blind policy because the Acknowledgments section names specific individuals and their institution (\"Elad Hoffer, Daniel Soudry at Technion - Israel Institute of Technology\"), which strongly identifies the authors' affiliation.\n  evidence_anchors: [SRC-015]\n  confidence: 5\n  actionable_suggestion: Remove or fully anonymize the Acknowledgments section (names and institution) in the submitted version; defer such acknowledgments to the camera-ready.\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses only public datasets (ILSVRC12/ImageNet and ImageNet 2011 21K) and cites their sources, but provides no explicit statement of licensing terms, usage permissions, or consent considerations for the data.\n  evidence_anchors: [SRC-006, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief data-usage statement confirming that ImageNet/ILSVRC data are used under their respective terms and that no personally identifiable or sensitive data are involved.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, fairness, or bias, despite operating on large-scale image recognition and zero-shot inference where taxonomy-driven errors could propagate.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Include a short ethics/broader-impact discussion covering potential misclassification harms and any bias inherited from the WordNet/ImageNet taxonomy.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism or dual submission is apparent; the work is positioned against prior art (DeViSE, NLL, selective classification) with citations, though the paper does not explicitly assert originality or non-duplicate submission.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n- Where is the required broader-impact/ethics checklist and any discussion of potential harms or bias in taxonomy-driven predictions?\n- Are there any dual-submission or overlap concerns with prior versions of this work?\n\nRecommendation: Weak Reject",
+  "request_id": "1d90bcfc0b578b0e5ac33fc8b0ced2328ee1a33a1d09edfc521d4bdc61a2bcf4",
+  "response_sha256": "7f4d0eb84aacb170d3b34ef78923802ea4125cbd983b72028f2220a86f9580d7",
+  "tokens": {
+    "input_tokens": 10051,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-NOT",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "POL-ETH",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "SIGN-BRD",
+        "SIGN-IMP"
+      ],
+      "paper_id": "dgWo-UyVEsa",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-NOT",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "POL-ETH",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "SIGN-BRD",
+        "SIGN-IMP"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/round-test/assessments/e0/candidate-0001/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/stages/classify/result-001.jsonl",
+    "sha256": "4515760ba9332adaa505e940bd1b6ac893b0316d5671eeceef5af56eae7e1361"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/round-test/assessments/e0/candidate-0001/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/integrity/evaluation.json",
+    "sha256": "15fc39ce5c40c1028f8a3c7fbfdeab45cb29ff4a538d09ac8126061c9549c954"
+  },
+  "paper_ids": [
+    "dgWo-UyVEsa"
+  ],
+  "papers": {
+    "dgWo-UyVEsa": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-NOT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Minor issue: Some notations are not well defined.\nFor example, the sample complexity N could be distinct for different algorithms. r was used both for the top-r problem and for the radius in Claim 2.\n\n- What is the intuition behind the power 6 in theorem 1 and 2?",
+            "test_text": "- Suggested revision for QUAL opinion 3: State the explicit constant/threshold on ε (and on η) under which φ = 2(cε)² guarantees feasibility, and discuss the behavior for larger ε.\n\n- Suggested revision for QUAL opinion 4: Provide the explicit polynomial runtime bound derived from Claim 2 in the main text, and clarify the dependence on 1/ε and the condition number.\n\n- Suggested revision for QUAL opinion 7: Include the full proof of Claim 2 and the explicit MassartLTF parameter settings (accuracy, confidence, sample size) in the main text or a clearly referenced appendix.\n\n- Suggested revision for CLAR opinion 3: Give the ellipsoid's inputs (initial ball, oracle, tolerance) explicitly, and renumber the convex program separately from Eq. (1) to avoid the '1' collision.\n\n- Suggested revision for CLAR opinion 4: Proofread for symbol/formatting errors; replace '$l$' with '1', fix the '$LSF$' artifacts in the theorem statements, and normalize citation formatting.\n\n- CLAR: Notation is introduced inconsistently: the ground-truth matrix is written as W* ∈ R^{k×d} in the abstract and Definition 2 but as W* ∈ R^{d×k} in Definition 2's own statement, and the paper alternates between bold and non-bold W, v, x across sections. Evidence anchors: SRC-001, SRC-004, SRC-012.\n\n- Suggested revision for CLAR opinion 5: Fix the dimension convention for W* (k×d vs d×k) in Definition 2 and apply a single boldface convention for vectors/matrices throughout.\n\n- CLAR: The KT distance is defined twice with slightly different notation: in Section 1.2 as Δ_KT(π,τ)=Σ_{i≺_π j} 1{i≻_τ j}/C(k,2), and in Section 2 as Δ_KT(π,τ)=Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second uses ambiguous 'i>τ,j' notation. Evidence anchors: SRC-005, SRC-012.\n\n- Suggested revision for CLAR opinion 6: Use one canonical definition of Δ_KT and replace the ambiguous '1{i>τ,j}' with the explicit indicator 1{i ≻_τ j}.\n\n- CLAR: The angle metric d_angle is defined in Eq. (1) as a max over i,j of θ(W_i−W_j, W_i*−W_j*), but the paper does not state whether the max is over ordered or unordered pairs, nor does it clarify the normalization of W (the CP imposes ‖W‖_F ≤ 1 'without loss of generality' without explaining why). Evidence anchors: SRC-016, SRC-018.\n\n- Suggested revision for CLAR opinion 7: State the index range of the max explicitly and add a sentence justifying the ‖W‖_F ≤ 1 normalization.\n\n- Suggested revision for SIGN opinion 5: Make the optimality argument explicit as a formal corollary (k=2 reduction to Massart LTF) so the SOTA-improvement claim is self-contained.\n\n- Suggested revision for ORIG opinion 5: State explicitly in the main text how much the O(√log k) factor improves over the trivial O(k²) bound and in which regimes (small r, large k) this matters for the sample complexity of Theorem 2."
+          },
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Clarity: The submission is clearly written and well-organized.\n\nNot any as of now.\n\nStrengths:\n- Presentation: the problem is well introduced and the main results are clearly presented\n\n- Clarity: although the first two sections are very clear, the second half of the paper feels harder to follow. It does not feel clear to me whether the stated algorithms are solutions to the problem with KT Distance or with top-r Disagreement, or both.\n\n- Is Algorithm 2 used for both Theorem 1 and 2?",
+            "test_text": "- CLAR: The paper is well organized into a clear narrative arc: background/motivation, results (Theorems 1 and 2), techniques, related work, notation, then the two technical sections (KT distance and top-r), which makes the high-level argument easy to follow. Evidence anchors: SRC-001, SRC-005, SRC-008, SRC-011.\n\n- CLAR: Algorithm 1 (ImproperLSF) is not self-contained: it invokes MassartLTF and MFAS without defining their inputs/outputs or behavior in the algorithm block, and the MFAS call is only pointed to Supp. Material A, so a reader cannot follow the procedure step-by-step from the main text. Evidence anchors: SRC-014, SRC-015.\n\n- Suggested revision for CLAR opinion 2: Add a one-line description of MassartLTF (inputs, output guarantee) and MFAS (input graph, output permutation, approximation factor) directly in or under Algorithm 1, and state the exact parameters passed.\n\n- CLAR: Algorithm 2 (ProperLSF) is underspecified: it says 'Setup the CP 1 and compute W = Ellipsoid(CP)' without stating the ellipsoid's initialization, separation oracle, or stopping criterion, and the CP itself is labeled inconsistently as 'CP 1' and 'convex program 1' with the same number used for the angle-metric equation (1). Evidence anchors: SRC-016, SRC-017, SRC-018.\n\n- CLAR: There are several typographical/formatting defects that impede reading, e.g., 'the convex program $l$' (letter l instead of 1) in Claim 1, 'ground truth $LSF$' and 'ground truth $LSF\\sigma_{W^\\star}(\\cdot)$' in Theorems 1 and 2, and '$\\mathrm{[DKK^{+}21]}$' rendered oddly. Evidence anchors: SRC-017, SRC-007, SRC-011.\n\n- Suggested revision for CLAR opinion 4: Proofread for symbol/formatting errors; replace '$l$' with '1', fix the '$LSF$' artifacts in the theorem statements, and normalize citation formatting.\n\n- Suggested revision for SIGN opinion 2: State explicitly which results hold under isotropic log-concave marginals and which steps (e.g., the angle-to-disagreement conversion) break, so readers can gauge transferability.\n\n- Suggested revision for ORIG opinion 8: Articulate more explicitly why the two-stage improper-then-proper design is necessary (i.e., why a direct proper learner is hard), to justify the combination as more than a pipeline."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 4,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 4,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "The work makes a significant contribution by proposing the first efficient algorithm for learning of LSFs with bounded noise. The basic algorithmic ingredient is an efficient learner ([ZSA20]) for the class of halfspaces (for the special case of k=2).\n\nOriginality: I am not an expert in this area so I am not entirely sure about other related work. The proposed algorithms and getting them to work (as in proving guarantees for them) are quite non-trivial and so the paper is quite original in my opinion.",
+            "test_text": "- SIGN: For the LR domain, the work is the first to give efficient algorithms with provable guarantees under noise, in contrast to prior LR methods that are largely industrial/heuristic and lack noise-robust guarantees. Evidence anchors: SRC-005, SRC-011.\n\n- ORIG: The proper learning algorithm's core methodological contribution—a second-order conic program that compresses O(k²) pairwise classifiers into a k×d matrix W with small d_angle(W,W*)—is a non-trivial algorithmic design, not a minor tweak, and the paper addresses the key technical difficulty of bounding the feasible region's volume (Claim 2). Evidence anchors: SRC-009, SRC-016, SRC-017, SRC-018.\n\n- ORIG: The improper learner is largely a direct application of existing Massart halfspace learners plus a standard MFAS 3-approximation, so its methodological novelty is limited; the paper itself frames the reduction as relying on existing binary learners. Evidence anchors: SRC-008, SRC-014, SRC-015."
+          },
+          "POL-ETH": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 5,
+              "average": 4.5,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 4,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 5,\n  \"completeness\": 4,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "The theoretical limitations are adequately addressed. The authors state that the potential negative societal impacts of their work is N/A due to its theoretical nature. It might still be valuable to mention what could go wrong if the suggested algorithms were actually deployed.\nNo",
+            "test_text": "- Suggested revision for SIGN opinion 8: Expand the impact statement to discuss fairness in ranking/ad-targeting applications, potential harms from noisy or biased rankings, and any environmental/compute considerations of the algorithms.\n\n- POL: The authors explicitly state that the work is theoretical and has no negative social impact, which is an honest (if brief) ethical assessment appropriate for a pure-theory contribution. Evidence anchors: SRC-025.\n\n- POL: The paper motivates label ranking via ad targeting, an application with potential fairness and manipulation implications, but does not discuss any ethical risks of that application domain. Evidence anchors: SRC-002, SRC-004.\n\n- Suggested revision for POL opinion 4: Add one or two sentences acknowledging that ranking/ad-targeting systems can have fairness and societal implications, and clarify that the paper's guarantees are distributional and do not address such harms."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 5,
+              "average": 4.666666666666667,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 5,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 5,\n  \"completeness\": 5,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "- No experimental results limit the impact of the work.",
+            "test_text": "- QUAL: The paper is entirely theoretical and contains no empirical validation;\n\nwhile acceptable for a theory contribution, there is no experimental check of the constants, the practical behavior of the MFAS-based aggregation, or the tightness of the Õ(kr) top-r bound. Evidence anchors: SRC-005, SRC-010.\n\n- Suggested revision for QUAL opinion 5: Consider adding small-scale synthetic experiments (Gaussian marginals, controlled η) to illustrate sample-complexity scaling and the gap between the improper and proper learners.\n\n- Suggested revision for SIGN opinion 3: Include a small synthetic or semi-synthetic experiment (e.g., Mallows/Bradley-Terry-Mallows noise) to demonstrate the practical behavior of the proper learner versus standard pairwise-reduction baselines, even if the contribution is theoretical.\n\n- Suggested revision for SIGN opinion 4: Quantify the practical speed/memory advantage with a simple timing table comparing improper vs. proper inference as a function of k.\n\n- Suggested revision for SIGN opinion 6: Add a comparison table of sample complexities (naive KT-based vs. proposed top-r) across r values to make the improvement magnitude immediately visible.\n\n- Suggested revision for ORIG opinion 7: If feasible, add a small synthetic experiment on Gaussian-generated LSFs with controlled η to empirically validate the Kendall-Tau and top-r guarantees;\n\notherwise, explicitly acknowledge the absence of empirical validation as a scope limitation."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 5,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 5
+            },
+            "ref_text": "However, the algorithm is generalized to any k (improperly), and is further used to obtain a proper learner using the ellipsoid method.\nWhen the error is measured by top-r disagreement loss, the proper learner also achieves improved sample complexity comparing to a naive invocation of the improper learner. The paper is very well-written with technical highlights appropriately placed and the analysis is sound.\n\nThe current work studies bounded noise type. Is there any possibility or evidence of extending it to more challenging noise types, e.g. adversarial noise?\n\nQuality: The submission is technically sound. All claims are well-supported with proofs.",
+            "test_text": "- QUAL: The two-stage construction is mathematically coherent: the binary decomposition into O(k²) Massart halfspace subproblems is followed by a second-order conic program enforcing (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂, and the reduction from KT distance to the angle metric d_angle is explicitly justified via Lemma 2. Evidence anchors: SRC-008, SRC-016, SRC-017.\n\n- QUAL: The top-r analysis rests on a clean geometric decomposition: top-1 disagreement is expressed as a sum over cone disagreement regions, and the single-face perturbation bound (Claim 3) plus Nazarov's Gaussian surface area bound (Lemma 5) yield the O(√log k) factor. Evidence anchors: SRC-019, SRC-020, SRC-021, SRC-022.\n\n- QUAL: The feasibility argument for the convex program relies on setting φ = 2(cε)², which is only valid for sufficiently small ε; the paper does not state the explicit ε threshold or handle the regime where ε is not small, leaving the claimed guarantee's domain of validity underspecified. Evidence anchors: SRC-018.\n\n- QUAL: The runtime claim of sample-polynomial time for the proper learner depends on the ellipsoid algorithm over a feasible region whose inscribed ball radius is only r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} (Claim 2); the paper asserts polynomial runtime from this but the argument is deferred and the conditioning bound is a key technical bottleneck not demonstrated in the main text. Evidence anchors: SRC-009, SRC-017."
+          },
+          "SIGN-BRD": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Significance: The paper is the first to study a very natural problem and so I think it is quite significant. Ranking functions have many applications and developing robust algorithms for learning ranking functions can have good practical impact. On the theoretical front, these problems are also clearly of interest to the NeurIPS community. As mentioned on page 2 of the paper, the case of $k = 2$ captures the problem of learning halfspaces with Massart noise - the best paper award winner of NeurIPS 2019 was on this topic.",
+            "test_text": "- SIGN: The paper addresses a broadly relevant theoretical gap—provable learning of noisy label ranking—and its reduction plus geometric tools (Lemma 1, cone-disagreement bound) are explicitly framed as reusable in other distribution-specific multiclass settings. Evidence anchors: SRC-010, SRC-005.\n\n- Suggested revision for SIGN opinion 1: Add a short paragraph in the conclusion concretely enumerating which other multiclass/ranking settings the angle-to-top-r lemma and the compression CP could plausibly extend to (e.g., isotropic log-concave marginals, top-r multiclass), to make the broader-impact claim more falsifiable.\n\n- SIGN: The scope is restricted to Gaussian marginals and linear sorting functions, and the paper itself notes the extension to broader distribution classes is only partial, which limits the breadth of the claimed impact. Evidence anchors: SRC-011, SRC-004."
+          },
+          "SIGN-IMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "This is primarily a theoretical paper and so the authors have mentioned that it doesn't have any negative social impact.\nNo",
+            "test_text": "- SIGN: The paper motivates LR via ad targeting, indicating a real-world application, but does not discuss failure modes or when the method should not be used. Evidence anchors: SRC-002, SRC-005.\n\n- Suggested revision for SIGN opinion 9: Add a brief discussion of deployment caveats—e.g., sensitivity to the bounded-noise assumption and Gaussian-marginal assumption—and when practitioners should avoid the method."
+          }
+        },
+        "only_ref_tag": [],
+        "only_test_tag": [
+          "CLAR-FIG",
+          "ORIG-EXP",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-PLG",
+          "QUAL-CMP",
+          "QUAL-REP",
+          "QUAL-STA",
+          "SIGN-SOT"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8078199028968811,
+        "bertscore_precision": 0.7884085178375244,
+        "bertscore_recall": 0.8282111883163452,
+        "bleu": 0.004227851736831882,
+        "rougeL": 0.05086182537439955
+      },
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.333333333333333,
+        "claim_extraction": "claim",
+        "clarity": 4,
+        "completeness": 4,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 4,\n  \"clarity\": 4\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.975,
+          "BERT-F1": 80.78199028968811,
+          "BERT.": null,
+          "BLEU": 0.42278517368318824,
+          "Clarity": 4.25,
+          "Complete.": 164.28571428571428,
+          "Correct.": null,
+          "Correctness": 3.5,
+          "Ground.": null,
+          "Grounding": 5.0,
+          "Paper.": 4.2,
+          "ROUGE-L": 5.086182537439956,
+          "Thoro.": null,
+          "Thoroughness": 3.125,
+          "Verifiability": 4.0,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 164.28571428571428
+          }
+        },
+        "input_label": "dgWo-UyVEsa",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.975,
+          "BERT.": 80.78199028968811,
+          "BLEU": 0.42278517368318824,
+          "Clarity": 4.25,
+          "Complete.": 164.28571428571428,
+          "Correct.": 3.5,
+          "Ground.": 5.0,
+          "Paper.": 4.2,
+          "ROUGE-L": 5.086182537439956,
+          "Thoro.": 3.125,
+          "Verify.": 4.0
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 164.28571428571428
+          }
+        },
+        "input_label": "dgWo-UyVEsa",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.975,
+      "BERT-F1": 80.78199028968811,
+      "BERT.": null,
+      "BLEU": 0.42278517368318824,
+      "Clarity": 4.25,
+      "Complete.": 164.28571428571428,
+      "Correct.": null,
+      "Correctness": 3.5,
+      "Ground.": null,
+      "Grounding": 5.0,
+      "Paper.": 4.2,
+      "ROUGE-L": 5.086182537439956,
+      "Thoro.": null,
+      "Thoroughness": 3.125,
+      "Verifiability": 4.0,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 164.28571428571428
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/round-test/assessments/e0/candidate-0001/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/request.json",
+    "sha256": "76155c3bdc03ba107cfd7a829366bb70c362517c34caf1992f7d9a90d40e5ee5"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.975,
+      "BERT.": 80.78199028968811,
+      "BLEU": 0.42278517368318824,
+      "Clarity": 4.25,
+      "Complete.": 164.28571428571428,
+      "Correct.": 3.5,
+      "Ground.": 5.0,
+      "Paper.": 4.2,
+      "ROUGE-L": 5.086182537439956,
+      "Thoro.": 3.125,
+      "Verify.": 4.0
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 164.28571428571428
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 9,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

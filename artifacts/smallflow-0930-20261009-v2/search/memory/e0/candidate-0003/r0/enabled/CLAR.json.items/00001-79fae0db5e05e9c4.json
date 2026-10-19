@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "eb438461c3e4b9008cf9fa1bc9d9d7a0abc926233e7504812cd21182c0041ff8",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287",
+      "review_sha256": "f0470bd521c1fc3e1bb9c5a38b18959b111c0b9014403f54367043713c7aba4a"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "d1bdf13a9af4813839616f3dfe72c12c961e1d90f0af58cab3b58be58dd29088",
+    "item_id": "c108c4d471b67a866de9d02fcb940c75090f666ef7f5ad356c613b75299ccc32",
+    "payload": {
+      "content": "Reusable CLAR review guidance for PTQ/vision-transformer papers. Strengths to look for: standard section organization (Intro, Related Works, Methodology, Experiments, Conclusion) with a methodology narrative that proceeds logically from preliminaries through each proposed component; consistent core notation for the transformer forward pass and the quantization function (Delta, bit-width b, clip/round); well-structured result tables with clear headers (Model, Dataset, Method, W-bit, A-bit, Model size, accuracy/mAP) and consistent marking of mixed-precision entries. Common weaknesses to check: (1) algorithm described only in prose with no pseudocode/algorithm box for an alternating search over quantization intervals, making exact reproduction hard; (2) underspecified implementation details such as a search-space parameter C introduced but never assigned a value, and vague initialization descriptions; (3) terminology/symbol inconsistency (e.g., L_ranking vs L_rank; model name in text not matching tables); (4) ranking-loss equations whose indices and dimensions are only loosely described and whose hinge/margin parameter is not clearly connected to the margin discussion; (5) mixed-precision sensitivity metrics where the tensors in the equation (e.g., Y and Y-hat) are undefined and it is unclear which tensor the nuclear norm/perturbation term applies to; (6) bias-correction derivations that jump from an expectation identity to the practical 'subtract from bias' step without intermediate algebra or shape/aggregation clarification; (7) figures referenced for multiple distinct claims (architecture diagram and attention-order-change evidence) without enough caption/axis/color-scale detail to verify; (8) claims that nuclear norms are shown in a figure without quantitative per-layer plots or bit-width assignments. Actionable fixes: add a self-contained algorithm box (inputs, update order, stopping criterion, outputs); state parameter values and initialization rules; unify symbols and model names; define every index and tensor in loss/metric equations; add intermediate derivation steps; expand figures with labeled axes, color scales, and per-layer quantitative plots. Correction note: do not assume any specific equation numbers, parameter names, or figure contents apply to a new paper; verify each against the current submission before asserting it.",
+      "reviewer_dimension": "CLAR",
+      "topic": "CLAR review of a PTQ method for vision transformers: organization, notation, and figure clarity"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

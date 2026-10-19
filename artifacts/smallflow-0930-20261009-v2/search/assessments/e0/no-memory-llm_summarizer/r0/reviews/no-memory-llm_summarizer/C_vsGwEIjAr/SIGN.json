@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T07:35:48.599606+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "9573c68f9cafb030340fdf9f055c37e3819db10e5b0f0e3b24b1aed46ff0fc97",
+    "request_sha256": "6df1b4c5902294219194cfc5d6374b7b90b0ce6318d1c6afe155cf754b786d62",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "dd86331c3881d845be5d627f24d9ec9a91c01efb96099b4a4b93da1824cb8cc9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper investigates why different neural network models (varying architecture, optimiser, learning rate, initialisation, training objective) make highly similar errors on ImageNet. It introduces the concept of \"dichotomous data difficulty\" (DDD): most ImageNet validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), with only ~42.5% of images being \"in-between\" and thus able to differentiate models. The authors show this pattern holds across 13 ResNet-18 variants and 11 radically different SOTA models (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarial ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP). They demonstrate that removing trivial and impossible images reveals pronounced model differences (error consistency drops toward zero), and that humans can predict which images are trivial/impossible for CNNs with 81.4% accuracy. DDD is also shown to persist in CIFAR-100 and a synthetic Gaussian dataset.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important and widely relevant problem—the validity of model comparison and benchmark evaluation—by showing that a dataset property (DDD) rather than inductive bias dominates model decision agreement, which is likely to influence multiple research areas including benchmarking, dataset construction, and model evaluation methodology.\n  evidence_anchors: [SRC-001, SRC-004, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The finding that DDD is not unique to ImageNet but also appears in CIFAR-100 and a synthetic Gaussian dataset broadens the relevance of the contribution beyond a single benchmark, suggesting a general dataset-level phenomenon.\n  evidence_anchors: [SRC-011, SRC-007]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by quantifying DDD (e.g., trivial/impossible proportions) for CIFAR-100 and Gaussian in the main text rather than deferring to the appendix.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the computer vision domain, the paper provides a concrete, actionable diagnostic (error consistency on in-between images) and demonstrates that removing trivial/impossible images reveals model differences that are otherwise masked, which is directly useful for benchmarking and architecture comparison.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: Provide a public, reusable list of the trivial/impossible/in-between image splits to maximize practical adoption by the community.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The paper extends the analysis to radically different SOTA model classes (self-supervised, semi-supervised, transformer, recurrent, adversarially trained, CLIP), showing the phenomenon is not an artifact of one model family, which strengthens domain relevance.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The paper does not claim accuracy improvements over SOTA; instead its significance lies in a methodological/analytical contribution—demonstrating that high error consistency (~0.7) across models is driven by DDD and that removing trivial/impossible images drives consistency toward zero, revealing genuinely independent decision boundaries.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: Add statistical support (e.g., confidence intervals or significance tests) for the error-consistency differences between original and subsampled conditions to make the magnitude of the effect more rigorous.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The claim that model differences become \"pronounced\" after subsampling is supported by error-consistency plots, but the paper does not report whether the subsampled models retain comparable accuracy or whether the revealed differences correspond to meaningful performance differences, leaving the practical significance of the revealed differences partially unquantified.\n  evidence_anchors: [SRC-013, SRC-009]\n  confidence: 3\n  actionable_suggestion: Report accuracy and per-class performance of models trained/evaluated on in-between images to show that revealed differences are not merely noise.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper includes a thoughtful ethics statement covering environmental impact (quantified GPU energy and CO2, with compensation), participant consent for the psychophysical experiment, and removal of potentially problematic ImageNet images, demonstrating awareness of societal and environmental ramifications.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The human psychophysical result (81.4% accuracy in predicting CNN-difficult images) has practical implications for cognitive science and neuroscience, suggesting that difficulty-selected images may be especially informative for brain-machine comparisons.\n  evidence_anchors: [SRC-016, SRC-014]\n  confidence: 4\n  actionable_suggestion: Discuss more explicitly how practitioners should select images for human-vs-machine comparisons based on the DDD framework.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: While the paper notes that ImageNet contains problematic \"person\" categories and removes some images, it does not deeply discuss fairness implications of DDD—e.g., whether trivial/impossible images are unevenly distributed across classes or demographic groups, which could bias model evaluation.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an analysis of whether DDD is uniform across classes/subtrees, and discuss potential fairness consequences for benchmark-driven model selection.\n\nKey questions for the authors:\n- Can you quantify DDD (trivial/impossible/in-between proportions) for CIFAR-100 and the Gaussian dataset in the main text to substantiate the generality claim?\n- After removing trivial and impossible images, do the revealed model differences correspond to meaningful accuracy or robustness differences, or are they largely noise?\n- Is DDD uniformly distributed across ImageNet classes and the \"person\" subtree, and could this introduce fairness or evaluation biases?\n- What concrete guidance can you offer practitioners for constructing difficulty-balanced datasets, given that the causes of DDD remain unclear?\n- How sensitive are the reported error-consistency values to the choice of the \"all except one\" threshold used to define trivial/impossible images?\n\nRecommendation: Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "b3580ba463d68cde7dc8a127d77dcfe3384e3d46e00b5a62c9361fd8fc4b6cf2",
+      "prompt_sha256": "6df1b4c5902294219194cfc5d6374b7b90b0ce6318d1c6afe155cf754b786d62"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)\n\"The power of a generalization system follows directly from its biases\" (Mitchell 1980). Today, CNNs are incredibly powerful generalisation systems---but to what degree have we understood how their inductive bias influences model decisions? We here attempt to disentangle the various aspects that determine how a model decides. In particular, we ask: what makes one model decide differently from another? In a meticulously controlled setting, we find that (1.) irrespective of the network architecture or objective (e.g. self-supervised, semi-supervised, vision transformers, recurrent models) all models end up with a similar decision boundary. (2.) To understand these findings, we analysed model decisions on the ImageNet validation set from epoch to epoch and image by image. We find that the ImageNet validation set, among others, suffers from dichotomous data difficulty (DDD): For the range of investigated models and their accuracies, it is dominated by 46.0% \"trivial\" and 11.5% \"impossible\" images (beyond label errors). Only 42.5%  of the images could possibly be responsible for the differences between two models' decision boundaries. (3.) Only removing the \"impossible\" and \"trivial\" images allows us to see pronounced differences between models. (4.) Humans are highly accurate at predicting which images are \"trivial\" and \"impossible\" for CNNs (81.4%). This implies that in future comparisons of brains, machines and behaviour, much may be gained from investigating the decisive role of images and the distribution of their difficulties.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "dd86331c3881d845be5d627f24d9ec9a91c01efb96099b4a4b93da1824cb8cc9",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "ad6a0978ca0181fa3c0f8654af07d6e657b00d42f4f4ad8881d870856c72c572",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper investigates why different neural network models (varying architecture, optimiser, learning rate, initialisation, training objective) make highly similar errors on ImageNet. It introduces the concept of \"dichotomous data difficulty\" (DDD): most ImageNet validation images are either \"trivial\" (all models correct) or \"impossible\" (all models wrong), with only ~42.5% of images being \"in-between\" and thus able to differentiate models. The authors show this pattern holds across 13 ResNet-18 variants and 11 radically different SOTA models (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarial ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP). They demonstrate that removing trivial and impossible images reveals pronounced model differences (error consistency drops toward zero), and that humans can predict which images are trivial/impossible for CNNs with 81.4% accuracy. DDD is also shown to persist in CIFAR-100 and a synthetic Gaussian dataset.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important and widely relevant problem—the validity of model comparison and benchmark evaluation—by showing that a dataset property (DDD) rather than inductive bias dominates model decision agreement, which is likely to influence multiple research areas including benchmarking, dataset construction, and model evaluation methodology.\n  evidence_anchors: [SRC-001, SRC-004, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The finding that DDD is not unique to ImageNet but also appears in CIFAR-100 and a synthetic Gaussian dataset broadens the relevance of the contribution beyond a single benchmark, suggesting a general dataset-level phenomenon.\n  evidence_anchors: [SRC-011, SRC-007]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by quantifying DDD (e.g., trivial/impossible proportions) for CIFAR-100 and Gaussian in the main text rather than deferring to the appendix.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the computer vision domain, the paper provides a concrete, actionable diagnostic (error consistency on in-between images) and demonstrates that removing trivial/impossible images reveals model differences that are otherwise masked, which is directly useful for benchmarking and architecture comparison.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: Provide a public, reusable list of the trivial/impossible/in-between image splits to maximize practical adoption by the community.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The paper extends the analysis to radically different SOTA model classes (self-supervised, semi-supervised, transformer, recurrent, adversarially trained, CLIP), showing the phenomenon is not an artifact of one model family, which strengthens domain relevance.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The paper does not claim accuracy improvements over SOTA; instead its significance lies in a methodological/analytical contribution—demonstrating that high error consistency (~0.7) across models is driven by DDD and that removing trivial/impossible images drives consistency toward zero, revealing genuinely independent decision boundaries.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: Add statistical support (e.g., confidence intervals or significance tests) for the error-consistency differences between original and subsampled conditions to make the magnitude of the effect more rigorous.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The claim that model differences become \"pronounced\" after subsampling is supported by error-consistency plots, but the paper does not report whether the subsampled models retain comparable accuracy or whether the revealed differences correspond to meaningful performance differences, leaving the practical significance of the revealed differences partially unquantified.\n  evidence_anchors: [SRC-013, SRC-009]\n  confidence: 3\n  actionable_suggestion: Report accuracy and per-class performance of models trained/evaluated on in-between images to show that revealed differences are not merely noise.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper includes a thoughtful ethics statement covering environmental impact (quantified GPU energy and CO2, with compensation), participant consent for the psychophysical experiment, and removal of potentially problematic ImageNet images, demonstrating awareness of societal and environmental ramifications.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The human psychophysical result (81.4% accuracy in predicting CNN-difficult images) has practical implications for cognitive science and neuroscience, suggesting that difficulty-selected images may be especially informative for brain-machine comparisons.\n  evidence_anchors: [SRC-016, SRC-014]\n  confidence: 4\n  actionable_suggestion: Discuss more explicitly how practitioners should select images for human-vs-machine comparisons based on the DDD framework.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: While the paper notes that ImageNet contains problematic \"person\" categories and removes some images, it does not deeply discuss fairness implications of DDD—e.g., whether trivial/impossible images are unevenly distributed across classes or demographic groups, which could bias model evaluation.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an analysis of whether DDD is uniform across classes/subtrees, and discuss potential fairness consequences for benchmark-driven model selection.\n\nKey questions for the authors:\n- Can you quantify DDD (trivial/impossible/in-between proportions) for CIFAR-100 and the Gaussian dataset in the main text to substantiate the generality claim?\n- After removing trivial and impossible images, do the revealed model differences correspond to meaningful accuracy or robustness differences, or are they largely noise?\n- Is DDD uniformly distributed across ImageNet classes and the \"person\" subtree, and could this introduce fairness or evaluation biases?\n- What concrete guidance can you offer practitioners for constructing difficulty-balanced datasets, given that the causes of DDD remain unclear?\n- How sensitive are the reported error-consistency values to the choice of the \"all except one\" threshold used to define trivial/impossible images?\n\nRecommendation: Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

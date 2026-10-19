@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "fcdac791b3bd04537cabf89650322d5ab5c627fd5fadfbabdb212cb54f1b14e3",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "ORIG",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "3efdbcb4c6540dcca9530cc248597d8e5d75ea3f7298dfd4285bff6911eca974",
+      "review_sha256": "835e12a256f3e537f298ae1ead7b70aa4cc8428f05418eeee71bd5623e5f1e7c"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "acd0bb37cf1feecbc8fe0ea57af1e8622ffeaf08b56500fb8eb6e5d4642efea1",
+    "item_id": "56a46d36d8844d6a2c3d67a5e559d6f5f3743c389860dda804d743e9536f75cd",
+    "payload": {
+      "content": "Reusable ORIG review experience for PTQ-for-vision-transformers papers. Key patterns: (1) ORIG-PROB strength when the paper explicitly formulates PTQ for ViTs and motivates it via CNN-vs-transformer structural mismatch; weakness when the problem is a domain transfer of existing PTQ with no new dataset/benchmark and an unsupported 'first' claim. (2) ORIG-MTH strength for a ranking-aware quantization objective that adds a pairwise hinge ranking loss over attention-map entries to preserve relative order; weakness when similarity-aware interval search resembles correlation-based scale optimization (EasyQuant), bias correction follows data-free quantization, and mixed precision is explicitly inspired by HAWQ-v2. (3) ORIG-ANL strength for the empirical insight that quantizing attention layers perturbs attention-value ordering and that layer sensitivity links to nuclear norm of attention maps/features; weakness when such analysis is motivation-only with no controlled isolation of the ranking loss. (4) ORIG-EXP strength for broad coverage (ViT-B/L, DeiT-S/B, DETR; CIFAR-10/100, ImageNet, COCO) with component ablations; weakness when the protocol is derivative (re-implemented CNN PTQ baselines, standard top-1/mAP, no transformer-specific benchmark). (5) ORIG-COM strength when components coherently target distinct error sources (magnitude, ordering, bias, layer sensitivity); weakness when mixed precision is a direct HAWQ-v2 Pareto-frontier application with nuclear norm substituted for Hessian trace and no justification. (6) ORIG-NEG neutral when no negative results or critical assessment of existing PTQ beyond accuracy comparisons. Correction note: do not treat any prior-paper fact as applying to the current paper; anchor all claims to the current paper's own evidence.",
+      "reviewer_dimension": "ORIG",
+      "topic": "ORIG review of post-training quantization for vision transformers"
+    },
+    "role": "ORIG",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "3efdbcb4c6540dcca9530cc248597d8e5d75ea3f7298dfd4285bff6911eca974"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

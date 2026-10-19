@@ -1,0 +1,413 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-WRT",
+        "ORIG-ANL",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "QUAL-REP",
+        "SIGN-BRD",
+        "SIGN-DOM"
+      ],
+      "paper_id": "C_vsGwEIjAr",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-WRT",
+        "ORIG-ANL",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "QUAL-REP",
+        "SIGN-BRD",
+        "SIGN-DOM"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/stages/classify/result-001.jsonl",
+    "sha256": "688394c2773d32dddea74bc6f80838d2626dd4e5c0c62f2f6c49baca3e189338"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/integrity/evaluation.json",
+    "sha256": "95191846f0e90feae84952f02b74c83a8538f57c8e0e030c43ff70e3c0105edd"
+  },
+  "paper_ids": [
+    "C_vsGwEIjAr"
+  ],
+  "papers": {
+    "C_vsGwEIjAr": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 2,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 2,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "2. I found the paper to be relatively clearly written and concise.\n\n- the writing is very engaging and overall very good\n\n- the paper is very well structured, and offers many control experiments in the\nsupplement\n\n- minor: in A.4, the last paragraph is a copy from the first paragraph and footnote 6/7 are the same\n\nI think the paper is very well written, and the empirical experiments are\nconducted thoroughly and without any obvious flaws.\n\n*Writing*: To me, the most insightful aspect of this paper are the psychophysical experiments.\nHowever, most of the paper is about identifying DDD / analysing example difficulty (fig 3,4,5).\nSo, I think the paper will be more interesting to the community if the main paper has more emphasis on (i) results of both psychophysical experiments and (ii) model similarity results with DDD-free datasets, and less emphasis on (i) robustness of DDD results w.r.t. hyper-parameters, (ii) example difficulty analysis during training and (iii) discussion.\nHowever, this probably requires significant restructuring..\n\n(-) I think the paper (as of now) overemphasizes results that are not significantly novel.\nHowever, this is minor and hopefully can be fixed (see above).",
+            "test_text": "- CLAR: The paper is organized around a clear, well-signposted narrative (abstract claims 1–4, then Introduction → Methods → Results → Discussion), and the central concept DDD is defined and reused consistently. Evidence anchors: SRC-001, SRC-003, SRC-010.\n\n- CLAR: The title contains a typo ('TIVIAL' instead of 'TRIVIAL'), which is the first thing a reader sees and undermines perceived care in a paper whose central term is 'trivial'. Evidence anchors: SRC-001.\n\n- Suggested revision for CLAR opinion 2: Correct the title to 'TRIVIAL OR IMPOSSIBLE…'.\n\n- CLAR: The definition of 'trivial' and 'impossible' shifts between sections: the abstract and Section 3.2 use 'all except one model' (46.0% trivial, 11.5% impossible), while Section 3.1 and Figure 5 use 'all models' (48.2% trivial, 14.3% impossible), and the Introduction says 'nearly 60%', so the reader cannot tell which threshold applies where. Evidence anchors: SRC-003, SRC-010, SRC-012.\n\n- Suggested revision for CLAR opinion 3: State the exact criterion (e.g., 'correct for all N models' vs. 'correct for all but one') once in Methods and use it consistently, or explicitly flag the two thresholds and why each is used.\n\n- CLAR: The psychophysical experiment is described with a potentially confusing trial count: 'Observers performed 149 self-paced trials' while the paper reports 81.36% accuracy and Figure 1 shows six pairs, so the reader cannot easily reconstruct how 149 trials map onto the image-pair design. Evidence anchors: SRC-007, SRC-016.\n\n- Suggested revision for CLAR opinion 5: Clarify the trial structure (number of pairs, repetitions, counterbalancing) and how accuracy is computed from the 149 trials.\n\n- Suggested revision for SIGN opinion 2: Move at least one quantitative DDD histogram or error-consistency result for CIFAR-100 and the Gaussian dataset into the main text to substantiate the 'beyond ImageNet' claim.\n\n- Suggested revision for ORIG opinion 1: Formalize DDD as a measurable dataset statistic (e.g., a difficulty-dichotomy index) with a precise definition and threshold, so future work can quantify it across datasets beyond the qualitative 'trivial/impossible/inconclusive' split.\n\n- Suggested revision for ORIG opinion 3: Clarify explicitly that the contribution is analytical/empirical rather than algorithmic, and consider proposing a concrete subsampling or curriculum procedure derived from DDD as a methodological artifact."
+          },
+          "ORIG-ANL": {
+            "judge_scores": {
+              "actionability": 3,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "- DDD-free datasets can be used to potentially improve ensemble performance (e.g. ensembling models with decisions that are least correlated on the set of in-between images).\n*Psychophysical experiments*: The results (and design) of the new follow-up experiment are interesting! Along with the first human study, I think these experiments adequately address my initial concern about limited analysis of trivial/in-between/impossible. These experiments add a new dimension to the example difficulty research direction, which has so far only focused on summary statistics obtained while training the model.\n\nThe insights are very significant and novel, and I feel this paper is a very important contribution.\nNO.\n\n- The psychophysical experiment results in section 3.4 are quite surprising, and suggest that humans and CNNs share a similar notion of image difficulty (albeit at a coarse level).\n\n[R1] Hacohen, G., Choshen, L. and Weinshall, D., 2020, November. Let’s agree to agree: Neural networks share classification order on real datasets. In International Conference on Machine Learning (pp. 3950-3960). PMLR.\n[R2] Agarwal, C., D'souza, D. and Hooker, S., 2020. Estimating example difficulty using variance of gradients. arXiv preprint arXiv:2008.11600.\n[R3] Baldock, R.J., Maennel, H. and Neyshabur, B., 2021. Deep Learning Through the Lens of Example Difficulty. arXiv preprint arXiv:2106.09647.\n[R4] Mangalam, K. and Prabhu, V.U., 2019. Do deep neural networks learn shallow learnable examples first?.\n\n- DDD / example difficulty needs to be taken into account while measuring model similarity and current approaches (eg. representation similarity methods) do not take this into account.",
+            "test_text": "- SIGN: For the computer-vision benchmarking domain, the paper provides a concrete, actionable diagnostic (error consistency plus trivial/impossible subsampling) that explains why architecture and objective changes often appear not to matter. Evidence anchors: SRC-006, SRC-008, SRC-013.\n\n- SIGN: The paper's central empirical result—that error consistency stays around 0.7 across architecture, optimiser, learning-rate, initialisation, and hardware-randomness changes, and that removing trivial/impossible images drives consistency toward zero—is a substantial, consistent finding across many controlled conditions and 11 diverse SOTA models. Evidence anchors: SRC-004, SRC-008, SRC-012.\n\n- Suggested revision for ORIG opinion 2: Discuss how the DDD fraction would change with a different or larger model population, and whether a model-independent definition of image difficulty is possible.\n\n- ORIG: The methodology is largely a controlled application of existing tools (error consistency κ, RSA, epoch-by-epoch decision tracking) rather than a new algorithm; the novelty lies in the analysis, not the method. Evidence anchors: SRC-006, SRC-008.\n\n- ORIG: The epoch-by-epoch and image-by-image analysis yields a genuinely novel insight: despite minimal accuracy change between epochs, ~12.37% of classification decisions swap each epoch, and some images are 'forgotten' after learning-rate steps, challenging the assumption of gradual improvement. Evidence anchors: SRC-009.\n\n- ORIG: The paper provides a compelling critical insight that DDD is amplified but not caused by label errors, showing that label-cleaning alone will not resolve the model-differentiation problem. Evidence anchors: SRC-011."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 2,
+              "average": 3.25,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 2,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "- The purpose of Figure 4 is unclear. The takeways reported from figure 4 are already known observations from previous works. [R5, R6] discusses learning order and [R4] discusses training time as a proxy for example difficulty.\n\n- \"...all models end up with a similar decision boundary\". This statement is incorrect.\nWhile models with similar decision boundaries will make similar errors, it is not necessary that models that make similar errors have similar decision boundaries. There is a separate line of work [R7, R8] that study feature learning and decision boundaries despite differing inductive biases of different architectures.\n\n[R5] Toneva, M., Sordoni, A., Combes, R.T.D., Trischler, A., Bengio, Y. and Gordon, G.J., 2018. An empirical study of example forgetting during deep neural network learning. arXiv preprint arXiv:1812.05159.\n[R6] Kalimeris, D., Kaplun, G., Nakkiran, P., Edelman, B., Yang, T., Barak, B. and Zhang, H., 2019. Sgd on neural networks learns functions of increasing complexity. Advances in Neural Information Processing Systems, 32, pp.3496-3506.\n\n[R7] Wang, L., Hu, L., Gu, J., Wu, Y., Hu, Z., He, K. and Hopcroft, J., 2018. Towards understanding learning representations: To what extent do different neural networks learn the same representation. arXiv preprint arXiv:1810.11750.\n[R8] Shah, H., Tamuly, K., Raghunathan, A., Jain, P. and Netrapalli, P., 2020. The pitfalls of simplicity bias in neural networks. arXiv preprint arXiv:2006.07710.\nNO.\n\nThanks for the response. The rebuttal addresses my concerns about label errors, trivial vs. in-between vs. impossible images (the new experiment design addresses this), and contextualising results w.r.t. previous works.\nHowever, I still have questions/concerns about (i) past work on example difficulty vs. DDD phenomenon and (ii) validity and usefulness of DDD-free datasets:\n\n> As you pointed out, a number of papers investigated easy and hard examples---e.g. references R2--R4 for MNIST/CIFAR, and R1 for ImageNet.\nThus, where is the difference to DDD?\nWhile it was known that models often make similar errors /learn examples in the same order, it was unclear whether this was caused by models or by data.\nI am not entirely convinced by this argument. Based on my understanding of  prior work on easy/hard examples, the results show that models _with different architectures_ have a similar \"learning order\".\nThat is, the examples that are easy  (learned first) and hard (learned towards the end) are similar for different architecture. This strongly suggests that data has an over-sized impact on model decisions, independent of which model architecture is used.\n\n(+) My primary concerns about limited analysis of trivial/impossible images, connections to work on example difficulty and DDD-free datasets have been addressed.",
+            "test_text": "- QUAL: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a), dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and representation-level comparisons (Mehrer et al. 2020; Kornblith et al. 2019), and explicitly contrasts its findings with underspecification (D'Amour et al. 2020). Evidence anchors: SRC-005, SRC-014."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.333333333333333,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 5,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 5
+            },
+            "ref_text": "Weaknesses:\nOverall, I wish the authors had focused more on what seems to me as the most supported claim the authors can make given their experiments: around half of the images in existing test sets are not providing meaningful signal about the performance of today's models, and the consequence of this might be that existing evaluation approaches are hiding or at least downplaying the differences between models. All the authors show is that within this \"difficult\" set, models make different errors. Are these errors just randomly distributed between all the images? Are they clustered around certain classes? If we just focus on this \"difficult\" set, how do standard classification metrics differ between models?\n\nTo me, the claims the authors make about \"difficulty\" are far less supported and require significant additional work. As it stands, the wording used by the authors may be potentially misleading. How can we be confident that these images are \"difficult\"? Isn't it possible that these images may simply contain multiple possible plausible labels, and annotators disagreed? Existing work has shown relatively high disagreement rates [1], [2] in image classification datasets among annotators.\n[1] Joshua C. Peterson*, Ruairidh M. Battleday*, Thomas L. Griffiths, & Olga Russakovsky (2019). Human uncertainty makes classification more robust. In Proceedings of the IEEE International Conference on Computer Vision.\n[2] Mitchell L. Gordon, Kaitlyn Zhou, Kayur Patel, Tatsunori Hashimoto, and Michael S. Bernstein. 2021. The Disagreement Deconvolution: Bringing Machine Learning Performance Metrics In Line With Reality. Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.\n\nAlso, why did the authors not ask annotators whether an image would fall into the 3rd \"difficult\" category?\nNO.\n\n- DDD-free datasets can be used to potentially improve ensemble performance (e.g. ensembling models with decisions that are least correlated on the set of in-between images).\n*Psychophysical experiments*: The results (and design) of the new follow-up experiment are interesting! Along with the first human study, I think these experiments adequately address my initial concern about limited analysis of trivial/in-between/impossible. These experiments add a new dimension to the example difficulty research direction, which has so far only focused on summary statistics obtained while training the model.\n\n### Strengths\n- 13 variants to ResNet-18 as well as 11 SOTA models where analyzed on\nImageNet, CIFAR-100 and a gaussian toy dataset\n\n- the writing is very engaging and overall very good\n\n- the paper is very well structured, and offers many control experiments in the\nsupplement\n\nI think the paper is very well written, and the empirical experiments are\nconducted thoroughly and without any obvious flaws.\n\n**Strengths**\n- The experiments on error consistencies across (i) models trained with different hyperparameters (figure 3) and (ii) state-of-the-art models (figure 2 and figure 5) are thorough and clearly showcase the effect of dichotomous data difficulty on model predictions.\n\n- The experiment on dataset subsampling is insightful, as it suggests that that the effect of model architecture and task complexity can be amplified in the absence of DDD / dataset issues. The drop in error consistency is quite drastic, so it would be good to have the individual model accuracies reported in the paper as well.\n**Weaknesses**\n\n- Scope of empirical analysis limited.\nWhile all experiments in the paper serve to identify DDD, it is not clear if this is a dataset \"issue\" per se. Is it reasonable or even possible to curate large-scale datasets that do not have DDD? Answering these questions requires additional analysis on what it means for examples to be \"trivial\" or \"impossible\".\n\nFor example, are all \"trivial\" examples within a class similar in some aspect? are \"in-between\" images contributing the most to the model's performance? Experiments or preliminary analysis in this direction would have made the paper (and its conclusions) stronger.\n**References**\n\nThanks for the response. The rebuttal addresses my concerns about label errors, trivial vs. in-between vs. impossible images (the new experiment design addresses this), and contextualising results w.r.t. previous works.\nHowever, I still have questions/concerns about (i) past work on example difficulty vs. DDD phenomenon and (ii) validity and usefulness of DDD-free datasets:\n\n- DDD / example difficulty needs to be taken into account while measuring model similarity and current approaches (eg. representation similarity methods) do not take this into account.\n\n(+) My primary concerns about limited analysis of trivial/impossible images, connections to work on example difficulty and DDD-free datasets have been addressed.",
+            "test_text": "- QUAL: The core methodology is well-formulated: error consistency (κ) is a principled chance-corrected behavioural agreement measure, and the controlled variation protocol (changing one factor at a time: architecture, optimiser, batch size, initialisation, learning rate, hardware randomness, data order, disjoint sampling) is appropriate for isolating the effect of inductive bias. Evidence anchors: SRC-006, SRC-004.\n\n- QUAL: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by the subsampling experiment; the paper itself acknowledges 'we do not know precisely what causes DDD,' so the mechanism remains correlational rather than mechanistically established. Evidence anchors: SRC-014, SRC-015.\n\n- Suggested revision for QUAL opinion 2: Add a controlled analysis isolating candidate causes of DDD (e.g., multi-object images, unusual viewpoints, class prototypes) to move from correlation to mechanism.\n\n- QUAL: The experimental design is unusually comprehensive: 30 networks per dataset across three datasets, 60 additional control networks, epoch-by-epoch and image-by-image storage of all responses, and a broad SOTA panel (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarially trained ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP). Evidence anchors: SRC-007, SRC-012.\n\n- QUAL: The subsampling experiment (Figure 6) is the key evidence for the causal claim, but the main text does not report the accuracy of models retrained on the in-between-only subset, so it is unclear whether the reduced κ reflects genuinely independent decision boundaries or degraded/less comparable models. Evidence anchors: SRC-013, SRC-010.\n\n- Suggested revision for QUAL opinion 4: Report top-1 accuracy of models trained on the trivial/impossible-removed subset alongside κ, and verify that comparisons remain accuracy-matched.\n\n- QUAL: The 'trivial'/'impossible' thresholds are defined relative to the investigated model set ('all except one model'), which makes the 46.0%/11.5%/42.5% partition dependent on the specific panel and accuracy range; the paper does not report sensitivity of these proportions to the panel composition or the 'except one' tolerance. Evidence anchors: SRC-012, SRC-003.\n\n- Suggested revision for QUAL opinion 5: Provide a sensitivity analysis varying the panel size and the 'all except k' tolerance to show the DDD proportions are robust.\n\n- QUAL: The comparison to the label-error literature is qualitative: the paper claims DDD is 'amplified, but not caused, by label errors' and that label errors have 'only a minor influence on the None-Bar,' but no quantitative decomposition of the impossible-image set into label-error vs. genuine-difficulty components is provided. Evidence anchors: SRC-011, SRC-003.\n\n- Suggested revision for QUAL opinion 9: Quantify the overlap between the 'impossible' set and cleanlab-identified label errors, and report the residual impossible fraction after removing label errors.\n\n- SIGN: The generality of DDD is asserted for CIFAR-100 and a synthetic Gaussian dataset but the supporting evidence is deferred to the appendix, so the 'and beyond' claim in the title is not fully substantiated in the main text. Evidence anchors: SRC-007, SRC-011.\n\n- SIGN: The claim that DDD 'masks' model differences rests on a subsampling intervention whose effect could partly reflect the changed training distribution rather than only the removal of uninformative images; the paper does not fully disentangle these. Evidence anchors: SRC-011, SRC-013.\n\n- Suggested revision for SIGN opinion 6: Add a control where models are retrained on a difficulty-matched but not trivial/impossible-filtered subset, to isolate the effect of removing extreme images from the effect of the new data distribution.\n\n- Suggested revision for ORIG opinion 4: Quantify how much of the epoch-to-epoch swapping is concentrated in the 'inconclusive' image band versus trivial/impossible images, to strengthen the link between DDD and decision instability.\n\n- Suggested revision for ORIG opinion 5: Provide a quantitative decomposition of the 'None-bar' into label-error vs. genuine-difficulty contributions to make this claim more precise.\n\n- Suggested revision for ORIG opinion 6: Report the human experiment's stimulus-selection criteria and per-subject consistency more fully, and test whether human difficulty judgments transfer to the CIFAR-100 DDD effect.\n\n- ORIG: The controlled experimental design—30 networks per dataset with one-factor-at-a-time variation, plus 11 radically different SOTA models (SimCLR, ViT, CLIP, CORnet-RT, etc.)—is a substantial and well-motivated evaluation contribution. Evidence anchors: SRC-004, SRC-012.\n\n- Suggested revision for ORIG opinion 7: Add a table of the exact controlled factors and their individual error-consistency deltas to make the 'all factors matter equally little' claim directly auditable.\n\n- Suggested revision for ORIG opinion 8: Make the logical dependency between the subsampling experiment (Figure 6) and the DDD hypothesis more explicit, including a control that isolates the effect of removing extreme images from the effect of reduced dataset size."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 3,
+              "average": 3.5,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "> Afterwards, the trivial and impossible images would have to be removed. This is an easy to implement and effective approach to attain DDD-free datasets.\nIf you take a dataset, train some models, remove the \"trivial\" and \"impossible\" examples, and retrain a new model on the DDD-free dataset, it can still exhibit DDD w.r.t. the new (retrained) models? Isn't it DDD-free only w.r.t. the models trained on the \"original\" dataset?",
+            "test_text": "- QUAL: The core methodology is well-formulated: error consistency (κ) is a principled chance-corrected behavioural agreement measure, and the controlled variation protocol (changing one factor at a time: architecture, optimiser, batch size, initialisation, learning rate, hardware randomness, data order, disjoint sampling) is appropriate for isolating the effect of inductive bias. Evidence anchors: SRC-006, SRC-004."
+          },
+          "QUAL-REP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\"claim_extraction\":\"claim\",\"actionability\":5,\"grounding_specificity\":5,\"verifiability\":4,\"alignment\":3,\"completeness\":2,\"clarity\":4}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "The authors also need to detail the exact procedure used in their human study. Exactly what questions were asked, what did the interface look like, how many participants were there, how were they compensated, etc.\n\nYou've addressed my reproducibility concerns, thanks!\n\n- the experiments are well documented for reproducibility\n### Weaknesses",
+            "test_text": "- QUAL: Reproducibility is reasonably supported: code is stated to be in the supplementary material and to be released publicly, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction (Gaussian: 100 classes, 20000 train/50 test per class, class i mean 128, σ=i) are specified. Evidence anchors: SRC-007, SRC-001.\n\n- QUAL: Key training details for the ResNet-18 variants are deferred to Appendix section A.1 and not summarised in the main text, and the paper notes it 'can not distribute all models yet' due to supplementary size limits, which limits full replication of the exact model states. Evidence anchors: SRC-007, SRC-001.\n\n- Suggested revision for QUAL opinion 7: Include a concise hyperparameter table in the main text and provide a stable external link for all trained model checkpoints.\n\n- CLAR: The Methods section is thin on the concrete experimental protocol: the 'ResNet-18 variants' conditions are deferred entirely to Appendix A.1, and the reader is not told the number of models per condition, the exact hyperparameter grid, or how 'hardware randomness' was induced, which limits reproducibility from the main text. Evidence anchors: SRC-006, SRC-007.\n\n- CLAR: The Gaussian-noise dataset description is ambiguous: 'The i-th class has a mean of 128 and a standard deviation of σ = i' does not specify the range of i, whether σ is per-channel, or how classes remain separable at large i, making the synthetic control hard to reproduce. Evidence anchors: SRC-007.\n\n- CLAR: The binomial 'independent models' baseline in Figure 2 is invoked as a reference distribution but its parameters (number of models, assumed per-image difficulty/accuracy) are not given in the text, so the reader cannot verify the green curve. Evidence anchors: SRC-003, SRC-011.\n\n- Suggested revision for CLAR opinion 8: State the binomial parameters (n and p) used to generate the reference distribution in the caption or Methods.\n\n- Suggested revision for SIGN opinion 3: Provide a short recipe or released script for computing the trivial/impossible split on a new dataset so practitioners can apply the diagnostic directly."
+          },
+          "SIGN-BRD": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Strengths:\n1. The authors tackle a timely and important problem.\n\n3. The experiments that the authors conduct are fascinating and in my view point to many potential challenges in today's evaluation of image classification models which must be further explored.\n\nThe insights are very significant and novel, and I feel this paper is a very important contribution.\nNO.\n\n- Scope of empirical analysis limited.\nWhile all experiments in the paper serve to identify DDD, it is not clear if this is a dataset \"issue\" per se. Is it reasonable or even possible to curate large-scale datasets that do not have DDD? Answering these questions requires additional analysis on what it means for examples to be \"trivial\" or \"impossible\".",
+            "test_text": "- SIGN: The paper addresses a broadly important problem—whether reported model differences reflect genuine inductive-bias differences or dataset artifacts—and its DDD framing is likely to influence benchmarking, dataset-construction, and model-comparison research well beyond ImageNet. Evidence anchors: SRC-001, SRC-003, SRC-010.\n\n- Suggested revision for SIGN opinion 1: Strengthen the general claim by explicitly stating which research communities (benchmarking, dataset curation, cognitive science) should change practice and how, rather than leaving this to the discussion."
+          },
+          "SIGN-DOM": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Also, I have concerns about actionable benefits of DDD-free datasets. What insights can practitioners gain from DDD-free datasets that cannot be obtained by looking at subpopulation performance or OOD datasets? DDD-free datasets will amplify the differences that are already present but what concrete implications does this have for practitioners?",
+            "test_text": "- SIGN: The domain benefit is demonstrated almost exclusively on classification accuracy/error consistency; it is not shown whether DDD affects other vision tasks (detection, segmentation) or non-vision modalities, limiting demonstrated domain reach. Evidence anchors: SRC-012, SRC-014.\n\n- Suggested revision for SIGN opinion 4: Add at least one non-classification or non-vision experiment, or explicitly scope the claim to image classification benchmarks."
+          }
+        },
+        "only_ref_tag": [
+          "ORIG-MTH"
+        ],
+        "only_test_tag": [
+          "CLAR-NOT",
+          "ORIG-COM",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-ETH",
+          "POL-IMP",
+          "POL-PLG",
+          "QUAL-STA"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8152793049812317,
+        "bertscore_precision": 0.8059207797050476,
+        "bertscore_recall": 0.8272004723548889,
+        "bleu": 0.003463397715232049,
+        "rougeL": 0.0797272488853921
+      },
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.166666666666667,
+        "claim_extraction": "claim",
+        "clarity": 4,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.64375,
+          "BERT-F1": 81.52793049812317,
+          "BERT.": null,
+          "BLEU": 0.3463397715232049,
+          "Clarity": 4.625,
+          "Complete.": 181.8181818181818,
+          "Correct.": null,
+          "Correctness": 2.875,
+          "Ground.": null,
+          "Grounding": 4.875,
+          "Paper.": 4.0,
+          "ROUGE-L": 7.97272488853921,
+          "Thoro.": null,
+          "Thoroughness": 2.0,
+          "Verifiability": 4.0,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 181.8181818181818
+          }
+        },
+        "input_label": "C_vsGwEIjAr",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.64375,
+          "BERT.": 81.52793049812317,
+          "BLEU": 0.3463397715232049,
+          "Clarity": 4.625,
+          "Complete.": 181.8181818181818,
+          "Correct.": 2.875,
+          "Ground.": 4.875,
+          "Paper.": 4.0,
+          "ROUGE-L": 7.97272488853921,
+          "Thoro.": 2.0,
+          "Verify.": 4.0
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 181.8181818181818
+          }
+        },
+        "input_label": "C_vsGwEIjAr",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.64375,
+      "BERT-F1": 81.52793049812317,
+      "BERT.": null,
+      "BLEU": 0.3463397715232049,
+      "Clarity": 4.625,
+      "Complete.": 181.8181818181818,
+      "Correct.": null,
+      "Correctness": 2.875,
+      "Ground.": null,
+      "Grounding": 4.875,
+      "Paper.": 4.0,
+      "ROUGE-L": 7.97272488853921,
+      "Thoro.": null,
+      "Thoroughness": 2.0,
+      "Verifiability": 4.0,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 181.8181818181818
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/8901e7393a4cfabe3ea04ba82b34a532c140ee7a04068b6bc1e58cc5d776aa76/request.json",
+    "sha256": "a9c0eb09ddbefccda68ac3ed510fd54a7da4ee13f57324248f41498f164344f8"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.64375,
+      "BERT.": 81.52793049812317,
+      "BLEU": 0.3463397715232049,
+      "Clarity": 4.625,
+      "Complete.": 181.8181818181818,
+      "Correct.": 2.875,
+      "Ground.": 4.875,
+      "Paper.": 4.0,
+      "ROUGE-L": 7.97272488853921,
+      "Thoro.": 2.0,
+      "Verify.": 4.0
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 181.8181818181818
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 9,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

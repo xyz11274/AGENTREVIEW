@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "315bd73da475e6ff966e86bd37af718ddb6b63c266e103cce811972313aed5ea",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-llm_summarizer/program.py",
+    "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+    "program_version": "seed-llm_summarizer",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "llm_summarizer",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898",
+      "review_sha256": "b9efcc5eb674a47390d545b8219d2706ecb4afd7cdb493ca15791b462a467c58"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-llm_summarizer",
+    "experience_sha256": "e4db65691c3c3f94e970f2ec672811df8eb3d7b4c5d854cf43ac2f512a950dd1",
+    "item_id": "883fd4b8f35f9260bd72fc9efbfc29e60508933195f4981778c5b9ca60261422",
+    "payload": {
+      "content": "SOURCE REVIEW ID: 5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a post-training quantization (PTQ) method for vision transformers, introducing similarity-aware quantization for linear layers, a ranking loss to preserve the relative order of self-attention values, bias correction, and a nuclear-norm-based mixed-precision bit allocation. Experiments cover ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet, and DETR on COCO2017. From a policy/compliance standpoint, the paper is a purely technical model-compression contribution with no human-subjects data, no personal data, and no explicit ethics or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications of deploying aggressively quantized vision transformers (e.g., in surveillance, autonomous vehicles, or other safety-critical perception systems), despite explicitly motivating deployment on \"mobile phones and intelligent cars.\"\n  evidence_anchors: [SRC-002]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting that quantization lowers the barrier to deploying vision transformers in real-world and potentially sensitive applications, and discuss any accuracy/safety trade-offs relevant to such deployments.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The method is a general model-compression technique with no obvious dual-use or fairness-specific harms beyond those inherent to the underlying vision models; the absence of ethical discussion is therefore a minor rather than severe gap.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only standard public benchmark datasets (CIFAR-10/100, ImageNet, COCO2017) with no personally identifiable information, and the calibration procedure draws a small number of images from existing training sets rather than collecting new data.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing terms or usage conditions of the datasets and pretrained models it relies on (e.g., ImageNet, COCO, ViT/DeiT/DETR checkpoints), leaving data-use compliance implicit.\n  evidence_anchors: [SRC-014]\n  confidence: 3\n  actionable_suggestion: Explicitly cite the licenses/terms of the datasets and pretrained model checkpoints used, and confirm that the calibration sampling is within permitted usage.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with a consistent citation apparatus, and there is no evidence of textual or figure duplication or of dual submission within the provided content.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not provide explicit software/data licensing or release information for the proposed quantization implementation, which limits reproducibility and compliance transparency.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: State whether code will be released and under what license, and clarify any licensing constraints on the baselines re-implemented by the authors.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- What are the licensing terms of the datasets and pretrained checkpoints used, and does the calibration sampling comply with them?\n- Will the proposed quantization code be released, and under what license?\n- Do the authors foresee any safety-critical or privacy-relevant deployment risks from making vision transformers more easily deployable on edge devices?\n\nRecommendation: Weak Accept",
+      "reviewer_dimension": "POL",
+      "topic": ""
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

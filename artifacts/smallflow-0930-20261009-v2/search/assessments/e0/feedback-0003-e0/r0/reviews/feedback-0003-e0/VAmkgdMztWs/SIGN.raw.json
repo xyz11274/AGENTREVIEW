@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:49:29.510055+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper treats adversarial robustness as a stand-alone mathematical property and systematically compares four formal definitions — standard robustness (SR), Lipschitz robustness (LR), classification robustness (CR), and strong classification robustness (SCR). It analyses their logical relationships (e.g., LR implies SR, SCR implies CR, SR/SCR and LR/SCR incomparable), their dataset assumptions, interpretability, and verifiability, and shows how the same definitions can be reused modularly to define training modes, evaluation metrics (constraint satisfaction/security/accuracy), and attacks. Experiments on FASHION-MNIST and GTSRB compare data augmentation, adversarial training, and logical-constraint training under SR/SCR/LR constraints and attacks.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper reframes adversarial robustness as a modular mathematical property with reusable definitions for training, evaluation, and attack, which is a conceptually useful abstraction likely to interest both robustness and formal-verification sub-communities.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact claim by explicitly positioning the abstraction against prior robustness surveys/formalisation work and stating the conceptual advance beyond re-labelling existing methods.\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broad-impact claim is programmatic and demonstrated only on classification with two small image datasets, so the paper does not show the framework transfers to other tasks or modalities.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one demonstration outside the core setting (e.g., a non-classification task or a different modality) or explicitly scope the claim to classification robustness.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The paper provides a domain-relevant comparison of four robustness definitions and shows how they determine distinct attacks and evaluation metrics, which is useful for practitioners choosing a robustness specification.\n  evidence_anchors: [SRC-014, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is confined to two datasets (FASHION-MNIST, GTSRB) and a small fully connected architecture, with the larger 18-layer CNN only mentioned in the appendix, limiting demonstrated generality.\n  evidence_anchors: [SRC-017, SRC-018, SRC-020]\n  confidence: 4\n  actionable_suggestion: Report the larger-architecture results in the main text and add a third dataset/architecture to show the trends are not dataset-specific.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The paper reports that constraint-loss training (SR) is almost as good as adversarial training while avoiding adversarial training's ~11% accuracy drop, a practically meaningful trade-off.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide tabulated numbers with error bars/seeds for the headline comparisons currently shown only as curves.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: Headline comparisons are presented as curves without variance, confidence intervals, or significance tests, and the claim that data augmentation is worse than baseline is surprising and needs statistical support.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add multi-seed runs with error bars and corrected paired significance tests for the main deltas, and mark non-significant differences.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The empirical comparison uses a limited baseline set (baseline, data augmentation, adversarial training, constraint loss) and does not compare against recent dedicated robust-training methods, so the SOTA-improvement claim is thin.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Include at least one recent strong robust-training baseline (e.g., TRADES-style or certified training) under matched protocols.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal, fairness, environmental, or dual-use implications of robustness training, nor who benefits or may be harmed by the proposed definitions.\n  evidence_anchors: [SRC-001, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add an impact statement covering safety-critical deployment, fairness across data subgroups, and computational/environmental cost of constraint training.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper offers practical guidance for deployment choices, e.g., recommending η>0.5 for SCR and arguing (S)CR should be avoided when data may lie near decision boundaries, which is actionable for practitioners.\n  evidence_anchors: [SRC-012, SRC-014]\n  confidence: 4\n  actionable_suggestion: Quantify the practical cost (training time/GPU-hours) of each training mode to make the deployment guidance concrete.\n\nKey questions for the authors:\n- Can you provide multi-seed results with error bars and significance tests for the main comparisons, especially the claim that data augmentation underperforms the baseline?\n- How do the reported trends generalize beyond FASHION-MNIST/GTSRB and the small fully connected architecture; can the 18-layer CNN results be moved to the main text?\n- How does constraint-loss training compare to recent strong robust-training baselines under matched protocols?\n- What are the societal, fairness, and environmental implications of the proposed robustness definitions and training modes, and who benefits or may be harmed?\n- Does the modular framework transfer to non-classification tasks or other modalities, or is it scoped to classification robustness?\n\nRecommendation: Weak Accept",
+  "request_sha256": "52a24ef5690ba99d61f4ad4b4e72650f450fb6c8bc2320466bfcf34106446a03",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "7e0df73c414a0e98cd24a7a66a8c91dec6159d1480724c2ba03cc95c43b26645"
+  },
+  "review_plan_identity_sha256": "d7bd8b220d63a9ec0e80871356eafe4f9a3def501cf941d4321116ba9e137d51",
+  "role": "SIGN",
+  "run_id": "feedback-0003-e0"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:06:12.991593+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "EcGGFkNTxdJ",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper extends trust region learning to cooperative MARL. Its central theoretical contributions are (i) a multi-agent advantage decomposition lemma (Lemma 1) that decomposes a joint advantage into a sum of per-agent advantages conditioned on preceding agents' actions, and (ii) a sequential policy update scheme (Algorithm 1) with a monotonic improvement guarantee (Theorem 2) and a one-shot-game Nash-equilibrium convergence result (Proposition 2). These are instantiated as HATRPO (KL-constrained, second-order) and HAPPO (clipped, first-order), which require neither parameter sharing nor decomposability assumptions on the joint value function. Experiments on SMAC and Multi-Agent MuJoCo compare against IPPO, MAPPO, and MADDPG.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The multi-agent advantage decomposition lemma (Lemma 1) is a genuinely novel and non-obvious theoretical insight: it shows the joint advantage decomposes into a sum of per-agent advantages conditioned on preceding agents' actions, and it holds for any cooperative Markov game without decomposability assumptions such as those in VDN/QMIX.\n  evidence_anchors: [SRC-011]\n  confidence: 5\n  actionable_suggestion: State Lemma 1 as a standalone proposition with an explicit comparison to value-decomposition assumptions (VDN/QMIX/Q-DPP) in the main text, so the generality claim is immediately visible rather than deferred to the appendix.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The sequential policy update scheme (Algorithm 1) is a conceptually new algorithmic design: each agent optimizes a distinct objective that conditions on all previously updated agents, which is what enables the monotonic improvement guarantee and differs from naively applying TRPO to the joint policy.\n  evidence_anchors: [SRC-013, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add a side-by-side pseudo-code contrast between Algorithm 1 and a naive joint-TRPO update to make the structural difference (per-agent objectives, sequential conditioning) unmistakable.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Generalizing TRPO's monotonic improvement theorem to MARL (Lemma 2 and Theorem 2) is a meaningful theoretical advance, since the paper argues no prior CTDE method offers a monotonic improvement guarantee in the multi-agent setting.\n  evidence_anchors: [SRC-003, SRC-012]\n  confidence: 4\n  actionable_suggestion: Make the relationship between Lemma 2 and TRPO Theorem 1 explicit (e.g., show that the single-agent case is recovered when n=1), to clarify exactly what is being generalized.\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates a new problem—trust region learning in MARL with a monotonic improvement guarantee for the joint policy—and motivates it with a concrete failure mode (Figure 1) where individual trust-region updates jointly decrease performance.\n  evidence_anchors: [SRC-010, SRC-003]\n  confidence: 4\n  actionable_suggestion: Formalize the Figure 1 counterexample as a proposition stating conditions under which independent trust-region updates are guaranteed to fail, strengthening the problem motivation.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Proposition 1 provides a novel and useful negative insight: parameter sharing can yield a suboptimal outcome that is exponentially worse with the number of agents (ratio 2/2^n), directly challenging the homogeneity assumption used by IPPO/MAPPO.\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: Connect Proposition 1 more explicitly to the empirical results, e.g., predict which Multi-Agent MuJoCo tasks should show the largest gap and verify that the gap scales with agent count.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines the sequential-update idea with a joint advantage estimator (Proposition 3, Equation 10), yielding a scheme that needs only one joint critic rather than one centralized critic per agent, and the rationale (previous agents' ratios are already computable) is well articulated.\n  evidence_anchors: [SRC-017, SRC-015]\n  confidence: 4\n  actionable_suggestion: Quantify the computational/memory savings of maintaining a single joint critic versus per-agent critics to substantiate the claimed practical benefit.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: HATRPO and HAPPO themselves are largely direct instantiations of TRPO and PPO machinery (KL constraint with conjugate-gradient/line-search, and the clipped surrogate) applied to the new per-agent sequential objectives, so the algorithmic novelty is concentrated in the update scheme rather than in the optimization primitives.\n  evidence_anchors: [SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: Clearly delineate which components are inherited from TRPO/PPO and which are new, and consider whether the sequential scheme admits a distinct optimization primitive rather than reusing TRPO/PPO verbatim.\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The convergence analysis (Proposition 2) is limited to one-shot Markov games, and the paper itself acknowledges that multi-state general-sum dynamics are left to future work, so the theoretical insight into training dynamics is partial.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: Extend the convergence analysis to at least a restricted class of multi-state cooperative games, or provide empirical convergence diagnostics (e.g., policy-distance or advantage-sign statistics) to complement the one-shot result.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative: it reuses the standard SMAC and Multi-Agent MuJoCo benchmarks and standard baselines (IPPO, MAPPO, MADDPG), and the paper itself concedes SMAC is not difficult enough to discriminate the methods, so no new benchmark or evaluation protocol is introduced.\n  evidence_anchors: [SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Introduce a benchmark or evaluation protocol that isolates the sequential-update advantage (e.g., tasks with strongly heterogeneous agents or conflicting update directions) rather than relying on existing suites.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical assessment of existing MARL trust-region methods, arguing that IPPO/MAPPO lack the monotonic improvement guarantee and that Li & He (2020) enforce a shared ratio and a δ/n KL threshold that fails for large agent numbers.\n  evidence_anchors: [SRC-019, SRC-008]\n  confidence: 4\n  actionable_suggestion: Strengthen this critical assessment with a controlled experiment showing where the δ/n threshold or shared-ratio constraint empirically degrades performance as agent count grows.\n- subcategory: ORIG-COM\n  polarity: neutral\n  claim: The relationship to Bertsekas (2019)'s multi-agent rollout sequential updates is acknowledged and differentiated (randomized order, no artificial in-between states), but the paper does not deeply analyze how the two sequential schemes relate theoretically.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a formal comparison showing whether the randomized-order sequential update recovers or improves upon the fixed-order rollout scheme, to sharpen the novelty claim.\n\nKey questions for the authors:\n- Can Lemma 1 and the sequential update scheme be shown to strictly generalize the single-agent TRPO monotonic improvement result, and can you make that reduction explicit?\n- Beyond reusing TRPO/PPO optimization primitives, what is the essential algorithmic novelty of HATRPO/HAPPO, and can you isolate the contribution of the sequential scheme from the underlying optimizer in an ablation?\n- Can Proposition 2's convergence result be extended beyond one-shot games, or can you provide empirical convergence diagnostics for multi-state tasks?\n- Given that SMAC is acknowledged as insufficiently discriminative, what new benchmark or evaluation protocol would isolate the sequential-update advantage over parameter-sharing methods?\n- How does the randomized-order sequential update relate theoretically to Bertsekas (2019)'s fixed-order multi-agent rollout, and does randomization provably help?\n\nRecommendation: Weak Accept",
+  "request_sha256": "7c42bc2026b0d4fe716996b0841dfcfb5b8319389cd6e1d1dd568278a4a0b6ea",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "9e26caee170105c8f4afca813d70d7a74cbc83029bb3fe2a5da2ba6a417b7a17"
+  },
+  "review_plan_identity_sha256": "77e6f77fe929ed791fdbf726dee9231581b460d3f9db81daad3788516cec3e38",
+  "role": "ORIG",
+  "run_id": "feedback-0002-e0"
+}

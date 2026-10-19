@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:58:49.483985+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e6c7358a26b66c13a4dc4b50998d67dce669a4f3a0a80712b23b5314f4025e41",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD, motivated by removing the bias that prevents data-parallel aggregation of updates. It presents the new update direction, two lemmas (asymptotic equivalence, zero bias), a convergence theorem, a game-theoretic utility interpretation, and experiments on MNIST, a 14B-sample Meena embedding dataset, and a Facebook graph spectral clustering task.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from identifying α-EigenGame's bias (Section 3.1) to removing it (Section 3.2), then parallelism (3.3), theory (4), experiments (5), and discussion (6).\n  evidence_anchors: [SRC-004, SRC-008, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained: the \"penalties\" line (line 6) is left blank and the update direction is only given as \"rewards-penalties,\" so the core procedure cannot be reproduced from the pseudocode alone.\n  evidence_anchors: [SRC-008, SRC-010]\n  confidence: 5\n  actionable_suggestion: Fill in line 6 with the explicit penalty expression $\\sum_{j<i}(\\hat{v}_i^\\top \\frac{1}{n'}X_t^\\top X_t \\hat{v}_j)\\hat{v}_j$ and state the reward term explicitly, so Algorithm 1 matches equation (4).\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper states that the gradient projection onto the tangent space (line 8 of Algorithm 1) is omitted in experiments, but Algorithm 1 still lists it, creating an inconsistency between the presented algorithm and the executed one.\n  evidence_anchors: [SRC-015, SRC-008]\n  confidence: 4\n  actionable_suggestion: Either present the experimental variant as the main algorithm or clearly annotate which line is dropped and why, and note the effect on step size.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Key implementation details are deferred to appendices (Algorithm 2 for device parallelism, Jax pseudo-code in Appendix F, efficient pseudo-code for the Laplacian variant in Appendix G), so the main text is not fully self-contained for reproduction.\n  evidence_anchors: [SRC-011, SRC-017]\n  confidence: 4\n  actionable_suggestion: Include a compact main-text version of the parallel aggregation step (sum/average across M devices) and the Laplacian update, or at least a numbered step list, rather than only referencing appendices.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Notation is introduced carefully in the Preliminaries, with hats for approximations, parent/child index conventions ($v_{j<i}$, $v_{-i}$), and abbreviated sums ($\\sum_{j<i}$) explicitly defined.\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The distinction between $\\Delta_i^\\mu$ and $\\tilde{\\nabla}_i^\\mu$ is introduced mid-paper (\"we have renamed $\\Delta_i^\\mu$ to $\\tilde{\\nabla}_i^\\mu$\"), and the same object appears under both symbols across equations (4), (7), and (8), risking confusion.\n  evidence_anchors: [SRC-013, SRC-009]\n  confidence: 4\n  actionable_suggestion: Standardize on one symbol throughout, or add a short notation table mapping $\\Delta_i^\\mu$, $\\tilde{\\nabla}_i^\\mu$, and the pseudo-gradient status.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The stop-gradient operator $\\bullet$ in equation (8) is defined only in prose and its role in making the utility \"appear linear\" is explained informally, which may leave the derivation of the pseudo-utility hard to follow.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a one-line formal statement of what $\\bullet$ does to the gradient and show the resulting $\\tilde{\\nabla}_i^\\mu$ explicitly as a derivation step.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: In the proof of Lemma 1, the eigenvalue symbol appears inconsistently ($\\chi_j$ vs $\\lambda$), which is a notational slip in a key derivation.\n  evidence_anchors: [SRC-009]\n  confidence: 3\n  actionable_suggestion: Replace $\\chi_j$ with the consistent eigenvalue symbol $\\lambda_j$ and verify all symbols in equation (5) are defined.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and its caption carefully explains both panels, including the trajectory distributions and the utility sensitivity to mis-specified parents, aiding understanding of the bias argument.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 2's caption describes the parallelism schemes, but the panel labels (a)/(b) are separated from the images in the extracted text and the device/color coding relies on the caption; the figure is not fully self-explanatory without the text.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Add in-figure legends for device squares and color-coded copies so the figure stands alone.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is dense and mixes runtime, minibatch sizes, learning-rate selection, and shading conventions; the per-column minibatch sizes and metric axes are hard to parse quickly.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Split the caption into setup vs. reading instructions and label axes/metrics directly in the panels.\n- subcategory: CLAR-FIG\n  polarity: neutral\n  claim: Figure 5 combines a clustering visualization (5a) and a utility/update relationship diagram (5b); the caption explains both, but the relationship diagram's arrow semantics (\"reasonably derived\" vs \"unlikely\") are qualitative and could be misread.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add a short legend clarifying arrow meaning and label the nodes in 5b with the corresponding equations.\n\nKey questions for the authors:\n- Can Algorithm 1 be made self-contained by filling in the \"penalties\" line and stating the reward term explicitly, matching equation (4)?\n- Why does Algorithm 1 retain the tangent-space projection (line 8) when the experiments state it is omitted, and how does this affect reproducibility?\n- Can the $\\Delta_i^\\mu$ / $\\tilde{\\nabla}_i^\\mu$ naming be unified, and can the stop-gradient operator's effect be shown as an explicit derivation step?\n- Can the parallel aggregation step (Algorithm 2) and the Laplacian update (Appendix G) be summarized in the main text so the method is reproducible without appendices?\n- Can Figures 2, 3, and 5 be made self-contained with in-figure legends and clearer axis/metric labels?\n\nRecommendation: Weak Accept",
+  "request_sha256": "cd2e5cb7bf50b092774b46024b3a42addeb599719900de4572ca71b497e78b5d",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "e7955037f687b0d38f08d9ffd3c847ccd30564e307fa71ab4501909a22acc26e"
+  },
+  "review_plan_identity_sha256": "34172df44990986d1a147a3bdb1308aaeb3f84c1fb1d927cf7372760d8cfb9e8",
+  "role": "CLAR",
+  "run_id": "seed-experience_learner"
+}

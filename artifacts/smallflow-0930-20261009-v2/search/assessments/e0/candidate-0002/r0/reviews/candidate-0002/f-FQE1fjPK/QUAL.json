@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T09:36:55.509811+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "ac6b184ced5a0b3cd4710204036d43c03f34224ef3541f85a2f0aba52a9a0609",
+    "request_sha256": "4abada358b63d7117d9327940b498e2afde334ed860a1ec02e274fb6ce87b3cd",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "eb3ed728b7fef2daef8e655b16b087226ae3dca82ea34e5e33c526d7ea0f48a0",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: NSNet is a graph neural network framework that parameterizes Belief Propagation in a latent space for satisfiability problems. It defines edge embeddings on a bipartite assignment-clause graph, uses BP-style aggregation (sum for variable-to-clause, LSE for clause-to-variable) wrapped in MLPs, and is trained unsupervised via MLE for SAT marginal inference and supervised via MSE for #SAT partition-function (Bethe) estimation. Experiments cover SATLIB (SAT) and BIRD/SATLIB (#SAT), comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and its relationship to BP is made explicit: Proposition 1 states BP is a special case, and the paper gives the concrete reduction (d=1, identity A1/A3, normalization A2) that recovers Equation 5.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The unsupervised SAT objective is derived coherently from a Bayesian perspective, decomposing P_θ(S=1) per clause and yielding a tractable loss L = -log P_θ(S=1) without ground-truth marginal labels.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT pipeline is trained by MSE against ground-truth counts from a #SAT solver, but the paper does not specify how the Bethe free-energy terms (Eq. 11) are supervised or regularized to remain consistent with the learned beliefs, leaving the training objective for the partition function only loosely specified.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Clarify the exact #SAT loss (targets, normalization of log Z, handling of unsatisfiable/zero-count instances) and whether belief consistency constraints are enforced.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT evaluation is reasonably comprehensive: it uses the diverse SATLIB suite (5 categories, 46,200 instances, 100–600 variables), compares against BP, NeuroSAT, PDP, QuerySAT, and multiple SLS initializations, and reports both initial-assignment accuracy and SLS-solver accuracy.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The #SAT comparison is thin: on SATLIB only three methods are reported (ApproxMC3, F2, NSNet) and BPNN is discarded because it \"unsuccessfully\" converged, so the neural-baseline comparison on the harder benchmark is effectively absent.\n  evidence_anchors: [SRC-013, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report BPNN's failed-convergence results (or a tuned variant) and add at least one more neural approximate-counting baseline on SATLIB to substantiate the claim of surpassing neural baselines.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The claim that NSNet \"notably surpasses both BP and the recent neural baseline\" for #SAT is supported mainly by BIRD RMSE (0.94 vs F2/BPNN) while ApproxMC3 remains far better (0.03), so the headline \"competitive precision\" rests on a subset of categories and a single aggregate metric.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Provide per-category RMSE tables and a breakdown of where NSNet's error concentrates, rather than only aggregate RMSE and cactus plots.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is only partially supported: the main text gives d=64, T=10, 3 hidden layers of 64 units, ReLU, and hardware, but defers \"more implementation details\" to an Appendix, and no code or dataset-split artifacts are mentioned.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: Release code and provide a complete hyperparameter table (learning rate, optimizer, batch size, epochs, early stopping, SLS flip budget) plus exact split files.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key experimental controls are underspecified, e.g., how the \"best number of iterations\" for BP/NeuroSAT/NSNet initialization is selected for the SLS comparison, and the exact SLS configuration (flip limit, restarts) used to make the 1000-assignment comparison fair.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 3\n  actionable_suggestion: State the iteration-selection protocol and the SLS budget/restart settings explicitly so the hybrid-solver comparison is reproducible.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough and positions NSNet against both neural SAT solvers (NeuroSAT, PDP, QuerySAT, NLocalSAT) and neural inference methods (NEBP, BPNN, FE-NBP, FGNN, FE-GNN), with explicit differentiation of the QuerySAT loss.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper claims NSNet \"significantly outperforms BP and other neural baselines\" but does not directly compare against the most closely related neural-guided SLS method (NLocalSAT) in the experiments, despite citing it as \"close to our work.\"\n  evidence_anchors: [SRC-020, SRC-022]\n  confidence: 3\n  actionable_suggestion: Add NLocalSAT (or an equivalent neural-initialized SLS baseline) to the SATLIB SLS comparison to substantiate the superiority claim.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is uneven: SLS results report mean±std over 10 runs, but the neural initial-assignment results (Table 1) and the #SAT RMSE results (Figure 3, Table 3) are single-run point estimates with no variance, confidence intervals, or significance tests.\n  evidence_anchors: [SRC-015, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds for Tables 1 and 3 and Figure 3, and apply paired significance tests for the main NSNet-vs-baseline comparisons.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The reported margins between NSNet-Sparrow and BP-Sparrow (e.g., 71.1±0.3 vs 70.5±0.4 total) are small relative to the reported standard deviations, yet no significance test is provided to establish that the improvement is meaningful.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a paired test (e.g., Wilcoxon) across instances/runs for the SLS comparisons to confirm the improvements are statistically meaningful.\n\nKey questions for the authors:\n- How exactly is the #SAT objective defined and supervised (targets, log-Z normalization, treatment of zero-count instances), and are belief-consistency constraints enforced?\n- Why is BPNN excluded from the SATLIB #SAT table, and can a tuned neural counting baseline be reported there?\n- How is the \"best number of iterations\" chosen for each initialization method in the SLS comparison, and is this selection done on validation data?\n- Are the Table 1 and Table 3 / Figure 3 results single-run? If so, what is the variance across seeds?\n- Is the NSNet-Sparrow improvement over BP-Sparrow statistically significant given the reported standard deviations?\n- Will code, exact data splits, and full hyperparameters be released to enable reproduction?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "08eb3e37619bd7a0d5f700cf3a73e3e488b877a9e8561c3a948bd73a3339720d",
+      "prompt_sha256": "4abada358b63d7117d9327940b498e2afde334ed860a1ec02e274fb6ce87b3cd"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "661871ec265f3688022f17e5ab469d7ba5626329679eb3fa69a389423d5c1f58",
+              "tokens": 56
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "be960ccb864ddbb1caf6569717245dc7140754e1dfa5cdcc46668ddebd520e10",
+              "tokens": 175
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "77124c75a15de80b89557d4953f32709aba605554cb00259c3c8756182dfae01",
+              "tokens": 164
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "fdb529dfedda4163a59ed9b347ecd9981b2121973df2abc642d8c569a5823a38",
+              "tokens": 55
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "d7bd214c5ee22965210c017f79744bf79855b338f8b639723594f0a753d9a1c6",
+              "tokens": 125
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "15d8401cb5adc6f914fcb3e75d86c1722e950144582de34f91dbbe95a902b117",
+              "tokens": 136
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 714
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=QUAL retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for QUAL: MET, EXP, STA, REP, CMP.\n\n[STA | 7e11fc523e60]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- Are the reported improvements statistically significant across multiple runs?\n\n[EXP | e2c790a5aea9]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-REPpolarity: weakness claim: Reproducibility is limited: training details are deferred entirely to He et al. (2015) and Krizhevsky et al. (2012) (\"We use the data preprocessing, training procedures, and hyperparameters as described in these papers\"), no code is released, and the exact f_d values, p_thresh, and the zero-shot 2-hop label construction are only partially specified. evidence_anchors: [SRC-007, SRC-014] confidence: 4 actionable_suggestion: Provide a full hyperparameter table (f_d va\n\n[MET | 86c5de222d97]\n[REVIEW EXPERIENCE role=QUAL subcategory=MET topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-METpolarity: weakness claim: The paper does not specify how the row-wise Π is normalized (or whether it is normalized at all), which matters because the loss in Eq. 1 is a weighted sum over log-probabilities; without normalization the effective loss scale varies per class and the \"probability\" interpretation is not guaranteed. evidence_anchors: [SRC-004, SRC-008] confidence: 4 actionable_suggestion: State explicitly whether each row of Π sums to 1, and if not, justify the resulting loss scalin\n\n[STA | 291f5edea37d]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Differentiable quantization parametrization and constrained bitwidth learning]\nDimension score (1-10): 7 Confidence (1-5): 4\n\n[STA | 3aeeda48ace0]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=QUAL review of SPN/MPN generative autoencoder paper]\n- subcategory: QUAL-STApolarity: weakness claim: There is no statistical rigor: results are reported as average fold metrics and average ranks without confidence intervals, standard deviations, or significance tests, so the reported improvements cannot be judged statistically meaningful. evidence_anchors: [SRC-018, SRC-021] confidence: 4 actionable_suggestion: Report variance across folds and apply significance testing to the main comparisons.\n\n[STA | e379bf85c803]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Differentiable quantization parametrization and constrained bitwidth learning]\n- subcategory: QUAL-STApolarity: weakness claim: The paper reports single-run validation errors without confidence intervals or significance tests, so the reported improvements (e.g., 8.59% vs 9.47%) are not accompanied by evidence of statistical significance. evidence_anchors: [SRC-018, SRC-019] confidence: 4 actionable_suggestion: Report mean and standard deviation over multiple seeds and, where possible, paired significance tests for the main comparisons.",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "7e11fc523e60d3ee8efb080309a768b32b59bfe92ae09b79e28e108e37f2d514",
+              "role": "QUAL",
+              "score": 0.6091,
+              "subcategory": "STA"
+            },
+            {
+              "id": "e2c790a5aea9e97867f0a2e753fdf4df7f5c43686217616ebd244eacd1d92217",
+              "role": "QUAL",
+              "score": 0.6079,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "86c5de222d97ac31c326225175bcb175a99fb671506cc556404d6defce82a6d6",
+              "role": "QUAL",
+              "score": 0.5535,
+              "subcategory": "MET"
+            },
+            {
+              "id": "291f5edea37d98781267445f0dcb2b5f94b17d48f7ee832360a840365a739409",
+              "role": "QUAL",
+              "score": 0.5487,
+              "subcategory": "STA"
+            },
+            {
+              "id": "3aeeda48ace02e53353b689e8baccdaee89292b443de8a4e2ce3320b2692c2cf",
+              "role": "QUAL",
+              "score": 0.5324,
+              "subcategory": "STA"
+            },
+            {
+              "id": "e379bf85c803c2701e8ef52164056c520b8bee41fbcbec8ab187315acef1a896",
+              "role": "QUAL",
+              "score": 0.5293,
+              "subcategory": "STA"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 3400,
+            "role": "QUAL"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+      "program_version": "candidate-0002",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems — review focusing on technical quality, methodological soundness, experimental design, reproducibility, comparisons to prior work, and statistical rigor.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 277,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.709077376872301,
+        "prompt_chars": 6223,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "eb3ed728b7fef2daef8e655b16b087226ae3dca82ea34e5e33c526d7ea0f48a0",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "45a0051eda48d28c3d2f85f65e8f074bd25ba18596c5490467b686250e89f258",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: NSNet is a graph neural network framework that parameterizes Belief Propagation in a latent space for satisfiability problems. It defines edge embeddings on a bipartite assignment-clause graph, uses BP-style aggregation (sum for variable-to-clause, LSE for clause-to-variable) wrapped in MLPs, and is trained unsupervised via MLE for SAT marginal inference and supervised via MSE for #SAT partition-function (Bethe) estimation. Experiments cover SATLIB (SAT) and BIRD/SATLIB (#SAT), comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and its relationship to BP is made explicit: Proposition 1 states BP is a special case, and the paper gives the concrete reduction (d=1, identity A1/A3, normalization A2) that recovers Equation 5.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The unsupervised SAT objective is derived coherently from a Bayesian perspective, decomposing P_θ(S=1) per clause and yielding a tractable loss L = -log P_θ(S=1) without ground-truth marginal labels.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT pipeline is trained by MSE against ground-truth counts from a #SAT solver, but the paper does not specify how the Bethe free-energy terms (Eq. 11) are supervised or regularized to remain consistent with the learned beliefs, leaving the training objective for the partition function only loosely specified.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Clarify the exact #SAT loss (targets, normalization of log Z, handling of unsatisfiable/zero-count instances) and whether belief consistency constraints are enforced.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT evaluation is reasonably comprehensive: it uses the diverse SATLIB suite (5 categories, 46,200 instances, 100–600 variables), compares against BP, NeuroSAT, PDP, QuerySAT, and multiple SLS initializations, and reports both initial-assignment accuracy and SLS-solver accuracy.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The #SAT comparison is thin: on SATLIB only three methods are reported (ApproxMC3, F2, NSNet) and BPNN is discarded because it \"unsuccessfully\" converged, so the neural-baseline comparison on the harder benchmark is effectively absent.\n  evidence_anchors: [SRC-013, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report BPNN's failed-convergence results (or a tuned variant) and add at least one more neural approximate-counting baseline on SATLIB to substantiate the claim of surpassing neural baselines.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The claim that NSNet \"notably surpasses both BP and the recent neural baseline\" for #SAT is supported mainly by BIRD RMSE (0.94 vs F2/BPNN) while ApproxMC3 remains far better (0.03), so the headline \"competitive precision\" rests on a subset of categories and a single aggregate metric.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Provide per-category RMSE tables and a breakdown of where NSNet's error concentrates, rather than only aggregate RMSE and cactus plots.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is only partially supported: the main text gives d=64, T=10, 3 hidden layers of 64 units, ReLU, and hardware, but defers \"more implementation details\" to an Appendix, and no code or dataset-split artifacts are mentioned.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: Release code and provide a complete hyperparameter table (learning rate, optimizer, batch size, epochs, early stopping, SLS flip budget) plus exact split files.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key experimental controls are underspecified, e.g., how the \"best number of iterations\" for BP/NeuroSAT/NSNet initialization is selected for the SLS comparison, and the exact SLS configuration (flip limit, restarts) used to make the 1000-assignment comparison fair.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 3\n  actionable_suggestion: State the iteration-selection protocol and the SLS budget/restart settings explicitly so the hybrid-solver comparison is reproducible.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough and positions NSNet against both neural SAT solvers (NeuroSAT, PDP, QuerySAT, NLocalSAT) and neural inference methods (NEBP, BPNN, FE-NBP, FGNN, FE-GNN), with explicit differentiation of the QuerySAT loss.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper claims NSNet \"significantly outperforms BP and other neural baselines\" but does not directly compare against the most closely related neural-guided SLS method (NLocalSAT) in the experiments, despite citing it as \"close to our work.\"\n  evidence_anchors: [SRC-020, SRC-022]\n  confidence: 3\n  actionable_suggestion: Add NLocalSAT (or an equivalent neural-initialized SLS baseline) to the SATLIB SLS comparison to substantiate the superiority claim.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is uneven: SLS results report mean±std over 10 runs, but the neural initial-assignment results (Table 1) and the #SAT RMSE results (Figure 3, Table 3) are single-run point estimates with no variance, confidence intervals, or significance tests.\n  evidence_anchors: [SRC-015, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds for Tables 1 and 3 and Figure 3, and apply paired significance tests for the main NSNet-vs-baseline comparisons.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The reported margins between NSNet-Sparrow and BP-Sparrow (e.g., 71.1±0.3 vs 70.5±0.4 total) are small relative to the reported standard deviations, yet no significance test is provided to establish that the improvement is meaningful.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a paired test (e.g., Wilcoxon) across instances/runs for the SLS comparisons to confirm the improvements are statistically meaningful.\n\nKey questions for the authors:\n- How exactly is the #SAT objective defined and supervised (targets, log-Z normalization, treatment of zero-count instances), and are belief-consistency constraints enforced?\n- Why is BPNN excluded from the SATLIB #SAT table, and can a tuned neural counting baseline be reported there?\n- How is the \"best number of iterations\" chosen for each initialization method in the SLS comparison, and is this selection done on validation data?\n- Are the Table 1 and Table 3 / Figure 3 results single-run? If so, what is the variance across seeds?\n- Is the NSNet-Sparrow improvement over BP-Sparrow statistically significant given the reported standard deviations?\n- Will code, exact data splits, and full hyperparameters be released to enable reproduction?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "candidate-0002",
+  "schema_version": "research-core-v2-artifact-v1"
+}

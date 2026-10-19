@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:50:21.736056+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "0b075869875dfc94ec5fdb0c0b93dad2d2059c9296efae8d144c58cfb671de4a",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper introduces μ-EigenGame, a reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD that replaces the ratio-based alignment penalty with a linear deflation-style penalty, yielding unbiased minibatch updates. The authors prove asymptotic equivalence to α-EigenGame with exact parents (Lemma 1), zero bias of the stochastic update (Lemma 2), global stochastic convergence (Theorem 1), and that the SVD is the unique Nash equilibrium of a new game defined by a pseudo-utility (Theorem 2). Experiments cover MNIST against several baselines, a 14B-sample Meena embedding dataset with data parallelism, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological contribution is well-formulated: the μ-EigenGame direction is derived by rearranging the α-EigenGame gradient to expose a penalty direction, then replacing the hard-to-estimate ratio with the parent vector, and the resulting update is shown to be linear in C and to decompose over data partitions.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The theoretical results are internally consistent and clearly scoped: Lemma 1 establishes asymptotic equivalence with exact parents, Lemma 2 establishes unbiasedness of the stochastic direction, Theorem 1 gives global convergence under a square-summable step size, and Theorem 2 proves the SVD is the unique Nash of the new game.\n  evidence_anchors: [SRC-010, SRC-012, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The pseudo-utility in equation (8) relies on a stop-gradient operator, so the update is not the true gradient of the stated utility; the paper acknowledges this but the theoretical framing of \"utility maximization\" is therefore looser than the game-theoretic language suggests.\n  evidence_anchors: [SRC-013]\n  confidence: 4\n  actionable_suggestion: State explicitly in the main text that the utility is a pseudo-utility and clarify which theoretical guarantees (e.g., Nash uniqueness) hold for the pseudo-gradient dynamics versus the true gradient.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experiments span multiple regimes and baselines: MNIST compares against α-EigenGame, GHA, Matrix Krasulina, and Oja's algorithm across three minibatch sizes with learning-rate selection on held-out runs and 10 trials with standard error shading.\n  evidence_anchors: [SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The Meena experiment is a genuinely large-scale validation (≈14B embeddings, d=2560, 131TB) with an exactly computed ground-truth solution and a controlled comparison of data-parallelism degrees (1×, 4×, 8×), showing μ-EigenGame scales while α-EigenGame does not.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The spectral clustering experiment reports only a single accuracy number (99.92%) on one graph with one setting (M=1, n'=η_t=|E|/1000) and no comparison to alternative spectral clustering or eigensolver baselines, so it is more a demonstration than a controlled evaluation.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add baselines (e.g., Lanczos/ARPACK or randomized SVD) and report variance across seeds for the clustering experiment.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: The paper provides algorithm pseudocode (Algorithm 1), references additional pseudocode in appendices (Algorithms 2, F, G), and specifies key hyperparameters for the large-scale experiment (minibatch 4096 per TPU, learning rate 5e-5, Nesterov momentum 0.9, k=256).\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered by the absence of a code release statement and by reliance on proprietary-scale infrastructure (TPUv3 pods, a 131TB internal Meena embedding dataset) that cannot be reproduced by most readers.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Release code and, where possible, provide a smaller public proxy dataset or a reproducible subset for the large-scale experiment.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions μ-EigenGame against relevant prior work including α-EigenGame, GHA, Oja's algorithm, Matrix Krasulina, and discusses the relationship to GHA's update rule explicitly.\n  evidence_anchors: [SRC-015, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: Comparisons to modern randomized/sketching SVD methods (e.g., Halko et al., Frequent Directions) are discussed in related work but not empirically benchmarked, despite these being the natural competitors for large-scale top-k SVD.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: Include at least one randomized SVD or sketching baseline in the MNIST or a medium-scale experiment to contextualize the accuracy/runtime tradeoff.\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The MNIST experiment reports means over 10 trials with ± standard error shading and selects learning rates on 10 held-out runs, and the Meena experiment reports standard errors over 5 random seeds.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: No formal statistical significance tests are reported for the claimed improvements over α-EigenGame or baselines, and the clustering result is a single run, so the statistical meaningfulness of some gains is not established.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add paired significance tests (e.g., across seeds) for the main comparisons and report confidence intervals for the clustering accuracy.\n\nKey questions for the authors:\n- Can you clarify which theoretical guarantees apply to the pseudo-gradient dynamics versus the true gradient of the pseudo-utility, given the stop-gradient operator?\n- How does μ-EigenGame compare empirically to randomized/sketching SVD methods on a medium-scale benchmark?\n- Can you provide variance/seed information and baselines for the spectral clustering experiment?\n- Is code available, and can the large-scale experiment be reproduced on publicly available data?\n\nRecommendation: Weak Accept",
+  "request_sha256": "7595f9edbd01e73d0dd032ba1ef5afec5d346518bb5b9001659afd35c53467fd",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "4c9b3be6be4c10dd708879f0e56924f0286ee747ed2b634b0db0b418ba9f0876"
+  },
+  "review_plan_identity_sha256": "2ddac4d7c08b31576dad96d65f091057acc80c3fdb3094e542482904e2cfafa0",
+  "role": "QUAL",
+  "run_id": "no-memory-vector_search"
+}

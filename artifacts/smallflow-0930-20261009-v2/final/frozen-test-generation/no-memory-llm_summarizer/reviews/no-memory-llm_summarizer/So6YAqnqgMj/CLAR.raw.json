@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:41:53.218179+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. The core technical move is replacing the ratio-based \"align-penalty\" of α-EigenGame with a linear penalty direction, yielding an update that decomposes over data partitions (enabling data parallelism) and admits unbiased minibatch estimates. The paper provides two lemmas (asymptotic equivalence, zero bias), a global convergence theorem, a Nash-equilibrium characterization via a pseudo-utility with a stop-gradient operator, and experiments on MNIST, a 14B-sample Meena embedding dataset, and Facebook graph spectral clustering.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from identifying α-EigenGame's bias, to removing it, to theory, to experiments, and the section headings make the argument easy to follow.\n  evidence_anchors: [SRC-004, SRC-012, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained: the \"penalties\" line (line 6) is left blank and the update direction is only given as a symbol, so a reader cannot reproduce the algorithm from the pseudocode alone without cross-referencing equation (4).\n  evidence_anchors: [SRC-010, SRC-013]\n  confidence: 5\n  actionable_suggestion: Fill in line 6 with the explicit penalty expression (e.g., sum over j<i of (v̂_i^T C_m v̂_j) v̂_j) and state the inputs/outputs and the meaning of each symbol in the caption.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The paper repeatedly defers essential algorithmic and experimental detail to appendices (Algorithm 2, Jax pseudo-code in Appendix F, efficient pseudo-code in Appendix G, additional experiments in Appendix A), which weakens the main text's self-containedness for reproduction.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Inline at least a compact version of the parallel aggregation step and the graph-Laplacian update in the main text, or summarize the key appendix content in one or two sentences at the point of reference.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally introduced without immediate definition or is used loosely, e.g., \"pseudo-utility\"/\"pseudo-gradient\" and the stop-gradient operator are central but explained only after several uses, and the distinction between Δ and ∇ is clarified only in passing.\n  evidence_anchors: [SRC-013, SRC-019]\n  confidence: 3\n  actionable_suggestion: Define \"pseudo-gradient\" and the stop-gradient operator at first use (Section 3.2/4.2) and add a short glossary of the α/μ/Δ/∇ symbols.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The notation is largely consistent and well motivated: hats distinguish estimates from true solutions, parent/child index conventions (v_{j<i}, v_{-i}) are explicitly defined, and the α vs μ superscripts cleanly separate the two formulations.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Several derivations contain unexplained or inconsistent steps: in the Lemma 1 proof, the denominator v_j^T C v_j is rewritten as v_j^T χ_j v_j with an undefined symbol χ_j, and the transition is not justified.\n  evidence_anchors: [SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: Replace χ_j with the eigenvalue λ_j (or define χ_j explicitly) and add the intermediate step showing C v_j = λ_j v_j.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The utility definition in equation (8) uses the stop-gradient operator \"•\" and a bracketed deflation term whose role is only explained in prose afterward, making the mathematical object hard to parse on first reading.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a sentence immediately after equation (8) stating precisely what is and is not differentiated, and give the explicit form of the resulting pseudo-gradient.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and directly supports the paper's central claim, with the top/bottom panels and the (i)-(iv) sub-panels clearly contrasting α-EG and μ-EG bias behavior, and the caption explains the color/shading conventions.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 2's caption and the surrounding text describe the parallelism scheme, but the figure itself is referenced with sub-labels (a)/(b) that are visually separated from the image blocks, and the device/color-coding scheme requires careful reading of the caption to decode.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Add an in-figure legend for the color-coded copies and device squares, and place the (a)/(b) labels adjacent to their respective panels.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is dense and packs learning-rate selection, trial counts, and shading semantics into one block, while the multi-column layout (batch sizes 1024/256/32) is not labeled within the panels themselves.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Add per-panel titles indicating the minibatch size and move methodological details (learning-rate grid, held-out runs) to the main text.\n\nKey questions for the authors:\n- Can you make Algorithm 1 fully self-contained by filling in the \"penalties\" line and explicitly writing the update direction rather than referencing equation (4)?\n- What is the symbol χ_j in the Lemma 1 proof, and can the denominator simplification be shown step by step?\n- Can the stop-gradient operator and \"pseudo-utility\" be defined at first use so equation (8) is parseable without reading ahead?\n- Could the key appendix algorithms (parallel aggregation, graph-Laplacian update) be summarized or inlined in the main text to support reproducibility?\n\nRecommendation: Weak Accept",
+  "request_sha256": "419cc850620815d9f7de0f2207fb5ea82f5bb52fbc3088aa711d5566faccaaf7",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "45f1559b2e6aafe8c961bac16d37cae5faa0a4aa38846c3e7479ad547070e750"
+  },
+  "review_plan_identity_sha256": "4a289d587a138585abe7299b2011c8e5ba2ca58c9edfc7380320ef247d67dc5a",
+  "role": "CLAR",
+  "run_id": "no-memory-llm_summarizer"
+}

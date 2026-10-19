@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:42:14.228358+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "806ac66121a5b8b01ac37c649d48883de8155bd62b627ba08033a634dc5bc05e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where the probability that any pair is inverted is at most η < 1/2. It gives the first efficient algorithms with provable guarantees for this noisy linear LR setting: a non-proper and a proper learner for normalized Kendall's Tau (KT) distance with N = Õ(d log(k)/ε) samples, and a proper learner for top-r disagreement with N = Õ(dkr/ε) samples. The technical core is (i) a reduction of LR to O(k²) binary Massart halfspace problems, (ii) a voting/MFAS aggregation for the improper learner, (iii) a second-order conic program that \"compresses\" the pairwise classifiers into a k×d matrix W, and (iv) a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W, W*), proved via Gaussian surface area of homogeneous polyhedral cones.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates a genuinely new learning problem — noisy linear label ranking with bounded pairwise inversion noise under Gaussian marginals — and is, to the best of the paper's account, the first to provide efficient algorithms with provable guarantees for this task.\n  evidence_anchors: [SRC-001, SRC-004, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add a short explicit comparison table positioning this problem against (a) noiseless linear sorting function learning and (b) Massart halfspace learning, clarifying exactly which aspects are new versus inherited.\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The top-r ranking disagreement metric is a meaningful and non-trivial problem variant: unlike top-r classification it requires the same elements in the same order, and the paper motivates it via ad targeting.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: Discuss more explicitly how the top-r ranking metric relates to existing top-r classification losses and whether the ordering requirement changes the achievable rates.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The proper learning algorithm introduces a novel convex (second-order conic) program that compresses O(k²) pairwise linear classifiers into a single k×d matrix W with small angle distance to W*, which is a conceptually new aggregation step rather than a minor tweak.\n  evidence_anchors: [SRC-008, SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Provide more intuition for why the SOCP constraint (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is the right compression objective, and discuss whether alternative convex formulations would also work.\n- subcategory: ORIG-MTH\n  polarity: neutral\n  claim: The reduction of LR to O(k²) binary Massart halfspace problems and the MFAS-based voting aggregation are largely combinations of known components (Massart learners, MFAS 3-approximation), though their use in this noisy ranking setting is new.\n  evidence_anchors: [SRC-008, SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Clarify which parts of the reduction are standard and which required new analysis (e.g., noise propagation through the pairwise decomposition), so readers can gauge the methodological novelty.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Lemma 1 (top-r disagreement bounded by Õ(kr)·d_angle) is a novel and non-trivial geometric result that sharply improves the naive O(k²) bound, and the proof via Gaussian surface area of homogeneous polyhedral cones (using Nazarov's bound) is an original technical contribution.\n  evidence_anchors: [SRC-010, SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: State explicitly how much the Õ(kr) bound improves over the trivial O(k²) bound in the relevant regimes of r, and discuss whether the √log k factor is necessary.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper establishes a clean connection between KT distance and the angle metric d_angle (Lemma 2), which is the conceptual bridge enabling the proper learner and the top-r analysis.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: Discuss whether the KT-to-angle relationship is tight, and whether it extends beyond Gaussian marginals to isotropic log-concave distributions as the paper speculates.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is purely theoretical and contains no experimental setup, benchmarks, or empirical evaluation; the \"experimental\" contribution is limited to new theoretical sample-complexity guarantees rather than new data or protocols.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Even for a theory paper, consider adding a small synthetic experiment validating the sample complexity and the top-r vs. KT trade-off, or clearly state that empirical validation is out of scope.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The combination of Massart halfspace learning, MFAS-based ranking aggregation, and a convex compression program is an original synergy that yields a proper learner with compact representation and efficient inference, and the rationale for each component is articulated.\n  evidence_anchors: [SRC-008, SRC-009, SRC-015]\n  confidence: 4\n  actionable_suggestion: Make the dependency between the improper learner's accuracy and the SOCP's feasibility/conditioning (Claim 2) more prominent, since this is where the combination's soundness is most delicate.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it is a constructive theory contribution, so this sub-dimension is largely not applicable.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- How does the new problem formulation differ fundamentally from existing noisy ranking aggregation or Massart halfspace learning, beyond the combination of the two?\n- Is the Õ(kr) top-r bound in Lemma 1 tight, and is the √log k factor necessary or an artifact of the proof?\n- Which parts of the reduction and aggregation are standard versus newly analyzed, and where does the main technical difficulty lie?\n- Can the Gaussian marginal assumption be relaxed to isotropic log-concave distributions, and what would break in the current analysis?\n- Why is no empirical validation included, and would a synthetic experiment meaningfully support the theoretical claims?\n\nRecommendation: Weak Accept",
+  "request_sha256": "cc4d2f26765cf089735140bb3d65d0e210fc802a86504c52276432182b940911",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "84df98949d419d09f07e31a786f976a6072372a49e8792810c559f406255def3"
+  },
+  "review_plan_identity_sha256": "8d07c7d5352a2c51e9439835277a36651517c3b7a6d63bbb9632dee39cbf4840",
+  "role": "ORIG",
+  "run_id": "no-memory-llm_summarizer"
+}

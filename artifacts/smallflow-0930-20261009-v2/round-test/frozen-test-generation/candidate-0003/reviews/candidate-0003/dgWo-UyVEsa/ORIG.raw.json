@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:50:47.023087+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "8ae4b5abe79262ec00f4c1207b5094d93d08e3ba0af9bab81112039a4ed4caef",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies supervised Label Ranking (LR) for linear sorting functions (LSFs) under Gaussian marginals and bounded (Massart-style) noise, where the observed ranking may disagree with the ground-truth ordering of any pair with probability at most η<1/2. It gives the first efficient algorithms with provable guarantees for this noisy linear LR setting: a non-proper learner that decomposes the problem into O(k²) binary Massart halfspace problems and aggregates via a 3-approximation MFAS routine, a proper learner that \"compresses\" the pairwise classifiers into a k×d matrix W via a second-order conic program, and a top-r disagreement learner whose sample complexity is improved through a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W,W*).\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates noisy linear label ranking under Gaussian marginals with a bounded pairwise-flip noise model, and argues this is the first provable formulation of supervised LR with noise, explicitly connecting the k=2 case to Massart halfspaces and citing the distribution-independent hardness results that motivate the Gaussian assumption.\n  evidence_anchors: [SRC-004, SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: Add a short formal statement of what is genuinely new in the problem definition relative to existing noisy-ranking models (e.g., Mallows/Bradley-Terry-Mallows learning), clarifying which aspects are new assumptions versus new objectives.\n\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The proper learning algorithm is a conceptually novel construction: it first obtains O(k²) pairwise Massart halfspaces and then solves a second-order conic program enforcing (W_i−W_j)·v_ij ≥ (1−φ)||W_i−W_j||₂, with a feasibility argument setting φ=2(cε)² and a condition-number/volume claim (Claim 2) enabling the ellipsoid method.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Provide more intuition for why the SOCP compression is the right aggregation primitive versus simpler averaging or least-squares over the v_ij, and discuss whether the approach extends beyond Gaussian marginals.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines existing components—reduction of LR to pairwise binary classification, Massart halfspace learners under Gaussian marginals, MFAS 3-approximation for cycle removal, and an SOCP compression—into a pipeline that yields both improper and proper learners with provable KT guarantees.\n  evidence_anchors: [SRC-008, SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Explicitly state which combination step is the bottleneck for extending to non-Gaussian or isotropic log-concave marginals, and whether the MFAS approximation factor is essential or can be replaced.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The top-r analysis is a genuine technical contribution: Lemma 1 bounds top-r disagreement by Õ(kr)·d_angle(W,W*), sharpening the naive O(k²) bound, and the proof develops a cone-disagreement lemma via Gaussian surface area computations, a single-face perturbation bound, and Nazarov's GSA result for homogeneous cones.\n  evidence_anchors: [SRC-010, SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: State clearly which parts of the geometric machinery (Claim 3, Claim 4, Lemma 5) are new versus adapted, and discuss whether the Õ(kr) dependence is tight or could be improved.\n\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The connection between KT distance and the angle metric (Lemma 2) is presented as a straightforward implication, and the paper does not provide a matching lower bound or tightness discussion for the angle-to-KT and angle-to-top-r conversions beyond the k=2 information-theoretic remark.\n  evidence_anchors: [SRC-016, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a discussion of whether the angle-metric surrogate is necessary or whether direct KT/top-r analyses could avoid the extra factors, and clarify the tightness of the sample complexities for k>2.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is purely theoretical and introduces no new datasets, benchmarks, or empirical evaluation protocols; the \"experimental\" contribution is limited to new sample-complexity guarantees and a new geometric lemma rather than new data or evaluation setups.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: If space permits, add a small synthetic experiment validating the predicted sample-complexity scaling and the top-r vs. KT trade-off, or clearly state that empirical validation is out of scope.\n\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it briefly notes that standard reductions cannot tolerate noise and that prior LR work lacks provable guarantees, but does not systematically evaluate limitations of baselines.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Consider adding a short discussion of regimes where the proposed approach provably fails or where the Gaussian assumption is essential, to sharpen the contribution's boundaries.\n\nKey questions for the authors:\n- What precisely is new in the problem formulation compared to existing noisy ranking models (Mallows, Bradley-Terry-Mallows), beyond the linear sorting function and bounded pairwise noise?\n- Is the SOCP compression (CP 1) the only viable route to a proper learner, and how sensitive is it to the choice of φ and to the accuracy of the pairwise classifiers?\n- How tight is the Õ(kr) bound in Lemma 1, and can the angle-metric surrogate be avoided for top-r or KT guarantees?\n- Which parts of the Gaussian surface area machinery (Claim 3, Claim 4, Lemma 5) are novel versus adapted from prior convex geometry, and do they extend to isotropic log-concave marginals?\n- Can the approach be validated empirically, even on synthetic data, to confirm the predicted sample-complexity scaling?\n\nRecommendation: Weak Accept",
+  "request_sha256": "c41bc0c008699112b35c0522969dd7f46ce164a868063c0d9d0822effe7f0e07",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "be21c14b87de5c32b92ca75b225bcfabc14858dde8df57e4fa46f8fce5367254"
+  },
+  "review_plan_identity_sha256": "148258af50d86ee739ec8b98ca066730a7d5b7459bdaf961d5881af49c781023",
+  "role": "ORIG",
+  "run_id": "candidate-0003"
+}

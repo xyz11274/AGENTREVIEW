@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "548e737a7d81443c6d54b602b8280366e4cd4b85c2918ad65291af57af54688f",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287",
+      "review_sha256": "f0470bd521c1fc3e1bb9c5a38b18959b111c0b9014403f54367043713c7aba4a"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "d1bdf13a9af4813839616f3dfe72c12c961e1d90f0af58cab3b58be58dd29088",
+    "item_id": "3658ef4250b448cfad49e60f685e81a3b33c8c2dfa4905cd84d5d760e444f079",
+    "payload": {
+      "content": "Paper proposes a PTQ method for vision transformers combining similarity-aware quantization for linear layers, ranking-aware quantization for self-attention, bias correction, and nuclear-norm-based mixed-precision bit allocation; experiments cover ViT/DeiT classification and DETR detection. Score 6/10, confidence 4.\n\nStrengths: (CLAR-WRT) Standard, easy-to-follow section organization (Intro, Related Works, Methodology, Experiments, Conclusion) with methodology proceeding logically from preliminaries to similarity-aware quantization, ranking-aware quantization, bias correction, and mixed-precision [SRC-006, SRC-008, SRC-011, SRC-012]. (CLAR-NOT) Core notation for the transformer forward pass (Eqs. 1-7) and quantization function (Eq. 8) is defined and used consistently, with clear definitions of Delta, b, and clip/round operations [SRC-006, SRC-007, SRC-008]. (CLAR-FIG) Tables 1-3 are well structured with clear column headers (Model, Dataset, Method, W-bit, A-bit, Model size, accuracy/mAP) and consistently mark mixed-precision entries [SRC-016, SRC-017, SRC-019, SRC-020].\n\nWeaknesses: (CLAR-WRT) Algorithm described only in prose; no pseudocode/step-by-step block for the alternating search over quantization intervals, hindering exact reproduction [SRC-009, SRC-010]. Key implementation details underspecified: search-space parameters alpha, beta, C introduced but C never given a value, and initialization 'in terms of the maximum of weights or inputs' is vague [SRC-009, SRC-014]. Terminology inconsistent: 'L_ranking' in Eq. (12) vs 'L_rank' in the following sentence, and 'ViT-S' in text vs 'DeiT-S' in tables [SRC-010, SRC-015]. (CLAR-NOT) Ranking loss in Eq. (13) not fully explained: indices k, i, j and roles of h and w only loosely described, hinge parameter theta not clearly connected to margin discussion [SRC-010]. Mixed-precision sensitivity metric in Eq. (18) ambiguous: Y and Y-hat undefined in that equation, and unclear whether nuclear norm and perturbation term are computed on attention map, output feature, or both [SRC-012]. Bias correction derivation (Eqs. 14-16) jumps from expectation identity to practical 'subtract from layer's bias' step without intermediate algebra or clarification of shape/aggregation of expected error [SRC-011]. (CLAR-FIG) Figure 1 referenced both as architecture diagram and as evidence that relative order of attention map changes after quantization, but not described in enough detail to verify from text alone [SRC-008, SRC-010]. Paper states nuclear norms of attention maps and output features are shown in Figure 1, but no quantitative plot or per-layer values support the mixed-precision allocation [SRC-012].\n\nActionable suggestions: add a self-contained algorithm box (inputs: calibration set, candidate intervals, bit-widths; alternating update order; convergence/iteration stopping criterion; outputs); state value of C, define Delta_l^W and Delta_l^X initialization, clarify candidate interval grid construction; unify ranking-loss symbol and correct ViT-S to DeiT-S; define each index/dimension in Eq. (13) and explain theta's margin role and sign term; define Y and Y-hat in Eq. (18), state which tensor each term refers to, explain Omega_i aggregation; add intermediate bias-correction derivation and specify expected-error computation from calibration data; add labeled sub-figure/caption for pre-/post-quantization attention ordering with axes and color scale; provide per-layer nuclear-norm plot with resulting bit-width assignments and labeled axes/layer indices.\n\nKey questions: value of C and initialization of Delta_l^W/Delta_l^X; pseudocode for alternating search including stopping criterion and update order; meaning of Y and Y-hat in Eq. (18) and tensor for nuclear norm; indices/dimensions in Eq. (13) and role of theta; expansion of Figure 1 to quantitatively show attention-order change and per-layer nuclear norms. Recommendation: Weak Accept.",
+      "reviewer_dimension": "CLAR",
+      "topic": "CLAR review of PTQ for vision transformers: writing, notation, and figure clarity"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

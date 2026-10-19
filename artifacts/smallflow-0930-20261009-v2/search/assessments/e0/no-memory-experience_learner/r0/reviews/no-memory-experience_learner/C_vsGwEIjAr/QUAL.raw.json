@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:56:34.785352+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper argues that ImageNet (and CIFAR-100, and a synthetic Gaussian dataset) exhibits \"dichotomous data difficulty\" (DDD): most validation images are either classified correctly by essentially all models (\"trivial\") or incorrectly by essentially all models (\"impossible\"), leaving only ~42.5% of images that could distinguish models. The authors support this with a controlled study of 13 ResNet-18 variants and 11 radically different SOTA models, epoch-by-epoch decision analysis, a subsampling experiment showing that removing trivial/impossible images reveals model differences, and a human psychophysical experiment showing humans predict CNN difficulty at 81.4%.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodological apparatus is well-formulated: error consistency (Cohen's κ) is an appropriate behavioural agreement measure, and the controlled variation of one factor at a time (architecture, optimiser, batch size, seed, learning rate, hardware randomness, data order, disjoint sampling) is a sound design for isolating inductive-bias effects.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by a subsampling intervention, and the paper does not fully rule out the alternative that the remaining \"in-between\" images are simply harder/noisier, which could also lower κ without implying independent decision boundaries.\n  evidence_anchors: [SRC-010, SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a control where an equal number of randomly selected images (matched for accuracy) is removed, to show the κ drop is specific to removing trivial/impossible images rather than to reducing dataset size or difficulty.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental scope is unusually broad for a behavioural study: 30 networks per dataset plus 60 control networks, epoch-by-epoch storage of all states and responses, and a deliberately diverse SOTA set (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarial ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP).\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The DDD quantification is inconsistent across the paper: the abstract reports 46.0% trivial / 11.5% impossible / 42.5% in-between for the SOTA set, while the ResNet-18-variant analysis reports 48.2% / 14.3% / 37.5%, and the introduction states \"nearly 60%\" trivial-or-impossible; these numbers are not reconciled or clearly attributed to their respective model sets.\n  evidence_anchors: [SRC-012, SRC-010, SRC-003]\n  confidence: 4\n  actionable_suggestion: Present a single table mapping each model set (ResNet-18 variants, SOTA models, CIFAR-100, Gaussian) to its trivial/impossible/in-between percentages, and state explicitly which figure each headline number comes from.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The \"impossible\" category is defined by all-but-one model failing, yet the paper does not report per-image agreement statistics or confidence intervals on the trivial/impossible proportions, so it is unclear how sensitive the headline percentages are to the all-but-one threshold.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Report the trivial/impossible fractions as a function of the agreement threshold (e.g., all, all-but-one, all-but-two) and include bootstrap confidence intervals.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is addressed explicitly: code is provided in the supplementary material and promised as a public GitHub repository, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction details (Gaussian: 100 classes, 20000 train / 50 test per class, class means 128 with σ=i) are specified.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key training details needed to reproduce the controlled comparison are deferred to Appendix A.1 and not summarized in the main text, and the paper notes that not all trained models can be distributed due to supplementary size limits, limiting full replication of the SOTA comparison.\n  evidence_anchors: [SRC-007, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include a compact hyperparameter table (epochs, LR schedule, batch size, augmentation) in the main text and provide a persistent external link for all model checkpoints.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a) and dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and explicitly distinguishes DDD from label errors.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most closely related behavioural-agreement work (Geirhos et al. 2020a; 2021) is used mainly as a consistency check rather than a quantitative head-to-head; the paper does not report how its κ values compare numerically to those prior reported values under matched conditions.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 3\n  actionable_suggestion: Add a table comparing the paper's κ values to those reported in Geirhos et al. (2020a) for overlapping model pairs and datasets.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The human psychophysical result (81.36% mean, range 71.81–88.59%, SD 6.29%, n=9) is reported with descriptive statistics but no significance test against chance (50%) or against a model-based baseline, and the small-n design is not statistically justified in the main text.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Report a formal test against chance (e.g., a mixed-effects logistic model or one-sample t-test on per-subject accuracies) and justify the sample size, referencing the small-n design literature already cited.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The main model-agreement results appear to be reported as means over models without variance estimates or significance tests, so it is not established that, e.g., architecture changes produce κ values statistically indistinguishable from hardware-randomness changes.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Add confidence intervals or bootstrapped error bars to the κ values in Figure 3 and test the key pairwise comparisons (architecture vs. hardware randomness).\n\nKey questions for the authors:\n- Can you provide a control showing that the κ drop after removing trivial/impossible images is specific to those images rather than an artifact of reduced dataset size or increased average difficulty?\n- How sensitive are the headline DDD percentages (46.0%/11.5%/42.5% vs. 48.2%/14.3%/37.5%) to the all-but-one agreement threshold, and can you report them with confidence intervals?\n- What statistical test supports the claim that humans perform above chance at 81.4%, and is the n=9 sample size adequate for the reported effect?\n- Are the κ values for architecture changes statistically distinguishable from those for hardware-randomness changes, and can you report variance across seeds/models?\n- Will all trained model checkpoints be made available despite the supplementary size limit?\n\nRecommendation: Weak Accept",
+  "request_sha256": "4be1c8a34899f9150c7b79fbeb7d65eb0df1db0cfe04e2a6d201c601f7b80734",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "c832d62181bb20463be4c9811635baf3c04f54c4bda001b22af797d6fc0daeac"
+  },
+  "review_plan_identity_sha256": "f9635c6b37bb856e08dfccf56795d38e5d8feb081548950e6e7f3e21f9a3cfec",
+  "role": "QUAL",
+  "run_id": "no-memory-experience_learner"
+}

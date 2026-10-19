@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:41:43.234917+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LR) under Gaussian marginals with bounded (Massart-style) noise, where the ground-truth ranking is induced by sorting the coordinates of W* x. It provides two main theoretical results: (1) a proper learning algorithm achieving ε normalized Kendall's Tau distance with N = Õ(d log(k)/ε) samples, via a reduction to O(k²) Massart halfspace problems plus a second-order conic \"compression\" program; and (2) a proper algorithm for top-r disagreement with N = Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by the angle metric d_angle. The paper is purely theoretical, with proofs sketched in the main text and deferred to supplementary material.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The reduction of noisy linear label ranking to O(k²) binary Massart halfspace subproblems is technically sound: for each pair (i,j), the induced binary label y_ij = sgn(π(i) − π(j)) has Massart noise at most η because the ranking noise model bounds pairwise inversions by η < 1/2.\n  evidence_anchors: [SRC-014, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proper learning step is well-formulated: the second-order conic program enforcing (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is shown feasible with φ = 2(cε)², and any solution satisfies d_angle(W, W*) ≤ ε, with the KT-to-angle connection established by Lemma 2.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The runtime guarantee is only stated as \"sample-polynomial time\" and relies on the ellipsoid method over a feasible region whose inscribed ball radius is r ≥ 2^{−poly(d,k,1/ε,log(1/δ))}; the paper does not give an explicit polynomial runtime bound, leaving the practical and formal complexity of the convex program under-specified.\n  evidence_anchors: [SRC-009, SRC-017]\n  confidence: 3\n  actionable_suggestion: State an explicit polynomial runtime bound for the ellipsoid-based solution of CP 1 in terms of d, k, 1/ε, and log(1/δ), and clarify the dependence on the condition-number claim (Claim 2).\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The top-r analysis rests on a novel and non-trivial geometric lemma (Lemma 1/Lemma 3) bounding top-r disagreement by Õ(kr)·d_angle, proved via Gaussian surface area computations and the Nazarov bound Γ(C) ≤ 1 for homogeneous polyhedral cones, yielding an O(√log k) factor.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper contains no experiments, synthetic or otherwise; all claims are theoretical. While this is acceptable for a theory contribution, there is no empirical validation of the algorithms' behavior, sample efficiency, or the tightness of the derived bounds.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Consider adding small-scale synthetic experiments (e.g., Gaussian marginals with Mallows noise) to illustrate sample complexity and the gap between the improper and proper learners, or explicitly justify the purely theoretical scope.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The theoretical evaluation is appropriately benchmarked against information-theoretic limits: the KT sample complexity Õ(d/ε) is argued qualitatively optimal via the k=2 Massart halfspace lower bound Ω(d/ε), and the top-r bound is compared to the Θ(kd) necessity for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited because the paper is a theory submission with no code, and key proof details (e.g., Claim 2's condition-number bound, the full top-r proof, and the MFAS aggregation argument) are deferred to supplementary material not included in the reviewed text.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Ensure the supplementary material contains complete proofs for Claims 1–4 and Lemma 1, and consider releasing reference implementations of the improper and proper learners to aid verification.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work discussion is thorough, positioning the contribution against Massart halfspace learning under Gaussian marginals, distribution-independent hardness results, and prior label ranking literature, and correctly identifying the gap (no prior provable guarantees for noisy linear LR).\n  evidence_anchors: [SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper does not compare its sample complexity to any prior label-ranking learning guarantees (because none exist with noise), but it also does not discuss whether the O(k²) reduction is necessary or whether alternative aggregation schemes could yield better constants; the comparison to the noiseless LP-based approach is only mentioned in passing.\n  evidence_anchors: [SRC-003, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add a brief discussion comparing the proposed reduction's O(k²) overhead to the noiseless LP approach and to any known lower bounds for the aggregation step.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is limited to high-probability bounds (1−δ) and expectation over the Gaussian; there are no empirical variance estimates, confidence intervals, or significance tests, and the constants in the bounds (e.g., the (1−2η)^6 dependence) are not optimized or empirically probed.\n  evidence_anchors: [SRC-007, SRC-018]\n  confidence: 3\n  actionable_suggestion: Clarify whether the (1−2η)^6 factor is an artifact of the analysis or inherent, and discuss the tightness of the constants; if experiments are added, report variance across runs.\n\nKey questions for the authors:\n- Can you provide an explicit polynomial runtime bound for the ellipsoid solution of CP 1, and clarify how the condition-number claim (Claim 2) affects it?\n- Is the (1−2η)^6 dependence in the sample complexity necessary, or an artifact of the reduction/analysis? How does it compare to the best known Massart halfspace rates?\n- For the top-r result, is the Õ(kr) factor in Lemma 1 tight, and can the O(k²) overhead of the pairwise reduction be reduced?\n- Since the paper is purely theoretical, what is the intended path to practical validation, and are there plans to release code or synthetic benchmarks?\n- How does the proper learner's performance compare to the improper learner in terms of both sample complexity and runtime, beyond the stated memory/evaluation advantages?\n\nRecommendation: Weak Accept",
+  "request_sha256": "069d682f4f60feb682226050cc9f8c14cba90ef4b75d5784c6b77ca258028aaa",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "83b6e804a09ca53907e2d836a75ae6ba2bd8841ebfc2e4632cfc7222b2f3ff20"
+  },
+  "review_plan_identity_sha256": "ab1a7dacc36c483e70879d0f888a3271b29aba56f6e9a6437b840990b2d2f23b",
+  "role": "QUAL",
+  "run_id": "no-memory-llm_summarizer"
+}

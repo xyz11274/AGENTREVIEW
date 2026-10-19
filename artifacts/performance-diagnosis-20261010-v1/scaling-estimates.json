@@ -1,0 +1,187 @@
+{
+  "kind": "theoretical fixed-service-time capacity simulation based on historical logs",
+  "not_a_formal_protocol_or_run": true,
+  "assumptions": [
+    "N papers per arm; preserve 8 final arms and optionally 2 non-Champion round arms",
+    "2 generation workers and 2 scoring workers; bounded ready queue capacity 4",
+    "cycle the 3 historical paper service times within each arm; arm barriers unchanged",
+    "classify improvement scales scoring uniformly using phase Classify cumulative fraction",
+    "role concurrency 2 uses observed role wall times without extra cloud contention",
+    "fixed memory build/search dataset; unchanged opinion/response/token distributions",
+    "GPU embedding not yet integrated and therefore not credited here",
+    "cloud/shared-resource contention is a separate multiplier; not independently measured",
+    "preserve all Split/Classify/Judge calls and original recovery; no transport failures assumed"
+  ],
+  "classify_output_tps_baseline": 478.95391018755697,
+  "classify_output_tps_proposed": 784.6242325363802,
+  "classify_duration_factor": 0.6104245705479784,
+  "three_paper_validation": {
+    "actual_final_seconds": 4334.386727113277,
+    "simulated_current_final_seconds": 4313.39126998838,
+    "actual_round_seconds": 1200.0460547516122,
+    "simulated_current_round_seconds": 1185.4381862413138
+  },
+  "fixed_search_addend": {
+    "outer_seconds": 13725.375004475936,
+    "models_local_calls": 3343,
+    "models_cloud_calls": 866,
+    "api_input_tokens": 16890988,
+    "api_output_tokens": 3717466
+  },
+  "estimates": [
+    {
+      "papers_per_arm": 30,
+      "final_arms": 8,
+      "final_reviews": 240,
+      "final_seconds": {
+        "current_coupled": 34524.578491018154,
+        "classify_only": 29586.100128769132,
+        "pipeline_only": 25199.789359853603,
+        "roles_2_only": 30945.64588480722,
+        "classify_and_pipeline": 20261.310997604585,
+        "classify_pipeline_roles_2": 20003.025600789308
+      },
+      "final_hours": {
+        "current_coupled": 9.590160691949487,
+        "classify_only": 8.218361146880314,
+        "pipeline_only": 6.999941488848223,
+        "roles_2_only": 8.596012745779785,
+        "classify_and_pipeline": 5.628141943779052,
+        "classify_pipeline_roles_2": 5.5563960002192525
+      },
+      "optional_round_arms": 2,
+      "optional_round_current_hours": 2.6595595112422274,
+      "final_budget": {
+        "local": 19160,
+        "cloud": 3980,
+        "total": 23140,
+        "local_with_20_percent_reserve": 22992,
+        "cloud_with_20_percent_reserve": 4776,
+        "input_tokens_estimate": 91333690,
+        "output_tokens_estimate": 20241420
+      },
+      "optional_round_budget": {
+        "local": 4980,
+        "cloud": 1300,
+        "total": 6280,
+        "local_with_20_percent_reserve": 5976,
+        "cloud_with_20_percent_reserve": 1560,
+        "input_tokens_estimate": 24077630,
+        "output_tokens_estimate": 5188300
+      },
+      "final_plus_round_budget": {
+        "local": 24140,
+        "cloud": 5280,
+        "total": 29420,
+        "local_with_20_percent_reserve": 28968,
+        "cloud_with_20_percent_reserve": 6336,
+        "input_tokens_estimate": 115411320,
+        "output_tokens_estimate": 25429720
+      },
+      "unchanged_three_paper_outer_wall_linear_hours": 12.039963130870213,
+      "shared_contention_hours": {
+        "1.25": {
+          "current_coupled": 11.987700864936858,
+          "classify_only": 10.272951433600392,
+          "pipeline_only": 8.74992686106028,
+          "roles_2_only": 10.74501593222473,
+          "classify_and_pipeline": 7.035177429723814,
+          "classify_pipeline_roles_2": 6.9454950002740645
+        },
+        "1.5": {
+          "current_coupled": 14.385241037924231,
+          "classify_only": 12.327541720320472,
+          "pipeline_only": 10.499912233272335,
+          "roles_2_only": 12.894019118669675,
+          "classify_and_pipeline": 8.442212915668577,
+          "classify_pipeline_roles_2": 8.33459400032888
+        },
+        "2.0": {
+          "current_coupled": 19.180321383898974,
+          "classify_only": 16.436722293760628,
+          "pipeline_only": 13.999882977696446,
+          "roles_2_only": 17.19202549155957,
+          "classify_and_pipeline": 11.256283887558103,
+          "classify_pipeline_roles_2": 11.112792000438505
+        }
+      }
+    },
+    {
+      "papers_per_arm": 100,
+      "final_arms": 8,
+      "final_reviews": 800,
+      "final_seconds": {
+        "current_coupled": 115080.74310903344,
+        "classify_only": 98616.22774244902,
+        "pipeline_only": 82316.13287787233,
+        "roles_2_only": 103165.70317600854,
+        "classify_and_pipeline": 65851.61751128791,
+        "classify_pipeline_roles_2": 65593.33211447264
+      },
+      "final_hours": {
+        "current_coupled": 31.96687308584262,
+        "classify_only": 27.393396595124727,
+        "pipeline_only": 22.865592466075647,
+        "roles_2_only": 28.65713977111348,
+        "classify_and_pipeline": 18.292115975357753,
+        "classify_pipeline_roles_2": 18.220370031797955
+      },
+      "optional_round_arms": 2,
+      "optional_round_current_hours": 8.842177743769458,
+      "final_budget": {
+        "local": 63867,
+        "cloud": 13267,
+        "total": 77134,
+        "local_with_20_percent_reserve": 76641,
+        "cloud_with_20_percent_reserve": 15921,
+        "input_tokens_estimate": 304445633,
+        "output_tokens_estimate": 67471400
+      },
+      "optional_round_budget": {
+        "local": 16600,
+        "cloud": 4334,
+        "total": 20934,
+        "local_with_20_percent_reserve": 19920,
+        "cloud_with_20_percent_reserve": 5201,
+        "input_tokens_estimate": 80258767,
+        "output_tokens_estimate": 17294333
+      },
+      "final_plus_round_budget": {
+        "local": 80467,
+        "cloud": 17601,
+        "total": 98068,
+        "local_with_20_percent_reserve": 96561,
+        "cloud_with_20_percent_reserve": 21122,
+        "input_tokens_estimate": 384704400,
+        "output_tokens_estimate": 84765733
+      },
+      "unchanged_three_paper_outer_wall_linear_hours": 40.133210436234044,
+      "shared_contention_hours": {
+        "1.25": {
+          "current_coupled": 39.95859135730328,
+          "classify_only": 34.24174574390591,
+          "pipeline_only": 28.581990582594557,
+          "roles_2_only": 35.82142471389185,
+          "classify_and_pipeline": 22.865144969197193,
+          "classify_pipeline_roles_2": 22.775462539747444
+        },
+        "1.5": {
+          "current_coupled": 47.95030962876393,
+          "classify_only": 41.09009489268709,
+          "pipeline_only": 34.29838869911347,
+          "roles_2_only": 42.985709656670224,
+          "classify_and_pipeline": 27.43817396303663,
+          "classify_pipeline_roles_2": 27.330555047696933
+        },
+        "2.0": {
+          "current_coupled": 63.93374617168524,
+          "classify_only": 54.786793190249455,
+          "pipeline_only": 45.731184932151294,
+          "roles_2_only": 57.31427954222696,
+          "classify_and_pipeline": 36.584231950715505,
+          "classify_pipeline_roles_2": 36.44074006359591
+        }
+      }
+    }
+  ]
+}

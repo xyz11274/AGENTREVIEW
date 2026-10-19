@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"trigger\": \"Reviewing a paper that proposes a modified training objective (e.g., soft-label or taxonomy-aware loss) and reports large relative gains on a hierarchical or structured metric.\",\n  \"review_heuristic\": \"For SIGN, separate the magnitude of the reported gain from the strength of the evidence supporting it. Credit broad relevance and domain benefit when the method is tested across multiple architectures and beats a named baseline, but scrutinize whether the baseline set is current and whether the headline metric is supported by statistical testing. Check whether the claimed trade-off (e.g., 'minor' flat-accuracy drop) is quantified, and whether secondary results (selective classification, zero-shot) are given as numbers with error bars rather than only curves. Also assess whether the contribution is framed as an incremental re-weighting of an existing objective or as a genuine conceptual advance, and whether any societal/fairness implications of the deployment framing are discussed.\",\n  \"evidence_to_check\": \"Baseline list and recency (e.g., only an older method plus hard-NLL); presence of variance, confidence intervals, or significance tests for headline metric differences; explicit numeric magnitude of any accuracy trade-off; tabulated numbers with error bars for selective-classification and zero-shot results; whether evaluation spans more than one dataset family or taxonomy; presence of an impact/fairness discussion covering risks of coarse predictions in deployment.\",\n  \"failure_mode\": \"Over-crediting large relative gains that rest on a thin, dated baseline set and lack statistical support, while under-crediting genuine domain benefits; or conversely, dismissing a broadly relevant problem because the objective is an incremental modification. Also failing to flag the absence of societal-impact discussion when the method is motivated by risk-controlled deployment.\",\n  \"why_it_matters\": \"SIGN judgments hinge on whether improvements are both substantial and credible, and on whether the work's practical framing is responsibly examined. Without checking baseline strength, significance, and trade-off quantification, reviewers may overstate state-of-the-art progress; without checking impact discussion, they may miss deployment risks of returning coarse predictions instead of abstaining.\",\n  \"reviewer_dimension\": \"SIGN\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791531918,
+    "id": "0217915319170692cb8822a4864991e162f30172d7ae7b6763bc6",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 440,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2314,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 2754
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"trigger\": \"Reviewing a paper that proposes a modified training objective (e.g., soft-label or taxonomy-aware loss) and reports large relative gains on a hierarchical or structured metric.\",\n  \"review_heuristic\": \"For SIGN, separate the magnitude of the reported gain from the strength of the evidence supporting it. Credit broad relevance and domain benefit when the method is tested across multiple architectures and beats a named baseline, but scrutinize whether the baseline set is current and whether the headline metric is supported by statistical testing. Check whether the claimed trade-off (e.g., 'minor' flat-accuracy drop) is quantified, and whether secondary results (selective classification, zero-shot) are given as numbers with error bars rather than only curves. Also assess whether the contribution is framed as an incremental re-weighting of an existing objective or as a genuine conceptual advance, and whether any societal/fairness implications of the deployment framing are discussed.\",\n  \"evidence_to_check\": \"Baseline list and recency (e.g., only an older method plus hard-NLL); presence of variance, confidence intervals, or significance tests for headline metric differences; explicit numeric magnitude of any accuracy trade-off; tabulated numbers with error bars for selective-classification and zero-shot results; whether evaluation spans more than one dataset family or taxonomy; presence of an impact/fairness discussion covering risks of coarse predictions in deployment.\",\n  \"failure_mode\": \"Over-crediting large relative gains that rest on a thin, dated baseline set and lack statistical support, while under-crediting genuine domain benefits; or conversely, dismissing a broadly relevant problem because the objective is an incremental modification. Also failing to flag the absence of societal-impact discussion when the method is motivated by risk-controlled deployment.\",\n  \"why_it_matters\": \"SIGN judgments hinge on whether improvements are both substantial and credible, and on whether the work's practical framing is responsibly examined. Without checking baseline strength, significance, and trade-off quantification, reviewers may overstate state-of-the-art progress; without checking impact discussion, they may miss deployment risks of returning coarse predictions instead of abstaining.\",\n  \"reviewer_dimension\": \"SIGN\"\n}",
+  "request_id": "4e56eae23d22c560e2be0b9de2533f436218c8b6b6ed9e1af752aea454d49dec",
+  "response_sha256": "7f3333e239c51c0ff5da0149cb040b56edf3a0c4918cb6804f2fc806ce2579ab",
+  "tokens": {
+    "input_tokens": 2313,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

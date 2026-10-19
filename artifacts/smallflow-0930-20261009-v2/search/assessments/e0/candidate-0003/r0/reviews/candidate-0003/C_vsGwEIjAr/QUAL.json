@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T10:16:12.304488+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "439ca9a9215ab573ef628530bd2741e812d3bc7b3f16387ea5c13c1ae177865e",
+    "request_sha256": "99321961bd63d8a21bfec6d9c39d37937b1b3a0ce4d5cd11f4c9620371485f22",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "5cdccd836d9f2a88cca6d8b9ca400f7a89b66fa34fcf1ea0899c1b198cf61f99",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper investigates whether model differences (architecture, optimiser, learning rate, initialisation, training objective) produce different decision boundaries on ImageNet. Using error consistency (κ) as a behavioural similarity measure, the authors train 30 networks per dataset (ImageNet, CIFAR-100, synthetic Gaussian) plus 60 control networks, and analyse epoch-by-epoch and image-by-image decisions. They report that ~46.0% of ImageNet validation images are \"trivial\" (all but one model correct) and ~11.5% \"impossible\" (all but one model wrong), leaving only ~42.5% \"inconclusive\" images that could differentiate models. Removing trivial and impossible images reveals pronounced model differences (κ approaching 0). A psychophysical experiment (9 observers, 149 trials) shows humans predict which images are easy/hard for CNNs at 81.36% accuracy.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodology is well-formulated: error consistency (κ) is a principled chance-corrected behavioural agreement measure, and the controlled variation protocol (changing one factor at a time: architecture, optimiser, batch size, initialisation, learning rate, hardware randomness, data order, disjoint sampling) is appropriate for isolating the effect of inductive bias.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by the subsampling experiment; the paper itself acknowledges \"we do not know precisely what causes DDD,\" so the mechanism remains correlational rather than mechanistically established.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a controlled analysis isolating candidate causes of DDD (e.g., multi-object images, unusual viewpoints, class prototypes) to move from correlation to mechanism.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental design is unusually comprehensive: 30 networks per dataset across three datasets, 60 additional control networks, epoch-by-epoch and image-by-image storage of all responses, and a broad SOTA panel (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarially trained ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP).\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The subsampling experiment (Figure 6) is the key evidence for the causal claim, but the main text does not report the accuracy of models retrained on the in-between-only subset, so it is unclear whether the reduced κ reflects genuinely independent decision boundaries or degraded/less comparable models.\n  evidence_anchors: [SRC-013, SRC-010]\n  confidence: 4\n  actionable_suggestion: Report top-1 accuracy of models trained on the trivial/impossible-removed subset alongside κ, and verify that comparisons remain accuracy-matched.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The \"trivial\"/\"impossible\" thresholds are defined relative to the investigated model set (\"all except one model\"), which makes the 46.0%/11.5%/42.5% partition dependent on the specific panel and accuracy range; the paper does not report sensitivity of these proportions to the panel composition or the \"except one\" tolerance.\n  evidence_anchors: [SRC-012, SRC-003]\n  confidence: 3\n  actionable_suggestion: Provide a sensitivity analysis varying the panel size and the \"all except k\" tolerance to show the DDD proportions are robust.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is reasonably supported: code is stated to be in the supplementary material and to be released publicly, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction (Gaussian: 100 classes, 20000 train/50 test per class, class i mean 128, σ=i) are specified.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key training details for the ResNet-18 variants are deferred to Appendix section A.1 and not summarised in the main text, and the paper notes it \"can not distribute all models yet\" due to supplementary size limits, which limits full replication of the exact model states.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 3\n  actionable_suggestion: Include a concise hyperparameter table in the main text and provide a stable external link for all trained model checkpoints.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a), dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and representation-level comparisons (Mehrer et al. 2020; Kornblith et al. 2019), and explicitly contrasts its findings with underspecification (D'Amour et al. 2020).\n  evidence_anchors: [SRC-005, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the label-error literature is qualitative: the paper claims DDD is \"amplified, but not caused, by label errors\" and that label errors have \"only a minor influence on the 'None-Bar',\" but no quantitative decomposition of the impossible-image set into label-error vs. genuine-difficulty components is provided.\n  evidence_anchors: [SRC-011, SRC-003]\n  confidence: 4\n  actionable_suggestion: Quantify the overlap between the \"impossible\" set and cleanlab-identified label errors, and report the residual impossible fraction after removing label errors.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The main quantitative claims (κ ≈ 0.7, 46.0%/11.5%/42.5% partitions, 12.37% epoch-to-epoch decision swaps) are reported as point estimates without confidence intervals or significance tests across seeds, despite multiple models per condition being available.\n  evidence_anchors: [SRC-008, SRC-009, SRC-012]\n  confidence: 4\n  actionable_suggestion: Report mean ± standard deviation across the multiple trained models per condition and apply paired significance tests for the key κ comparisons (e.g., original vs. subsampled).\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The psychophysical experiment reports appropriate distributional statistics—per-subject accuracy range (71.81%–88.59%), standard deviation (6.29%), mean inter-subject error consistency (0.5874) with range and SD—supporting the claim that humans reliably predict CNN difficulty.\n  evidence_anchors: [SRC-016, SRC-002]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the top-1 accuracies of models retrained on the trivial/impossible-removed subset, and are the reduced κ values obtained at matched accuracy?\n- How sensitive are the 46.0%/11.5%/42.5% DDD proportions to the composition of the model panel and to the \"all except one\" tolerance?\n- Can you quantitatively decompose the \"impossible\" images into label errors (per cleanlab) versus genuine model failures, to substantiate the claim that DDD is amplified but not caused by label errors?\n- Are the reported κ values and DDD proportions accompanied by variance estimates across the multiple models per condition, and are the original-vs-subsampled κ differences statistically significant?\n- What is the mechanistic cause of DDD, and can the paper move beyond the acknowledged \"we do not know precisely what causes DDD\"?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "9a8eb137f6665fffc9ae32b99b16ab1fef76de4660f77c5d13de5a40d86d02f7",
+      "prompt_sha256": "99321961bd63d8a21bfec6d9c39d37937b1b3a0ce4d5cd11f4c9620371485f22"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "cac810059cc994351e1b1cc899eedb4db25ce10494a5195e6b18ffc5b074f8aa",
+              "tokens": 179
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "76cc90be06a26b4ce93baab0c5dbdcae830699c4ae508a2e937547f5ac00e0b8",
+              "tokens": 54
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "15d8401cb5adc6f914fcb3e75d86c1722e950144582de34f91dbbe95a902b117",
+              "tokens": 136
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "28248953ee97f5c30157c072c560f0b966d276f3470877a5f84fef03ab9f56a9",
+              "tokens": 143
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "a483173522f961bd5ddf927cc09e3277ecfb87bd59815675d579b8c825b642bd",
+              "tokens": 160
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "02bdc51894713acf2f00b45193784a0dff35e018032df5d419b6c1fbaf1745db",
+              "tokens": 151
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 825
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=QUAL retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for QUAL subcategories: MET, EXP, STA, REP, CMP.\n\n[EXP | 9517b1d5fecd]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=Soft-NLL hierarchical loss: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-REPpolarity: weakness claim: Reproducibility is limited: training details are deferred entirely to He et al. (2015) and Krizhevsky et al. (2012) (\"We use the data preprocessing, training procedures, and hyperparameters as described in these papers\"), no code is released, and the exact f_d values, p_thresh, and the zero-shot 2-hop label construction are only partially specified. evidence_anchors: [SRC-007, SRC-014] confidence: 4 actionable_suggestion: Provide a full hyperparameter table (f_d values, p_th\n\n[STA | f652ebb175b6]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Soft-NLL hierarchical loss: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- Are the reported improvements statistically significant across multiple runs?\n\n[STA | e379bf85c803]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Differentiable quantization parametrization and constrained bitwidth learning]\n- subcategory: QUAL-STApolarity: weakness claim: The paper reports single-run validation errors without confidence intervals or significance tests, so the reported improvements (e.g., 8.59% vs 9.47%) are not accompanied by evidence of statistical significance. evidence_anchors: [SRC-018, SRC-019] confidence: 4 actionable_suggestion: Report mean and standard deviation over multiple seeds and, where possible, paired significance tests for the main comparisons.\n\n[STA | 7d04d10e2fc8]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=PTQ for vision transformers: similarity/ranking-aware interval search with nuclear-norm mixed precision]\n- subcategory: QUAL-STApolarity: weakness claim: No statistical significance tests, confidence intervals, or variance across runs are reported; all results appear to be single-run point estimates, so the reported gains (often <1%) are not shown to be statistically meaningful. evidence_anchors: [SRC-016, SRC-020] confidence: 4 actionable_suggestion: Report mean and standard deviation over multiple runs and apply significance tests for the main comparisons.\n\n[EXP | 92dee26a05b8]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=Differentiable quantization parametrization and constrained bitwidth learning]\n- subcategory: QUAL-EXPpolarity: weakness claim: The ImageNet comparison against prior work is limited: the main external baseline is Esser et al. (2019), and the paper notes that this baseline does not quantize first/last layers and uses non-power-of-two step sizes, but does not provide a controlled comparison under identical quantization scope. evidence_anchors: [SRC-020] confidence: 4 actionable_suggestion: Provide a controlled comparison where the baseline is re-evaluated under the same layer-quantization scope and step-size constraints, or clearly separate th\n\n[EXP | f5a9f0539a6a]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=SPN/MPN generative autoencoders for unsupervised representation learning]\n- subcategory: QUAL-EXPpolarity: weakness claim: The main text reports only EXACT MATCH, deferring JACCARD and HAMMING to the appendix, and the \"Cal\" dataset shows 0.00 for nearly all methods, suggesting a degenerate benchmark that is not discussed. evidence_anchors: [SRC-019, SRC-020, SRC-021] confidence: 4 actionable_suggestion: Report all three metrics in the main text and explicitly discuss or exclude degenerate datasets like Cal.",
+      "instruction_response": "Return a short dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "9517b1d5fecd8ecbd52af629815c5a384870cfb003b2f576852264d25c7266a5",
+              "role": "QUAL",
+              "score": 0.6098,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "f652ebb175b66a9206bc4da7313c634af6083fce5bd5f4476fae03b8e0750f3e",
+              "role": "QUAL",
+              "score": 0.5804,
+              "subcategory": "STA"
+            },
+            {
+              "id": "e379bf85c803c2701e8ef52164056c520b8bee41fbcbec8ab187315acef1a896",
+              "role": "QUAL",
+              "score": 0.5749,
+              "subcategory": "STA"
+            },
+            {
+              "id": "7d04d10e2fc8921231347a8abbbb779d1fecdfbd7c9accabc9fb942efeaec9cb",
+              "role": "QUAL",
+              "score": 0.5677,
+              "subcategory": "STA"
+            },
+            {
+              "id": "92dee26a05b801ff9bec28cee65cff8bb3c4b0b6f6ab8f917a06f48444ba5da0",
+              "role": "QUAL",
+              "score": 0.5578,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "f5a9f0539a6a4e7c83d11917635f3871d63f195f85231ac841ea52befcc49f08",
+              "role": "QUAL",
+              "score": 0.5519,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 3856,
+            "role": "QUAL"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+      "program_version": "candidate-0003",
+      "query": {
+        "query_text": "Review the paper 'Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)' for the QUAL dimension. Assess methodological soundness of the dichotomous data difficulty (DDD) framework and the claim that all models share a similar decision boundary; experimental design and evaluation, including choice of ImageNet validation set, model suite (self-supervised, semi-supervised, vision transformers, recurrent models), baselines, metrics, and ablations; reproducibility and implementation details such as hyperparameters, dataset splits, and code availability; comparisons to prior work on model similarity, inductive bias, and data difficulty; and statistical rigor and validation, including significance tests, confidence intervals, and variance reporting. Ground all judgments in the paper's evidence and cite source anchors.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 925,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.8973225643858314,
+        "prompt_chars": 6670,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "5cdccd836d9f2a88cca6d8b9ca400f7a89b66fa34fcf1ea0899c1b198cf61f99",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "0dcb8af71bb790ae92dc2b08be22471ff450491a835775cf546d796aa52b4ffb",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper investigates whether model differences (architecture, optimiser, learning rate, initialisation, training objective) produce different decision boundaries on ImageNet. Using error consistency (κ) as a behavioural similarity measure, the authors train 30 networks per dataset (ImageNet, CIFAR-100, synthetic Gaussian) plus 60 control networks, and analyse epoch-by-epoch and image-by-image decisions. They report that ~46.0% of ImageNet validation images are \"trivial\" (all but one model correct) and ~11.5% \"impossible\" (all but one model wrong), leaving only ~42.5% \"inconclusive\" images that could differentiate models. Removing trivial and impossible images reveals pronounced model differences (κ approaching 0). A psychophysical experiment (9 observers, 149 trials) shows humans predict which images are easy/hard for CNNs at 81.36% accuracy.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core methodology is well-formulated: error consistency (κ) is a principled chance-corrected behavioural agreement measure, and the controlled variation protocol (changing one factor at a time: architecture, optimiser, batch size, initialisation, learning rate, hardware randomness, data order, disjoint sampling) is appropriate for isolating the effect of inductive bias.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central causal claim—that DDD (a dataset property) rather than inductive bias causes high model agreement—is supported only by the subsampling experiment; the paper itself acknowledges \"we do not know precisely what causes DDD,\" so the mechanism remains correlational rather than mechanistically established.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a controlled analysis isolating candidate causes of DDD (e.g., multi-object images, unusual viewpoints, class prototypes) to move from correlation to mechanism.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental design is unusually comprehensive: 30 networks per dataset across three datasets, 60 additional control networks, epoch-by-epoch and image-by-image storage of all responses, and a broad SOTA panel (SimCLR, SWSL, ViT, CORnet-RT, ResNet-152, SqueezeNet, adversarially trained ResNet-50, BagNet-33, SIN-trained ResNet-50, HRNet, CLIP).\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The subsampling experiment (Figure 6) is the key evidence for the causal claim, but the main text does not report the accuracy of models retrained on the in-between-only subset, so it is unclear whether the reduced κ reflects genuinely independent decision boundaries or degraded/less comparable models.\n  evidence_anchors: [SRC-013, SRC-010]\n  confidence: 4\n  actionable_suggestion: Report top-1 accuracy of models trained on the trivial/impossible-removed subset alongside κ, and verify that comparisons remain accuracy-matched.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The \"trivial\"/\"impossible\" thresholds are defined relative to the investigated model set (\"all except one model\"), which makes the 46.0%/11.5%/42.5% partition dependent on the specific panel and accuracy range; the paper does not report sensitivity of these proportions to the panel composition or the \"except one\" tolerance.\n  evidence_anchors: [SRC-012, SRC-003]\n  confidence: 3\n  actionable_suggestion: Provide a sensitivity analysis varying the panel size and the \"all except k\" tolerance to show the DDD proportions are robust.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is reasonably supported: code is stated to be in the supplementary material and to be released publicly, with exemplary Jupyter notebooks, and hardware/software (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) and dataset construction (Gaussian: 100 classes, 20000 train/50 test per class, class i mean 128, σ=i) are specified.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key training details for the ResNet-18 variants are deferred to Appendix section A.1 and not summarised in the main text, and the paper notes it \"can not distribute all models yet\" due to supplementary size limits, which limits full replication of the exact model states.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 3\n  actionable_suggestion: Include a concise hyperparameter table in the main text and provide a stable external link for all trained model checkpoints.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper situates itself well against prior work on consistent model errors (Tramèr et al. 2017; Mania et al. 2019; Geirhos et al. 2020a), dataset problems (Northcutt et al. 2021b; Beyer et al. 2020; Tsipras et al. 2020; Recht et al. 2019), and representation-level comparisons (Mehrer et al. 2020; Kornblith et al. 2019), and explicitly contrasts its findings with underspecification (D'Amour et al. 2020).\n  evidence_anchors: [SRC-005, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the label-error literature is qualitative: the paper claims DDD is \"amplified, but not caused, by label errors\" and that label errors have \"only a minor influence on the 'None-Bar',\" but no quantitative decomposition of the impossible-image set into label-error vs. genuine-difficulty components is provided.\n  evidence_anchors: [SRC-011, SRC-003]\n  confidence: 4\n  actionable_suggestion: Quantify the overlap between the \"impossible\" set and cleanlab-identified label errors, and report the residual impossible fraction after removing label errors.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The main quantitative claims (κ ≈ 0.7, 46.0%/11.5%/42.5% partitions, 12.37% epoch-to-epoch decision swaps) are reported as point estimates without confidence intervals or significance tests across seeds, despite multiple models per condition being available.\n  evidence_anchors: [SRC-008, SRC-009, SRC-012]\n  confidence: 4\n  actionable_suggestion: Report mean ± standard deviation across the multiple trained models per condition and apply paired significance tests for the key κ comparisons (e.g., original vs. subsampled).\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The psychophysical experiment reports appropriate distributional statistics—per-subject accuracy range (71.81%–88.59%), standard deviation (6.29%), mean inter-subject error consistency (0.5874) with range and SD—supporting the claim that humans reliably predict CNN difficulty.\n  evidence_anchors: [SRC-016, SRC-002]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the top-1 accuracies of models retrained on the trivial/impossible-removed subset, and are the reduced κ values obtained at matched accuracy?\n- How sensitive are the 46.0%/11.5%/42.5% DDD proportions to the composition of the model panel and to the \"all except one\" tolerance?\n- Can you quantitatively decompose the \"impossible\" images into label errors (per cleanlab) versus genuine model failures, to substantiate the claim that DDD is amplified but not caused by label errors?\n- Are the reported κ values and DDD proportions accompanied by variance estimates across the multiple models per condition, and are the original-vs-subsampled κ differences statistically significant?\n- What is the mechanistic cause of DDD, and can the paper move beyond the acknowledged \"we do not know precisely what causes DDD\"?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "candidate-0003",
+  "schema_version": "research-core-v2-artifact-v1"
+}

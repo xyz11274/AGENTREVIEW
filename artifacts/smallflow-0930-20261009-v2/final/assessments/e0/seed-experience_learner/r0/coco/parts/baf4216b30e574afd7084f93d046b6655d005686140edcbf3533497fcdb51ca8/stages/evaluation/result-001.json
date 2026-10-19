@@ -1,0 +1,379 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-WRT",
+        "ORIG-ANL",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ],
+      "paper_id": "So6YAqnqgMj",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-WRT",
+        "ORIG-ANL",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/seed-experience_learner/r0/coco/parts/baf4216b30e574afd7084f93d046b6655d005686140edcbf3533497fcdb51ca8/stages/classify/result-001.jsonl",
+    "sha256": "d5564fed3c81a772f7b76d1534fd539e7b464146f82790b6e4d08461a6b0745e"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/seed-experience_learner/r0/coco/parts/baf4216b30e574afd7084f93d046b6655d005686140edcbf3533497fcdb51ca8/integrity/evaluation.json",
+    "sha256": "4bfc6a21862748daeda9cdf8e9b838351d995c7bd783aec3fc17a43123194abd"
+  },
+  "paper_ids": [
+    "So6YAqnqgMj"
+  ],
+  "papers": {
+    "So6YAqnqgMj": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "I have read the author's response. I find that the updated version of Appendix H improves the paper and I would encourage to incorporate elements of it or at least some of the takeaways in the main paper. I remain in favor of acceptance.\nNO.\n\nThe paper improves $\\alpha$-EigenGame by proposing a novel unbiased variant $\\mu$-EigenGame. The proposed method adopts unbiased and parallelizable updates in the stochastic setting and is guaranteed by global convergence. The ideas of the paper are interesting and the writing is good.\n\nThe paper is very well written. It has a concise introduction and clear motivations to the problem, the proposed solution, and the final results. I am not in this area and I didn’t read the EigenGame before but I can quickly get the main contribution and the key observation of the paper.\n\nLooking at Figure 2 (a), it seems like the vectors in the \\alpha-EigenGame can be learned in parallel, but the remark below Theorem 1 says the deterministic result in Gemp et al. (2021) requires that each v is learned in sequence. I wonder which one is the case in their paper.\nNO.",
+            "test_text": "- CLAR: The paper is well organized, with a clear narrative arc from identifying α-EigenGame's bias (Section 3.1) to removing it (Section 3.2), then parallelism (3.3), theory (4), experiments (5), and discussion (6). Evidence anchors: SRC-004, SRC-008, SRC-011, SRC-012.\n\n- CLAR: Algorithm 1 is not self-contained: the \"penalties\" line (line 6) is left blank and the update direction is only given as \"rewards-penalties,\" so the core procedure cannot be reproduced from the pseudocode alone. Evidence anchors: SRC-008, SRC-010.\n\n- Suggested revision for CLAR opinion 2: Fill in line 6 with the explicit penalty expression $\\sum_{j<i}(\\hat{v}_i^\\top \\frac{1}{n'}X_t^\\top X_t \\hat{v}_j)\\hat{v}_j$ and state the reward term explicitly, so Algorithm 1 matches equation (4).\n\n- CLAR: The paper states that the gradient projection onto the tangent space (line 8 of Algorithm 1) is omitted in experiments, but Algorithm 1 still lists it, creating an inconsistency between the presented algorithm and the executed one. Evidence anchors: SRC-015, SRC-008.\n\n- Suggested revision for CLAR opinion 3: Either present the experimental variant as the main algorithm or clearly annotate which line is dropped and why, and note the effect on step size.\n\n- Suggested revision for CLAR opinion 4: Include a compact main-text version of the parallel aggregation step (sum/average across M devices) and the Laplacian update, or at least a numbered step list, rather than only referencing appendices.\n\n- Suggested revision for ORIG opinion 8: Add an explicit contrast table of μ-EigenGame vs. GHA vs. α-EigenGame covering update form, constraints, unbiasedness, and Nash/utility grounding, and clarify which properties are novel to this work."
+          },
+          "ORIG-ANL": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 1,
+              "average": 3.5,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 1,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "Also, the theoretical part of this paper is on the weak side.\n\nAlthough this paper makes the story of EigenGame more complete, I think it is arguable that the contributions meet the acceptance threshold. The introduction of the unbiased estimation (Lemma 2) is nice, but it seems not very surprising given the EigenGame results. I think it would be great if the authors can highlight some technical contributions in the proof of Theorem 1.\nAnother weakness is that the convergence is asymptotic. I think the authors may also briefly discuss the difficulty of getting non-asymptotic convergence.",
+            "test_text": "- ORIG: The reverse-engineering of a pseudo-utility u_i^μ via the stop-gradient operator (Eq. 8) and the proof that SVD is the unique Nash of this new game (Theorem 2) is a non-obvious analytical contribution that deepens understanding of why the update works, not merely a restatement of known results. Evidence anchors: SRC-013, SRC-014.\n\n- Suggested revision for ORIG opinion 2: The paper notes the true gradient of u_i^μ would be [A+A^T]v_i and that this performs worse (Appendix H.1); surface a concise version of this comparison in the main text since it is a genuinely interesting analytical/empirical insight about pseudo-gradients.\n\n- ORIG: Lemma 1 (asymptotic equivalence to α-EigenGame with exact parents) and Lemma 2 (zero bias) together provide a clean analytical bridge explaining both convergence and scalability, which is a meaningful conceptual advance over the original EigenGame analysis. Evidence anchors: SRC-010, SRC-012."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 5,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 5
+            },
+            "ref_text": "The paper improves $\\alpha$-EigenGame by proposing a novel unbiased variant $\\mu$-EigenGame. The proposed method adopts unbiased and parallelizable updates in the stochastic setting and is guaranteed by global convergence. The ideas of the paper are interesting and the writing is good.\n\nHowever, given the prior work $\\alpha$-EigenGame, the (technical) novelty of this paper is not so much.",
+            "test_text": "- ORIG: The core methodological move—replacing the biased penalty coefficient (ratio of random variables) with a penalty direction, making the update linear in C and thus decomposable and unbiased—is a genuine, well-motivated algorithmic redesign rather than a minor tweak, and the paper explicitly contrasts the two update forms (Eq. 2 vs. Eq. 3 vs. Eq. 4). Evidence anchors: SRC-008, SRC-009, SRC-010.\n\n- ORIG: The relationship to GHA (Eq. 9) is noted as \"similar\" to μ-EigenGame, but the paper does not fully delineate what is genuinely new versus inherited from GHA, which also has a C-linear, parallelizable update; this risks over-crediting the linearity/unbiasedness as unique to μ-EigenGame. Evidence anchors: SRC-019, SRC-020."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "In addition, methods such as Oja's algorithm only require an eigengap between the k and k+1 eigenvalues.",
+            "test_text": "- Suggested revision for QUAL opinion 5: Add at least one scalable external baseline (e.g., Oja/streaming k-PCA or a sketching method) to the Meena and graph experiments.\n\n- QUAL: The paper positions μ-EigenGame well against prior work, explicitly relating it to GHA (equation 9), Oja's algorithm, randomized/sketching methods, and distributed PCA, and it correctly notes the connection to the Hebbian learning literature. Evidence anchors: SRC-005, SRC-019.\n\n- QUAL: Despite citing randomized/sketching approaches (Halko et al., Sarlos, Cohen et al., Frequent Directions) and distributed PCA methods, the paper does not empirically compare against any of them, so the claim of being \"better than optimizing\" is only tested against α-EigenGame and a few streaming methods on MNIST. Evidence anchors: SRC-005.\n\n- Suggested revision for QUAL opinion 10: Add empirical comparisons to at least one randomized/sketching SVD method on a shared benchmark.\n\n- Suggested revision for SIGN opinion 3: Report wall-clock/throughput and iteration-to-target numbers in a table with standard errors across seeds, and include a strong non-EigenGame baseline (e.g., randomized SVD/sketching) under matched compute to contextualize the SOTA claim.\n\n- SIGN: The strongest SOTA evidence is concentrated on the Meena dataset and the direct α-EigenGame comparison; the paper does not demonstrate consistent gains over the broader class of scalable SVD methods (randomized/sketching, distributed PCA) that it positions itself against in related work. Evidence anchors: SRC-005, SRC-016.\n\n- Suggested revision for SIGN opinion 5: Add a controlled comparison against at least one randomized/sketching SVD method and one distributed PCA method on a shared benchmark, reporting accuracy-vs-compute trade-offs.\n\n- Suggested revision for ORIG opinion 3: Clarify explicitly in the main text how Theorem 1 (stochastic, parallel, asymptotic) complements rather than duplicates the deterministic finite-sample result of Gemp et al. (2021), since the paper currently defers finite-sample convergence to future work."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.166666666666667,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Regarding weaknesses, I agree with the statement of the authors in Appendix H.1 that further research is needed to understand what properties affect convergence rates in practice. It is clear that update bias and data parallelism do not solely determine the empirical convergence rate.\nThus I think it would be beneficial to explore more detailed comparisons between the $\\mu$-EigenGame, its variant $\\tilde{\\mu}$ and of course $\\alpha$-EigenGame.\nFor example, maybe the variance of the updates is the core contributor for the low performance of both $\\alpha$-EigenGame and the $\\tilde{\\mu}$-EigenGame for small batch sizes.\nWhile this comparison does not change the fact that $\\mu$-EigenGame outperforms the alternatives, it would be beneficial for the community to understand the practical reasons in more detail.",
+            "test_text": "- QUAL: The paper is careful to distinguish the μ-EigenGame direction from a true gradient, explicitly renaming Δ to pseudo-gradient and using a stop-gradient operator to define the utility, and it honestly analyzes the alternative true-gradient variant in Appendix H.1, finding it performs worse. Evidence anchors: SRC-013.\n\n- QUAL: The experiments span a range of scales and tasks: MNIST with multiple baselines (GHA, Matrix Krasulina, Oja's algorithm), a 14B-sample/131TB Meena embedding dataset with a computed ground-truth solution, and spectral clustering on a 134,833-node Facebook graph, which is a strong demonstration of scalability. Evidence anchors: SRC-015, SRC-016, SRC-017.\n\n- QUAL: The MNIST comparison is the only experiment with multiple external baselines; the large-scale Meena and Facebook experiments compare only against α-EigenGame, so the claimed superiority over the broader class of stochastic/streaming PCA methods is not established at scale. Evidence anchors: SRC-015, SRC-016.\n\n- QUAL: The paper does not report ablation studies isolating the contribution of the unbiased update versus the data-parallelism mechanism; the Meena scaling result conflates the two, so it is unclear how much gain comes from unbiasedness alone versus larger effective batch size. Evidence anchors: SRC-016.\n\n- Suggested revision for QUAL opinion 6: Include an ablation holding effective batch size fixed to separate the unbiased-update effect from the parallelism effect.\n\n- Suggested revision for SIGN opinion 2: Add at least one additional domain benchmark (e.g., a standard graph or a different modality) and report per-dataset numbers with error bars to show the benefit is not specific to the two chosen datasets.\n\nalso state the exact tuning budget per baseline to ensure apples-to-apples comparison.\n\n- Suggested revision for SIGN opinion 7: Quantify the practical benefit (e.g., speedup vs. single-device, memory footprint, communication overhead) so practitioners can assess deployment cost directly.\n\n- Suggested revision for ORIG opinion 1: Add a short ablation or discussion isolating how much of the empirical gain comes from unbiasedness versus the changed penalty geometry (e.g., compare against a variance-reduced but still biased α-EigenGame variant), to sharpen the causal claim.\n\n- Suggested revision for ORIG opinion 5: Report wall-clock/throughput scaling curves and communication overhead explicitly, and state whether the 14B dataset or a reproducible subset can be released, to make the scaling claim independently verifiable.\n\n- Suggested revision for ORIG opinion 7: Extend this critical analysis into a small controlled experiment quantifying the bias magnitude of α-EigenGame as a function of minibatch size, to substantiate the claim beyond the qualitative Figure 1b."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.333333333333333,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Regarding strengths, the authors clearly explain the weakness of the existing $\\alpha$- EigenGame algorithm and update. They also elucidate the core intuition of why their simple yet effective solution works (Lemma 1) and how their approach can be interpreted as a deflation technique commonly used by traditional algorithms for SVD (Equation 7).\nWhile these intuitions are probably more than sufficient to deduce that $\\mu$-EigenGame converges in practice, establishing the same results theoretically requires non trivial additional work as showcased in sections C, D and E of the Appendix.\n\nTheorem 1 requires that covariance matrix C is positive definite with distinct eigenvalues. I think this assumption is a bit strong since the algorithm only computes the top-k eigenvectors. Why it requires all eigenvalues of C to be distinct? Actually, $\\alpha$-EigenGame only requires top-k eigenvalues are distinct (Theorem 2.1 of (Gemp et al., 2021)).\n\nTheorem 1 only gives an asymptotic convergence. I think providing a finite-sample convergence can largely increase the theoretical contribution of this paper.\nNO.\n\nAlthough this paper makes the story of EigenGame more complete, I think it is arguable that the contributions meet the acceptance threshold. The introduction of the unbiased estimation (Lemma 2) is nice, but it seems not very surprising given the EigenGame results. I think it would be great if the authors can highlight some technical contributions in the proof of Theorem 1.\nAnother weakness is that the convergence is asymptotic. I think the authors may also briefly discuss the difficulty of getting non-asymptotic convergence.",
+            "test_text": "- QUAL: The core methodological contribution is well-formulated: the authors correctly identify that the ratio term in the α-EigenGame penalty prevents unbiased estimation, and the reformulation to a linear penalty direction (equation 4) is mathematically consistent, with Lemma 1 (asymptotic equivalence) and Lemma 2 (zero bias) cleanly proved. Evidence anchors: SRC-008, SRC-009, SRC-010.\n\n- QUAL: The paper is careful to distinguish the μ-EigenGame direction from a true gradient, explicitly renaming Δ to pseudo-gradient and using a stop-gradient operator to define the utility, and it honestly analyzes the alternative true-gradient variant in Appendix H.1, finding it performs worse. Evidence anchors: SRC-013.\n\n- QUAL: The convergence guarantee (Theorem 1) is only asymptotic and relies on the asymptotic equivalence to α-EigenGame plus unbiasedness; the paper explicitly defers finite-sample convergence to future work, so the practical rate/accuracy claims are not theoretically bounded. Evidence anchors: SRC-012.\n\n- Suggested revision for QUAL opinion 3: Provide at least a finite-sample or non-asymptotic rate bound, or clearly scope the theoretical claim as asymptotic-only in the abstract and contributions."
+          }
+        },
+        "only_ref_tag": [],
+        "only_test_tag": [
+          "CLAR-FIG",
+          "ORIG-COM",
+          "ORIG-EXP",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-ETH",
+          "POL-IMP",
+          "POL-PLG",
+          "QUAL-CMP",
+          "QUAL-REP",
+          "SIGN-BRD",
+          "SIGN-DOM",
+          "SIGN-IMP"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8205230236053467,
+        "bertscore_precision": 0.8029412031173706,
+        "bertscore_recall": 0.8412403464317322,
+        "bleu": 0.00199519449126025,
+        "rougeL": 0.054620689655172416
+      },
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 3,
+        "average": 4.0,
+        "claim_extraction": "claim",
+        "clarity": 4,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.733333333333333,
+          "BERT-F1": 82.05230236053467,
+          "BERT.": null,
+          "BLEU": 0.19951944912602498,
+          "Clarity": 4.333333333333333,
+          "Complete.": 255.55555555555554,
+          "Correct.": null,
+          "Correctness": 3.0,
+          "Ground.": null,
+          "Grounding": 5.0,
+          "Paper.": 3.8,
+          "ROUGE-L": 5.462068965517242,
+          "Thoro.": null,
+          "Thoroughness": 2.3333333333333335,
+          "Verifiability": 4.0,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 255.55555555555554
+          }
+        },
+        "input_label": "So6YAqnqgMj",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.733333333333333,
+          "BERT.": 82.05230236053467,
+          "BLEU": 0.19951944912602498,
+          "Clarity": 4.333333333333333,
+          "Complete.": 255.55555555555554,
+          "Correct.": 3.0,
+          "Ground.": 5.0,
+          "Paper.": 3.8,
+          "ROUGE-L": 5.462068965517242,
+          "Thoro.": 2.3333333333333335,
+          "Verify.": 4.0
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 255.55555555555554
+          }
+        },
+        "input_label": "So6YAqnqgMj",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.733333333333333,
+      "BERT-F1": 82.05230236053467,
+      "BERT.": null,
+      "BLEU": 0.19951944912602498,
+      "Clarity": 4.333333333333333,
+      "Complete.": 255.55555555555554,
+      "Correct.": null,
+      "Correctness": 3.0,
+      "Ground.": null,
+      "Grounding": 5.0,
+      "Paper.": 3.8,
+      "ROUGE-L": 5.462068965517242,
+      "Thoro.": null,
+      "Thoroughness": 2.3333333333333335,
+      "Verifiability": 4.0,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 255.55555555555554
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/seed-experience_learner/r0/coco/parts/baf4216b30e574afd7084f93d046b6655d005686140edcbf3533497fcdb51ca8/request.json",
+    "sha256": "b0cc6e2ae445f8af0514ab7ccf4a1a8ec09c1a378a2d00cdd24e5dae4a4626b1"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.733333333333333,
+      "BERT.": 82.05230236053467,
+      "BLEU": 0.19951944912602498,
+      "Clarity": 4.333333333333333,
+      "Complete.": 255.55555555555554,
+      "Correct.": 3.0,
+      "Ground.": 5.0,
+      "Paper.": 3.8,
+      "ROUGE-L": 5.462068965517242,
+      "Thoro.": 2.3333333333333335,
+      "Verify.": 4.0
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 255.55555555555554
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 7,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

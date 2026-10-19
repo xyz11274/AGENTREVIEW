@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "fa45144691084c0c21f4ee5dd4c84a6984d7714d8025e501526d8448df2a62cc",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "7b0920ddc2606743a5b3af504216544e1ba3a4e442a6cb12407e7b9db4026a68",
+      "review_sha256": "b7ce2d08521f2cd0c85ebac5897dddc49b2a67651ebb2b51341b670e0274a62f"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0002",
+    "experience_sha256": "e514109c772cfab479354347f68442638d039482de699206f594f1dcfb27a05b",
+    "item_id": "e912b6d055d846104ad9e61c32ef6c037f770c8c1083e05d4d9faa7563e2204b",
+    "payload": {
+      "content": "Reusable QUAL review experience for SPN/MPN representation learning papers. Key patterns: (1) QUAL-MET: SPN node-activation embeddings plus MPN top-down MPE decoding are internally consistent, but perfect encoder-decoder propositions are typically only sufficient and trivial for deterministic/selective MPNs; ask for necessity or a quantitative bound linking non-determinism margin to reconstruction error. (2) QUAL-MET: leaf decoding via argmin over a distance D is often underspecified/ambiguous for continuous leaves (e.g., Gaussians); require a principled disambiguation scheme and sensitivity analysis. (3) QUAL-EXP: multi-setting encoding/decoding (X->Y, E_X->Y, X->E_Y, E_X->E_Y) with multiple metrics (JACCARD, HAMMING, EXACT MATCH) and kNN decoding is a strength, but reporting only EXACT MATCH in main text and including degenerate datasets (e.g., Cal with 0.00 for nearly all methods) weakens evaluation; ask to report all metrics and discuss/exclude degenerate benchmarks. (4) QUAL-EXP/QUAL-STA: average ranks over ~10 datasets without per-dataset significance tests, confidence intervals, or variance cannot support 'competitive/superior' claims; require paired tests (e.g., Wilcoxon) and standard deviations. (5) QUAL-REP: relegating LearnSPN-b hyperparameters, embedding sizes, and structural statistics to appendices, plus no code release and partially specified leaf distributions/distance D/imputation, hinders reproduction; ask for essential details in main text and code release. (6) QUAL-CMP: broad recent baselines (RBMs at multiple hidden sizes, MADEs at multiple depths, MANIAC) are a strength, but missing comparisons to discriminative SPN training and other SPN-based feature extraction baselines is a gap. Correction note: do not assume any prior paper's specific dataset results or hyperparameters apply to the current paper; verify from the frozen paper.",
+      "reviewer_dimension": "QUAL",
+      "reviewer_name": "QUAL Specialist",
+      "topic": "QUAL review of SPN/MPN generative autoencoder paper"
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "7b0920ddc2606743a5b3af504216544e1ba3a4e442a6cb12407e7b9db4026a68"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

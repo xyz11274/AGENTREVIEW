@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"trigger\": \"Reviewing a paper that proposes a new loss function or training objective for classification, especially one derived from a class taxonomy or semantic hierarchy, and that reports downstream retrieval or zero-shot results.\",\n  \"review_heuristic\": \"Check whether the new objective is fully specified mathematically (e.g., normalization of any per-class weight/probability map, loss scaling, and interaction with learning rate), whether any borrowed algorithmic components are defined self-containedly, and whether downstream evaluations actually follow the standard protocol for the task they claim (e.g., true zero-shot classification vs. super-group retrieval). Also verify that comparisons include the methods whose mechanisms are reused, and that claimed improvements are supported by multiple runs with variance or significance tests.\",\n  \"evidence_to_check\": \"Look for: (1) explicit statement of whether each row of the class-relationship matrix sums to 1 and how loss scale is handled; (2) self-contained pseudocode or definitions for any retrieval/selection algorithm, including tie-breaking; (3) whether zero-shot evaluation classifies unseen classes or only retrieves super-groups, and whether standard ZSL baselines/metrics are reported; (4) whether selective-classification baselines (e.g., the source of the risk-coverage mechanism) are compared; (5) full hyperparameter tables (shrink factors, thresholds, k/l ranges), dataset splits, and code availability; (6) comparisons to other hierarchical/semantic loss methods beyond a single external baseline; (7) mean/std over seeds and significance tests for reported gains.\",\n  \"failure_mode\": \"The paper may present a mathematically coherent but under-specified objective (e.g., unnormalized class-probability rows causing variable loss scale), describe borrowed algorithms without self-contained definitions, and overstate downstream claims by framing super-group retrieval as zero-shot learning without standard ZSL baselines. Comparisons may be limited to one external semantic baseline while citing but not evaluating other relevant hierarchical methods, and improvements may be reported from single runs without variance or significance testing, making the claimed gains statistically unvalidated.\",\n  \"why_it_matters\": \"These issues directly affect methodological soundness, experimental validity, reproducibility, and the credibility of comparisons to prior work. Without normalization details, self-contained algorithm definitions, standard task protocols, adequate baselines, and statistical validation, the reported improvements cannot be reliably interpreted or reproduced, and the paper's central claims remain unsupported.\",\n  \"reviewer_dimension\": \"QUAL\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791531883,
+    "id": "0217915318803152cb8822a4864991e162f30172d7ae7b6a9268a",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 507,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2817,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3324
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"trigger\": \"Reviewing a paper that proposes a new loss function or training objective for classification, especially one derived from a class taxonomy or semantic hierarchy, and that reports downstream retrieval or zero-shot results.\",\n  \"review_heuristic\": \"Check whether the new objective is fully specified mathematically (e.g., normalization of any per-class weight/probability map, loss scaling, and interaction with learning rate), whether any borrowed algorithmic components are defined self-containedly, and whether downstream evaluations actually follow the standard protocol for the task they claim (e.g., true zero-shot classification vs. super-group retrieval). Also verify that comparisons include the methods whose mechanisms are reused, and that claimed improvements are supported by multiple runs with variance or significance tests.\",\n  \"evidence_to_check\": \"Look for: (1) explicit statement of whether each row of the class-relationship matrix sums to 1 and how loss scale is handled; (2) self-contained pseudocode or definitions for any retrieval/selection algorithm, including tie-breaking; (3) whether zero-shot evaluation classifies unseen classes or only retrieves super-groups, and whether standard ZSL baselines/metrics are reported; (4) whether selective-classification baselines (e.g., the source of the risk-coverage mechanism) are compared; (5) full hyperparameter tables (shrink factors, thresholds, k/l ranges), dataset splits, and code availability; (6) comparisons to other hierarchical/semantic loss methods beyond a single external baseline; (7) mean/std over seeds and significance tests for reported gains.\",\n  \"failure_mode\": \"The paper may present a mathematically coherent but under-specified objective (e.g., unnormalized class-probability rows causing variable loss scale), describe borrowed algorithms without self-contained definitions, and overstate downstream claims by framing super-group retrieval as zero-shot learning without standard ZSL baselines. Comparisons may be limited to one external semantic baseline while citing but not evaluating other relevant hierarchical methods, and improvements may be reported from single runs without variance or significance testing, making the claimed gains statistically unvalidated.\",\n  \"why_it_matters\": \"These issues directly affect methodological soundness, experimental validity, reproducibility, and the credibility of comparisons to prior work. Without normalization details, self-contained algorithm definitions, standard task protocols, adequate baselines, and statistical validation, the reported improvements cannot be reliably interpreted or reproduced, and the paper's central claims remain unsupported.\",\n  \"reviewer_dimension\": \"QUAL\"\n}",
+  "request_id": "ace983171ee94e5657b54f870ffce4ad72c373deb35c4c01118b879890d29620",
+  "response_sha256": "298a3e35f9a03fb885d8ed96363607f0907a588a1a86975e52b0ee09c8b14a9c",
+  "tokens": {
+    "input_tokens": 2816,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

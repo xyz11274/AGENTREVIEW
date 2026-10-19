@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:56:34.368355+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper proposes NSNet, a graph neural network framework that parameterizes Belief Propagation (BP) in a latent space for SAT and #SAT problems. NSNet defines embeddings on directed edges of a variable-assignment/clause bipartite graph, uses BP-like aggregation (sum and LSE) with learnable MLPs, and is trained unsupervised via MLE for SAT marginal inference and supervised via MSE for #SAT partition-function (Bethe) estimation. Experiments are on SATLIB (SAT) and BIRD/SATLIB (#SAT), comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and explicitly shown to subsume BP as a special case, with a concrete construction (d=1, identity A1/A3, normalization A2) given in Proposition 1.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The unsupervised SAT training objective is derived coherently from a Bayesian perspective, decomposing P_θ(S=1) per clause, and the paper clearly distinguishes it from QuerySAT's query mechanism.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT approach learns the Bethe approximation with a supervised MSE loss against ground-truth counts, which the authors themselves acknowledge requires expensive labels for hard instances, limiting the method's practical scope.\n  evidence_anchors: [SRC-013, SRC-022]\n  confidence: 4\n  actionable_suggestion: Provide a discussion or preliminary experiment on unsupervised or self-supervised training for #SAT, or quantify how label cost scales with instance hardness.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT experiments use a diverse, challenging benchmark (SATLIB with 46,200 instances across 5 distributions, 100–600 variables) rather than only synthetic data, and compare against BP, NeuroSAT, PDP, QuerySAT, and Sparrow with multiple initialization strategies.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The #SAT evaluation on SATLIB is thin: BPNN is discarded because it failed to converge, and the main table reports only RMSE and runtime for three methods, with no ablation isolating the contribution of learned factor beliefs versus variable beliefs.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add ablations (e.g., NSNet without learned factor beliefs, or with BP-style fixed operators) and report per-category #SAT results to substantiate the claimed gains.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The claim that NSNet's initial assignments solve 27.9% versus NeuroSAT's 7.8% is reported without statistical tests or variance for the initial-assignment metric, unlike the SLS results which include standard deviations.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Report mean and standard deviation over multiple training runs for the initial-assignment accuracy, and apply a significance test for the NSNet vs. NeuroSAT/BP gap.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Core hyperparameters are specified (feature dimension d=64, T=10, 3 hidden layers of 64 units, ReLU, A100 GPU with 8 CPU cores), and dataset splits are stated (60/20/20 for SATLIB, 70/30 for BIRD).\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered by the absence of code release and by deferring key implementation details (e.g., SLS integration, training schedule, exact solver settings) to an appendix not included in the reviewed text.\n  evidence_anchors: [SRC-014, SRC-019]\n  confidence: 3\n  actionable_suggestion: Release code and provide a self-contained appendix with exact training schedules, SLS modification details, and solver configurations.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section thoroughly positions NSNet against neural SAT solvers (NeuroSAT, PDP, QuerySAT, NLocalSAT, NeuroCore, #Neuro) and neural inference methods (NEBP, BPNN, FE-NBP, FGNN, FE-GNN), with clear differentiation.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: For #SAT, the strongest baseline ApproxMC3 substantially outperforms NSNet in accuracy (RMSE 0.03 vs. 0.94 on BIRD; 0.05 vs. 1.71 on SATLIB), so the \"competitive precision\" framing overstates the accuracy comparison relative to the speed advantage.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Reframe the #SAT contribution around the accuracy–efficiency trade-off and report the precision gap explicitly rather than emphasizing competitiveness.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is partial: SLS results report mean±std over 10 runs, but neural-solver and #SAT results appear to be single runs with no confidence intervals or significance testing.\n  evidence_anchors: [SRC-016, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add multiple-run variance and significance tests for the neural and #SAT comparisons, and clarify the number of runs for each reported number.\n\nKey questions for the authors:\n- How many training/evaluation runs underlie the initial-assignment and #SAT numbers, and are the reported improvements statistically significant?\n- Can you provide an ablation isolating the learned factor beliefs and the A1/A2/A3 MLPs to show where the gains over BP come from?\n- What is the label cost for #SAT ground truth on the hardest SATLIB instances, and how does it affect scalability?\n- How exactly is Sparrow's initialization modified, and what is the overhead relative to default Sparrow?\n- Why does BPNN fail to converge on SATLIB, and does this indicate a setup issue that could also affect NSNet's reported advantage?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d800f2b84b6fcc5e550e6fa99f3e8ac2f0ed72e57bed0a5bdff0e966d09a8d5a",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "64f6c30a0010e93e1da27010528db704c92a9c67ee18feb60e8b50a3bf8b43a9"
+  },
+  "review_plan_identity_sha256": "1bfdaeaf81308b2f1183da73ec8d03053cd718f40242e3610722a65c4e7f68ff",
+  "role": "QUAL",
+  "run_id": "no-memory-experience_learner"
+}

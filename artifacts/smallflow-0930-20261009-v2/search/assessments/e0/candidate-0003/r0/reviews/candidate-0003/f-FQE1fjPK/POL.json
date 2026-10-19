@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T10:17:16.354617+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "97212f99832571577c7ed1c231a992417fde026b23d0f5dc04b713c82405768c",
+    "request_sha256": "44af9a2b39124d9f8fa0e5751c44d626abfd54d16c0dd45b28687d869415833a",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "980ed94fcc2433e3abb92d09e106e9c0f4724f854cc3e93f372795d25f0b7498",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: NSNet is a neural framework that casts SAT and #SAT as probabilistic inference, parameterizing belief propagation in a latent space via a GNN with edge-level messages. It performs marginal inference for SAT (guiding a stochastic local search) and Bethe-approximation partition-function estimation for #SAT, evaluated on SATLIB and BIRD benchmarks. The submission is anonymized and uses public benchmarks.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, presenting only \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying acknowledgements or author-specific URLs.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper relies on public, open benchmarks (SATLIB and BIRD) and does not introduce or collect new human-subject or personally identifiable data, so no consent or privacy concerns arise.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add an explicit statement of the license/usage terms under which SATLIB and BIRD are used to make data-compliance evidence complete.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing or usage terms of the SATLIB and BIRD datasets it trains and evaluates on, leaving data-use compliance implicit.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a short data-availability/licensing note naming the licenses or terms of use for SATLIB and BIRD and confirming compliant use.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a general-purpose solver framework with no direct human-subject or fairness-sensitive application, and the paper does not discuss potential dual-use or misuse of efficient SAT/#SAT solvers.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Add a brief note on potential dual-use (e.g., use in verification vs. circumvention) and any mitigations considered.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/IRB statement, and no evidence of the venue-required checklists; it ends with a limitations/conclusion discussion and references only.\n  evidence_anchors: [SRC-022, SRC-025]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper includes an honest limitations discussion, explicitly noting that the probabilistic formulation does not apply to unsatisfiable instances and that #SAT training requires labeled data.\n  evidence_anchors: [SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper properly attributes prior work (e.g., BP, NeuroSAT, BPNN, QuerySAT) and explicitly distinguishes its unsupervised loss from QuerySAT's query mechanism, with no evidence of plagiarism or dual submission.\n  evidence_anchors: [SRC-012, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing/usage terms for SATLIB and BIRD, and can you confirm compliant use?\n- Will you add the venue-required broader-impact/ethics checklist and a societal-considerations statement?\n- Do you foresee dual-use risks from a fast approximate SAT/#SAT solver, and how would you mitigate them?\n- Can you confirm the submission contains no self-identifying text or acknowledgements that would break double-blind review?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "9316f1fdef6fb2b4dca289c3d92ae850a032ad493fb9f0ca3674d0423b763281",
+      "prompt_sha256": "44af9a2b39124d9f8fa0e5751c44d626abfd54d16c0dd45b28687d869415833a"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "fb593208a066688bfcf4897acd33186f4117bac73a72f551fbfaa13458a6dcdc",
+              "tokens": 80
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "0c83082a4030bd8b10b4775ad864ae279b8f085c9ccde10c368898937a9a346c",
+              "tokens": 73
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "b9ed478ec10cd350f5ee9d674d2343c832e3c4c1abacad42f9a64493c2a3f364",
+              "tokens": 86
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "d4eef1e87f028da769e92dd3c5e4726ef766857905be814b9e29eddc644958e7",
+              "tokens": 142
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "914c11b9b286e2fd415862f1694d2819d27d5c7f938601e5c1bcb7a084fad10f",
+              "tokens": 103
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "b125d2d07df17c7a37631becdc86c49d42856286b21d6319e8a30b9b4adc9601",
+              "tokens": 141
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 626
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=POL retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for POL subcategories: ANO, DAT, ETH, IMP, PLG.\n\n[ANO | 2a739f638e56]\n[REVIEW EXPERIENCE role=POL subcategory=ANO topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing]\n- Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\n\n[ANO | d1c54b902525]\n[REVIEW EXPERIENCE role=POL subcategory=ANO topic=POL review of SPN/MPN generative autoencoder paper: anonymity violation, missing broader impact, data licensing]\n- Why is the submission not anonymised, and will the author block and self-identifying references be removed for review?\n\n[IMP | 932310558dc9]\n[REVIEW EXPERIENCE role=POL subcategory=IMP topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing]\n- What are the licensing/usage terms under which ILSVRC12 and ImageNet 2011 21K are used, and are there any privacy or consent concerns?\n\n[STA | 5992234cf40a]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing]\n- subcategory: POL-IMPpolarity: weakness claim: There is no broader-impact statement, no ethics/IRB statement, and no evidence of required conference checklists; the paper ends with a conclusion and references without any societal-considerations section. evidence_anchors: [SRC-015] confidence: 4 actionable_suggestion: Add the venue-required broader-impact/ethics checklist and a concise societal-considerations paragraph.\n\n[GEN | 4d8b0b7ed335]\n[REVIEW EXPERIENCE role=POL subcategory=GEN topic=POL review of soft-NLL hierarchical classification paper: anonymity violation via named acknowledgments, missing ethics/broader-impact, data licensing]\nSOURCE REVIEW ID: 01434d7f89f1b3d8136b9533b76a749f74f18110f787e1ed49ffff5fd3c608a5 ROLE: POL\n\n[STA | 9961737853ae]\n[REVIEW EXPERIENCE role=POL subcategory=STA topic=POL review of a PTQ method for vision transformers: anonymity, ethics, data licensing, plagiarism, and broader impact]\n- subcategory: POL-IMPpolarity: weakness claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results. evidence_anchors: [SRC-020] confidence: 4 actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.",
+      "instruction_response": "Return a short dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "2a739f638e5642693a2f6a575f681dd9394ca7cd8acca94cf5ac2942aacbb271",
+              "role": "POL",
+              "score": 0.5991,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "d1c54b902525a9eaebb32b8855f1fb49de60215e3091adde760e01e0a1ee1dea",
+              "role": "POL",
+              "score": 0.5909,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "932310558dc973621adcff70823db5d8a61c0908efc59ee530f4011dd8c627b3",
+              "role": "POL",
+              "score": 0.5764,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "5992234cf40ae260057b46d878398c93b85ac8d5937ba6aed5aa79116c935c96",
+              "role": "POL",
+              "score": 0.6662,
+              "subcategory": "STA"
+            },
+            {
+              "id": "4d8b0b7ed335903916dcc2b30c6dc9806a7c308c51b082897c59ede4face5e8b",
+              "role": "POL",
+              "score": 0.6594,
+              "subcategory": "GEN"
+            },
+            {
+              "id": "9961737853ae794c52a673bbdcb9ea2f87e0faf0e1e4f21004c40e8a355e043d",
+              "role": "POL",
+              "score": 0.6455,
+              "subcategory": "STA"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 2977,
+            "role": "POL"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+      "program_version": "candidate-0003",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems — policy, compliance, ethics, privacy, licensing, anonymity, and broader impact review",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 209,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.160344311967492,
+        "prompt_chars": 6099,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "980ed94fcc2433e3abb92d09e106e9c0f4724f854cc3e93f372795d25f0b7498",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13",
+  "review_text": "Reviewer dimension: POL\nPaper summary: NSNet is a neural framework that casts SAT and #SAT as probabilistic inference, parameterizing belief propagation in a latent space via a GNN with edge-level messages. It performs marginal inference for SAT (guiding a stochastic local search) and Bethe-approximation partition-function estimation for #SAT, evaluated on SATLIB and BIRD benchmarks. The submission is anonymized and uses public benchmarks.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, presenting only \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying acknowledgements or author-specific URLs.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper relies on public, open benchmarks (SATLIB and BIRD) and does not introduce or collect new human-subject or personally identifiable data, so no consent or privacy concerns arise.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add an explicit statement of the license/usage terms under which SATLIB and BIRD are used to make data-compliance evidence complete.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing or usage terms of the SATLIB and BIRD datasets it trains and evaluates on, leaving data-use compliance implicit.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a short data-availability/licensing note naming the licenses or terms of use for SATLIB and BIRD and confirming compliant use.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The work is a general-purpose solver framework with no direct human-subject or fairness-sensitive application, and the paper does not discuss potential dual-use or misuse of efficient SAT/#SAT solvers.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Add a brief note on potential dual-use (e.g., use in verification vs. circumvention) and any mitigations considered.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/IRB statement, and no evidence of the venue-required checklists; it ends with a limitations/conclusion discussion and references only.\n  evidence_anchors: [SRC-022, SRC-025]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The paper includes an honest limitations discussion, explicitly noting that the probabilistic formulation does not apply to unsatisfiable instances and that #SAT training requires labeled data.\n  evidence_anchors: [SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper properly attributes prior work (e.g., BP, NeuroSAT, BPNN, QuerySAT) and explicitly distinguishes its unsupervised loss from QuerySAT's query mechanism, with no evidence of plagiarism or dual submission.\n  evidence_anchors: [SRC-012, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing/usage terms for SATLIB and BIRD, and can you confirm compliant use?\n- Will you add the venue-required broader-impact/ethics checklist and a societal-considerations statement?\n- Do you foresee dual-use risks from a fast approximate SAT/#SAT solver, and how would you mitigate them?\n- Can you confirm the submission contains no self-identifying text or acknowledgements that would break double-blind review?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "candidate-0003",
+  "schema_version": "research-core-v2-artifact-v1"
+}

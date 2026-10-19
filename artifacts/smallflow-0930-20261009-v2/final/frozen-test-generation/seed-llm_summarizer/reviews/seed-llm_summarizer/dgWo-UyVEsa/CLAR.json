@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T11:08:21.235647+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "ec456c6892060c4bccc6c80543d44824a8e762a11e900ab2849a57cfbd88f42a",
+    "request_sha256": "8cc3b901b2055b142a348dd0a415545c0ada8a41c7c73f0c7a34f0437f18cda2",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise. It gives a non-proper algorithm that decomposes ranking into O(k²) binary Massart halfspace problems and aggregates via MFAS, a proper algorithm that compresses the pairwise classifiers into a k×d matrix W via a second-order conic program, and a top-r disagreement guarantee via a new geometric lemma relating top-r disagreement to an angle metric. The paper is theoretical, with two main theorems, two algorithms, and a proof sketch of the top-r geometric bound.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear narrative arc: background/motivation, results, techniques, related work, then a dedicated notation section and two method sections, and the two-step (improper → proper) structure is explicitly signposted.\n  evidence_anchors: [SRC-005, SRC-008, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: Algorithm 1 (ImproperLSF) and Algorithm 2 (ProperLSF) are presented as self-contained boxes with explicit Input/Output and numbered phases, and the ranking phase (graph construction, MFAS call) is described step-by-step in prose.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2 is under-specified: it says \"Setup the CP 1 and compute W = Ellipsoid(CP)\" without stating the value of φ, the ellipsoid initialization/stopping criteria, or the tolerance, even though φ is central to feasibility (Claim 1) and is only fixed later in the text as φ = 2(cε)².\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add the concrete φ value, the ellipsoid initialization (center/radius), and the stopping criterion directly in the Algorithm 2 box, or reference the exact claim where each is set.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The convex program is labeled inconsistently: it is introduced as \"convex program 1\" with equation tag (1), but Claim 1 refers to \"The convex program l\" (lowercase ell), which is visually confusable with the digit 1 and with Eq. (1).\n  evidence_anchors: [SRC-017]\n  confidence: 4\n  actionable_suggestion: Rename the program consistently (e.g., \"CP1\") and avoid the lowercase-ell glyph; also disambiguate the equation tag (1) from the program number.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are several typographical/formatting defects that impede reading, e.g., \"ground truth $LSF$\" and \"ground truth $LSF\\sigma_{\\pmb{W}^{\\star}}(\\cdot)$\" in Theorems 1 and 2, and \"the convex program $l$\" in Claim 1.\n  evidence_anchors: [SRC-007, SRC-017]\n  confidence: 4\n  actionable_suggestion: Proofread the theorem statements and claims to remove stray math-mode tokens and spacing errors.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Section 2 provides upfront definitions of the core objects (argsort, π(i), σ_{1..r}, Δ_KT, N_d, Γ(·), θ(·,·)), and the angle metric d_angle is defined explicitly in Eq. (1).\n  evidence_anchors: [SRC-012, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation for the parameter matrix is inconsistent across the paper: W* is written as R^{k×d} in the abstract and Definition 2 but as R^{d×k} in Definition 2's own statement, and the same symbol W is used both for the ground-truth matrix and the learned matrix in several places (e.g., Eq. (2) uses W_i* while the surrounding text uses W_i).\n  evidence_anchors: [SRC-004, SRC-018]\n  confidence: 4\n  actionable_suggestion: Fix the dimension convention for W* once and use it everywhere; consistently distinguish W* (ground truth) from W (learned) in all equations, including Eq. (2).\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The KT distance is defined twice with different notation: in Section 1.2 as Δ_KT(π,τ)=Σ_{i≺_π j} 1{i≻_τ j}/C(k,2), and in Section 2 as Δ_KT(π,τ)=Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second form uses ambiguous symbols (i<π j, i>τ,j).\n  evidence_anchors: [SRC-005, SRC-012]\n  confidence: 4\n  actionable_suggestion: Use a single, unambiguous definition of Δ_KT with consistent ordering symbols (e.g., i ≺_π j and i ≻_τ j) throughout.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof sketch of Claim 3 introduces the Dirac delta δ(|v_1·x|) and the derivative-with-respect-to-θ argument without fully defining the measure-theoretic objects or justifying the interchange of derivative and expectation in the main text.\n  evidence_anchors: [SRC-022, SRC-024, SRC-025]\n  confidence: 3\n  actionable_suggestion: Add a one-line justification for differentiating under the expectation and define δ(·) and dμ(·) at first use, or explicitly defer with a pointer to the appendix.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or diagrams; the geometric intuition (cones, face perturbation, Gaussian surface area) is conveyed only in prose, which makes the top-r argument harder to follow than necessary.\n  evidence_anchors: [SRC-020, SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add a schematic of the two homogeneous polyhedral cones and the single-face rotation, and a small table summarizing the sample complexities of Theorems 1 and 2 versus the KT/top-r metrics.\n- subcategory: CLAR-WRT\n  polarity: neutral\n  claim: The paper defers substantial material to supplementary sections (Supp. Material A–E) for proofs, the MFAS routine, and the noise-model discussion, which is acceptable for a theory paper but means the main text is not fully self-contained for reproducing the algorithms.\n  evidence_anchors: [SRC-004, SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add a short \"proof roadmap\" paragraph in the main text for Claims 1–2 and Lemma 2 so a reader can follow the proper-learning argument without the appendix.\n\nKey questions for the authors:\n- Can you state the exact value of φ, the ellipsoid initialization, and the stopping criterion inside the Algorithm 2 box?\n- Can you unify the notation for W* (dimension and role) and consistently distinguish W* from the learned W in all equations, including Eq. (2)?\n- Can you give a single unambiguous definition of Δ_KT and remove the duplicate/ambiguous version in Section 2?\n- Can you add a figure illustrating the cone-perturbation argument and a summary table of the sample complexities?\n- Can you justify the derivative-under-expectation step in Claim 3 in the main text or clearly point to where it is proven?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "b67a2abf655a5ae1e5bbc58ddd9f776d3c63ab6c14379d40e24433009fc7edd4",
+      "prompt_sha256": "8cc3b901b2055b142a348dd0a415545c0ada8a41c7c73f0c7a34f0437f18cda2"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "30eedcb6bdafafbc115ef6b6d38617ebe3aae3af1ddded1738933e0b3b611834",
+              "tokens": 1663
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "c4c93f177d4164dd707d06865773126272ae1fd872493516b103f0509acfaddb",
+              "tokens": 1571
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "c4c721a493c86943de09fe90b77d20f9cb9b8fe743d9221fbb9a511624746ea0",
+              "tokens": 1840
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "ad10a8678008d21a80ed0bfcea077ec88a31ffbcdc0aaaa9a0632f217b4200fc",
+              "tokens": 1850
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 6927
+        }
+      ],
+      "context": "# CLAR Guidance for \"Linear Label Ranking with Bounded Noise\"\n\n## Scope Note\nThe frozen hit set contains four CLAR reviews of *other* papers (soft-NLL taxonomy classification; PTQ for vision transformers; SPN/MPN autoencoders; differentiable quantization). None of these reviews concern the current paper. The guidance below abstracts only the *reusable clarity-review patterns* evidenced in those reviews. No factual claims from those papers are asserted about the current paper.\n\n---\n\n## 1. Writing Quality and Terminology Consistency\n- **Check for grammar/typos that impede comprehension** and flag specific instances rather than general complaints. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Standardize terminology and symbols across the paper** (e.g., one name per loss/variant; one symbol per quantity). Inconsistent naming (e.g., \"L_ranking\" vs \"L_rank\"; \"ViT-S\" vs \"DeiT-S\"; \"soft-NLL\" vs \"softmax-NLL\") is a recurring, actionable weakness. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Qualify ambiguous referents** (e.g., specify which network/module produced a given representation at each usage). [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Align quantitative claims in abstract/intro with reported numbers**; flag mismatches (e.g., \"order of magnitude\" vs. reported 45–63%). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 2. Algorithmic Procedures\n- **Provide self-contained pseudocode** (numbered steps or algorithm box) with explicit inputs, outputs, update order, and stopping/convergence criteria—rather than prose-only descriptions or appendix-only deferral. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Define every symbol before use**; flag quantities introduced without definition (e.g., \"1-hCorrectSet\", \"SR_top-1(x)\", \"θ_o\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Disambiguate visually confusable notation** (e.g., lowercase ell \"l\" vs. digit \"1\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **State all hyperparameter values and initialization schemes explicitly**; do not leave constants (e.g., \"C\") undefined or initialization vague. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n\n## 3. Notation and Equations\n- **Introduce a dedicated notation table**; use one symbol consistently for each quantity (e.g., target distribution) and state index conventions explicitly. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Define all indices, dimensions, and operators** appearing in equations; do not leave symbols (e.g., Y, Ŷ, \"||\") undefined or only loosely described. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Reconcile notational systems** when two conventions meet (e.g., query/observation notation vs. restriction notation). [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Show intermediate derivation steps** for gradient expressions, Hessian arguments, and inference formulas rather than asserting results. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Justify approximations** (e.g., outer-product Hessian approximation) with explicit form and a proof sketch. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Provide worked examples** for normalization computations and grouped-index notation. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 4. Figures and Tables\n- **Label all curves, symbols, axes, and color scales** in every figure; do not rely on partial symbol-to-set mappings or undescribed histograms. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Write descriptive captions** that make figures/tables self-contained (define units, ranges, encodings). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Add legends/footnotes for compact notation** used in table headers or model-name columns. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Split dense tables** that mix multiple experimental settings, or add sub-headers/horizontal rules and disambiguate repeated row labels. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Provide quantitative plots** (e.g., per-layer values) when a figure is cited as evidence for a claim. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n- **Correct caption typos** (e.g., \"hr\" for \"hit\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 5. Main-Text Self-Containment\n- **Keep essential setup in the main text**: dataset statistics, embedding sizes, hyperparameters, and full metric results should not be exclusively in appendices. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Include a compact summary table of all reported metrics** in the main text when comparative claims rely on them. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Break dense setup paragraphs into bulleted lists** (initialization, schedule, constraints) for reproducibility. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n\n## 6. Positive Patterns to Preserve\n- Clear section organization with an explicit narrative arc and enumerated contributions. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Explicitly stated research questions revisited throughout. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Upfront, consistently used notation definitions. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Well-structured tables with clear headers and consistent marking of special entries. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n- Informative, well-integrated figures with legends that directly support the exposition. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n\n## 7. Recurring Key Questions to Pose to Authors\n- Can you provide explicit pseudocode with all inputs, outputs, and variable definitions? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Can you clarify index conventions, symbol definitions, and provide worked examples for key equations? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Can you provide explicit derivations for asserted formulas and approximations? [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Can figures/tables be made self-contained with labels, legends, and descriptive captions? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Can essential setup and full results be summarized in the main text? [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n\n---\n\n**Note on corrections:** The first review explicitly distinguishes an original erroneous claim (\"significant improvement ... in an order of magnitude\") from the corrected factual observation (reported relative improvements of 45–63%). This correction is preserved above in §1 and §7. No other hit contains an explicit correction.",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57",
+              "role": "CLAR",
+              "score": 0.5058641065178326
+            },
+            {
+              "id": "29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc",
+              "role": "CLAR",
+              "score": 0.4859031929127161
+            },
+            {
+              "id": "96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d",
+              "role": "CLAR",
+              "score": 0.4557771761100247
+            },
+            {
+              "id": "4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d",
+              "role": "CLAR",
+              "score": 0.4268165186739871
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "# CLAR Guidance for \"Linear Label Ranking with Bounded Noise\"\n\n## Scope Note\nThe frozen hit set contains four CLAR reviews of *other* papers (soft-NLL taxonomy classification; PTQ for vision transformers; SPN/MPN autoencoders; differentiable quantization). None of these reviews concern the current paper. The guidance below abstracts only the *reusable clarity-review patterns* evidenced in those reviews. No factual claims from those papers are asserted about the current paper.\n\n---\n\n## 1. Writing Quality and Terminology Consistency\n- **Check for grammar/typos that impede comprehension** and flag specific instances rather than general complaints. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Standardize terminology and symbols across the paper** (e.g., one name per loss/variant; one symbol per quantity). Inconsistent naming (e.g., \"L_ranking\" vs \"L_rank\"; \"ViT-S\" vs \"DeiT-S\"; \"soft-NLL\" vs \"softmax-NLL\") is a recurring, actionable weakness. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Qualify ambiguous referents** (e.g., specify which network/module produced a given representation at each usage). [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Align quantitative claims in abstract/intro with reported numbers**; flag mismatches (e.g., \"order of magnitude\" vs. reported 45–63%). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 2. Algorithmic Procedures\n- **Provide self-contained pseudocode** (numbered steps or algorithm box) with explicit inputs, outputs, update order, and stopping/convergence criteria—rather than prose-only descriptions or appendix-only deferral. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Define every symbol before use**; flag quantities introduced without definition (e.g., \"1-hCorrectSet\", \"SR_top-1(x)\", \"θ_o\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Disambiguate visually confusable notation** (e.g., lowercase ell \"l\" vs. digit \"1\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **State all hyperparameter values and initialization schemes explicitly**; do not leave constants (e.g., \"C\") undefined or initialization vague. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n\n## 3. Notation and Equations\n- **Introduce a dedicated notation table**; use one symbol consistently for each quantity (e.g., target distribution) and state index conventions explicitly. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n- **Define all indices, dimensions, and operators** appearing in equations; do not leave symbols (e.g., Y, Ŷ, \"||\") undefined or only loosely described. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Reconcile notational systems** when two conventions meet (e.g., query/observation notation vs. restriction notation). [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Show intermediate derivation steps** for gradient expressions, Hessian arguments, and inference formulas rather than asserting results. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Justify approximations** (e.g., outer-product Hessian approximation) with explicit form and a proof sketch. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Provide worked examples** for normalization computations and grouped-index notation. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 4. Figures and Tables\n- **Label all curves, symbols, axes, and color scales** in every figure; do not rely on partial symbol-to-set mappings or undescribed histograms. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Write descriptive captions** that make figures/tables self-contained (define units, ranges, encodings). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Add legends/footnotes for compact notation** used in table headers or model-name columns. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Split dense tables** that mix multiple experimental settings, or add sub-headers/horizontal rules and disambiguate repeated row labels. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- **Provide quantitative plots** (e.g., per-layer values) when a figure is cited as evidence for a claim. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n- **Correct caption typos** (e.g., \"hr\" for \"hit\"). [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57]\n\n## 5. Main-Text Self-Containment\n- **Keep essential setup in the main text**: dataset statistics, embedding sizes, hyperparameters, and full metric results should not be exclusively in appendices. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Include a compact summary table of all reported metrics** in the main text when comparative claims rely on them. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- **Break dense setup paragraphs into bulleted lists** (initialization, schedule, constraints) for reproducibility. [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n\n## 6. Positive Patterns to Preserve\n- Clear section organization with an explicit narrative arc and enumerated contributions. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Explicitly stated research questions revisited throughout. [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Upfront, consistently used notation definitions. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Well-structured tables with clear headers and consistent marking of special entries. [29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc]\n- Informative, well-integrated figures with legends that directly support the exposition. [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n\n## 7. Recurring Key Questions to Pose to Authors\n- Can you provide explicit pseudocode with all inputs, outputs, and variable definitions? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Can you clarify index conventions, symbol definitions, and provide worked examples for key equations? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n- Can you provide explicit derivations for asserted formulas and approximations? [4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Can figures/tables be made self-contained with labels, legends, and descriptive captions? [fe3004154bd5c02fc284b9bbcb2c70f302acdb55aab2812409953878c8647a57; 29092c26c240cd12cb124f769ecae790964a759a62564f55aca8c59c6ebfb0cc; 4127f6ff11cac7ff8ae8b05b74b492f7ccf8dc1c72cb219f692957c86747a94d]\n- Can essential setup and full results be summarized in the main text? [96803503194b07d9bf0b2d98a55c4e6fcd3db367eb0e0447e179dde2f9bfc82d]\n\n---\n\n**Note on corrections:** The first review explicitly distinguishes an original erroneous claim (\"significant improvement ... in an order of magnitude\") from the corrected factual observation (reported relative improvements of 45–63%). This correction is preserved above in §1 and §7. No other hit contains an explicit correction."
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 8677,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 15.302710476331413,
+        "prompt_chars": 33144,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "c5985b4c96efa14661d4de4ac9faf4c9685c66e10556150b3cad593cf8a4399a",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise. It gives a non-proper algorithm that decomposes ranking into O(k²) binary Massart halfspace problems and aggregates via MFAS, a proper algorithm that compresses the pairwise classifiers into a k×d matrix W via a second-order conic program, and a top-r disagreement guarantee via a new geometric lemma relating top-r disagreement to an angle metric. The paper is theoretical, with two main theorems, two algorithms, and a proof sketch of the top-r geometric bound.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear narrative arc: background/motivation, results, techniques, related work, then a dedicated notation section and two method sections, and the two-step (improper → proper) structure is explicitly signposted.\n  evidence_anchors: [SRC-005, SRC-008, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: Algorithm 1 (ImproperLSF) and Algorithm 2 (ProperLSF) are presented as self-contained boxes with explicit Input/Output and numbered phases, and the ranking phase (graph construction, MFAS call) is described step-by-step in prose.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2 is under-specified: it says \"Setup the CP 1 and compute W = Ellipsoid(CP)\" without stating the value of φ, the ellipsoid initialization/stopping criteria, or the tolerance, even though φ is central to feasibility (Claim 1) and is only fixed later in the text as φ = 2(cε)².\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add the concrete φ value, the ellipsoid initialization (center/radius), and the stopping criterion directly in the Algorithm 2 box, or reference the exact claim where each is set.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The convex program is labeled inconsistently: it is introduced as \"convex program 1\" with equation tag (1), but Claim 1 refers to \"The convex program l\" (lowercase ell), which is visually confusable with the digit 1 and with Eq. (1).\n  evidence_anchors: [SRC-017]\n  confidence: 4\n  actionable_suggestion: Rename the program consistently (e.g., \"CP1\") and avoid the lowercase-ell glyph; also disambiguate the equation tag (1) from the program number.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are several typographical/formatting defects that impede reading, e.g., \"ground truth $LSF$\" and \"ground truth $LSF\\sigma_{\\pmb{W}^{\\star}}(\\cdot)$\" in Theorems 1 and 2, and \"the convex program $l$\" in Claim 1.\n  evidence_anchors: [SRC-007, SRC-017]\n  confidence: 4\n  actionable_suggestion: Proofread the theorem statements and claims to remove stray math-mode tokens and spacing errors.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Section 2 provides upfront definitions of the core objects (argsort, π(i), σ_{1..r}, Δ_KT, N_d, Γ(·), θ(·,·)), and the angle metric d_angle is defined explicitly in Eq. (1).\n  evidence_anchors: [SRC-012, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation for the parameter matrix is inconsistent across the paper: W* is written as R^{k×d} in the abstract and Definition 2 but as R^{d×k} in Definition 2's own statement, and the same symbol W is used both for the ground-truth matrix and the learned matrix in several places (e.g., Eq. (2) uses W_i* while the surrounding text uses W_i).\n  evidence_anchors: [SRC-004, SRC-018]\n  confidence: 4\n  actionable_suggestion: Fix the dimension convention for W* once and use it everywhere; consistently distinguish W* (ground truth) from W (learned) in all equations, including Eq. (2).\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The KT distance is defined twice with different notation: in Section 1.2 as Δ_KT(π,τ)=Σ_{i≺_π j} 1{i≻_τ j}/C(k,2), and in Section 2 as Δ_KT(π,τ)=Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second form uses ambiguous symbols (i<π j, i>τ,j).\n  evidence_anchors: [SRC-005, SRC-012]\n  confidence: 4\n  actionable_suggestion: Use a single, unambiguous definition of Δ_KT with consistent ordering symbols (e.g., i ≺_π j and i ≻_τ j) throughout.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof sketch of Claim 3 introduces the Dirac delta δ(|v_1·x|) and the derivative-with-respect-to-θ argument without fully defining the measure-theoretic objects or justifying the interchange of derivative and expectation in the main text.\n  evidence_anchors: [SRC-022, SRC-024, SRC-025]\n  confidence: 3\n  actionable_suggestion: Add a one-line justification for differentiating under the expectation and define δ(·) and dμ(·) at first use, or explicitly defer with a pointer to the appendix.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or diagrams; the geometric intuition (cones, face perturbation, Gaussian surface area) is conveyed only in prose, which makes the top-r argument harder to follow than necessary.\n  evidence_anchors: [SRC-020, SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add a schematic of the two homogeneous polyhedral cones and the single-face rotation, and a small table summarizing the sample complexities of Theorems 1 and 2 versus the KT/top-r metrics.\n- subcategory: CLAR-WRT\n  polarity: neutral\n  claim: The paper defers substantial material to supplementary sections (Supp. Material A–E) for proofs, the MFAS routine, and the noise-model discussion, which is acceptable for a theory paper but means the main text is not fully self-contained for reproducing the algorithms.\n  evidence_anchors: [SRC-004, SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add a short \"proof roadmap\" paragraph in the main text for Claims 1–2 and Lemma 2 so a reader can follow the proper-learning argument without the appendix.\n\nKey questions for the authors:\n- Can you state the exact value of φ, the ellipsoid initialization, and the stopping criterion inside the Algorithm 2 box?\n- Can you unify the notation for W* (dimension and role) and consistently distinguish W* from the learned W in all equations, including Eq. (2)?\n- Can you give a single unambiguous definition of Δ_KT and remove the duplicate/ambiguous version in Section 2?\n- Can you add a figure illustrating the cone-perturbation argument and a summary table of the sample complexities?\n- Can you justify the derivative-under-expectation step in Claim 3 in the main text or clearly point to where it is proven?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "seed-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:42:02.887154+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "4d0d69df8b0af8800d616afec4c27a2449fea97c604d8d3f2527d2b457b57342",
+    "request_sha256": "6a9e2ad9e50ceb5fb638f130fe2f7badef9607d588b432b50d45d9c008d394e1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper proposes μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. The key technical move is replacing the ratio-based alignment penalty (which is biased under minibatching) with a linear penalty direction, yielding updates that decompose cleanly over data partitions and thus support data parallelism. The authors prove asymptotic equivalence to α-EigenGame, zero bias of the stochastic update, global convergence, and that SVD is the unique Nash equilibrium of a new game. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work targets a broadly important primitive—scalable eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and spectral methods in deep learning, so its impact plausibly extends across multiple research areas.\n  evidence_anchors: [SRC-001, SRC-005, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper offers a conceptual contribution beyond the algorithm: the \"utilities to updates and back\" framing and the observation that directly designing updates (rather than deriving them from a utility) can be a productive design paradigm, which may influence how others approach game-theoretic formulations of ML problems.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Strengthen this claim by giving at least one additional worked example or a concrete recipe for when update-first design is preferable, so the paradigm claim is more than a single-case observation.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: In the domain of large-scale numerical linear algebra / distributed PCA, the method demonstrates a concrete capability that prior EigenGame cannot: scaling with effective batch size via data parallelism, recovering 256 eigenvectors on a 14B-sample dataset in under 40k iterations (~2h45m, ~0.5 epochs).\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral clustering experiment on the Facebook graph recovers ground-truth clusters with 99.92% accuracy, providing a domain-relevant demonstration of practical utility.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Report a comparison against a standard spectral clustering baseline (e.g., ARPACK/LOBPCG on the same graph) to establish that the accuracy is attributable to the method rather than the task being easy.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The improvement over the direct predecessor (α-EigenGame) is substantial and mechanistically explained: α-EigenGame shows no benefit from increased data parallelism, whereas μ-EigenGame scales with effective batch size, and μ-EigenGame is more robust to small minibatches on MNIST.\n  evidence_anchors: [SRC-004, SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The MNIST comparison against non-EigenGame baselines (GHA, Matrix Krasulina, Oja) is reported qualitatively via figures, and the paper does not present statistical significance testing or a clear quantitative summary table, making the magnitude of gains over the broader SOTA hard to assess.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Add a summary table with mean±std of the longest-streak and subspace-distance metrics across all baselines and minibatch sizes, plus a significance test, to substantiate the SOTA-improvement claim.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline large-scale result is primarily a self-comparison against α-EigenGame; the paper does not benchmark against strong distributed/streaming PCA or randomized SVD baselines at the 14B-sample scale, so the improvement over the broader state of the art is not established.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Include at least one competitive large-scale baseline (e.g., a randomized/streaming SVD or distributed PCA method) on the Meena dataset, or explicitly argue why such baselines are infeasible at this scale.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal, fairness, environmental, or accessibility implications of the method, despite the substantial compute footprint of the 32-TPU, 131TB experiment and the potential downstream uses of large-scale spectral methods.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering the compute/energy cost of the large-scale experiments, the accessibility of the method (hardware requirements), and any foreseeable dual-use or fairness considerations of scalable spectral decomposition.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The method's improved robustness to small minibatches is framed as enabling use within deep learning pipelines (spectral normalization, gradient-covariance methods), suggesting a plausible practical pathway to broader adoption.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide at least a small proof-of-concept experiment integrating μ-EigenGame into one such downstream pipeline to substantiate the practical-impact claim.\n\nKey questions for the authors:\n- Can you provide a quantitative summary (with variance/significance) of μ-EigenGame versus all baselines on MNIST, rather than figure-only comparisons?\n- How does μ-EigenGame compare to a strong large-scale randomized/streaming SVD or distributed PCA baseline on the Meena dataset, and why were such baselines omitted?\n- What is the compute/energy cost of the 32-TPU experiment, and how accessible is the method to researchers without TPU-scale infrastructure?\n- Is the 99.92% clustering accuracy attributable to the method, or would standard spectral clustering achieve comparable results on this graph?\n- Beyond the single case study, what concrete guidance can you offer for when update-first (vs. utility-first) algorithm design is likely to succeed?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "c1aacbc322db50573b75aee4240ef9aa90291b55a93dec01dde25f1af28028c5",
+      "prompt_sha256": "6a9e2ad9e50ceb5fb638f130fe2f7badef9607d588b432b50d45d9c008d394e1"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "EigenGame Unloaded: When playing games is better than optimizing\nWe build on the recently proposed EigenGame that views eigendecomposition as a competitive game. EigenGame's updates are biased if computed using minibatches of data, which hinders convergence and more sophisticated parallelism in the stochastic setting. In this work, we propose an unbiased stochastic update that is asymptotically equivalent to EigenGame, enjoys greater parallelism allowing computation on datasets of larger sample sizes, and outperforms EigenGame in experiments. We present applications to finding the principal components of massive datasets and performing spectral clustering of graphs. We analyze and discuss our proposed update in the context of EigenGame and the shift in perspective from optimization to games.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "f908f30c497e1bcf8e73d2126da2d1a26b9ab620fde685e08ee399a0999b2ba0",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper proposes μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors. The key technical move is replacing the ratio-based alignment penalty (which is biased under minibatching) with a linear penalty direction, yielding updates that decompose cleanly over data partitions and thus support data parallelism. The authors prove asymptotic equivalence to α-EigenGame, zero bias of the stochastic update, global convergence, and that SVD is the unique Nash equilibrium of a new game. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work targets a broadly important primitive—scalable eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and spectral methods in deep learning, so its impact plausibly extends across multiple research areas.\n  evidence_anchors: [SRC-001, SRC-005, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper offers a conceptual contribution beyond the algorithm: the \"utilities to updates and back\" framing and the observation that directly designing updates (rather than deriving them from a utility) can be a productive design paradigm, which may influence how others approach game-theoretic formulations of ML problems.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Strengthen this claim by giving at least one additional worked example or a concrete recipe for when update-first design is preferable, so the paradigm claim is more than a single-case observation.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: In the domain of large-scale numerical linear algebra / distributed PCA, the method demonstrates a concrete capability that prior EigenGame cannot: scaling with effective batch size via data parallelism, recovering 256 eigenvectors on a 14B-sample dataset in under 40k iterations (~2h45m, ~0.5 epochs).\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral clustering experiment on the Facebook graph recovers ground-truth clusters with 99.92% accuracy, providing a domain-relevant demonstration of practical utility.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Report a comparison against a standard spectral clustering baseline (e.g., ARPACK/LOBPCG on the same graph) to establish that the accuracy is attributable to the method rather than the task being easy.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The improvement over the direct predecessor (α-EigenGame) is substantial and mechanistically explained: α-EigenGame shows no benefit from increased data parallelism, whereas μ-EigenGame scales with effective batch size, and μ-EigenGame is more robust to small minibatches on MNIST.\n  evidence_anchors: [SRC-004, SRC-011, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The MNIST comparison against non-EigenGame baselines (GHA, Matrix Krasulina, Oja) is reported qualitatively via figures, and the paper does not present statistical significance testing or a clear quantitative summary table, making the magnitude of gains over the broader SOTA hard to assess.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Add a summary table with mean±std of the longest-streak and subspace-distance metrics across all baselines and minibatch sizes, plus a significance test, to substantiate the SOTA-improvement claim.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline large-scale result is primarily a self-comparison against α-EigenGame; the paper does not benchmark against strong distributed/streaming PCA or randomized SVD baselines at the 14B-sample scale, so the improvement over the broader state of the art is not established.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Include at least one competitive large-scale baseline (e.g., a randomized/streaming SVD or distributed PCA method) on the Meena dataset, or explicitly argue why such baselines are infeasible at this scale.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal, fairness, environmental, or accessibility implications of the method, despite the substantial compute footprint of the 32-TPU, 131TB experiment and the potential downstream uses of large-scale spectral methods.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering the compute/energy cost of the large-scale experiments, the accessibility of the method (hardware requirements), and any foreseeable dual-use or fairness considerations of scalable spectral decomposition.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The method's improved robustness to small minibatches is framed as enabling use within deep learning pipelines (spectral normalization, gradient-covariance methods), suggesting a plausible practical pathway to broader adoption.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide at least a small proof-of-concept experiment integrating μ-EigenGame into one such downstream pipeline to substantiate the practical-impact claim.\n\nKey questions for the authors:\n- Can you provide a quantitative summary (with variance/significance) of μ-EigenGame versus all baselines on MNIST, rather than figure-only comparisons?\n- How does μ-EigenGame compare to a strong large-scale randomized/streaming SVD or distributed PCA baseline on the Meena dataset, and why were such baselines omitted?\n- What is the compute/energy cost of the 32-TPU experiment, and how accessible is the method to researchers without TPU-scale infrastructure?\n- Is the 99.92% clustering accuracy attributable to the method, or would standard spectral clustering achieve comparable results on this graph?\n- Beyond the single case study, what concrete guidance can you offer for when update-first (vs. utility-first) algorithm design is likely to succeed?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,258 @@
+--- /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-coco-upstream/search/programs/seed-llm_summarizer/program.py
++++ /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-coco-upstream/search/repairs/e0/candidate-0001/r1/program.py
+@@ -1,15 +1,28 @@
+-"""Deterministic hit selection followed by one explicit summary call."""
+-
+-from dataclasses import dataclass
++"""Deterministic role-local retrieval followed by one explicit, correction-aware summary call."""
++
++from dataclasses import dataclass, field
+ from hashlib import sha256
++from typing import List, Optional
+ 
+ INSTRUCTION_KNOWLEDGE_ITEM = (
+-    "Store complete traceable Review Experience for deterministic retrieval."
++    "Store complete, traceable Review Experience for deterministic role-local "
++    "retrieval. Each KnowledgeItem must record the reviewer dimension, the topic, "
++    "the polarity (strength/weakness/neutral), the claim, the evidence anchors, any "
++    "actionable suggestion, and any explicit build correction. When a build "
++    "correction is supplied, honor it instead of memorizing the erroneous claim."
+ )
+ INSTRUCTION_QUERY = (
+-    "Use the deterministic title and abstract query supplied by the host."
++    "Use the canonical query_text and reviewer_dimension supplied by the host for "
++    "deterministic retrieval; the optional focus hint only narrows emphasis and must "
++    "not change the reviewer dimension."
+ )
+-INSTRUCTION_RESPONSE = "Summarize only the already frozen retrieved Review Experience."
++INSTRUCTION_RESPONSE = (
++    "Summarize only the already frozen retrieved Review Experience into complete, "
++    "in-budget, reusable peer-review guidance for the assigned reviewer dimension. "
++    "Preserve explicit corrections and distinguish them from the original erroneous "
++    "claims. Do not filter, add, or replace hits, and do not claim prior-paper facts "
++    "apply to the current paper."
++)
+ ALWAYS_ON_KNOWLEDGE = "The summary is guidance, not evidence about the Frozen Paper."
+ 
+ 
+@@ -18,12 +31,14 @@
+     topic: str = ""
+     content: str = ""
+     reviewer_dimension: str = ""
++    experience: List[str] = field(default_factory=list)
+ 
+ 
+ @dataclass
+ class Query:
+     query_text: str = ""
+     reviewer_dimension: str = ""
++    focus: Optional[str] = None
+ 
+ 
+ def plan_review(toolkit, query, memory_context):
+@@ -58,19 +73,136 @@
+         self.collection = toolkit.create_vector_collection("research_v2_summarizer")
+         self.seen = set()
+ 
++    def _build_llm_budget(self) -> int:
++        runtime = self.toolkit.memory_runtime
++        if runtime is None:
++            runtime = {}
++        total = int(runtime.get("build_llm_calls", 0) or 0)
++        # Reserve one build LLM call for host KnowledgeItem induction.
++        return max(total - 1, 0)
++
++    def _induce_experience(self, role: str, topic: str, raw_text: str) -> List[dict]:
++        budget = self._build_llm_budget()
++        if budget <= 0:
++            return []
++        prompt = (
++            "Induce complete, traceable Review Experience entries from the build "
++            "experience below. Return a JSON list of objects with keys: topic, "
++            "reviewer_dimension, polarity, claim, evidence_anchors, "
++            "actionable_suggestion, correction. Preserve any explicitly provided "
++            "build correction and distinguish it from the original erroneous claim. "
++            "Do not invent facts and do not slice text by characters.\n\n"
++            "Reviewer dimension:\n" + role + "\n\nTopic:\n" + topic +
++            "\n\nBuild experience:\n" + raw_text
++        )
++        output = self.toolkit.llm_completion(
++            [{"role": "user", "content": prompt}],
++            max_tokens=4096,
++        )
++        return self._parse_experience(str(output), role, topic)
++
++    def _parse_experience(self, text: str, role: str, topic: str) -> List[dict]:
++        # Parsing fallback is kept separate from the model call.
++        import json
++
++        stripped = text.strip()
++        if stripped.startswith("```"):
++            lines = stripped.splitlines()
++            if lines and lines[0].startswith("```"):
++                lines = lines[1:]
++            if lines and lines[-1].strip().startswith("```"):
++                lines = lines[:-1]
++            stripped = "\n".join(lines).strip()
++        try:
++            parsed = json.loads(stripped)
++        except Exception:
++            return []
++        if not isinstance(parsed, list):
++            return []
++        entries = []
++        for item in parsed:
++            if not isinstance(item, dict):
++                continue
++            entries.append(
++                {
++                    "topic": str(item.get("topic") or topic),
++                    "reviewer_dimension": str(
++                        item.get("reviewer_dimension") or role
++                    ).upper(),
++                    "polarity": str(item.get("polarity") or "neutral"),
++                    "claim": str(item.get("claim") or ""),
++                    "evidence_anchors": list(item.get("evidence_anchors") or []),
++                    "actionable_suggestion": str(
++                        item.get("actionable_suggestion") or ""
++                    ),
++                    "correction": str(item.get("correction") or ""),
++                }
++            )
++        return entries
++
++    def _render_experience(self, role: str, topic: str, entries: List[dict]) -> str:
++        if not entries:
++            return ""
++        lines = ["Review Experience (" + role + ") — topic: " + topic]
++        for entry in entries:
++            lines.append("- polarity: " + entry.get("polarity", "neutral"))
++            lines.append("  claim: " + entry.get("claim", ""))
++            anchors = entry.get("evidence_anchors") or []
++            if anchors:
++                lines.append("  evidence_anchors: " + ", ".join(str(a) for a in anchors))
++            suggestion = entry.get("actionable_suggestion") or ""
++            if suggestion:
++                lines.append("  actionable_suggestion: " + suggestion)
++            correction = entry.get("correction") or ""
++            if correction:
++                lines.append("  correction: " + correction)
++        return "\n".join(lines)
++
++    def _coerce_entries(self, experience) -> List[dict]:
++        import json
++
++        entries: List[dict] = []
++        for raw in list(experience or []):
++            if isinstance(raw, dict):
++                entries.append(raw)
++                continue
++            text = str(raw or "").strip()
++            if not text:
++                continue
++            try:
++                parsed = json.loads(text)
++            except Exception:
++                continue
++            if isinstance(parsed, dict):
++                entries.append(parsed)
++            elif isinstance(parsed, list):
++                for sub in parsed:
++                    if isinstance(sub, dict):
++                        entries.append(sub)
++        return entries
++
+     def write(self, item: KnowledgeItem, raw_text: str) -> None:
+-        text = str(raw_text or item.content or "").strip()
+         role = str(item.reviewer_dimension or "").upper()
+-        if not text or not role:
++        if not role:
+             return
+-        item_id = sha256(f"{role}\n{item.topic}\n{text}".encode("utf-8")).hexdigest()
++        topic = str(item.topic or "")
++        raw = str(raw_text or "").strip()
++        entries = self._coerce_entries(item.experience)
++        if not entries and raw:
++            entries = self._induce_experience(role, topic, raw)
++        text = self._render_experience(role, topic, entries)
++        if not text:
++            text = str(item.content or raw or "").strip()
++        if not text:
++            return
++        item_id = sha256(f"{role}\n{topic}\n{text}".encode("utf-8")).hexdigest()
+         if item_id in self.seen:
+             return
+         self.seen.add(item_id)
+         self.collection.add(
+             [text],
+             self.toolkit.embed([text]),
+-            [{"role": role, "topic": item.topic}],
++            [{"role": role, "topic": topic}],
+             [item_id],
+         )
+ 
+@@ -80,11 +212,13 @@
+         role = str(query.reviewer_dimension or "").upper()
+         embedding = self.toolkit.embed([query.query_text])[0]
+         results = self.collection.query(embedding, top_k=20)
+-        selected = [
+-            result
+-            for result in results
+-            if str((result.get("metadata") or {}).get("role") or "") == role
+-        ][:5]
++        selected = []
++        for result in results:
++            meta = result.get("metadata") or {}
++            if str(meta.get("role") or "") == role:
++                selected.append(result)
++            if len(selected) >= 5:
++                break
+         frozen_hits = [
+             {"id": item["id"], "score": item["score"], "role": role}
+             for item in selected
+@@ -92,26 +226,32 @@
+         self.toolkit.log("retrieval_hits", frozen_hits)
+         if not selected:
+             return ""
+-        entries = [f"[REVIEW EXPERIENCE {item['id']}]\n{item['text']}" for item in selected]
+-        entries = self.toolkit.select_memory_entries(entries, purpose="summary_input")
++        entries = [
++            "[REVIEW EXPERIENCE " + item["id"] + "]\n" + item["text"]
++            for item in selected
++        ]
++        entries = self.toolkit.select_memory_entries(
++            entries, purpose="summary_input"
++        )
+         if not entries:
+             return ""
+         history = "\n\n".join(entries)
++        focus = str(query.focus or "").strip()
+         prompt = (
+-            "Summarize the fixed Review Experience hits below into reusable peer-review "
+-            "guidance for the supplied query. Do not filter, add, or replace hits. Do not "
+-            "claim that prior-paper facts apply to the current paper. Preserve explicit "
+-            "corrections and distinguish them from the original erroneous claims. Cite "
+-            "the source REVIEW EXPERIENCE IDs. Return concise, complete guidance.\n\nRole:\n"
+-            + role
+-            + "\n\nQuery:\n"
+-            + query.query_text
+-            + "\n\nFrozen hit set:\n"
+-            + history
++            "Summarize the fixed Review Experience hits below into complete, "
++            "in-budget, reusable peer-review guidance for the supplied query and "
++            "reviewer dimension. Do not filter, add, or replace hits. Do not claim "
++            "that prior-paper facts apply to the current paper. Preserve explicit "
++            "corrections and distinguish them from the original erroneous claims. "
++            "Cite the source REVIEW EXPERIENCE IDs. Return concise, complete "
++            "guidance.\n\nRole:\n" + role +
++            "\n\nQuery:\n" + query.query_text +
++            ("\n\nFocus:\n" + focus if focus else "") +
++            "\n\nFrozen hit set:\n" + history
+         )
+         summary = self.toolkit.llm_completion(
+             [{"role": "user", "content": prompt}],
+-            agent_name="Research v2 Memory Summarizer",
++            max_tokens=8192,
+         )
+         self.toolkit.log("summarizer_output", str(summary))
+         return str(summary)

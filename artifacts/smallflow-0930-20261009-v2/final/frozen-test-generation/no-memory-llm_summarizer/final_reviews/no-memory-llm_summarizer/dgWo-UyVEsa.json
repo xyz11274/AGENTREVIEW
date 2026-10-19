@@ -1,0 +1,824 @@
+{
+  "created_at": "2026-10-09T10:42:40.831678+00:00",
+  "final_review_id": "1c0700215cfafa42246352546be6b68d258e86e040796a42888b69e4313586d2",
+  "generation_config": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "temperature": 0.0
+  },
+  "meta_identity": {
+    "identity_version": "meta-synthesis-identity-v2",
+    "name": "Final Meta Synthesizer",
+    "output_protocol_version": "meta-synthesis-output-v2",
+    "rendering_protocol_version": "meta-opinion-markdown-v3",
+    "request_protocol_version": "meta-synthesis-request-v2",
+    "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+    "source_path": "META_SYNTHESIS_Request_v2.md",
+    "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+    "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+  },
+  "mode": "meta",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "review_text": "- QUAL: The reduction of noisy linear label ranking to O(k²) binary Massart halfspace subproblems is technically sound: for each pair (i,j), the induced binary label y_ij = sgn(π(i) − π(j)) has Massart noise at most η because the ranking noise model bounds pairwise inversions by η < 1/2. Evidence anchors: SRC-014, SRC-004.\n\n- QUAL: The proper learning step is well-formulated: the second-order conic program enforcing (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is shown feasible with φ = 2(cε)², and any solution satisfies d_angle(W, W*) ≤ ε, with the KT-to-angle connection established by Lemma 2. Evidence anchors: SRC-016, SRC-017, SRC-018.\n\n- QUAL: The runtime guarantee is only stated as \"sample-polynomial time\" and relies on the ellipsoid method over a feasible region whose inscribed ball radius is r ≥ 2^{−poly(d,k,1/ε,log(1/δ))}; the paper does not give an explicit polynomial runtime bound, leaving the practical and formal complexity of the convex program under-specified. Evidence anchors: SRC-009, SRC-017.\n\n- Suggested revision for QUAL opinion 3: State an explicit polynomial runtime bound for the ellipsoid-based solution of CP 1 in terms of d, k, 1/ε, and log(1/δ), and clarify the dependence on the condition-number claim (Claim 2).\n\n- QUAL: The top-r analysis rests on a novel and non-trivial geometric lemma (Lemma 1/Lemma 3) bounding top-r disagreement by Õ(kr)·d_angle, proved via Gaussian surface area computations and the Nazarov bound Γ(C) ≤ 1 for homogeneous polyhedral cones, yielding an O(√log k) factor. Evidence anchors: SRC-010, SRC-019, SRC-021.\n\n- QUAL: The paper contains no experiments, synthetic or otherwise; all claims are theoretical, so there is no empirical validation of the algorithms' behavior, sample efficiency, or the tightness of the derived bounds. Evidence anchors: SRC-001, SRC-005.\n\n- Suggested revision for QUAL opinion 5: Consider adding small-scale synthetic experiments (e.g., Gaussian marginals with Mallows noise) to illustrate sample complexity and the gap between the improper and proper learners, or explicitly justify the purely theoretical scope.\n\n- QUAL: The theoretical evaluation is appropriately benchmarked against information-theoretic limits: the KT sample complexity Õ(d/ε) is argued qualitatively optimal via the k=2 Massart halfspace lower bound Ω(d/ε), and the top-r bound is compared to the Θ(kd) necessity for top-1 classification. Evidence anchors: SRC-006, SRC-007.\n\n- QUAL: Reproducibility is limited because the paper is a theory submission with no code, and key proof details (e.g., Claim 2's condition-number bound, the full top-r proof, and the MFAS aggregation argument) are deferred to supplementary material not included in the reviewed text. Evidence anchors: SRC-009, SRC-015.\n\n- Suggested revision for QUAL opinion 7: Ensure the supplementary material contains complete proofs for Claims 1–4 and Lemma 1, and consider releasing reference implementations of the improper and proper learners to aid verification.\n\n- QUAL: The related-work discussion is thorough, positioning the contribution against Massart halfspace learning under Gaussian marginals, distribution-independent hardness results, and prior label ranking literature, and correctly identifying the gap (no prior provable guarantees for noisy linear LR). Evidence anchors: SRC-008, SRC-011.\n\n- QUAL: The paper does not compare its sample complexity to any prior label-ranking learning guarantees (because none exist with noise), but it also does not discuss whether the O(k²) reduction is necessary or whether alternative aggregation schemes could yield better constants; the comparison to the noiseless LP-based approach is only mentioned in passing. Evidence anchors: SRC-003, SRC-011.\n\n- Suggested revision for QUAL opinion 9: Add a brief discussion comparing the proposed reduction's O(k²) overhead to the noiseless LP approach and to any known lower bounds for the aggregation step.\n\n- QUAL: Statistical rigor is limited to high-probability bounds (1−δ) and expectation over the Gaussian; there are no empirical variance estimates, confidence intervals, or significance tests, and the constants in the bounds (e.g., the (1−2η)^6 dependence) are not optimized or empirically probed. Evidence anchors: SRC-007, SRC-018.\n\n- Suggested revision for QUAL opinion 10: Clarify whether the (1−2η)^6 factor is an artifact of the analysis or inherent, and discuss the tightness of the constants; if experiments are added, report variance across runs.\n\n- CLAR: The paper is well organized: the introduction cleanly separates background, results, techniques, and related work, and Sections 3–4 follow the two theorems in a logical order (improper learner → proper learner → top-r analysis). Evidence anchors: SRC-005, SRC-008, SRC-013, SRC-016.\n\n- CLAR: The two algorithms are presented as very terse pseudocode blocks with undefined subroutines and parameters: Algorithm 1 calls MassartLTF(T_ij, ε/4, δ/10k², η) and MFAS(G) without specifying their interfaces, and Algorithm 2 calls \"Setup the CP 1 and compute W = Ellipsoid(CP)\" without stating the ellipsoid's initialization, stopping criterion, or the value of φ used. Evidence anchors: SRC-014, SRC-015, SRC-017.\n\n- Suggested revision for CLAR opinion 2: Expand both algorithm boxes to list all inputs/outputs, define MassartLTF and MFAS signatures (with pointers to Supp. A), and state explicitly the φ, the ellipsoid center/radius initialization, and the termination condition used in Algorithm 2.\n\n- CLAR: The \"convex program 1\" is labeled inconsistently across the text and equations: it is called \"CP 1\", \"the convex program 1\", \"the convex program l\" (letter l), and \"CP 1 with φ = O(ε²)\", and the constraint is displayed as equation (1) while the angle metric d_angle is also defined as Eq. (1), creating a genuine numbering collision. Evidence anchors: SRC-017, SRC-018, SRC-009.\n\n- Suggested revision for CLAR opinion 3: Give the convex program a single stable label (e.g., \"Program (CP)\") and a distinct equation number, and replace the \"l\" typo with the correct reference throughout.\n\n- CLAR: Several key concepts are introduced with terminology that is not fully pinned down at first use, e.g., \"sample-polynomial time\" is defined only loosely (\"polynomial in the size of the description of the input training set\") and the distinction between the improper and proper learners' guarantees is stated in prose but not summarized in a single comparison. Evidence anchors: SRC-012, SRC-006, SRC-009.\n\n- Suggested revision for CLAR opinion 4: Add a short table or paragraph contrasting the improper and proper learners (output object, memory, per-query runtime, sample complexity) and give a precise definition of sample-polynomial runtime.\n\n- CLAR: Notation is not fully consistent: the ground-truth matrix is written as W* ∈ R^{k×d} in the abstract and Definition 2 but as W* ∈ R^{d×k} in Definition 2's own statement, and the paper mixes boldface (W, x) and non-bold (W, x) for the same objects across sections. Evidence anchors: SRC-001, SRC-004, SRC-012.\n\n- Suggested revision for CLAR opinion 5: Fix the dimension convention for W* (k×d) everywhere and apply a single boldface convention for vectors/matrices consistently across all sections and the appendix.\n\n- CLAR: The KT distance is defined twice with slightly different notation: in Section 1.2 as Δ_KT(π,τ) = Σ_{i≺_π j} 1{i≻_τ j}/C(k,2) and in Section 2 as Δ_KT(π,τ) = Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second uses malformed subscripts (\"i<π j\", \"i>τ,j\"). Evidence anchors: SRC-005, SRC-012.\n\n- Suggested revision for CLAR opinion 6: Use one canonical definition of Δ_KT with correct subscript notation (i ≺_π j and i ≻_τ j) and reference it rather than restating it.\n\n- CLAR: The derivation connecting the angle metric to the CP feasibility is compressed and skips steps: the text jumps from \"the angle ... is ≤ cε\" to \"cosine ... is of order 1−(cε)²\" to the constraint with φ = 2(cε)², without justifying the constant c or the small-ε regime, and Claim 1's proof is only gestured at via a triangle inequality. Evidence anchors: SRC-017, SRC-018.\n\n- Suggested revision for CLAR opinion 7: Spell out the chain of inequalities (angle-to-disagreement relation, cosine expansion, choice of φ) explicitly in the main text or a clearly referenced appendix step, and define the constant c.\n\n- CLAR: The top-r section gives a clear, well-motivated proof roadmap: it reduces the disagreement to cone disagreement (Eqs. (1)–(2)), states Lemma 4 (Cone Disagreement), and explains the single-face perturbation bound and the role of the Gaussian surface area with Lemma 5. Evidence anchors: SRC-019, SRC-020, SRC-021, SRC-022.\n\n- CLAR: The paper contains no figures, tables, or diagrams at all; the geometric arguments (cone perturbation, face rotation, disagreement region) and the two-stage algorithm pipeline would benefit substantially from visual aids. Evidence anchors: SRC-020, SRC-022, SRC-013.\n\n- Suggested revision for CLAR opinion 9: Add (i) a schematic of the two-stage improper→proper pipeline and (ii) a 2D/3D illustration of the cone-perturbation argument showing the rotated face F_1 and the disagreement region {|v_1·x| ≤ 2θ|q·x|}.\n\n- CLAR: The paper's quantitative results are conveyed only through inline theorem statements; there is no summary table of sample complexities and runtimes across the KT and top-r settings, making it hard to compare the two contributions at a glance. Evidence anchors: SRC-007, SRC-010.\n\n- Suggested revision for CLAR opinion 10: Add a small table listing, for each theorem, the metric, sample complexity, runtime, and proper/improper status.\n\n- SIGN: The paper opens a new theoretically grounded direction by giving the first provable guarantees for noisy linear label ranking, connecting the LR literature (largely heuristic/industrial) with the robust supervised learning literature on Massart halfspaces, which is likely to influence both communities. Evidence anchors: SRC-005, SRC-011, SRC-008.\n\n- SIGN: The top-r disagreement bound via the angle metric (Lemma 1/Lemma 3) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, potentially reusable beyond LR. Evidence anchors: SRC-010, SRC-019, SRC-021.\n\n- Suggested revision for SIGN opinion 2: To strengthen the broad-impact claim, the authors could state explicitly which other multiclass/ranking settings the cone-disagreement lemma applies to and under what distributional assumptions.\n\n- SIGN: The work addresses an important and well-motivated domain problem (label ranking with noisy observed rankings) and provides proper learners with compact O(kd) representations and efficient O(kd + k log k) inference, which is practically relevant for applications such as ad targeting. Evidence anchors: SRC-006, SRC-009, SRC-002.\n\n- SIGN: Domain relevance is demonstrated only theoretically; there are no experiments on any domain-specific LR benchmark, so the practical benefit over existing heuristic LR methods (decision trees, forests, bagging) is asserted rather than shown. Evidence anchors: SRC-011, SRC-026.\n\n- Suggested revision for SIGN opinion 4: Add even a small synthetic or real LR benchmark comparing the proposed proper learner against standard LR baselines under controlled noise, to substantiate the claimed domain benefit.\n\n- SIGN: The sample complexity is argued to be qualitatively optimal (up to log factors) because for k=2 the problem subsumes Massart halfspace learning, for which Ω(d/ε) samples are information-theoretically necessary, giving a principled optimality anchor for the main result. Evidence anchors: SRC-006, SRC-007.\n\n- SIGN: The improvement over prior work is hard to quantify because the paper compares mainly against heuristic LR methods lacking guarantees and against noiseless LSF learning; there is no head-to-head empirical or quantitative comparison with any prior provable LR algorithm. Evidence anchors: SRC-011, SRC-005.\n\n- Suggested revision for SIGN opinion 6: Include a table contrasting sample complexity, runtime, properness, and noise tolerance against the closest prior theoretical results (e.g., noiseless LSF learning and Massart halfspace learners) to make the SOTA advance concrete.\n\n- SIGN: The top-r result's sample complexity Õ(dkr/ε) is acknowledged by the authors to be loose for r=k (O(k²d) vs. the O(dk) achievable for 0-1 whole-ranking loss), so the improvement is partial and the gap is left open. Evidence anchors: SRC-005, SRC-007.\n\n- Suggested revision for SIGN opinion 7: Clarify the regime (small r) where the bound is tight and discuss whether the r=k gap is fundamental or an artifact of the angle-metric route.\n\n- SIGN: The societal-impact discussion is a single sentence asserting the work is theoretical with no negative social impact, without engaging fairness, accessibility, or the risks of deploying noisy ranking systems in high-stakes applications like ad targeting. Evidence anchors: SRC-025.\n\n- Suggested revision for SIGN opinion 8: Add a brief but substantive impact statement covering potential harms of ranking/ad-targeting deployments, robustness/fairness implications of the bounded-noise assumption, and who benefits from the guarantees.\n\n- SIGN: The bounded-noise assumption (η<1/2) and Gaussian marginal are reasonable modeling choices with stated justification, but the paper does not discuss the practical consequences when these assumptions are violated in real deployments. Evidence anchors: SRC-004, SRC-011.\n\n- Suggested revision for SIGN opinion 9: Discuss sensitivity of the guarantees to violations of the Gaussian-marginal and bounded-noise assumptions, and note which results extend to broader distribution classes.\n\n- ORIG: The paper formulates a genuinely new learning problem — noisy linear label ranking with bounded pairwise inversion noise under Gaussian marginals — and is, to the best of the paper's account, the first to provide efficient algorithms with provable guarantees for this task. Evidence anchors: SRC-001, SRC-004, SRC-005.\n\n- Suggested revision for ORIG opinion 1: Add a short explicit comparison table positioning this problem against (a) noiseless linear sorting function learning and (b) Massart halfspace learning, clarifying exactly which aspects are new versus inherited.\n\n- ORIG: The top-r ranking disagreement metric is a meaningful and non-trivial problem variant: unlike top-r classification it requires the same elements in the same order, and the paper motivates it via ad targeting. Evidence anchors: SRC-005, SRC-006.\n\n- Suggested revision for ORIG opinion 2: Discuss more explicitly how the top-r ranking metric relates to existing top-r classification losses and whether the ordering requirement changes the achievable rates.\n\n- ORIG: The proper learning algorithm introduces a novel convex (second-order conic) program that compresses O(k²) pairwise linear classifiers into a single k×d matrix W with small angle distance to W*, which is a conceptually new aggregation step rather than a minor tweak. Evidence anchors: SRC-008, SRC-016, SRC-017, SRC-018.\n\n- Suggested revision for ORIG opinion 3: Provide more intuition for why the SOCP constraint (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is the right compression objective, and discuss whether alternative convex formulations would also work.\n\n- ORIG: The reduction of LR to O(k²) binary Massart halfspace problems and the MFAS-based voting aggregation are largely combinations of known components (Massart learners, MFAS 3-approximation), though their use in this noisy ranking setting is new. Evidence anchors: SRC-008, SRC-014, SRC-015.\n\n- Suggested revision for ORIG opinion 4: Clarify which parts of the reduction are standard and which required new analysis (e.g., noise propagation through the pairwise decomposition), so readers can gauge the methodological novelty.\n\n- ORIG: Lemma 1 (top-r disagreement bounded by Õ(kr)·d_angle) is a novel and non-trivial geometric result that sharply improves the naive O(k²) bound, and the proof via Gaussian surface area of homogeneous polyhedral cones (using Nazarov's bound) is an original technical contribution. Evidence anchors: SRC-010, SRC-019, SRC-020, SRC-021.\n\n- Suggested revision for ORIG opinion 5: State explicitly how much the Õ(kr) bound improves over the trivial O(k²) bound in the relevant regimes of r, and discuss whether the √log k factor is necessary.\n\n- ORIG: The paper establishes a clean connection between KT distance and the angle metric d_angle (Lemma 2), which is the conceptual bridge enabling the proper learner and the top-r analysis. Evidence anchors: SRC-016, SRC-017.\n\n- Suggested revision for ORIG opinion 6: Discuss whether the KT-to-angle relationship is tight, and whether it extends beyond Gaussian marginals to isotropic log-concave distributions as the paper speculates.\n\n- ORIG: The paper is purely theoretical and contains no experimental setup, benchmarks, or empirical evaluation; the \"experimental\" contribution is limited to new theoretical sample-complexity guarantees rather than new data or protocols. Evidence anchors: SRC-001, SRC-005.\n\n- Suggested revision for ORIG opinion 7: Even for a theory paper, consider adding a small synthetic experiment validating the sample complexity and the top-r vs. KT trade-off, or clearly state that empirical validation is out of scope.\n\n- ORIG: The combination of Massart halfspace learning, MFAS-based ranking aggregation, and a convex compression program is an original synergy that yields a proper learner with compact representation and efficient inference, and the rationale for each component is articulated. Evidence anchors: SRC-008, SRC-009, SRC-015.\n\n- Suggested revision for ORIG opinion 8: Make the dependency between the improper learner's accuracy and the SOCP's feasibility/conditioning (Claim 2) more prominent, since this is where the combination's soundness is most delicate.\n\n- ORIG: The paper does not present negative results or critical assessments of existing methods; it is a constructive theory contribution, so this sub-dimension is largely not applicable. Evidence anchors: SRC-005, SRC-011.\n\n- POL: The submission is properly anonymised: the author block reads \"Anonymous Author(s) / Affiliation / Address / email\" with no names, affiliations, or self-identifying URLs, and the body contains no acknowledgements or identifying references. Evidence anchors: SRC-001.\n\n- POL: The paper explicitly states that it is theoretical and has no negative social impact, and it does not involve human subjects, personal data, or dual-use capabilities that would require ethical mitigation. Evidence anchors: SRC-025.\n\n- POL: The ethical discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no consideration of fairness or bias implications of the label-ranking/ad-targeting application the paper itself motivates. Evidence anchors: SRC-025, SRC-002.\n\n- Suggested revision for POL opinion 3: Expand the conclusion with a short, concrete discussion of potential fairness/bias implications of ranking-based applications (e.g., ad targeting) and of the bounded-noise assumption's limitations, rather than a one-line disclaimer.\n\n- POL: The work uses only synthetic distributional assumptions (standard Gaussian marginals and an abstract η-noisy ranking distribution) and no real, personal, or licensed datasets, so there are no privacy, consent, or licensing concerns. Evidence anchors: SRC-004, SRC-014.\n\n- POL: The paper is an original theoretical contribution with standard citation practice; no textual or figure overlap, uncredited reuse, or evidence of dual submission is apparent. Evidence anchors: SRC-011, SRC-026.\n\n- POL: The broader-impact statement is minimal and no required checklist content (e.g., NeurIPS broader-impact/ethics checklist, reproducibility or code/data availability statement) is present in the paper body. Evidence anchors: SRC-025.\n\n- Suggested revision for POL opinion 6: Complete the venue's required broader-impact/ethics checklist and add a brief reproducibility statement (e.g., that proofs and algorithm pseudocode are in the supplement) to satisfy submission requirements.\n\n- POL: The paper provides explicit algorithmic descriptions (Algorithms 1 and 2) and points to supplementary material for proofs, supporting transparency and reproducibility of the theoretical claims. Evidence anchors: SRC-013, SRC-016, SRC-017.\n\nFinal recommendation: Weak Accept",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1",
+  "source_review_ids": [
+    "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753",
+    "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398",
+    "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf",
+    "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a",
+    "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+  ],
+  "structured_meta": {
+    "paper_context_sha256": "f41329431a969766fc3e06548658fbec5d1050c2eb0faac02cdfb73fcccc31ef",
+    "protocol": "meta-synthesis-output-v2",
+    "recommendation": "Weak Accept",
+    "rendering_protocol": "meta-opinion-markdown-v3",
+    "sections": [
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The reduction of noisy linear label ranking to O(k²) binary Massart halfspace subproblems is technically sound: for each pair (i,j), the induced binary label y_ij = sgn(π(i) − π(j)) has Massart noise at most η because the ranking noise model bounds pairwise inversions by η < 1/2.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-017",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The proper learning step is well-formulated: the second-order conic program enforcing (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is shown feasible with φ = 2(cε)², and any solution satisfies d_angle(W, W*) ≤ ε, with the KT-to-angle connection established by Lemma 2.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The runtime guarantee is only stated as \"sample-polynomial time\" and relies on the ellipsoid method over a feasible region whose inscribed ball radius is r ≥ 2^{−poly(d,k,1/ε,log(1/δ))}; the paper does not give an explicit polynomial runtime bound, leaving the practical and formal complexity of the convex program under-specified.",
+            "suggestions": [
+              "State an explicit polynomial runtime bound for the ellipsoid-based solution of CP 1 in terms of d, k, 1/ε, and log(1/δ), and clarify the dependence on the condition-number claim (Claim 2)."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-019",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The top-r analysis rests on a novel and non-trivial geometric lemma (Lemma 1/Lemma 3) bounding top-r disagreement by Õ(kr)·d_angle, proved via Gaussian surface area computations and the Nazarov bound Γ(C) ≤ 1 for homogeneous polyhedral cones, yielding an O(√log k) factor.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper contains no experiments, synthetic or otherwise; all claims are theoretical, so there is no empirical validation of the algorithms' behavior, sample efficiency, or the tightness of the derived bounds.",
+            "suggestions": [
+              "Consider adding small-scale synthetic experiments (e.g., Gaussian marginals with Mallows noise) to illustrate sample complexity and the gap between the improper and proper learners, or explicitly justify the purely theoretical scope."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The theoretical evaluation is appropriately benchmarked against information-theoretic limits: the KT sample complexity Õ(d/ε) is argued qualitatively optimal via the k=2 Massart halfspace lower bound Ω(d/ε), and the top-r bound is compared to the Θ(kd) necessity for top-1 classification.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Reproducibility is limited because the paper is a theory submission with no code, and key proof details (e.g., Claim 2's condition-number bound, the full top-r proof, and the MFAS aggregation argument) are deferred to supplementary material not included in the reviewed text.",
+            "suggestions": [
+              "Ensure the supplementary material contains complete proofs for Claims 1–4 and Lemma 1, and consider releasing reference implementations of the improper and proper learners to aid verification."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The related-work discussion is thorough, positioning the contribution against Massart halfspace learning under Gaussian marginals, distribution-independent hardness results, and prior label ranking literature, and correctly identifying the gap (no prior provable guarantees for noisy linear LR).",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper does not compare its sample complexity to any prior label-ranking learning guarantees (because none exist with noise), but it also does not discuss whether the O(k²) reduction is necessary or whether alternative aggregation schemes could yield better constants; the comparison to the noiseless LP-based approach is only mentioned in passing.",
+            "suggestions": [
+              "Add a brief discussion comparing the proposed reduction's O(k²) overhead to the noiseless LP approach and to any known lower bounds for the aggregation step."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Statistical rigor is limited to high-probability bounds (1−δ) and expectation over the Gaussian; there are no empirical variance estimates, confidence intervals, or significance tests, and the constants in the bounds (e.g., the (1−2η)^6 dependence) are not optimized or empirically probed.",
+            "suggestions": [
+              "Clarify whether the (1−2η)^6 factor is an artifact of the analysis or inherent, and discuss the tightness of the constants; if experiments are added, report variance across runs."
+            ]
+          }
+        ],
+        "role": "QUAL"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-008",
+              "SRC-013",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper is well organized: the introduction cleanly separates background, results, techniques, and related work, and Sections 3–4 follow the two theorems in a logical order (improper learner → proper learner → top-r analysis).",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-015",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The two algorithms are presented as very terse pseudocode blocks with undefined subroutines and parameters: Algorithm 1 calls MassartLTF(T_ij, ε/4, δ/10k², η) and MFAS(G) without specifying their interfaces, and Algorithm 2 calls \"Setup the CP 1 and compute W = Ellipsoid(CP)\" without stating the ellipsoid's initialization, stopping criterion, or the value of φ used.",
+            "suggestions": [
+              "Expand both algorithm boxes to list all inputs/outputs, define MassartLTF and MFAS signatures (with pointers to Supp. A), and state explicitly the φ, the ellipsoid center/radius initialization, and the termination condition used in Algorithm 2."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The \"convex program 1\" is labeled inconsistently across the text and equations: it is called \"CP 1\", \"the convex program 1\", \"the convex program l\" (letter l), and \"CP 1 with φ = O(ε²)\", and the constraint is displayed as equation (1) while the angle metric d_angle is also defined as Eq. (1), creating a genuine numbering collision.",
+            "suggestions": [
+              "Give the convex program a single stable label (e.g., \"Program (CP)\") and a distinct equation number, and replace the \"l\" typo with the correct reference throughout."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012",
+              "SRC-006",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Several key concepts are introduced with terminology that is not fully pinned down at first use, e.g., \"sample-polynomial time\" is defined only loosely (\"polynomial in the size of the description of the input training set\") and the distinction between the improper and proper learners' guarantees is stated in prose but not summarized in a single comparison.",
+            "suggestions": [
+              "Add a short table or paragraph contrasting the improper and proper learners (output object, memory, per-query runtime, sample complexity) and give a precise definition of sample-polynomial runtime."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-004",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Notation is not fully consistent: the ground-truth matrix is written as W* ∈ R^{k×d} in the abstract and Definition 2 but as W* ∈ R^{d×k} in Definition 2's own statement, and the paper mixes boldface (W, x) and non-bold (W, x) for the same objects across sections.",
+            "suggestions": [
+              "Fix the dimension convention for W* (k×d) everywhere and apply a single boldface convention for vectors/matrices consistently across all sections and the appendix."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The KT distance is defined twice with slightly different notation: in Section 1.2 as Δ_KT(π,τ) = Σ_{i≺_π j} 1{i≻_τ j}/C(k,2) and in Section 2 as Δ_KT(π,τ) = Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second uses malformed subscripts (\"i<π j\", \"i>τ,j\").",
+            "suggestions": [
+              "Use one canonical definition of Δ_KT with correct subscript notation (i ≺_π j and i ≻_τ j) and reference it rather than restating it."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The derivation connecting the angle metric to the CP feasibility is compressed and skips steps: the text jumps from \"the angle ... is ≤ cε\" to \"cosine ... is of order 1−(cε)²\" to the constraint with φ = 2(cε)², without justifying the constant c or the small-ε regime, and Claim 1's proof is only gestured at via a triangle inequality.",
+            "suggestions": [
+              "Spell out the chain of inequalities (angle-to-disagreement relation, cosine expansion, choice of φ) explicitly in the main text or a clearly referenced appendix step, and define the constant c."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020",
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The top-r section gives a clear, well-motivated proof roadmap: it reduces the disagreement to cone disagreement (Eqs. (1)–(2)), states Lemma 4 (Cone Disagreement), and explains the single-face perturbation bound and the role of the Gaussian surface area with Lemma 5.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020",
+              "SRC-022",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper contains no figures, tables, or diagrams at all; the geometric arguments (cone perturbation, face rotation, disagreement region) and the two-stage algorithm pipeline would benefit substantially from visual aids.",
+            "suggestions": [
+              "Add (i) a schematic of the two-stage improper→proper pipeline and (ii) a 2D/3D illustration of the cone-perturbation argument showing the rotated face F_1 and the disagreement region {|v_1·x| ≤ 2θ|q·x|}."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-010"
+            ],
+            "source_review_ids": [
+              "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper's quantitative results are conveyed only through inline theorem statements; there is no summary table of sample complexities and runtimes across the KT and top-r settings, making it hard to compare the two contributions at a glance.",
+            "suggestions": [
+              "Add a small table listing, for each theorem, the metric, sample complexity, runtime, and proper/improper status."
+            ]
+          }
+        ],
+        "role": "CLAR"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-011",
+              "SRC-008"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper opens a new theoretically grounded direction by giving the first provable guarantees for noisy linear label ranking, connecting the LR literature (largely heuristic/industrial) with the robust supervised learning literature on Massart halfspaces, which is likely to influence both communities.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-019",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The top-r disagreement bound via the angle metric (Lemma 1/Lemma 3) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, potentially reusable beyond LR.",
+            "suggestions": [
+              "To strengthen the broad-impact claim, the authors could state explicitly which other multiclass/ranking settings the cone-disagreement lemma applies to and under what distributional assumptions."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-009",
+              "SRC-002"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The work addresses an important and well-motivated domain problem (label ranking with noisy observed rankings) and provides proper learners with compact O(kd) representations and efficient O(kd + k log k) inference, which is practically relevant for applications such as ad targeting.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Domain relevance is demonstrated only theoretically; there are no experiments on any domain-specific LR benchmark, so the practical benefit over existing heuristic LR methods (decision trees, forests, bagging) is asserted rather than shown.",
+            "suggestions": [
+              "Add even a small synthetic or real LR benchmark comparing the proposed proper learner against standard LR baselines under controlled noise, to substantiate the claimed domain benefit."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The sample complexity is argued to be qualitatively optimal (up to log factors) because for k=2 the problem subsumes Massart halfspace learning, for which Ω(d/ε) samples are information-theoretically necessary, giving a principled optimality anchor for the main result.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The improvement over prior work is hard to quantify because the paper compares mainly against heuristic LR methods lacking guarantees and against noiseless LSF learning; there is no head-to-head empirical or quantitative comparison with any prior provable LR algorithm.",
+            "suggestions": [
+              "Include a table contrasting sample complexity, runtime, properness, and noise tolerance against the closest prior theoretical results (e.g., noiseless LSF learning and Massart halfspace learners) to make the SOTA advance concrete."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The top-r result's sample complexity Õ(dkr/ε) is acknowledged by the authors to be loose for r=k (O(k²d) vs. the O(dk) achievable for 0-1 whole-ranking loss), so the improvement is partial and the gap is left open.",
+            "suggestions": [
+              "Clarify the regime (small r) where the bound is tight and discuss whether the r=k gap is fundamental or an artifact of the angle-metric route."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The societal-impact discussion is a single sentence asserting the work is theoretical with no negative social impact, without engaging fairness, accessibility, or the risks of deploying noisy ranking systems in high-stakes applications like ad targeting.",
+            "suggestions": [
+              "Add a brief but substantive impact statement covering potential harms of ranking/ad-targeting deployments, robustness/fairness implications of the bounded-noise assumption, and who benefits from the guarantees."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-004",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The bounded-noise assumption (η<1/2) and Gaussian marginal are reasonable modeling choices with stated justification, but the paper does not discuss the practical consequences when these assumptions are violated in real deployments.",
+            "suggestions": [
+              "Discuss sensitivity of the guarantees to violations of the Gaussian-marginal and bounded-noise assumptions, and note which results extend to broader distribution classes."
+            ]
+          }
+        ],
+        "role": "SIGN"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-004",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper formulates a genuinely new learning problem — noisy linear label ranking with bounded pairwise inversion noise under Gaussian marginals — and is, to the best of the paper's account, the first to provide efficient algorithms with provable guarantees for this task.",
+            "suggestions": [
+              "Add a short explicit comparison table positioning this problem against (a) noiseless linear sorting function learning and (b) Massart halfspace learning, clarifying exactly which aspects are new versus inherited."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The top-r ranking disagreement metric is a meaningful and non-trivial problem variant: unlike top-r classification it requires the same elements in the same order, and the paper motivates it via ad targeting.",
+            "suggestions": [
+              "Discuss more explicitly how the top-r ranking metric relates to existing top-r classification losses and whether the ordering requirement changes the achievable rates."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-016",
+              "SRC-017",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The proper learning algorithm introduces a novel convex (second-order conic) program that compresses O(k²) pairwise linear classifiers into a single k×d matrix W with small angle distance to W*, which is a conceptually new aggregation step rather than a minor tweak.",
+            "suggestions": [
+              "Provide more intuition for why the SOCP constraint (W_i − W_j)·v_ij ≥ (1−φ)||W_i − W_j||₂ is the right compression objective, and discuss whether alternative convex formulations would also work."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-014",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The reduction of LR to O(k²) binary Massart halfspace problems and the MFAS-based voting aggregation are largely combinations of known components (Massart learners, MFAS 3-approximation), though their use in this noisy ranking setting is new.",
+            "suggestions": [
+              "Clarify which parts of the reduction are standard and which required new analysis (e.g., noise propagation through the pairwise decomposition), so readers can gauge the methodological novelty."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-019",
+              "SRC-020",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "Lemma 1 (top-r disagreement bounded by Õ(kr)·d_angle) is a novel and non-trivial geometric result that sharply improves the naive O(k²) bound, and the proof via Gaussian surface area of homogeneous polyhedral cones (using Nazarov's bound) is an original technical contribution.",
+            "suggestions": [
+              "State explicitly how much the Õ(kr) bound improves over the trivial O(k²) bound in the relevant regimes of r, and discuss whether the √log k factor is necessary."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper establishes a clean connection between KT distance and the angle metric d_angle (Lemma 2), which is the conceptual bridge enabling the proper learner and the top-r analysis.",
+            "suggestions": [
+              "Discuss whether the KT-to-angle relationship is tight, and whether it extends beyond Gaussian marginals to isotropic log-concave distributions as the paper speculates."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper is purely theoretical and contains no experimental setup, benchmarks, or empirical evaluation; the \"experimental\" contribution is limited to new theoretical sample-complexity guarantees rather than new data or protocols.",
+            "suggestions": [
+              "Even for a theory paper, consider adding a small synthetic experiment validating the sample complexity and the top-r vs. KT trade-off, or clearly state that empirical validation is out of scope."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-009",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The combination of Massart halfspace learning, MFAS-based ranking aggregation, and a convex compression program is an original synergy that yields a proper learner with compact representation and efficient inference, and the rationale for each component is articulated.",
+            "suggestions": [
+              "Make the dependency between the improper learner's accuracy and the SOCP's feasibility/conditioning (Claim 2) more prominent, since this is where the combination's soundness is most delicate."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper does not present negative results or critical assessments of existing methods; it is a constructive theory contribution, so this sub-dimension is largely not applicable.",
+            "suggestions": []
+          }
+        ],
+        "role": "ORIG"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The submission is properly anonymised: the author block reads \"Anonymous Author(s) / Affiliation / Address / email\" with no names, affiliations, or self-identifying URLs, and the body contains no acknowledgements or identifying references.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper explicitly states that it is theoretical and has no negative social impact, and it does not involve human subjects, personal data, or dual-use capabilities that would require ethical mitigation.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-025",
+              "SRC-002"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The ethical discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no consideration of fairness or bias implications of the label-ranking/ad-targeting application the paper itself motivates.",
+            "suggestions": [
+              "Expand the conclusion with a short, concrete discussion of potential fairness/bias implications of ranking-based applications (e.g., ad targeting) and of the bounded-noise assumption's limitations, rather than a one-line disclaimer."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-004",
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The work uses only synthetic distributional assumptions (standard Gaussian marginals and an abstract η-noisy ranking distribution) and no real, personal, or licensed datasets, so there are no privacy, consent, or licensing concerns.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-026"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper is an original theoretical contribution with standard citation practice; no textual or figure overlap, uncredited reuse, or evidence of dual submission is apparent.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The broader-impact statement is minimal and no required checklist content (e.g., NeurIPS broader-impact/ethics checklist, reproducibility or code/data availability statement) is present in the paper body.",
+            "suggestions": [
+              "Complete the venue's required broader-impact/ethics checklist and add a brief reproducibility statement (e.g., that proofs and algorithm pseudocode are in the supplement) to satisfy submission requirements."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-016",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper provides explicit algorithmic descriptions (Algorithms 1 and 2) and points to supplementary material for proofs, supporting transparency and reproducibility of the theoretical claims.",
+            "suggestions": []
+          }
+        ],
+        "role": "POL"
+      }
+    ],
+    "source_anchors": {
+      "SRC-001": "SRC-001 | chars=[0,2000) | type=text | text=# Linear Label Ranking with Bounded Noise Anonymous Author(s) Affiliation Address email # Abstract Label Ranking (LR) is",
+      "SRC-002": "SRC-002 | chars=[2000,4000) | type=text | text=d with their corresponding rankings, i.e., pairs of the form $(\\pmb{x}, \\pi) \\in \\mathbb{R}^d \\times \\mathbb{S}_k$ , the",
+      "SRC-003": "SRC-003 | chars=[4000,6000) | type=text | text=name{argsort}(\\mathbf{W}\\mathbf{x})$ where $\\operatorname{argsort} : \\mathbb{R}^k \\to \\mathbb{S}_k$ takes as input a vec",
+      "SRC-004": "SRC-004 | chars=[6000,8000) | type=text | text=Supp. Material E. We consider the fundamental setting where the feature vector $\\pmb{x} \\in \\mathbb{R}^d$ is generated b",
+      "SRC-005": "SRC-005 | chars=[8000,10000) | type=text | text=earning LSFs with bounded noise with respect to Kendall's Tau distance and top- $r$ disagreement loss. Learning in Kenda",
+      "SRC-006": "SRC-006 | chars=[10000,12000) | type=text | text=6]. Moreover, our learning algorithm is proper in the sense that it computes a linear sorting function $\\sigma_W(\\cdot)$",
+      "SRC-007": "SRC-007 | chars=[12000,14000) | type=text | text=k\\times d}$ such that, with probability at least $1 - \\delta$ , $$ \\underset {\\boldsymbol {x} \\sim \\mathcal {N} _ {d}} {",
+      "SRC-008": "SRC-008 | chars=[14000,16000) | type=text | text=efficient Massart learning algorithms [BZ17, MV19, DKTZ20, ZSA20, ZL21] that can recover linear classifiers $\\mathrm{sgn",
+      "SRC-009": "SRC-009 | chars=[16000,18000) | type=text | text=v_{ij}$ , see Claim 2. Finally, we remark that the proper learning algorithm of Theorem 1 results in a compact and effic",
+      "SRC-010": "SRC-010 | chars=[18000,20000) | type=text | text=ool that we believe will be useful in other distribution-specific multiclass learning settings. The proof of Lemma 1 mai",
+      "SRC-011": "SRC-011 | chars=[20000,22000) | type=text | text=ur results extend to larger distribution classes. Label Ranking. Our work lies in the area of Label Ranking, which has r",
+      "SRC-012": "SRC-012 | chars=[22000,24000) | type=text | text=, where we let $\\mathbf{W}_{i} \\in \\mathbb{R}^{d}$ denote the $i$ -th row of $\\mathbf{W} \\in \\mathbb{R}^{k \\times d}$ an",
+      "SRC-013": "SRC-013 | chars=[24000,26000) | type=text | text=$\\sigma^{\\star}(\\pmb {x}) = \\sigma_{\\pmb{W}^{\\star}}(\\pmb {x}) = \\mathrm{argsort}(\\pmb{W}^{\\star}\\pmb {x})$ for some $\\p",
+      "SRC-014": "SRC-014 | chars=[26000,28000) | type=text | text=e viewed as a sample from a distribution $\\mathcal{D}_{ij}$ with Gaussian $\\pmb{x}$ -marginal, optimal linear classifier",
+      "SRC-015": "SRC-015 | chars=[28000,30000) | type=text | text=move cycles from $G$ with an efficient, 3-approximation algorithm for MFAS [ACN08, VZW09]. Hence, the output $h(\\pmb{x})",
+      "SRC-016": "SRC-016 | chars=[30000,32000) | type=text | text=true target in KT distance. We show the following lemma that connects the KT distance between two LSFs with the angle me",
+      "SRC-017": "SRC-017 | chars=[32000,34000) | type=text | text=that: Claim 1. The convex program $l$ is feasible and any solution $W$ of $l$ satisfies $d_{\\mathrm{angle}}(W, W^{\\star}",
+      "SRC-018": "SRC-018 | chars=[34000,36000) | type=text | text=- \\boldsymbol {W} _ {j} ^ {\\star} \\| _ {2}. $$ Hence, by setting $\\phi = 2(c\\epsilon)^{2}$ , the convex program 1 with v",
+      "SRC-019": "SRC-019 | chars=[36000,38000) | type=text | text=matrices $\\mathbf{U}, \\mathbf{V} \\in \\mathbb{R}^{k \\times d}$ and let $\\mathcal{N}_d$ be the standard Gaussian in $d$ di",
+      "SRC-020": "SRC-020 | chars=[38000,40000) | type=text | text=eneous polyhedral cones defined by the $k$ unit vectors $\\pmb{v}_1, \\dots, \\pmb{v}_k$ and $\\pmb{u}_1, \\dots, \\pmb{u}_k$",
+      "SRC-021": "SRC-021 | chars=[40000,42000) | type=text | text=at it can be at most $O(\\sqrt{\\log k})$ . To prove this, we crucially rely on the following convex geometry result showi",
+      "SRC-022": "SRC-022 | chars=[42000,44000) | type=text | text={P r} _ {\\boldsymbol {x} \\sim \\mathcal {N} _ {d}} \\left[ R (\\boldsymbol {v} _ {1} \\cdot \\boldsymbol {x}, \\dots , \\boldsy",
+      "SRC-025": "SRC-025 | chars=[48000,50000) | type=text | text=))$ . Using the above result, we get that $$ \\frac {d}{d \\theta} \\left(\\mathbf {E} _ {\\boldsymbol {x} \\sim \\mathcal {N}",
+      "SRC-026": "SRC-026 | chars=[50000,52000) | type=text | text=mez, and David Molina. Tackling the supervised label ranking problem by bagging weak learners. Information Fusion, 35:38"
+    },
+    "source_review_ids_by_role": {
+      "CLAR": "7321b7e68f57c2abee7c9211bb6c7ce8f151c049b7966d5c2ca2a3ed39341398",
+      "ORIG": "31a9438272b319f23d29adfe859bec752d3c819aad51c32a9bae689ea6af418a",
+      "POL": "ac2b4860c7078f58292741b8041e31658a716df23f82483eb7fc446f608e1c56",
+      "QUAL": "a032c3233e67165e5edbdabed7dc0cd760e6c2dd73c4b645800d403c11c0e753",
+      "SIGN": "b6a07b842f17fd0a3349fdb93db9dc1418edb00c199c8162ecc4c600985806cf"
+    }
+  }
+}

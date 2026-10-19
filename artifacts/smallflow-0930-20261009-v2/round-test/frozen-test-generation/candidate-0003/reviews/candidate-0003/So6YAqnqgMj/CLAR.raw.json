@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:50:00.020003+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ee06e815acace6934a2c8e4a306b0e3ad7501b52ddef905d2e2fff26d9846146",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces μ-EigenGame, an unbiased, parallelizable reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. It motivates the change by identifying bias in α-EigenGame's minibatch updates (Eq. 2–3), derives a linear update (Eq. 4), proves asymptotic equivalence (Lemma 1) and zero bias (Lemma 2), gives a convergence theorem and a Nash/utility characterization (Eq. 8, Theorem 2), and validates on MNIST, a 14B-sample Meena embedding dataset, and a Facebook graph spectral-clustering task. The exposition is generally well organized and readable, with a few notation and figure-caption gaps.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized: it moves logically from bias diagnosis (Section 3.1) to bias removal (3.2), parallelism (3.3), theory (Section 4), experiments (Section 5), and discussion (Section 6), with a clear contributions paragraph in the introduction.\n  evidence_anchors: [SRC-004, SRC-008, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 is not self-contained: the \"penalties\" line (line 6) is left blank and the update direction is only given as \"rewards − penalties,\" so a reader cannot reproduce the update from the pseudocode alone without reconstructing Eq. 4.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Fill in line 6 with the explicit penalty expression Σ_{j<i}(v̂_i^T C_t v̂_j) v̂_j and state the inputs/outputs and shapes of rewards and penalties.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The naming convention is introduced but not fully disambiguated: the paper switches between α-EigenGame/μ-EigenGame and the abbreviations α-EG/μ-EG, and the superscripts α and μ are reused for gradients, directions, and utilities without a consolidated symbol table.\n  evidence_anchors: [SRC-002, SRC-007, SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a short notation table mapping each symbol (∇^α, Δ^μ, ∇̃^μ, u^α, u^μ) to its meaning and use one abbreviation consistently.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The core derivations are explained step by step and are easy to follow, e.g., the rearrangement from Eq. 2 to Eq. 3 (penalty coefficient to penalty direction) and the simplification in Eq. 5 that establishes asymptotic equivalence.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is inconsistent in places: the penalty denominator appears as ⟨v̂_j, C v̂_j⟩ in Eq. 1 but as v̂_j^T C v̂_j in Eq. 2, and the proof of Lemma 1 introduces an undefined symbol χ_j (v_j^T χ_j v_j) without explanation.\n  evidence_anchors: [SRC-007, SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: Standardize the inner-product notation throughout and define χ_j (or replace it with λ_j) in the Lemma 1 proof.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The stop-gradient operator is central to the utility definition (Eq. 8) but is only briefly described, and the surrounding text mixes the true gradient ([A + A^T]v̂_i) with the pseudo-gradient without a fully worked derivation.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a one-line formal definition of the stop-gradient operator and show the explicit differentiation of Eq. 8 with and without it.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and well-designed: panel (a) contrasts expected trajectories and trajectory distributions for α-EG vs μ-EG, and panel (b) provides empirical support for Lemma 2 with clearly described axes and color coding.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 1's caption is dense and relies on footnotes and inline references (e.g., \"see equation (8)\", \"see equation (3)\") to be interpretable, and the panel labels (a)/(b) are separated from their sub-images, making the figure hard to parse without the main text.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: Split the caption into per-panel descriptions and make each panel self-contained with its own axis labels and legend.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 2's caption describes the parallelism scheme, but the figure itself is referenced only as \"(a)\" and \"(b)\" with the caption text placed between the two images, which can confuse which description maps to which panel.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Place the caption below both panels and explicitly label each panel with its own sub-caption.\n\nKey questions for the authors:\n- Can you complete Algorithm 1 (line 6) so the update is reproducible from the pseudocode alone, and specify input/output shapes?\n- Can you standardize the inner-product notation and define the symbol χ_j used in the Lemma 1 proof?\n- Can you provide a consolidated notation table for the α/μ superscripts and the ∇/Δ/∇̃ symbols?\n- Can you make Figures 1 and 2 self-contained with per-panel captions and axis labels?\n\nRecommendation: Weak Accept",
+  "request_sha256": "582efea81d70e62cf3c791a42b001773a1a89782006eafccf7d3403291fcc6ad",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "35df47390f6ccf67561d100856c0a1a744d4da22fcbda458f98f229fc4de980d"
+  },
+  "review_plan_identity_sha256": "66801f58ec357b289f99c03d66ecf431091b04660d68dd4bceb67fcb72093f0f",
+  "role": "CLAR",
+  "run_id": "candidate-0003"
+}

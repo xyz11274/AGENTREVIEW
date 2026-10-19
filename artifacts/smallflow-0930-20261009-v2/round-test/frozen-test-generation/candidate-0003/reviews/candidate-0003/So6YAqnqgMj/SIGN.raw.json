@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:50:18.883419+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ba90195d7ace4ea9492b350c575b3a76e37dafef239e86181c95fe2be1cea2e9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. By shifting from estimating a penalty coefficient to a penalty direction, the update becomes linear in C, enabling unbiased minibatch estimates, data parallelism, and a new game whose unique Nash is the SVD. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work targets a broadly important primitive—top-k eigendecomposition/SVD of massive datasets—that underpins PCA, spectral clustering, and modern spectral representation learning, so the unbiased/parallelizable reformulation is likely to interest multiple subcommunities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper offers a conceptual contribution beyond the algorithm: it recovers a novel game whose unique Nash is the SVD and argues for designing updates directly rather than deriving them from utilities, which may influence how others formulate spectral problems.\n  evidence_anchors: [SRC-013, SRC-014, SRC-019]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by sketching how the \"updates-to-utilities\" design pattern could be applied to at least one other spectral objective (e.g., generalized eigenproblems).\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated on a genuinely large-scale domain task—recovering 256 eigenvectors of a 14-billion-sample, 131TB Meena embedding dataset—where μ-EigenGame (8×) recovers all 256 in under 40,000 iterations (~2h45m, ~0.5 epoch), a scale that is practically relevant for large-scale ML pipelines.\n  evidence_anchors: [SRC-016, SRC-011]\n  confidence: 4\n  actionable_suggestion: Report wall-clock and cost comparisons against a strong distributed/randomized SVD baseline at the same scale, not only against α-EigenGame.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The spectral clustering experiment on the Facebook graph recovers ground-truth clusters with 99.92% accuracy, showing concrete domain benefit for graph spectral methods.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one additional graph/domain benchmark to show the clustering benefit is not specific to this single social-network dataset.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The central SOTA-relevant claim—that unbiased updates let μ-EigenGame scale with effective batch size while α-EigenGame does not—is supported by the Meena parallelism experiment, where increasing data parallelism improves μ-EigenGame but leaves α-EigenGame unchanged.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide statistical significance tests (beyond standard errors over 5 seeds) for the parallelism scaling gap and for the MNIST streak/subspace-distance comparisons.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: Improvements over α-EigenGame are the primary comparison, but the paper's own framing positions it against a broader class of stochastic/randomized/sketching SVD methods; the evidence that μ-EigenGame beats those strong alternatives (rather than only its predecessor) is limited to MNIST.\n  evidence_anchors: [SRC-005, SRC-015]\n  confidence: 3\n  actionable_suggestion: Add head-to-head comparisons against randomized/sketching SVD and Oja-style methods on the large-scale and graph settings, with matched compute budgets.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The convergence guarantee is asymptotic (lim T→∞) with a square-summable step size, and finite-sample convergence is explicitly deferred, so the theoretical improvement over prior deterministic finite-sample results is not established at practical iteration counts.\n  evidence_anchors: [SRC-012]\n  confidence: 3\n  actionable_suggestion: Provide finite-sample or non-asymptotic rates, or empirically characterize the iteration regime where the asymptotic guarantee becomes practically meaningful.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact discussion—no treatment of fairness, privacy, environmental/compute cost, or who benefits or may be harmed—despite operating at a 131TB, multi-TPU scale where energy and access implications are salient.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add an impact statement covering compute/energy footprint of the large-scale experiments, accessibility of the method to resource-constrained practitioners, and any fairness considerations in downstream spectral clustering/representation learning.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper identifies a practical accessibility benefit: improved robustness to small minibatches makes the method more amenable to integration with deep learning, optimization, and regularization techniques that rely on spectral information.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Quantify this benefit with a downstream experiment (e.g., spectral normalization or gradient-covariance preconditioning) to substantiate the practical-value claim.\n\nKey questions for the authors:\n- Beyond α-EigenGame, how does μ-EigenGame compare to strong randomized/sketching SVD and Oja-style baselines at matched compute on the large-scale and graph tasks?\n- Are the reported gains statistically significant, and can you provide significance tests for the parallelism-scaling and MNIST comparisons?\n- Can you provide finite-sample or non-asymptotic convergence results, or characterize the iteration regime where the asymptotic guarantee is practically relevant?\n- What are the compute/energy costs and accessibility implications of the 131TB, multi-TPU experiments, and who benefits or may be harmed by faster large-scale spectral methods?\n- Does the \"design updates directly\" paradigm transfer to other spectral objectives (e.g., generalized eigenproblems), and can you demonstrate one such case?\n\nRecommendation: Weak Accept",
+  "request_sha256": "21c9ffc3231d2d7b4105fa4989cd8a76749b4855dd65f619796428e0652811a6",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "6f0d4b503154aedaeffef848b01b30622c2f46ed73f4ac400e830b5f2f422e3f"
+  },
+  "review_plan_identity_sha256": "382d0cd6cc8dd088e0e4bcccb7bf82e119f515fd5aabf856f58bc8237a8307fa",
+  "role": "SIGN",
+  "run_id": "candidate-0003"
+}

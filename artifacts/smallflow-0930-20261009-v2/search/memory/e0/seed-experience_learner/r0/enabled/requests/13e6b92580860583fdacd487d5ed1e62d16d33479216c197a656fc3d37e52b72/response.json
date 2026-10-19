@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"trigger\": \"Reviewing a paper that introduces a new loss or algorithm built on a taxonomy/graph, where the method is described in prose and evaluated with hit@k / precision@k tables and multiple figures.\",\n  \"review_heuristic\": \"For CLAR, check three things systematically: (1) Writing/terminology — scan for recurring typos, inconsistent naming of the proposed method (e.g., soft-NLL vs softmax-NLL vs hard-NLL), and quantitative claims in the abstract/intro that do not match the numbers reported in the results; (2) Algorithm/notation — verify that every algorithm is given as self-contained pseudocode with explicit inputs, outputs, and named variables, that every symbol used in the loss and selection rules is defined at first use, and that index conventions and normalization steps are stated; (3) Figures/tables — confirm every curve/symbol is labelled, captions describe all panels, and table columns/rows (including cryptic model-name encodings) are self-explanatory or footnoted.\",\n  \"evidence_to_check\": \"Look for: undefined symbols appearing before definition (e.g., a selection function g(x), threshold theta, SR_top-1(x), or a set like 1-hCorrectSet); ambiguous glyphs (lowercase ell vs digit one); a target distribution written with different symbols in different places (e.g., pi(y|x) vs Pi_{y0,y}); a hyper-parameter defined by an equation but whose normalization is never worked out; figure captions that admit only partial symbol mapping or omit panel descriptions; table rows encoding hyper-parameter vectors without a legend; and abstract/intro claims of 'order of magnitude' improvement versus results showing only tens-of-percent relative gains.\",\n  \"failure_mode\": \"The reviewer praises the high-level organization and a clear illustrative figure, but misses that the core algorithm is not reproducible from the prose, that notation is inconsistent and under-specified, and that figures/tables are partially unlabelled — or conversely, the reviewer flags only surface typos without checking whether the algorithm, notation, and visual aids actually let an expert reproduce the method.\",\n  \"why_it_matters\": \"Clarity determines whether an expert reader can reproduce the method and correctly interpret the reported results. Undefined symbols, inconsistent notation, and cryptic tables/figures block reproduction and can hide unsupported claims, so a CLAR review must separate cosmetic language issues from substantive exposition gaps and verify that quantitative claims match the evidence.\",\n  \"reviewer_dimension\": \"CLAR\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791531900,
+    "id": "0217915318998112cb8822a4864991e162f30172d7ae7b6f219ff",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 526,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2564,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 3090
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"trigger\": \"Reviewing a paper that introduces a new loss or algorithm built on a taxonomy/graph, where the method is described in prose and evaluated with hit@k / precision@k tables and multiple figures.\",\n  \"review_heuristic\": \"For CLAR, check three things systematically: (1) Writing/terminology — scan for recurring typos, inconsistent naming of the proposed method (e.g., soft-NLL vs softmax-NLL vs hard-NLL), and quantitative claims in the abstract/intro that do not match the numbers reported in the results; (2) Algorithm/notation — verify that every algorithm is given as self-contained pseudocode with explicit inputs, outputs, and named variables, that every symbol used in the loss and selection rules is defined at first use, and that index conventions and normalization steps are stated; (3) Figures/tables — confirm every curve/symbol is labelled, captions describe all panels, and table columns/rows (including cryptic model-name encodings) are self-explanatory or footnoted.\",\n  \"evidence_to_check\": \"Look for: undefined symbols appearing before definition (e.g., a selection function g(x), threshold theta, SR_top-1(x), or a set like 1-hCorrectSet); ambiguous glyphs (lowercase ell vs digit one); a target distribution written with different symbols in different places (e.g., pi(y|x) vs Pi_{y0,y}); a hyper-parameter defined by an equation but whose normalization is never worked out; figure captions that admit only partial symbol mapping or omit panel descriptions; table rows encoding hyper-parameter vectors without a legend; and abstract/intro claims of 'order of magnitude' improvement versus results showing only tens-of-percent relative gains.\",\n  \"failure_mode\": \"The reviewer praises the high-level organization and a clear illustrative figure, but misses that the core algorithm is not reproducible from the prose, that notation is inconsistent and under-specified, and that figures/tables are partially unlabelled — or conversely, the reviewer flags only surface typos without checking whether the algorithm, notation, and visual aids actually let an expert reproduce the method.\",\n  \"why_it_matters\": \"Clarity determines whether an expert reader can reproduce the method and correctly interpret the reported results. Undefined symbols, inconsistent notation, and cryptic tables/figures block reproduction and can hide unsupported claims, so a CLAR review must separate cosmetic language issues from substantive exposition gaps and verify that quantitative claims match the evidence.\",\n  \"reviewer_dimension\": \"CLAR\"\n}",
+  "request_id": "13e6b92580860583fdacd487d5ed1e62d16d33479216c197a656fc3d37e52b72",
+  "response_sha256": "2b0805e15cb5ea7332bf9598d248678dc1a8359ee1afa7f957001e4bf6d20e95",
+  "tokens": {
+    "input_tokens": 2563,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

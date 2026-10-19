@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:36:01.505531+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ebd66738f7194542dcab561290ffd112612d39626dd5fa40eb6d40d47de5889c",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper investigates why different neural network models make highly similar errors on ImageNet. Through a meticulously controlled study varying architecture, optimiser, learning rate, initialisation, hardware randomness, and data order, the authors find that error consistency (Cohen's κ) between models is uniformly high (~0.7). They attribute this to \"dichotomous data difficulty\" (DDD): on ImageNet, 46.0% of validation images are \"trivial\" (all models correct) and 11.5% are \"impossible\" (all models wrong), leaving only 42.5% of images that could differentiate models. They show DDD persists across radically different SOTA models (SimCLR, SWSL, ViT, CORnet-RT, CLIP, etc.), is amplified but not caused by label errors, and also appears in CIFAR-100 and a synthetic Gaussian dataset. Removing trivial and impossible images reveals pronounced model differences. Finally, a psychophysical experiment shows humans predict which images are trivial/impossible for CNNs with 81.4% accuracy.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper's central insight—that high error consistency between models is driven by dichotomous dataset difficulty rather than by inductive bias being irrelevant—is a genuinely novel and important reframing of prior observations about consistent model errors.\n  evidence_anchors: [SRC-003, SRC-010, SRC-011]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The epoch-by-epoch and image-by-image analysis (Figure 4) uncovers the non-trivial finding that on average 12.37% of classification decisions swap every epoch despite minimal net accuracy change, and that some images are \"forgotten\" after learning rate steps.\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The controlled experimental design—systematically varying one factor at a time (architecture, optimiser, batch size, initialisation, learning rate, hardware randomness, data order) across 30+ networks per dataset—is a rigorous and valuable protocol for isolating inductive bias effects.\n  evidence_anchors: [SRC-004, SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The psychophysical two-alternative forced choice experiment demonstrating that humans predict CNN-trivial/impossible images at 81.4% accuracy is a creative and meaningful new evaluation setup that bridges machine and human vision.\n  evidence_anchors: [SRC-002, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The introduction of a synthetic Gaussian-noise dataset (100 classes, class i with mean 128 and std σ=i) as a control to test whether DDD requires natural image structure is a thoughtful and original experimental contribution.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates a new problem—dataset-level dichotomous difficulty as a confound that masks model differences—and introduces a concrete metric (proportion of trivial/impossible/inconclusive images) to quantify it, opening a new avenue for dataset evaluation.\n  evidence_anchors: [SRC-003, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The methodological contribution is largely a re-application of existing tools (error consistency κ from Geirhos et al., 2020a; Cohen's κ) combined with a straightforward subsampling procedure; no genuinely new algorithm or architectural design is introduced.\n  evidence_anchors: [SRC-006, SRC-013]\n  confidence: 4\n  actionable_suggestion: Clarify explicitly in the methods section that the contribution is analytical/empirical rather than algorithmic, and consider whether a more principled difficulty metric (beyond binary trivial/impossible thresholds) could strengthen the methodological novelty.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines behavioural error-consistency analysis, representational similarity analysis (RSA), epoch-wise decision tracking, dataset subsampling, and psychophysics into a coherent multi-method investigation whose synergy yields insights none of the individual techniques would provide alone.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical assessment showing that removing label errors (as advocated by Northcutt et al., 2021) will not solve DDD, since label errors only have a minor influence on the \"None-Bar\" of the error histogram—a valuable negative/critical result that challenges a prevailing assumption.\n  evidence_anchors: [SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The paper does not identify the underlying causes of DDD, leaving the phenomenon descriptively characterised but mechanistically unexplained; the discussion only offers speculative pointers to psychology (prototypes, canonical viewpoints, segmentation).\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add at least a preliminary analysis probing candidate causes of DDD (e.g., image statistics, number of objects, class co-occurrence) to move from description toward explanation.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The \"trivial\" and \"impossible\" categories are defined by hard thresholds (all models correct / all models wrong), which is a coarse operationalisation; the paper does not explore sensitivity of the DDD proportions to the number or diversity of models used to define these categories.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 3\n  actionable_suggestion: Report how the trivial/impossible proportions vary as a function of the number and diversity of models included, and consider a graded difficulty measure to complement the binary categorisation.\n\nKey questions for the authors:\n- How sensitive are the reported DDD proportions (46.0% trivial, 11.5% impossible) to the specific set of models used to define these categories? Would adding or removing models substantially change the picture?\n- Beyond the speculative pointers to psychology, is there any empirical evidence you can offer about what image properties cause DDD?\n- Since the method is primarily analytical, what do you consider the single most novel conceptual contribution relative to prior work on consistent model errors (e.g., Geirhos et al., 2020a; Mania et al., 2019)?\n- Could the subsampling experiment (removing trivial/impossible images) be confounded by the reduced dataset size or class imbalance, and how did you control for this?\n\nRecommendation: Accept",
+  "request_sha256": "c2cfdc93bcb18573f43c27cbb7dfa3e54a2187f76b80e59b84dc5601bc2d8316",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "b865faf3238816aa89f847fdaa3ceabefc01c81d3287d50a20da39a39b619b4b"
+  },
+  "review_plan_identity_sha256": "614dedbf69a818b1a131bf058c096f5ee217351020614b6363a44b32f66c7b33",
+  "role": "ORIG",
+  "run_id": "no-memory-llm_summarizer"
+}

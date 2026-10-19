@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:05:04.408360+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "0b075869875dfc94ec5fdb0c0b93dad2d2059c9296efae8d144c58cfb671de4a",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0tpZgkAKVjB",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies multiscale online learning with expert advice, where each expert k has its own loss range [-σ_k, σ_k] and regret must scale with σ_k rather than σ_max. It introduces MUSCADA, a Follow-the-Regularized-Leader algorithm built on the multiscale entropy of Bubeck et al. [2019], with a second-order variance-like adaptation driven by an implicitly defined quantity v_t. Two tunings are given (Tuning 1 for σ_min > 0, Tuning 2 allowing σ_min = 0), with worst-case regret bounds in terms of v_t, a bound on Δv_t via a tilted-distribution variance, constant expected pseudoregret under Massart's margin condition, an optimistic variant applied to multiscale zero-sum games, and synthetic experiments.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core algorithmic construction is internally coherent: MUSCADA plays a multiscale-entropy-regularized leader over corrected losses, and the additive corrections Δμ_{t,k} = σ_k^2 η_{t-1,k} Δv_t are explicitly motivated by a Riemann-sum approximation of σ_k√(v_t ln(1/π_k)), with the potential Φ_t shown to be nonincreasing (Lemma 2.1) and the regret bound (8) derived from nonpositivity of Φ_t.\n  evidence_anchors: [SRC-010, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The paper is careful about the technical obstacles it must overcome, explicitly noting that Bernstein's inequality has no suitable multiscale upgrade and that a multiscale analogue of the Bernstein estimate for Δv_t is only available when all learning rates are below 1/(2σ_max), which is a transparent statement of the analysis's scope.\n  evidence_anchors: [SRC-017, SRC-003]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central quantity v_t is defined only implicitly through the potential equation (6), and the paper does not provide a closed-form or directly computable characterization of v_t beyond the bound in Theorem 1.2; this makes the regret guarantees hard to instantiate or sanity-check without re-deriving the potential.\n  evidence_anchors: [SRC-011, SRC-007]\n  confidence: 4\n  actionable_suggestion: Provide a more explicit characterization or a worked numerical example of v_t for a simple loss sequence, so readers can verify the bound's behavior.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The stochastic luckiness analysis for Tuning 1 is stated to possibly incur a multiplicative factor as high as 1/σ_min^2, and the paper concedes \"There are examples for which this constant is necessary (not shown),\" leaving a key constant in the constant-regret claim unverified in the text.\n  evidence_anchors: [SRC-008, SRC-018]\n  confidence: 4\n  actionable_suggestion: Either provide the example showing necessity of the 1/σ_min^2 factor or state the bound with the explicit constant and discuss its dependence on σ_min.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experiments directly target the two central claims: constant regret for easy Massart i.i.d. data versus Ω(√t) for a hard distribution without a gap, and a multiscale zero-sum game where Optimistic MUSCADA achieves a σ_real/t saddle-point gap versus σ_max/t for other methods, with 2000 realizations and quartiles reported for the regret plot.\n  evidence_anchors: [SRC-020, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The experimental section is thin: it is confined to synthetic data with no real-world benchmark, and the game experiment compares against \"other methods\" without naming or specifying the baselines, so the empirical support for the claimed superiority is limited.\n  evidence_anchors: [SRC-020, SRC-019]\n  confidence: 4\n  actionable_suggestion: Name and describe the competing algorithms in the game experiment, and add at least one non-synthetic or standard benchmark to demonstrate practical relevance.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The claim that the σ_real/t rate holds is only conjectured for general games, with the paper proving only the weaker σ_real/√t rate without optimism, so the headline experimental rate is not backed by a matching theorem.\n  evidence_anchors: [SRC-020, SRC-019]\n  confidence: 4\n  actionable_suggestion: Either prove the conjectured σ_real/t rate under stated conditions or clearly scope the experimental claim as empirical and conjecture-only.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered by the absence of any code or data release statement, and by the fact that the tunings, the functions H_{1,k} and H_{2,k}, and the binary-search computation of Δv_t are specified but the constants (e.g., γ_k, α_k) and the exact numerical procedure are only partially detailed in the main text.\n  evidence_anchors: [SRC-013, SRC-020]\n  confidence: 3\n  actionable_suggestion: Release code implementing MUSCADA and the optimistic variant, and provide a self-contained numerical recipe (constants, tolerances, binary-search stopping criteria) for computing w_t and Δv_t.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: The paper does give a concrete computational account: both the weight computation and the Δv_t computation are argued to be reducible to scalar convex problems solvable by binary search or Newton's method in O(K) time per round, with a jointly convex minimization form provided.\n  evidence_anchors: [SRC-020, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions itself clearly against the most relevant prior work—Foster et al. [2017], Bubeck et al. [2019], Chen et al. [2021], and AdaHedge [De Rooij et al., 2014]—and explicitly explains why Chen et al.'s stochastic-luckiness technique cannot be extended to the multiscale case (their guesses may violate expert loss ranges).\n  evidence_anchors: [SRC-005, SRC-003, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to Bubeck et al. [2019]'s lower bound is qualitative: the paper notes the lower bound scales with ln(σ_max/σ_min) while its own bound uses ln(σ_k/σ_min), but does not provide a table or explicit side-by-side of the achieved versus optimal rates across the two tunings.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 3\n  actionable_suggestion: Add a concise table comparing MUSCADA's bounds (both tunings) against the known lower bound and the bounds of Foster et al. and Chen et al. to make the improvement explicit.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The experimental results report empirical means and quartiles over 2000 realizations for the regret plot, which is a form of variance reporting, but no statistical significance tests or confidence intervals are given for the game saddle-point-gap comparison, and the theoretical bounds are asymptotic (t → ∞) with unspecified constants.\n  evidence_anchors: [SRC-020, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report confidence intervals or standard errors for the game experiment and, where possible, finite-time constants for the main regret bounds.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Several headline results are asymptotic (e.g., \"as t → ∞\" in Theorem 1.1 and Proposition 2.3) and the constant c in (1) is only bounded under a condition on π_max, so the practical magnitude of the guarantees for finite t is not established.\n  evidence_anchors: [SRC-006, SRC-015]\n  confidence: 4\n  actionable_suggestion: Provide finite-time, non-asymptotic versions of the main bounds or at least numerical illustrations of the bound's tightness for moderate t.\n\nKey questions for the authors:\n- Can you provide a more explicit or computable characterization of v_t, and a worked example showing its behavior on a simple loss sequence?\n- Is the 1/σ_min^2 multiplicative factor in the Tuning 1 luckiness analysis necessary, and can you show the example you mention?\n- What exactly are the \"other methods\" in the multiscale zero-sum game experiment, and can you name and describe the baselines?\n- Can the conjectured σ_real/t rate be proven under stated conditions, or should the experimental claim be scoped as empirical?\n- Will code be released, and can you provide a self-contained numerical recipe (constants, tolerances) for computing w_t and Δv_t?\n- Can you add a side-by-side table of MUSCADA's bounds versus the Bubeck et al. lower bound and the bounds of Foster et al. and Chen et al.?\n\nRecommendation: Weak Accept",
+  "request_sha256": "fb441d980035ab38650fe65ef315f55cd403fabdda3ac4eb9d0952b697e6c023",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "f0e6edc14772bb438975166cabc67c59d1bc32595923c42dc98b5cb6ae8a1165"
+  },
+  "review_plan_identity_sha256": "c2781331b0985d0aef1c1327943989012f703e2d291baba07c18d452a135c50b",
+  "role": "QUAL",
+  "run_id": "feedback-0002-e0"
+}

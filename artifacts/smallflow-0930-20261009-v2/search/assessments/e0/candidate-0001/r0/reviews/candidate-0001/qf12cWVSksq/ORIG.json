@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T09:00:32.424156+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "906d4b4245f9993b43722fdc210338106d128aa0d1e2bc3869b01a423c5fb9ad",
+    "request_sha256": "057f928572d7596290a2c9ad6a3321835593ca346eb1f5014bce56fedbc0ae91",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "770e691bda9c2913b54adfefab63d6aaa74b6f7fe8d6484b768ee98b3f0a0d75",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose core novelty is an \"Inception token mixer\" that splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that gradually shifts channel capacity from high- to low-frequency mixers across depth. The motivation is that ViTs behave as low-pass filters and under-capture high-frequency local detail. The paper evaluates on ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation, with ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception token mixer is a genuinely new architectural component that combines channel splitting with parallel high-frequency (max-pooling + depthwise conv) and low-frequency (self-attention) paths, and the paper articulates a clear frequency-based rationale for this design.\n  evidence_anchors: [SRC-004, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Strengthen the novelty claim by explicitly contrasting the channel-splitting mechanism against prior parallel conv/attention designs (CoaT, ViTAE, GLiT) in a controlled ablation that isolates channel splitting from the mere presence of conv/pooling branches.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper offers a creative combination of existing techniques—channel splitting, max-pooling, depthwise convolution, and self-attention—justified by the observation that different channels process local vs. global information, yielding a parallel rather than serial hybrid.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: Provide a controlled comparison against serial hybrids and against parallel hybrids that process all channels in each branch, to demonstrate that the channel-splitting combination is the source of gains rather than the added conv/pooling capacity.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides an insightful frequency-domain analysis, using Fourier spectrum and relative log amplitude visualizations to show that ViT is low-pass and that iFormer's max-pooling and depthwise-conv branches enhance high frequencies while attention concentrates on low frequencies.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: Complement the qualitative Fourier/Grad-CAM visualizations with a quantitative experiment that correlates measured high-frequency energy with task accuracy across model variants, to move the insight beyond visualization.\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The frequency-ramp hypothesis (lower layers need more high-frequency capacity, higher layers more low-frequency capacity) is supported mainly by a single three-row ablation and by reference to prior observations, without a principled derivation or testing across multiple architectures.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a principled analysis or a broader sweep of channel-ratio schedules across model sizes and tasks, and test whether the monotonic trend holds beyond the single backbone configuration.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K segmentation) with comparisons against CNNs, ViTs, and hybrid ViTs, and includes ablations of the mixer components and the frequency-ramp structure.\n  evidence_anchors: [SRC-011, SRC-013, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report variance across seeds and matched-setting efficiency comparisons (params/FLOPs) for the headline gains, since the experimental setup itself is derivative of existing benchmarks rather than a new protocol.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative—it reuses established benchmarks and training recipes (DeiT augmentations, Mask R-CNN, Semantic FPN) without introducing a new dataset, benchmark, or evaluation protocol.\n  evidence_anchors: [SRC-011, SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: If a new protocol is not feasible, explicitly frame the contribution as an architectural/insight contribution and avoid implying experimental novelty; alternatively, add a diagnostic benchmark that directly measures high- vs. low-frequency modeling capability.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful and well-motivated framing, but it is a refinement of the known low-pass-filter observation rather than a wholly new problem or task.\n  evidence_anchors: [SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: Clarify what specific gap this framing addresses beyond prior frequency-analysis work, and motivate why a new architecture (rather than a training or augmentation change) is the appropriate response.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods beyond noting the low-frequency bias of ViTs; the limitation section acknowledges manual channel-ratio tuning but does not critically evaluate failure modes.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: Add a critical assessment of when iFormer underperforms or when the frequency-ramp assumption breaks, to strengthen the paper's scientific contribution.\n\nKey questions for the authors:\n- What controlled ablation isolates the channel-splitting mechanism from the mere addition of convolution/max-pooling capacity, relative to prior parallel hybrids (CoaT, ViTAE, GLiT)?\n- Can the frequency-ramp hypothesis be supported by a principled analysis or a broader sweep across model sizes and tasks, rather than a single three-row ablation?\n- Can the Fourier/Grad-CAM insights be backed by a quantitative correlation between high-frequency energy and task accuracy?\n- Are the headline efficiency and accuracy gains reported under matched settings (params/FLOPs) and with variance across seeds?\n- Does the method's advantage hold under data scarcity or distribution shift, given the value proposition depends on frequency modeling?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "a43d99d223d4720b61b4caeed427af34643ef098936bc5ecff6824e3aefcb1ef",
+      "prompt_sha256": "057f928572d7596290a2c9ad6a3321835593ca346eb1f5014bce56fedbc0ae91"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "e9251753a4188369ca78052bd1862334832689908f37d35a5ada4ba16f26a6bb",
+              "tokens": 193
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "44bff7ed8ea3e2881f40161ad60dd009eb27fa298d24186d988f4acd5814edd9",
+              "tokens": 142
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "f2ed52cbdbc6ae361b8c97fcfac6acd93b3336bdccea31c9fae44dd7b0065527",
+              "tokens": 90
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "5b2595748f03928eb3e4b966902c1b1860f9a0d5f657f4a5c25498b2e2afaf4f",
+              "tokens": 179
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "d91850f8af0dd0ff5c5df9e0573bd984b3df916fc1597c2e19c2bf103e273299",
+              "tokens": 159
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "2851399e97bde0ecb98d7f2c4f9922dba8f29c516f6d1ba52b5a8e51c750cbf6",
+              "tokens": 171
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 935
+        }
+      ],
+      "context": "## ORIG Review Guidance\n\n### PROB\n- Check whether the problem setup is genuinely new or a minor variation of an existing protocol. If it reuses a known construction with one changed output, ask the authors to clarify the difference and motivate the target choice. [01c2522dd85c]\n- Ask: what specific gap does the proposed task/setting address that prior formulations do not? [01c2522dd85c]\n\n### MTH\n- Probe robustness to data scarcity and distribution shift, especially when the method's value proposition depends on limited data. Ask how calibration set size and distribution affect results. [f8dfe14d47f1]\n- Request sensitivity analysis over key hyperparameters and whether observed trends hold across architectures, not just one backbone. [4718f50ec0a9]\n\n### COM\n- Verify that claimed advantages over hybrid/prior frameworks are supported by controlled comparisons, not just headline numbers. Ask for ablations isolating each component. [78b803780c75]\n- Check that efficiency claims (parameters, FLOPs) are reported under matched settings. [78b803780c75]\n\n### ANL\n- Distinguish qualitative visualizations from quantitative evidence. If an insight rests mainly on filter visualizations, request a quantitative experiment correlating the proposed factor with task quality. [87677836a387]\n- Ask whether conjectured mechanisms (e.g., why skipping a level hurts) are explained principledly and tested beyond a single architecture. [4718f50ec0a9]\n\n### EXP\n- Confirm the evaluation spans controlled synthetic, small-scale, and large-scale benchmarks, including heterogeneous configurations. [78b803780c75]\n- Request controlled ablations isolating the proposed parametrization from auxiliary penalties, plus variance across seeds. [78b803780c75]\n- For hyperparameter studies, check monotonicity and generality across architectures. [4718f50ec0a9]\n\n### NEG\n- No explicit correction retrieved; no transferable negative-result guidance available from the provided experiences.\n\n**Note:** These are transferable review practices only; no prior-paper fact is asserted about the current iFormer paper.",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "c3e0f8e5cd330939d75c45702dde9c840bb2eccb0d97dc4fab2725665455889a",
+              "role": "ORIG",
+              "score": 0.4718,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "87677836a3876648f8c3e69419a4a92e06bbac3c3c1ef5736dffcc9bb4625d80",
+              "role": "ORIG",
+              "score": 0.451,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "f8dfe14d47f172fa74fd467c6726a088d5969f8cf9ccce5b432fa8ea9aaaf536",
+              "role": "ORIG",
+              "score": 0.443,
+              "subcategory": "MTH"
+            },
+            {
+              "id": "4718f50ec0a9a3624533c84a0257af3c3a919e317ec09510eb1c25bf6471320b",
+              "role": "ORIG",
+              "score": 0.3897,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "01c2522dd85cfa6e839c69841917c7c0a911afc8982df52d8943080b6bb69631",
+              "role": "ORIG",
+              "score": 0.38,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "78b803780c754dfc2bf3ab5cbc004151a5448fcb43fe28865c2269bf3bcd71e7",
+              "role": "ORIG",
+              "score": 0.38,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## ORIG Review Guidance\n\n### PROB\n- Check whether the problem setup is genuinely new or a minor variation of an existing protocol. If it reuses a known construction with one changed output, ask the authors to clarify the difference and motivate the target choice. [01c2522dd85c]\n- Ask: what specific gap does the proposed task/setting address that prior formulations do not? [01c2522dd85c]\n\n### MTH\n- Probe robustness to data scarcity and distribution shift, especially when the method's value proposition depends on limited data. Ask how calibration set size and distribution affect results. [f8dfe14d47f1]\n- Request sensitivity analysis over key hyperparameters and whether observed trends hold across architectures, not just one backbone. [4718f50ec0a9]\n\n### COM\n- Verify that claimed advantages over hybrid/prior frameworks are supported by controlled comparisons, not just headline numbers. Ask for ablations isolating each component. [78b803780c75]\n- Check that efficiency claims (parameters, FLOPs) are reported under matched settings. [78b803780c75]\n\n### ANL\n- Distinguish qualitative visualizations from quantitative evidence. If an insight rests mainly on filter visualizations, request a quantitative experiment correlating the proposed factor with task quality. [87677836a387]\n- Ask whether conjectured mechanisms (e.g., why skipping a level hurts) are explained principledly and tested beyond a single architecture. [4718f50ec0a9]\n\n### EXP\n- Confirm the evaluation spans controlled synthetic, small-scale, and large-scale benchmarks, including heterogeneous configurations. [78b803780c75]\n- Request controlled ablations isolating the proposed parametrization from auxiliary penalties, plus variance across seeds. [78b803780c75]\n- For hyperparameter studies, check monotonicity and generality across architectures. [4718f50ec0a9]\n\n### NEG\n- No explicit correction retrieved; no transferable negative-result guidance available from the provided experiences.\n\n**Note:** These are transferable review practices only; no prior-paper fact is asserted about the current iFormer paper."
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "Role: ORIG\nTitle: Inception Transformer\nAbstract: Recent studies show that transformer has strong capability of building long-range dependencies, yet is incompetent in capturing high frequencies that predominantly convey local information. To tackle this issue, we present a novel and general-purpose $\\textit{Inception Transformer}$, or $\\textit{iFormer}$ for short, that effectively learns comprehensive features with both high- and low-frequency information in visual data. Specifically,  we design an Inception mixer to explicitly graft the advantages of convolution and max-pooling for capturing the high-frequency information to transformers. Different from recent hybrid frameworks, the Inception mixer brings greater efficiency through a channel splitting mechanism to adopt parallel convolution/max-pooling path and self-attention path as high- and low-frequency mixers, while having the flexibility to model discriminative information scattered within a wide frequency range. Considering that bottom layers play more roles in capturing high-frequency details while top layers more in modeling low-frequency global information, we further introduce a frequency ramp structure, i.e., gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer, which can effectively trade-off high- and low-frequency components across different layers. We benchmark the iFormer on a series of vision tasks, and showcase that it achieves impressive performance on  image classification, COCO detection and ADE20K segmentation. For example, our iFormer-S hits the top-1 accuracy of 83.4% on ImageNet-1K, much higher than DeiT-S by 3.6%, and even slightly better than much bigger model Swin-B (83.3%) with only 1/4 parameters and 1/3 FLOPs. Code and models are released at https://github.com/sail-sg/iFormer.",
+        "reviewer_dimension": "ORIG"
+      },
+      "resources": {
+        "completion_chars": 4001,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 7.6456943498924375,
+        "prompt_chars": 13921,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "770e691bda9c2913b54adfefab63d6aaa74b6f7fe8d6484b768ee98b3f0a0d75",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "7be24177d60b566f6e32446f71d066659c897262b0f9716abca27abd06310c2a",
+  "review_text": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose core novelty is an \"Inception token mixer\" that splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that gradually shifts channel capacity from high- to low-frequency mixers across depth. The motivation is that ViTs behave as low-pass filters and under-capture high-frequency local detail. The paper evaluates on ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation, with ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception token mixer is a genuinely new architectural component that combines channel splitting with parallel high-frequency (max-pooling + depthwise conv) and low-frequency (self-attention) paths, and the paper articulates a clear frequency-based rationale for this design.\n  evidence_anchors: [SRC-004, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Strengthen the novelty claim by explicitly contrasting the channel-splitting mechanism against prior parallel conv/attention designs (CoaT, ViTAE, GLiT) in a controlled ablation that isolates channel splitting from the mere presence of conv/pooling branches.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper offers a creative combination of existing techniques—channel splitting, max-pooling, depthwise convolution, and self-attention—justified by the observation that different channels process local vs. global information, yielding a parallel rather than serial hybrid.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: Provide a controlled comparison against serial hybrids and against parallel hybrids that process all channels in each branch, to demonstrate that the channel-splitting combination is the source of gains rather than the added conv/pooling capacity.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides an insightful frequency-domain analysis, using Fourier spectrum and relative log amplitude visualizations to show that ViT is low-pass and that iFormer's max-pooling and depthwise-conv branches enhance high frequencies while attention concentrates on low frequencies.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: Complement the qualitative Fourier/Grad-CAM visualizations with a quantitative experiment that correlates measured high-frequency energy with task accuracy across model variants, to move the insight beyond visualization.\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The frequency-ramp hypothesis (lower layers need more high-frequency capacity, higher layers more low-frequency capacity) is supported mainly by a single three-row ablation and by reference to prior observations, without a principled derivation or testing across multiple architectures.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a principled analysis or a broader sweep of channel-ratio schedules across model sizes and tasks, and test whether the monotonic trend holds beyond the single backbone configuration.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K segmentation) with comparisons against CNNs, ViTs, and hybrid ViTs, and includes ablations of the mixer components and the frequency-ramp structure.\n  evidence_anchors: [SRC-011, SRC-013, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Report variance across seeds and matched-setting efficiency comparisons (params/FLOPs) for the headline gains, since the experimental setup itself is derivative of existing benchmarks rather than a new protocol.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative—it reuses established benchmarks and training recipes (DeiT augmentations, Mask R-CNN, Semantic FPN) without introducing a new dataset, benchmark, or evaluation protocol.\n  evidence_anchors: [SRC-011, SRC-015, SRC-018]\n  confidence: 4\n  actionable_suggestion: If a new protocol is not feasible, explicitly frame the contribution as an architectural/insight contribution and avoid implying experimental novelty; alternatively, add a diagnostic benchmark that directly measures high- vs. low-frequency modeling capability.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful and well-motivated framing, but it is a refinement of the known low-pass-filter observation rather than a wholly new problem or task.\n  evidence_anchors: [SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: Clarify what specific gap this framing addresses beyond prior frequency-analysis work, and motivate why a new architecture (rather than a training or augmentation change) is the appropriate response.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods beyond noting the low-frequency bias of ViTs; the limitation section acknowledges manual channel-ratio tuning but does not critically evaluate failure modes.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: Add a critical assessment of when iFormer underperforms or when the frequency-ramp assumption breaks, to strengthen the paper's scientific contribution.\n\nKey questions for the authors:\n- What controlled ablation isolates the channel-splitting mechanism from the mere addition of convolution/max-pooling capacity, relative to prior parallel hybrids (CoaT, ViTAE, GLiT)?\n- Can the frequency-ramp hypothesis be supported by a principled analysis or a broader sweep across model sizes and tasks, rather than a single three-row ablation?\n- Can the Fourier/Grad-CAM insights be backed by a quantitative correlation between high-frequency energy and task accuracy?\n- Are the headline efficiency and accuracy gains reported under matched settings (params/FLOPs) and with variance across seeds?\n- Does the method's advantage hold under data scarcity or distribution shift, given the value proposition depends on frequency modeling?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer ORIG",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+    "task_id": "ORIG"
+  },
+  "role": "ORIG",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T07:41:06.701819+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "f79411874e0796787be15e2398fa771544232213f341bb80543f5e27f4942e2d",
+    "request_sha256": "b559561c7a5afb52a8663e657921f1117772aa01034e6d4550b30a8c7f310660",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "19717f80ec936cbb89b74750dd02f2297cdfe67a2d191e2e0da22b2c2e18e4ca",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper introduces iFormer, a vision transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), with a \"frequency ramp\" that shifts channel allocation from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, plus ablations and Grad-CAM visualizations. The paper is a methods/benchmarking contribution with no human-subjects data, no user data collection, and no explicit ethics, privacy, licensing, or broader-impact discussion.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the author block reads \"Anonymous Author(s) / Affiliation / Address / email\" with no names, affiliations, or self-identifying URLs in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper states \"Code and models will be released\" without a repository link, which is acceptable for anonymity but means no anonymized artifact is provided for verification; this is a minor reproducibility/anonymity-adjacent gap rather than a violation.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: Provide an anonymized code/model link (e.g., anonymous.4open.science) in the camera-ready or supplementary to support reproducibility without breaking double-blind review.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The work uses only standard public benchmarks (ImageNet-1K, COCO, ADE20K) and does not collect or release new human-subject or personally identifiable data, so privacy/consent concerns are largely inapplicable.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licenses or terms of use under which the datasets (ImageNet, COCO, ADE20K) and the codebases it builds on (timm, mmdetection, mmsegmentation) are used, nor does it discuss any dataset-license constraints.\n  evidence_anchors: [SRC-011, SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a short data/code licensing statement naming the licenses of the datasets and toolboxes used and confirming usage within their terms.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper is a standard original methods contribution with extensive citations to prior work and no evident textual or figure overlap or dual-submission indicators within the provided text.\n  evidence_anchors: [SRC-006, SRC-022, SRC-023]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential biases, dual-use, or harms of the proposed vision backbone, despite it being a general-purpose model intended for broad downstream deployment.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting potential misuse (e.g., surveillance, deepfake-adjacent pipelines) and any bias considerations from pretraining data.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper lacks a broader-impact statement and does not report completion of the NeurIPS required checklist; the only self-reflective discussion is a technical \"Limitation\" about manually defined channel ratios.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Complete the NeurIPS broader-impact/checklist section, explicitly addressing societal implications and any compute/energy considerations of training these models.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: No IRB/ethics approval or compliance evidence is reported, though for this benchmark-only, non-human-subjects work such approval is not strictly required; the absence is noted for completeness.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: If no human-subjects or sensitive data are involved, state this explicitly in the checklist to preempt reviewer concerns.\n\nKey questions for the authors:\n- Will you provide an anonymized code/model release link, and under what license will the released code and models be distributed?\n- What are the licenses/terms of use for ImageNet-1K, COCO, and ADE20K as used here, and do your uses comply with them?\n- Will you add a broader-impact/ethics statement and complete the NeurIPS checklist, including any discussion of dual-use or bias risks of a general-purpose vision backbone?\n- Are there any compute/energy or environmental considerations you can report for training the iFormer models?\n\nRecommendation: Borderline",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "6895068580b8c2747722e9b6147e5c63d9ef4f1b5136a45d43ff1f0a7e686913",
+      "prompt_sha256": "b559561c7a5afb52a8663e657921f1117772aa01034e6d4550b30a8c7f310660"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Inception Transformer\nRecent studies show that transformer has strong capability of building long-range dependencies, yet is incompetent in capturing high frequencies that predominantly convey local information. To tackle this issue, we present a novel and general-purpose $\\textit{Inception Transformer}$, or $\\textit{iFormer}$ for short, that effectively learns comprehensive features with both high- and low-frequency information in visual data. Specifically,  we design an Inception mixer to explicitly graft the advantages of convolution and max-pooling for capturing the high-frequency information to transformers. Different from recent hybrid frameworks, the Inception mixer brings greater efficiency through a channel splitting mechanism to adopt parallel convolution/max-pooling path and self-attention path as high- and low-frequency mixers, while having the flexibility to model discriminative information scattered within a wide frequency range. Considering that bottom layers play more roles in capturing high-frequency details while top layers more in modeling low-frequency global information, we further introduce a frequency ramp structure, i.e., gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer, which can effectively trade-off high- and low-frequency components across different layers. We benchmark the iFormer on a series of vision tasks, and showcase that it achieves impressive performance on  image classification, COCO detection and ADE20K segmentation. For example, our iFormer-S hits the top-1 accuracy of 83.4% on ImageNet-1K, much higher than DeiT-S by 3.6%, and even slightly better than much bigger model Swin-B (83.3%) with only 1/4 parameters and 1/3 FLOPs. Code and models are released at https://github.com/sail-sg/iFormer.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "19717f80ec936cbb89b74750dd02f2297cdfe67a2d191e2e0da22b2c2e18e4ca",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "1871caffb9de147c0fe4e40739ce86c340eaf2fcc71a9a8a0faa35380590bd5b",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper introduces iFormer, a vision transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), with a \"frequency ramp\" that shifts channel allocation from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, plus ablations and Grad-CAM visualizations. The paper is a methods/benchmarking contribution with no human-subjects data, no user data collection, and no explicit ethics, privacy, licensing, or broader-impact discussion.\n\nDimension score (1-10): 4\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the author block reads \"Anonymous Author(s) / Affiliation / Address / email\" with no names, affiliations, or self-identifying URLs in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper states \"Code and models will be released\" without a repository link, which is acceptable for anonymity but means no anonymized artifact is provided for verification; this is a minor reproducibility/anonymity-adjacent gap rather than a violation.\n  evidence_anchors: [SRC-001]\n  confidence: 3\n  actionable_suggestion: Provide an anonymized code/model link (e.g., anonymous.4open.science) in the camera-ready or supplementary to support reproducibility without breaking double-blind review.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The work uses only standard public benchmarks (ImageNet-1K, COCO, ADE20K) and does not collect or release new human-subject or personally identifiable data, so privacy/consent concerns are largely inapplicable.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licenses or terms of use under which the datasets (ImageNet, COCO, ADE20K) and the codebases it builds on (timm, mmdetection, mmsegmentation) are used, nor does it discuss any dataset-license constraints.\n  evidence_anchors: [SRC-011, SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a short data/code licensing statement naming the licenses of the datasets and toolboxes used and confirming usage within their terms.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper is a standard original methods contribution with extensive citations to prior work and no evident textual or figure overlap or dual-submission indicators within the provided text.\n  evidence_anchors: [SRC-006, SRC-022, SRC-023]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential biases, dual-use, or harms of the proposed vision backbone, despite it being a general-purpose model intended for broad downstream deployment.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting potential misuse (e.g., surveillance, deepfake-adjacent pipelines) and any bias considerations from pretraining data.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper lacks a broader-impact statement and does not report completion of the NeurIPS required checklist; the only self-reflective discussion is a technical \"Limitation\" about manually defined channel ratios.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Complete the NeurIPS broader-impact/checklist section, explicitly addressing societal implications and any compute/energy considerations of training these models.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: No IRB/ethics approval or compliance evidence is reported, though for this benchmark-only, non-human-subjects work such approval is not strictly required; the absence is noted for completeness.\n  evidence_anchors: [SRC-021]\n  confidence: 3\n  actionable_suggestion: If no human-subjects or sensitive data are involved, state this explicitly in the checklist to preempt reviewer concerns.\n\nKey questions for the authors:\n- Will you provide an anonymized code/model release link, and under what license will the released code and models be distributed?\n- What are the licenses/terms of use for ImageNet-1K, COCO, and ADE20K as used here, and do your uses comply with them?\n- Will you add a broader-impact/ethics statement and complete the NeurIPS checklist, including any discussion of dual-use or bias risks of a general-purpose vision backbone?\n- Are there any compute/energy or environmental considerations you can report for training the iFormer models?\n\nRecommendation: Borderline",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

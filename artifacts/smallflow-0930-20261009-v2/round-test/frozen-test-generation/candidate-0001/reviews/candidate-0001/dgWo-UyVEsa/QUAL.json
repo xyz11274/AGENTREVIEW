@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T11:39:46.243546+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "4e6fc8a1c90adb23bbc45edd847824ace3e4b3a1c334c5d3c96bbf3f3a88d27a",
+    "request_sha256": "e6566ca074eeb8678943fe9df3ec4e44006cd1ae254f1b6f2b210aef1620ec00",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise, where the observed ranking may flip any pair with probability at most η<1/2. It provides two main theoretical results: (i) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with N=Õ(d log(k)/ε) samples, via a reduction to O(k²) Massart halfspace problems plus a second-order conic \"compression\" program; and (ii) a proper algorithm for top-r disagreement with N=Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by Õ(kr)·d_angle. The paper is purely theoretical, with proofs deferred to supplementary material.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The two-stage construction (binary decomposition into O(k²) Massart halfspace subproblems, followed by a second-order conic program enforcing (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂) is mathematically coherent, and the reduction from KT distance to the angle metric d_angle is explicitly justified via Lemma 2.\n  evidence_anchors: [SRC-008, SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The top-r analysis is built on a clean geometric decomposition: top-1 disagreement is expressed as a sum over cone disagreement regions, and the single-face perturbation bound (Claim 3) plus the Gaussian surface area bound of Nazarov (Lemma 5) yield the O(√log k) factor.\n  evidence_anchors: [SRC-019, SRC-020, SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The feasibility argument for the convex program relies on setting φ = 2(cε)², which is only valid for \"sufficiently small ε\"; the paper does not state the explicit ε threshold or handle the regime where ε is not small, leaving the claimed guarantee's domain of validity underspecified.\n  evidence_anchors: [SRC-018]\n  confidence: 3\n  actionable_suggestion: State the explicit constant/threshold on ε (and on η) under which φ = 2(cε)² guarantees feasibility, and discuss the behavior for larger ε.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The runtime claim \"sample-polynomial time\" for the proper learner depends on the ellipsoid algorithm over a feasible region whose inscribed ball radius is only r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} (Claim 2); the paper asserts polynomial runtime from this but the argument is deferred and the conditioning bound is a key technical bottleneck that is not demonstrated in the main text.\n  evidence_anchors: [SRC-009, SRC-017]\n  confidence: 3\n  actionable_suggestion: Provide the explicit polynomial runtime bound derived from Claim 2 in the main text, and clarify the dependence on 1/ε and the condition number.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and contains no empirical validation; while this is acceptable for a theory contribution, there is no experimental check of the constants, the practical behavior of the MFAS-based aggregation, or the tightness of the Õ(kr) top-r bound.\n  evidence_anchors: [SRC-005, SRC-010]\n  confidence: 4\n  actionable_suggestion: Consider adding small-scale synthetic experiments (Gaussian marginals, controlled η) to illustrate sample-complexity scaling and the gap between the improper and proper learners.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The sample-complexity claims are contextualized against known lower bounds: the Õ(d/ε) rate is argued qualitatively optimal via the k=2 Massart halfspace reduction and the Ω(d/ε) information-theoretic lower bound, and the top-r rate is compared to the Θ(kd) necessity for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited by the absence of code and by the fact that all proofs, the MFAS subroutine details, and the ellipsoid/conditioning arguments are deferred to supplementary material not included in the reviewed text; the main text gives algorithm pseudocode but not the concrete constants or the MassartLTF instantiation parameters.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Include the full proof of Claim 2 and the explicit MassartLTF parameter settings (accuracy, confidence, sample size) in the main text or a clearly referenced appendix.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section thoroughly positions the contribution against Massart-noise halfspace learning (distribution-independent and distribution-specific lines) and against the label-ranking literature, and explicitly notes that prior reductions to binary classification cannot tolerate ranking noise.\n  evidence_anchors: [SRC-011, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper does not compare its sample complexity to any prior label-ranking learning-theoretic guarantees (e.g., statistical learning theory results cited as [CV20, CKS18, KGB18, KCS17]) in a quantitative table, making it hard to assess the improvement over existing LR theory.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity and noise assumptions against prior theoretical LR results.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: As a theoretical paper, statistical significance testing is not applicable; the guarantees are stated as high-probability bounds (1−δ) with explicit sample complexity, which is the appropriate form of rigor for this setting.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What is the explicit threshold on ε (and the constant c) under which φ = 2(cε)² makes CP 1 feasible, and what happens for larger ε?\n- Can you provide the explicit polynomial runtime bound implied by Claim 2, including the dependence on 1/ε and the condition number of the conic program?\n- How does the Õ(dkr/ε) top-r sample complexity compare quantitatively to prior theoretical label-ranking guarantees?\n- Is the Õ(kr) factor in Lemma 1 tight, or could it be improved, and does the bound extend to isotropic log-concave marginals as conjectured?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "2879f5573028ccc5285a3b44553f52731f08392e7d2bd8fd4324c2bdfa867bcd",
+      "prompt_sha256": "e6566ca074eeb8678943fe9df3ec4e44006cd1ae254f1b6f2b210aef1620ec00"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "67b8a426b5f4b5f45f67c088daeed7fa5d468f9771e35778463f3f3e9b7be3a0",
+              "tokens": 146
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "57ad291abfc41652942c114780ee1dfcfd4e46066eddc88264c1b8be2ce5ae9b",
+              "tokens": 79
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "c338df137861040d6585f26d833733daddcf201b9def20d09b900a0ff762217d",
+              "tokens": 157
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "a8aaf8b90439bd72e9599f4eed1a32c8430c01e57ef7de38eeb500e6d71d4546",
+              "tokens": 159
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "15d8401cb5adc6f914fcb3e75d86c1722e950144582de34f91dbbe95a902b117",
+              "tokens": 136
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "09821d304dcb427c62550866c3e54a81613a7d2631ca3afd27cdd1bb063dc824",
+              "tokens": 78
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 755
+        }
+      ],
+      "context": "## QUAL Review Guidance (transferable)\n\n### MET\n- Check that every loss/objective term is fully specified: which tensor it acts on, and how its hyperparameters interact. Ask: is the ranking/label loss applied to pre- or post-softmax scores, and is the margin/trade-off justified by sensitivity analysis? [e5cae06809bf]\n- Require explicit definitions of any margin, temperature, or trade-off parameter, with a sensitivity study rather than a single value. [e5cae06809bf]\n\n### EXP\n- Verify that headline claims (\"competitive/superior\") are supported by per-dataset evidence, not only aggregate average ranks. Ask for per-dataset breakdowns. [718f120da931]\n- Ask whether average-rank differences against baselines are statistically significant under a paired test across folds/datasets. [3cedc6646e3e]\n- Investigate degenerate datasets: if one dataset yields near-zero for nearly all methods, ask whether its inclusion distorts average ranks. [ecf72e2247e0]\n\n### STA\n- Check for significance tests, confidence intervals, and variance across runs; single-run point estimates do not establish that small gains are meaningful. [3d7e1e1ea980]\n- For reported improvements (e.g., small percentage gains), require mean and standard deviation over multiple runs/seeds plus significance tests for main comparisons. [3d7e1e1ea980] [e379bf85c803]\n- Where rankings drive claims, require paired significance tests (e.g., Wilcoxon) across folds/datasets alongside standard deviations. [718f120da931]\n\n### REP\n- Confirm implementation details sufficient to reproduce: exact objective inputs, hyperparameter values, number of runs/seeds, and evaluation protocol. [e5cae06809bf] [e379bf85c803]\n- Ask for released code/configs or precise descriptions of any non-obvious design choice. [e5cae06809bf]\n\n### CMP\n- Ensure comparisons use identical evaluation protocols and report variance, so ranking differences are interpretable. [718f120da931]\n- Require paired tests against each baseline rather than only aggregate rank summaries. [3cedc6646e3e]\n\n### Corrections to preserve\n- Original erroneous claim: reported gains are meaningful without statistical support. Correction: single-run point estimates (often <1%) are not shown to be statistically significant; report mean/SD over multiple runs and apply significance tests. [3d7e1e1ea980]\n- Original erroneous claim: \"highly competitive and even superior\" follows from average ranks. Correction: average ranks over datasets without per-dataset significance testing or variance do not support that claim; add paired tests and SDs. [718f120da931]\n- Original erroneous claim: improvements (e.g., 8.59% vs 9.47%) are established. Correction: single-run validation errors without CIs or significance tests do not establish statistical significance; report mean/SD over seeds and paired tests. [e379bf85c803]\n\n### Actionable author questions\n- Which exact matrix does the ranking loss use, and how were margin/trade-off chosen? [e5cae06809bf]\n- Are average-rank differences significant under a paired test across folds? [3cedc6646e3e]\n- Does any degenerate dataset distort average ranks? [ecf72e2247e0]",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "3d7e1e1ea98069e77480b32dd345c60ba7826d496de3278ded3e889f1b49a2e0",
+              "role": "QUAL",
+              "score": 0.5974,
+              "subcategory": "STA"
+            },
+            {
+              "id": "3cedc6646e3e787e538f54bbe60d159367f842c4d9cc84207045e011b3e97d0b",
+              "role": "QUAL",
+              "score": 0.5804,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "718f120da9312282952d7fd9234cc7b8a981b4d1a6b3e1e871fb4fd79e9b2e37",
+              "role": "QUAL",
+              "score": 0.5781,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "e5cae06809bf1aba50f5cbc59ddbd844a9d381ddd700926ac595ec78f6a8dcf5",
+              "role": "QUAL",
+              "score": 0.5772,
+              "subcategory": "STA"
+            },
+            {
+              "id": "e379bf85c803c2701e8ef52164056c520b8bee41fbcbec8ab187315acef1a896",
+              "role": "QUAL",
+              "score": 0.5722,
+              "subcategory": "STA"
+            },
+            {
+              "id": "ecf72e2247e055ac7394aa9abd308460af830aba164310a5f7c6d2d495a82069",
+              "role": "QUAL",
+              "score": 0.5719,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## QUAL Review Guidance (transferable)\n\n### MET\n- Check that every loss/objective term is fully specified: which tensor it acts on, and how its hyperparameters interact. Ask: is the ranking/label loss applied to pre- or post-softmax scores, and is the margin/trade-off justified by sensitivity analysis? [e5cae06809bf]\n- Require explicit definitions of any margin, temperature, or trade-off parameter, with a sensitivity study rather than a single value. [e5cae06809bf]\n\n### EXP\n- Verify that headline claims (\"competitive/superior\") are supported by per-dataset evidence, not only aggregate average ranks. Ask for per-dataset breakdowns. [718f120da931]\n- Ask whether average-rank differences against baselines are statistically significant under a paired test across folds/datasets. [3cedc6646e3e]\n- Investigate degenerate datasets: if one dataset yields near-zero for nearly all methods, ask whether its inclusion distorts average ranks. [ecf72e2247e0]\n\n### STA\n- Check for significance tests, confidence intervals, and variance across runs; single-run point estimates do not establish that small gains are meaningful. [3d7e1e1ea980]\n- For reported improvements (e.g., small percentage gains), require mean and standard deviation over multiple runs/seeds plus significance tests for main comparisons. [3d7e1e1ea980] [e379bf85c803]\n- Where rankings drive claims, require paired significance tests (e.g., Wilcoxon) across folds/datasets alongside standard deviations. [718f120da931]\n\n### REP\n- Confirm implementation details sufficient to reproduce: exact objective inputs, hyperparameter values, number of runs/seeds, and evaluation protocol. [e5cae06809bf] [e379bf85c803]\n- Ask for released code/configs or precise descriptions of any non-obvious design choice. [e5cae06809bf]\n\n### CMP\n- Ensure comparisons use identical evaluation protocols and report variance, so ranking differences are interpretable. [718f120da931]\n- Require paired tests against each baseline rather than only aggregate rank summaries. [3cedc6646e3e]\n\n### Corrections to preserve\n- Original erroneous claim: reported gains are meaningful without statistical support. Correction: single-run point estimates (often <1%) are not shown to be statistically significant; report mean/SD over multiple runs and apply significance tests. [3d7e1e1ea980]\n- Original erroneous claim: \"highly competitive and even superior\" follows from average ranks. Correction: average ranks over datasets without per-dataset significance testing or variance do not support that claim; add paired tests and SDs. [718f120da931]\n- Original erroneous claim: improvements (e.g., 8.59% vs 9.47%) are established. Correction: single-run validation errors without CIs or significance tests do not establish statistical significance; report mean/SD over seeds and paired tests. [e379bf85c803]\n\n### Actionable author questions\n- Which exact matrix does the ranking loss use, and how were margin/trade-off chosen? [e5cae06809bf]\n- Are average-rank differences significant under a paired test across folds? [3cedc6646e3e]\n- Does any degenerate dataset distort average ranks? [ecf72e2247e0]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "Review the paper 'Linear Label Ranking with Bounded Noise' under the QUAL dimension. Assess methodological soundness (QUAL-MET), experimental design and evaluation (QUAL-EXP), reproducibility and implementation details (QUAL-REP), comparisons to prior work (QUAL-CMP), and statistical rigor and validation (QUAL-STA). Ground every judgment in the paper's content, cite source anchors, and provide actionable suggestions.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 3599,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 6.79169730655849,
+        "prompt_chars": 10837,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "22ec1b84d17796df4c017f92ca7b7fa88c08e4d672e8c9b00aa707d78b8e2dc4",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise, where the observed ranking may flip any pair with probability at most η<1/2. It provides two main theoretical results: (i) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with N=Õ(d log(k)/ε) samples, via a reduction to O(k²) Massart halfspace problems plus a second-order conic \"compression\" program; and (ii) a proper algorithm for top-r disagreement with N=Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by Õ(kr)·d_angle. The paper is purely theoretical, with proofs deferred to supplementary material.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The two-stage construction (binary decomposition into O(k²) Massart halfspace subproblems, followed by a second-order conic program enforcing (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂) is mathematically coherent, and the reduction from KT distance to the angle metric d_angle is explicitly justified via Lemma 2.\n  evidence_anchors: [SRC-008, SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The top-r analysis is built on a clean geometric decomposition: top-1 disagreement is expressed as a sum over cone disagreement regions, and the single-face perturbation bound (Claim 3) plus the Gaussian surface area bound of Nazarov (Lemma 5) yield the O(√log k) factor.\n  evidence_anchors: [SRC-019, SRC-020, SRC-021, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The feasibility argument for the convex program relies on setting φ = 2(cε)², which is only valid for \"sufficiently small ε\"; the paper does not state the explicit ε threshold or handle the regime where ε is not small, leaving the claimed guarantee's domain of validity underspecified.\n  evidence_anchors: [SRC-018]\n  confidence: 3\n  actionable_suggestion: State the explicit constant/threshold on ε (and on η) under which φ = 2(cε)² guarantees feasibility, and discuss the behavior for larger ε.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The runtime claim \"sample-polynomial time\" for the proper learner depends on the ellipsoid algorithm over a feasible region whose inscribed ball radius is only r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} (Claim 2); the paper asserts polynomial runtime from this but the argument is deferred and the conditioning bound is a key technical bottleneck that is not demonstrated in the main text.\n  evidence_anchors: [SRC-009, SRC-017]\n  confidence: 3\n  actionable_suggestion: Provide the explicit polynomial runtime bound derived from Claim 2 in the main text, and clarify the dependence on 1/ε and the condition number.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and contains no empirical validation; while this is acceptable for a theory contribution, there is no experimental check of the constants, the practical behavior of the MFAS-based aggregation, or the tightness of the Õ(kr) top-r bound.\n  evidence_anchors: [SRC-005, SRC-010]\n  confidence: 4\n  actionable_suggestion: Consider adding small-scale synthetic experiments (Gaussian marginals, controlled η) to illustrate sample-complexity scaling and the gap between the improper and proper learners.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The sample-complexity claims are contextualized against known lower bounds: the Õ(d/ε) rate is argued qualitatively optimal via the k=2 Massart halfspace reduction and the Ω(d/ε) information-theoretic lower bound, and the top-r rate is compared to the Θ(kd) necessity for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited by the absence of code and by the fact that all proofs, the MFAS subroutine details, and the ellipsoid/conditioning arguments are deferred to supplementary material not included in the reviewed text; the main text gives algorithm pseudocode but not the concrete constants or the MassartLTF instantiation parameters.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Include the full proof of Claim 2 and the explicit MassartLTF parameter settings (accuracy, confidence, sample size) in the main text or a clearly referenced appendix.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section thoroughly positions the contribution against Massart-noise halfspace learning (distribution-independent and distribution-specific lines) and against the label-ranking literature, and explicitly notes that prior reductions to binary classification cannot tolerate ranking noise.\n  evidence_anchors: [SRC-011, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper does not compare its sample complexity to any prior label-ranking learning-theoretic guarantees (e.g., statistical learning theory results cited as [CV20, CKS18, KGB18, KCS17]) in a quantitative table, making it hard to assess the improvement over existing LR theory.\n  evidence_anchors: [SRC-011]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity and noise assumptions against prior theoretical LR results.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: As a theoretical paper, statistical significance testing is not applicable; the guarantees are stated as high-probability bounds (1−δ) with explicit sample complexity, which is the appropriate form of rigor for this setting.\n  evidence_anchors: [SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What is the explicit threshold on ε (and the constant c) under which φ = 2(cε)² makes CP 1 feasible, and what happens for larger ε?\n- Can you provide the explicit polynomial runtime bound implied by Claim 2, including the dependence on 1/ε and the condition number of the conic program?\n- How does the Õ(dkr/ε) top-r sample complexity compare quantitatively to prior theoretical label-ranking guarantees?\n- Is the Õ(kr) factor in Lemma 1 tight, or could it be improved, and does the bound extend to isotropic log-concave marginals as conjectured?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

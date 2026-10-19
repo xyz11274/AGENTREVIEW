@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:30:55.722138+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "4f93742cdc4aaad49d3e25c27db7db668e700023cdb2c2a35cea9cb65351f03b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a theoretical machine learning paper on Linear Label Ranking (LSF) with bounded (Massart) noise under Gaussian marginals. It provides efficient non-proper and proper learning algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The work is purely theoretical, uses no human-subjects or scraped data, and includes a brief conclusion stating no negative social impact.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper is a purely theoretical learning-theory contribution with no human subjects, no deployed system, and no direct harm surface, so the absence of a detailed ethics discussion is largely appropriate, though the one-line \"no negative social impact\" statement is minimal.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a short, concrete note on potential dual-use or fairness implications of ranking/ad-targeting applications mentioned in the motivation, even if the conclusion is that risk is low.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies only on synthetic Gaussian-marginal distributions and standard benchmark-free theoretical analysis, so there are no privacy, consent, or personally identifiable information concerns.\n  evidence_anchors: [SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of the ad-targeting application domain invoked in the motivation, and no explicit statement of a required checklist or ethics approval.\n  evidence_anchors: [SRC-025, SRC-002]\n  confidence: 4\n  actionable_suggestion: Expand the broader-impact statement to address the ranking/ad-targeting use case and confirm completion of the venue's required impact/ethics checklist.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The content appears original, with extensive and properly attributed citations to prior work (e.g., Massart-noise halfspace learning, Mallows/Bradley-Terry models, MFAS), and no evidence of textual or figure duplication or dual submission.\n  evidence_anchors: [SRC-008, SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not report use of any licensed datasets or third-party code, so licensing compliance is not applicable; the only external algorithmic component (MFAS approximation) is cited rather than redistributed.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Will the broader-impact statement be expanded beyond the single sentence to address the ad-targeting/ranking application domain and any dual-use considerations?\n- Has the venue's required broader-impact/ethics checklist been completed, and can it be referenced explicitly?\n- Can you confirm that no licensed datasets, third-party code, or non-public data were used, so that data-usage and licensing compliance are trivially satisfied?\n\nRecommendation: Accept",
+  "request_sha256": "e110b1ef52f73027a8f46329c21225326abacf06f8bb33919b9eb6369193e085",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "bd64fce0fbc018abd6d2a6df28876496668069ef5d1489211f8a69d5f3bd2d2d"
+  },
+  "review_plan_identity_sha256": "8cbf247f753c3f1b8fa8fb431fbb74c42eb0dbb4cf2498ab166bd7ebd1802c5f",
+  "role": "POL",
+  "run_id": "champion"
+}

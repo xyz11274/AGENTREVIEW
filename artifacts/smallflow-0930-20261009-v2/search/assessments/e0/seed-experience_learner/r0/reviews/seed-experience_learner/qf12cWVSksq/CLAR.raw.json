@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:52:21.166899+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e6c7358a26b66c13a4dc4b50998d67dce669a4f3a0a80712b23b5314f4025e41",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes the Inception Transformer (iFormer), a vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), plus a \"frequency ramp\" schedule that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet classification, COCO detection/segmentation, ADE20K segmentation, and ablations/visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized along a conventional and easy-to-follow arc (Abstract → Introduction → Related Work → Method → Experiments → Conclusion), and the core idea is stated early and repeated consistently: an Inception mixer that \"first splits the input feature along the channel dimension, and then feeds the split components into high-frequency mixer and low-frequency mixer respectively.\"\n  evidence_anchors: [SRC-004, SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The method is presented only in prose plus a few equations; there is no self-contained algorithm box or numbered step list with explicit inputs/outputs, so an expert cannot reproduce the block's exact forward pass (e.g., where LayerNorm is applied relative to the split, how the three branch outputs are ordered/merged, and how the fusion module interacts with the residual) from the text alone.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a compact pseudocode block for the Inception token mixer and the iFormer block specifying inputs, the channel-split sizes, the order of operations (LN → split → branches → concat → fusion → residual), and outputs.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The exposition contains a dangling forward reference and an out-of-place paragraph: the text says \"The upsample operation in Eq. (7) selects the value of the nearest point...\" before Eq. (7) has been introduced, and this discussion of the low-frequency branch's upsampling is inserted in the middle of the high-frequency mixer description, disrupting the step-by-step flow.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Move the upsampling/fusion discussion to the low-frequency mixer subsection (after Eq. 7) and reorder so each branch is fully described before the fusion step.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Key architectural hyperparameters are deferred to the appendix rather than stated in the main text: \"The configuration of different iFormer models will be described in the appendix,\" and the frequency-ramp ratios (C_h/C, C_l/C) per stage are never given numerically, so the central \"frequency ramp\" design cannot be reconstructed from the main text.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Include a small table in the main text listing, per stage, the channel counts and the C_h/C and C_l/C ratios for iFormer-S/B/L.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are recurring typographical/grammatical errors that reduce polish, e.g., \"with a leaner layer\" (linear), \"For each blocks,\" \"an no more than 1,333 pixels,\" and \"its potential for leaning discriminating vision representations.\"\n  evidence_anchors: [SRC-007, SRC-010, SRC-017]\n  confidence: 4\n  actionable_suggestion: Proofread the manuscript to fix these typos and grammatical slips.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The core notation is introduced and used consistently: input X ∈ R^{N×C} is factorized into X_h ∈ R^{N×C_h} and X_l ∈ R^{N×C_l} with C_h + C_l = C, and the high-frequency split into X_{h1}, X_{h2} ∈ R^{N×C_h/2} is explicitly dimensioned.\n  evidence_anchors: [SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Several symbols and operations in the equations are not defined at first use: FC, MaxPool, DwConv, Concat, Upsample, MSA, AvePooling, and LN appear in Eqs. (1)–(7) without formal definitions, and the pooling/upsampling kernel and stride are only partially specified (\"set to 2 only at the first two stages\"), leaving the other stages' settings unstated.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a notation table defining every operator and symbol, and state the pooling/upsampling kernel size and stride for all stages.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The frequency-ramp notation is introduced with directional arrows (C_l/C ↑, C_h/C ↓) in the ablation table but the exact per-layer schedule and its relationship to the four stages is never written as a formula or table, so the \"gradually decreasing/increasing\" claim is not quantitatively pinned down.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Provide an explicit formula or table mapping stage/block index to C_h/C and C_l/C values.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: The architecture figures are informative and color-coded to aid reading: Fig. 2's caption states \"yellow and green indicate low- and high-frequency information, respectively,\" and Fig. 3 details the Inception mixer, which helps the reader map the prose onto the design.\n  evidence_anchors: [SRC-004, SRC-007]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The figure captions are not self-contained: Fig. 1's caption mixes panel descriptions (\"(a) Fourier spectrum of ViT and iFormer. (b) Relative log amplitudes... (c) Performance...\") with the label \"(c)\" appearing after the image blocks, and Fig. 4's caption is split across the page with the panel labels \"(a) 4-th layer\" and \"(b) 8-th layer\" separated from the branch labels (MaxPool/DwConv/Attention), making it hard to map panels to branches.\n  evidence_anchors: [SRC-003, SRC-019]\n  confidence: 3\n  actionable_suggestion: Rewrite captions so each panel is explicitly labeled and described in order, and ensure branch/panel labels are adjacent to the corresponding subfigures.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The Fourier-spectrum and Grad-CAM figures are used to support quantitative-sounding claims (\"iFormer captures more high-frequency signals,\" \"attention mixer tends to reduce high-frequencies, while MaxPool and DwConv enhance them\") but the plots lack stated axes/units and color-scale legends, so the visual evidence cannot be independently verified.\n  evidence_anchors: [SRC-003, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add axis labels, units, and color-scale legends to the Fourier and Grad-CAM figures, and state what quantity is being plotted.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: The results tables are generally well-structured with clear column headers (Params, FLOPs, Input Size, Top-1/Top-5; AP^b/AP^m; mIoU) and grouped by model size and architecture type, which aids comparison.\n  evidence_anchors: [SRC-012, SRC-013, SRC-016]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you provide a self-contained pseudocode/algorithm box for the Inception token mixer and iFormer block, with explicit inputs, outputs, and operation order?\n- What are the exact per-stage C_h/C and C_l/C values for iFormer-S/B/L, and can these be given in the main text rather than the appendix?\n- Can you define all operators (FC, MaxPool, DwConv, Concat, Upsample, MSA, AvePooling, LN) and state pooling/upsampling kernel sizes and strides for every stage?\n- Can the figure captions (especially Figs. 1, 4, 5) be made self-contained with explicit panel labels, axes, and color-scale legends?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d59de6d06e270977dc36bd48b8c127d1dfffe1901a64bfa7a2a9bc6e654b9546",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "a2d5aefd95266a983026162a869494808d4fcb87b0256e222d6a095434982c22"
+  },
+  "review_plan_identity_sha256": "4d1415fd7a257c8643bf368d9b7b52e5bc1dc61a97353e45cc2c26f9edcac723",
+  "role": "CLAR",
+  "run_id": "seed-experience_learner"
+}

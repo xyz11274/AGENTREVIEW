@@ -1,0 +1,645 @@
+--- /data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261008/search/programs/seed-llm_summarizer/program.py
++++ /data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/proposals/a1-e1/program.py
+@@ -1,7 +1,9 @@
+ """Deterministic hit selection followed by one explicit summary call."""
+ 
++import re
+ from dataclasses import dataclass
+ from hashlib import sha256
++from typing import Optional
+ 
+ INSTRUCTION_KNOWLEDGE_ITEM = (
+     "Store complete traceable Review Experience for deterministic retrieval."
+@@ -18,6 +20,9 @@
+     topic: str = ""
+     content: str = ""
+     reviewer_dimension: str = ""
++    source_id: Optional[str] = None
++    subcategory: Optional[str] = None
++    confidence: float = 3.0
+ 
+ 
+ @dataclass
+@@ -53,65 +58,576 @@
+ 
+ 
+ class KnowledgeBase:
++    CARD_LIMIT = 12
++    VECTOR_TOP_K = 24
++
++    GENERIC_SUBCATEGORIES = (
++        "GEN-CRIT",
++        "GEN-EVID",
++        "GEN-CLAR",
++        "GEN-SCOPE",
++        "GEN-LIMIT",
++    )
++
++    DIMENSION_SUBCATEGORIES = {
++        "QUAL": ("QUAL-METH", "QUAL-EVID", "QUAL-ANAL", "QUAL-REPR"),
++        "CLAR": ("CLAR-ORG", "CLAR-WRIT", "CLAR-FIG", "CLAR-MOTIV"),
++        "SIGN": ("SIGN-IMPACT", "SIGN-SCOPE", "SIGN-RELEV"),
++        "ORIG": ("ORIG-NOVEL", "ORIG-POSIT", "ORIG-DIFF"),
++        "POL": ("POL-ETHIC", "POL-REPRO", "POL-LIMIT", "POL-DATA"),
++    }
++
++    SUBCATEGORY_CHECKS = {
++        "GEN-CRIT": (
++            "Verify that each central claim is stated precisely and follows from the "
++            "evidence the paper presents."
++        ),
++        "GEN-EVID": (
++            "Verify that every empirical statement is backed by reported results rather "
++            "than assertion alone."
++        ),
++        "GEN-CLAR": (
++            "Verify that the exposition lets a specialist reconstruct the contribution "
++            "without guesswork."
++        ),
++        "GEN-SCOPE": (
++            "Verify that the claimed scope matches the settings and data actually "
++            "evaluated."
++        ),
++        "GEN-LIMIT": (
++            "Verify that limitations, failure modes and negative results are stated "
++            "explicitly."
++        ),
++        "QUAL-METH": (
++            "Verify that the method is described completely enough for an expert to "
++            "reproduce it."
++        ),
++        "QUAL-EVID": (
++            "Verify that the evidence supports each stated claim without overreach."
++        ),
++        "QUAL-ANAL": (
++            "Verify that the analysis and ablations actually justify the conclusions "
++            "drawn."
++        ),
++        "QUAL-REPR": (
++            "Verify that reported results are reproducible from the stated setup, seeds "
++            "and hyperparameters."
++        ),
++        "CLAR-ORG": (
++            "Verify that the sections follow a coherent order that carries the reader "
++            "through the argument."
++        ),
++        "CLAR-WRIT": (
++            "Verify that sentences are unambiguous and terminology is used consistently "
++            "throughout."
++        ),
++        "CLAR-FIG": (
++            "Verify that every figure and table is legible, captioned and referenced "
++            "from the text."
++        ),
++        "CLAR-MOTIV": (
++            "Verify that the motivation for each design choice is stated where the "
++            "choice is made."
++        ),
++        "SIGN-IMPACT": (
++            "Verify that the claimed impact is proportionate to the demonstrated "
++            "results."
++        ),
++        "SIGN-SCOPE": (
++            "Verify that the breadth of the contribution is bounded by the evidence "
++            "shown."
++        ),
++        "SIGN-RELEV": (
++            "Verify that the contribution addresses the problem the paper itself poses."
++        ),
++        "ORIG-NOVEL": (
++            "Verify that the novelty claim is explicitly distinguished from prior work."
++        ),
++        "ORIG-POSIT": (
++            "Verify that the paper is positioned correctly against the related "
++            "literature."
++        ),
++        "ORIG-DIFF": (
++            "Verify that the specific technical differences from prior methods are "
++            "stated."
++        ),
++        "POL-ETHIC": (
++            "Verify that ethical considerations, risks and potential harms are "
++            "addressed."
++        ),
++        "POL-REPRO": (
++            "Verify that the artifacts, code or data needed for reproduction are "
++            "described and released."
++        ),
++        "POL-LIMIT": (
++            "Verify that limitations and negative findings are reported honestly rather "
++            "than buried."
++        ),
++        "POL-DATA": (
++            "Verify that data handling, licensing, consent and privacy are described."
++        ),
++    }
++
++    SUBCATEGORY_KEYWORDS = {
++        "GEN-CRIT": ("claim", "assertion", "argue", "conclusion", "thesis"),
++        "GEN-EVID": ("evidence", "support", "result", "demonstrat", "proof"),
++        "GEN-CLAR": ("clear", "unclear", "confusing", "ambiguous", "understand"),
++        "GEN-SCOPE": ("scope", "setting", "dataset", "generalis", "coverage"),
++        "GEN-LIMIT": ("limitation", "failure", "caveat", "shortcoming", "negative"),
++        "QUAL-METH": ("method", "approach", "algorithm", "procedure", "pipeline"),
++        "QUAL-EVID": ("evidence", "support", "justify", "claim", "validate"),
++        "QUAL-ANAL": ("analysis", "ablation", "significance", "statistic", "correlat"),
++        "QUAL-REPR": ("reproduc", "seed", "hyperparameter", "implementation", "code"),
++        "CLAR-ORG": ("organiz", "structure", "section", "flow", "order"),
++        "CLAR-WRIT": ("writing", "grammar", "wording", "terminolog", "typo"),
++        "CLAR-FIG": ("figure", "table", "plot", "caption", "diagram"),
++        "CLAR-MOTIV": ("motivat", "rationale", "why", "justif", "purpose"),
++        "SIGN-IMPACT": ("impact", "important", "influence", "practition", "useful"),
++        "SIGN-SCOPE": ("scope", "breadth", "narrow", "broad", "generalis"),
++        "SIGN-RELEV": ("relevant", "problem", "application", "use case", "task"),
++        "ORIG-NOVEL": ("novel", "novelty", "new", "original", "first"),
++        "ORIG-POSIT": ("prior work", "related", "position", "literature", "baseline"),
++        "ORIG-DIFF": ("differ", "distinct", "contrast", "unlike", "beyond"),
++        "POL-ETHIC": ("ethic", "risk", "harm", "bias", "responsible", "misuse"),
++        "POL-REPRO": ("artifact", "code", "data", "release", "reproduc", "checkpoint"),
++        "POL-LIMIT": ("limitation", "negative", "honest", "overclaim", "failure"),
++        "POL-DATA": ("license", "privacy", "consent", "dataset", "anonym", "provenance"),
++    }
++
++    _STOPWORDS = {
++        "the", "and", "for", "with", "that", "this", "from", "are", "was", "were",
++        "have", "has", "had", "not", "but", "you", "your", "our", "their", "they",
++        "which", "what", "when", "where", "while", "into", "onto", "upon", "than",
++        "then", "them", "these", "those", "can", "could", "should", "would", "may",
++        "might", "must", "will", "shall", "does", "did", "doing", "being", "been",
++        "its", "his", "her", "him", "she", "her", "its", "also", "because",
++        "however", "there", "here", "about", "over", "under", "only", "very",
++        "more", "most", "some", "such", "each", "both", "other", "same", "any",
++    }
++
++    _WEAKNESS_RE = re.compile(
++        r"\b(weak|unclear|missing|lacks?|lack of|insufficient|incomplete|"
++        r"unconvincing|flawed|problematic|confusing|ambiguous|overclaims?|"
++        r"fails?|poor|limited|insufficiently|ignores?|neglects?)\b"
++    )
++
+     def __init__(self, toolkit):
+         self.toolkit = toolkit
+-        self.collection = toolkit.create_vector_collection("research_v2_summarizer")
++        self.collection = toolkit.create_vector_collection("review_criteria_cards")
++        self.db = None
++        try:
++            self.db = toolkit.db
++        except AttributeError:
++            self.db = None
+         self.seen = set()
++        self._ensure_schema()
++
++    # ------------------------------------------------------------- storage
++    def _ensure_schema(self) -> bool:
++        db = self.db
++        if db is None:
++            try:
++                db = self.toolkit.db
++            except AttributeError:
++                db = None
++            self.db = db
++        if db is None:
++            return False
++        try:
++            db.execute(
++                "CREATE TABLE IF NOT EXISTS cards ("
++                "card_id TEXT PRIMARY KEY, role TEXT, subcategory TEXT, "
++                "polarity TEXT, card_text TEXT, criterion TEXT, "
++                "source_id TEXT, weight REAL)"
++            )
++            db.commit()
++        except Exception:
++            return False
++        return True
+ 
+     def write(self, item: KnowledgeItem, raw_text: str) -> None:
+         text = str(raw_text or item.content or "").strip()
+         role = str(item.reviewer_dimension or "").upper()
+         if not text or not role:
+             return
+-        item_id = sha256(f"{role}\n{item.topic}\n{text}".encode("utf-8")).hexdigest()
+-        if item_id in self.seen:
++        self._ensure_schema()
++        source_id = str(item.source_id or "").strip()
++        if not source_id:
++            source_id = sha256(text.encode("utf-8")).hexdigest()[:16]
++        cards = self._parse_structured(text)
++        if not cards:
++            cards = self._parse_fallback(text, role)
++        if not cards:
+             return
+-        self.seen.add(item_id)
++        if str(item.subcategory or "") and len(cards) == 1:
++            cards[0]["subcategory"] = str(item.subcategory).upper()
++        stored = 0
++        for card in cards:
++            if self._store_card(card, role, source_id, item):
++                stored += 1
++        self.toolkit.log(
++            "memory_write",
++            {
++                "role": role,
++                "source_id": source_id,
++                "stored_cards": stored,
++                "raw_chars": len(text),
++            },
++        )
++
++    def _store_card(self, card, role, source_id, item) -> bool:
++        criterion = self._clean(card.get("criterion"))
++        if len(criterion) < 20:
++            return False
++        criterion = criterion[:400]
++        subcategory = str(card.get("subcategory") or "").upper()
++        if subcategory not in self.SUBCATEGORY_CHECKS:
++            subcategory = ""
++        polarity = str(card.get("polarity") or "neutral").lower()
++        if polarity not in ("strength", "weakness", "neutral"):
++            polarity = "neutral"
++        weight = self._weight(item, card)
++        tag = subcategory or (role + "-GEN")
++        card_text = f"[{tag}] ({polarity}) {criterion}"
++        card_id = sha256(
++            f"{role}\n{tag}\n{polarity}\n{criterion}".encode("utf-8")
++        ).hexdigest()
++        if card_id in self.seen:
++            return False
++        self.seen.add(card_id)
+         self.collection.add(
+-            [text],
+-            self.toolkit.embed([text]),
+-            [{"role": role, "topic": item.topic}],
+-            [item_id],
+-        )
+-
++            [card_text],
++            self.toolkit.embed([card_text]),
++            [
++                {
++                    "role": role,
++                    "subcategory": subcategory,
++                    "polarity": polarity,
++                    "source_id": source_id,
++                    "card_id": card_id,
++                    "weight": float(weight),
++                }
++            ],
++            [card_id],
++        )
++        if self.db is not None:
++            self.db.execute(
++                "INSERT OR REPLACE INTO cards VALUES (?,?,?,?,?,?,?,?)",
++                (
++                    card_id,
++                    role,
++                    subcategory,
++                    polarity,
++                    card_text,
++                    criterion,
++                    source_id,
++                    float(weight),
++                ),
++            )
++            self.db.commit()
++        return True
++
++    def _weight(self, item, card) -> float:
++        value = card.get("confidence")
++        if value in (None, ""):
++            value = item.confidence
++        try:
++            confidence = float(value)
++        except (TypeError, ValueError):
++            confidence = 3.0
++        confidence = max(1.0, min(5.0, confidence))
++        return round(1.0 + 0.15 * (confidence - 3.0), 3)
++
++    # ------------------------------------------------------------- parsing
++    def _clean(self, value) -> str:
++        return re.sub(r"\s+", " ", str(value or "")).strip()
++
++    def _field(self, body: str, name: str) -> str:
++        match = re.search(
++            r"\n\s*" + re.escape(name) + r"\s*:\s*(.*?)(?=\n\s*[A-Za-z_]+\s*:|\Z)",
++            body,
++            re.DOTALL,
++        )
++        if not match:
++            return ""
++        return self._clean(match.group(1))
++
++    def _compose(self, claim: str, suggestion: str) -> str:
++        claim = self._clean(claim)
++        suggestion = self._clean(suggestion)
++        if suggestion.lower() in ("n/a", "na", "none", ""):
++            suggestion = ""
++        if claim and suggestion:
++            return f"{claim} Check: {suggestion}"
++        return claim or suggestion
++
++    def _parse_structured(self, text: str):
++        cards = []
++        pattern = re.compile(
++            r"subcategory\s*:\s*([A-Za-z]{2,12}-[A-Za-z]{2,12})(.*?)"
++            r"(?=(?:\n\s*[-*]?\s*subcategory\s*:)|(?:\n\s*Suggested revision)|\Z)",
++            re.DOTALL | re.IGNORECASE,
++        )
++        for match in pattern.finditer(text):
++            body = match.group(2)
++            criterion = self._compose(
++                self._field(body, "claim"), self._field(body, "actionable_suggestion")
++            )
++            if not criterion:
++                continue
++            cards.append(
++                {
++                    "subcategory": match.group(1).upper(),
++                    "polarity": (self._field(body, "polarity") or "neutral").lower(),
++                    "criterion": criterion,
++                    "confidence": self._field(body, "confidence") or "3",
++                }
++            )
++        return cards
++
++    def _parse_fallback(self, text: str, role: str):
++        subcats = self.DIMENSION_SUBCATEGORIES.get(role) or list(
++            self.GENERIC_SUBCATEGORIES
++        )
++        chunks = re.split(r"\n\s*[-*]\s+|(?<=[.!?])\s+|\n{2,}", text)
++        cards = []
++        for chunk in chunks:
++            sentence = self._clean(chunk)
++            if len(sentence) < 40:
++                continue
++            subcategory = self._match_subcategory(sentence, subcats)
++            if not subcategory:
++                continue
++            polarity = (
++                "weakness" if self._WEAKNESS_RE.search(sentence.lower()) else "strength"
++            )
++            cards.append(
++                {
++                    "subcategory": subcategory,
++                    "polarity": polarity,
++                    "criterion": sentence[:400],
++                    "confidence": "3",
++                }
++            )
++            if len(cards) >= 24:
++                break
++        return cards
++
++    def _match_subcategory(self, sentence: str, subcats) -> str:
++        low = sentence.lower()
++        best = ""
++        best_score = 0
++        for subcategory in subcats:
++            hits = 0
++            for keyword in self.SUBCATEGORY_KEYWORDS.get(subcategory, ()):
++                if keyword in low:
++                    hits += 1
++            if hits > best_score:
++                best = subcategory
++                best_score = hits
++        return best
++
++    # ----------------------------------------------------------- retrieval
++    def _terms(self, text: str):
++        return set(
++            token
++            for token in re.findall(r"[a-z0-9]+", str(text or "").lower())
++            if len(token) > 2 and token not in self._STOPWORDS
++        )
++
++    def _overlap(self, query_terms, doc_terms) -> float:
++        if not query_terms or not doc_terms:
++            return 0.0
++        shared = query_terms & doc_terms
++        return min(1.0, len(shared) / float(len(query_terms)))
++
++    def _retrieve(self, role: str, qtext: str):
++        subcats = self.DIMENSION_SUBCATEGORIES.get(role) or list(
++            self.GENERIC_SUBCATEGORIES
++        )
++        if not self._ensure_schema():
++            return [], dict((sc, []) for sc in subcats), True
++        rows = self.db.execute(
++            "SELECT card_id, subcategory, polarity, card_text, criterion, "
++            "source_id, weight FROM cards WHERE role = ?",
++            (role,),
++        ).fetchall()
++        cards = {}
++        for row in rows:
++            card_id = str(row[0])
++            cards[card_id] = {
++                "card_id": card_id,
++                "subcategory": str(row[1] or ""),
++                "polarity": str(row[2] or "neutral"),
++                "card_text": str(row[3] or ""),
++                "criterion": str(row[4] or ""),
++                "source_id": str(row[5] or ""),
++                "weight": float(row[6] or 1.0),
++                "vector_rank": -1,
++                "similarity": 0.0,
++                "vector_score": 0.0,
++                "lex": 0.0,
++                "score": 0.0,
++            }
++        q_terms = self._terms(qtext)
++        top_similarity = 0.0
++        max_lex = 0.0
++        if qtext and cards:
++            embedding = self.toolkit.embed([qtext])[0]
++            rank = 0
++            for record in self.collection.query(
++                embedding, top_k=self.VECTOR_TOP_K
++            ) or []:
++                metadata = record.get("metadata") or {}
++                card_id = str(metadata.get("card_id") or record.get("id") or "")
++                if card_id not in cards or cards[card_id]["vector_rank"] >= 0:
++                    continue
++                cards[card_id]["similarity"] = float(record.get("score") or 0.0)
++                cards[card_id]["vector_rank"] = rank
++                rank += 1
++            ranked = [card for card in cards.values() if card["vector_rank"] >= 0]
++            if ranked:
++                similarities = [card["similarity"] for card in ranked]
++                top_similarity = max(similarities)
++                low = min(similarities)
++                span = top_similarity - low
++                for card in ranked:
++                    if span <= 1e-9:
++                        card["vector_score"] = 1.0
++                    else:
++                        card["vector_score"] = (card["similarity"] - low) / span
++        for card in cards.values():
++            doc = " ".join(
++                [
++                    card["card_text"],
++                    self.SUBCATEGORY_CHECKS.get(card["subcategory"], ""),
++                ]
++            )
++            card["lex"] = self._overlap(q_terms, self._terms(doc))
++            card["score"] = round(
++                card["weight"] * (0.6 * card["vector_score"] + 0.4 * card["lex"]), 4
++            )
++            max_lex = max(max_lex, card["lex"])
++        ordered = sorted(cards.values(), key=lambda c: (-c["score"], c["card_id"]))
++        buckets = {}
++        for card in ordered:
++            buckets.setdefault(card["subcategory"], []).append(card)
++        chosen = []
++        used = set()
++        for subcategory in subcats:
++            bucket = buckets.get(subcategory) or []
++            if bucket:
++                chosen.append(bucket[0])
++                used.add(bucket[0]["card_id"])
++        for card in ordered:
++            if len(chosen) >= self.CARD_LIMIT:
++                break
++            if card["card_id"] in used:
++                continue
++            chosen.append(card)
++            used.add(card["card_id"])
++        chosen = chosen[: self.CARD_LIMIT]
++        coverage = {}
++        for subcategory in subcats:
++            coverage[subcategory] = [
++                card["card_id"] for card in chosen if card["subcategory"] == subcategory
++            ]
++        weak = bool(cards) and top_similarity <= 0.0 and max_lex < 0.05
++        self.toolkit.log(
++            "retrieval_cards",
++            {
++                "role": role,
++                "candidates": len(cards),
++                "selected": [card["card_id"] for card in chosen],
++                "subcategories": [card["subcategory"] for card in chosen],
++                "top_similarity": round(top_similarity, 4),
++                "max_lexical": round(max_lex, 4),
++                "weak_match": weak,
++                "coverage": coverage,
++            },
++        )
++        return chosen, coverage, weak
++
++    def _canonical_checklist(self, role: str) -> str:
++        subcats = self.DIMENSION_SUBCATEGORIES.get(role) or list(
++            self.GENERIC_SUBCATEGORIES
++        )
++        lines = [
++            f"Reusable {role or 'GENERAL'} review checklist (canonical dimension "
++            "checks; no retrieved experience was available or usable for this query).",
++            "These are reviewer checks to apply to the Frozen Paper, not evidence "
++            "about it.",
++        ]
++        for subcategory in subcats:
++            lines.append(
++                f"- {subcategory}: {self.SUBCATEGORY_CHECKS.get(subcategory, '')}"
++            )
++        return "\n".join(lines)
++
++    # ---------------------------------------------------------------- read
+     def read(self, query: Query) -> str:
+-        if not query.query_text:
+-            return ""
+         role = str(query.reviewer_dimension or "").upper()
+-        embedding = self.toolkit.embed([query.query_text])[0]
+-        results = self.collection.query(embedding, top_k=20)
+-        selected = [
+-            result
+-            for result in results
+-            if str((result.get("metadata") or {}).get("role") or "") == role
+-        ][:5]
+-        frozen_hits = [
+-            {"id": item["id"], "score": item["score"], "role": role}
+-            for item in selected
+-        ]
+-        self.toolkit.log("retrieval_hits", frozen_hits)
+-        if not selected:
+-            return ""
+-        entries = [f"[REVIEW EXPERIENCE {item['id']}]\n{item['text']}" for item in selected]
+-        entries = self.toolkit.select_memory_entries(entries, purpose="summary_input")
++        qtext = str(query.query_text or "").strip()
++        fallback = self._canonical_checklist(role)
++        chosen, coverage, weak = self._retrieve(role, qtext)
++        if not chosen:
++            self.toolkit.log(
++                "retrieval_empty", {"role": role, "query": qtext[:200]}
++            )
++            return fallback
++        entries = []
++        for card in chosen:
++            tag = card["subcategory"] or (role + "-GEN")
++            entries.append(
++                f"[{tag} | {card['polarity']} | src {card['source_id']}] "
++                f"{card['criterion']}"
++            )
++        entries = self.toolkit.select_memory_entries(
++            entries, purpose="summary_input"
++        )
+         if not entries:
+-            return ""
+-        history = "\n\n".join(entries)
++            return fallback
++        subcats = self.DIMENSION_SUBCATEGORIES.get(role) or list(
++            self.GENERIC_SUBCATEGORIES
++        )
++        coverage_lines = []
++        for subcategory in subcats:
++            covered = len(coverage.get(subcategory) or [])
++            coverage_lines.append(
++                f"- {subcategory} (retrieved {covered}): "
++                f"{self.SUBCATEGORY_CHECKS.get(subcategory, '')}"
++            )
+         prompt = (
+-            "Summarize the fixed Review Experience hits below into reusable peer-review "
+-            "guidance for the supplied query. Do not filter, add, or replace hits. Do not "
+-            "claim that prior-paper facts apply to the current paper. Preserve explicit "
+-            "corrections and distinguish them from the original erroneous claims. Cite "
+-            "the source REVIEW EXPERIENCE IDs. Return concise, complete guidance.\n\nRole:\n"
+-            + role
+-            + "\n\nQuery:\n"
+-            + query.query_text
+-            + "\n\nFrozen hit set:\n"
+-            + history
+-        )
+-        summary = self.toolkit.llm_completion(
++            f"You are the memory reader for the {role or 'GENERAL'} review dimension.\n\n"
++            "Turn the frozen retrieved criteria below into a complete, compact review "
++            "checklist for the current specialist review.\n\n"
++            "Rules:\n"
++            "1. Emit one heading line per subcategory in the coverage order given, "
++            "using the subcategory codes exactly as written.\n"
++            "2. Under each heading, list that subcategory's retrieved criteria as "
++            "one-sentence imperative checks, each ending with its source id. Compress "
++            "wording only; never add a criterion that is not in the retrieved set.\n"
++            "3. For a subcategory with zero retrieved criteria, repeat its canonical "
++            "check verbatim and append '(canonical check, no memory)'.\n"
++            "4. Phrase every item as something to verify in the Frozen Paper "
++            "('verify whether ...'). Never state or imply that a prior paper's result, "
++            "dataset, or setting applies to the current paper.\n"
++            "5. Keep every subcategory; do not drop one to save space.\n"
++            + (
++                "6. The retrieved set matched the query only weakly, so present those "
++                "items as generic reminders rather than targeted findings.\n"
++                if weak
++                else ""
++            )
++            + "\nCoverage order and canonical checks:\n"
++            + "\n".join(coverage_lines)
++            + "\n\nRetrieved criteria:\n\n"
++            + "\n\n".join(entries)
++            + "\n\nProduce the checklist now."
++        )
++        checklist = self.toolkit.llm_completion(
+             [{"role": "user", "content": prompt}],
+-            agent_name="Research v2 Memory Summarizer",
+-        )
+-        self.toolkit.log("summarizer_output", str(summary))
+-        return str(summary)
++            agent_name="Review Criteria Checklist Reader",
++        )
++        self.toolkit.log("checklist_output", str(checklist))
++        return str(checklist)

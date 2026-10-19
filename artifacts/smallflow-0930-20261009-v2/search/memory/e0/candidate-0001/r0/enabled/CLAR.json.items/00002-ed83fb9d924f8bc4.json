@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "8d6aa45d54439633973136c4d9ec6dbf957ff46e9b2f2f4f3fdc2149fd47781c",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd",
+      "review_sha256": "e11bb39c7e071c08a5b05c67cd7d64e91313aec3eeba32935b046f76cdf351ea"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "d73bfb6787fa5f67c335831e82fce3ad1de92c3ac578be8d9738a3c5b7ace469",
+    "item_id": "885da3c33fcebfb5cc86eda4d731331e724607f2ac7f7e141e99f24808946009",
+    "payload": {
+      "content": "Paper studies differentiable quantization (DQ) for DNNs, arguing quantizer parametrization (step size + dynamic range) is decisive for stable training. Analyzes three equivalent uniform parametrizations (U1: [b,d], U2: [b,qmax], U3: [d,qmax]) and three power-of-two ones, showing U3/P3 yields bounded decoupled gradients and diagonal Hessian; formulates constrained training via penalties; validates on CIFAR-10/ImageNet with ResNet-20, ResNet-18, MobileNetV2. CLAR score 7, confidence 4, recommendation Weak Accept.\n\nStrengths: Well-organized flow (motivation Sec.1 -> parametrization analysis Sec.2 -> constrained training Sec.3 -> experiments Sec.4 -> conclusions Sec.5) with explicitly enumerated contributions. Central message (directly learning bitwidth is suboptimal; step size + dynamic range preferred) stated repeatedly and consistently. Notation defined upfront (scalars, vectors, matrices, tensors, floor/ceiling, Dirac delta) and used consistently. Figures 1-3 effectively support the U3/P3 conclusion (max gradient norm, coupled vs decoupled partials, MSE convergence).\n\nWeaknesses: (1) Inconsistent labeling of power-of-two parametrizations - text/captions say 'P3' but P1/P2 never explicitly named, confusing mapping from U1-U3. (2) CIFAR-10 setup paragraph dense, mixing initialization, LR schedule, bitwidth init. (3) Gradient expressions Eq.(3a)-(3c) and Eq.(6) lack step-by-step derivation; STE transition only briefly justified. (4) Hessian outer-product approximation stated but not justified; diagonal-Hessian claim for U3 asserted with brief explanation. (5) Bitwidth inference formulas b(theta_U), b(theta_P) in Sec.4 given without derivation; qmax = 2^{2^{b-1}-1} qmin stated without explanation. (6) Fig.5 (learned weight bitwidth per layer) caption lacks axis meanings/color encoding. (7) Table 2 uses compact notation (C_l^mul, C_l^add, S_l^w, S_l^x) defined only in caption/body with terse headers. (8) Tables 3-4 information-dense, hard to map rows to constraint configurations.\n\nKey questions: explicit derivations for Eq.(3a)-(3c), Eq.(6), and Sec.4 bitwidth formulas; clarify power-of-two parametrization naming to parallel U1-U3; expand Hessian justification; improve Fig.5 and Table 2 captions/labels for self-containment.",
+      "reviewer_dimension": "CLAR",
+      "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

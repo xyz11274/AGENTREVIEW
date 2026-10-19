@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:12:45.243729+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0IywQ8uxJx",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes GRAFF, a gradient-flow framework for GNNs in which node features evolve by steepest descent of a learnable energy. The energy generalizes the graph Dirichlet energy with a symmetric channel-mixing matrix W (and an external field Ω), yielding the linear evolution Ḟ = −FΩ + ĀFW. The authors interpret this as a multi-particle system with attractive (positive eigenvalues of W) and repulsive (negative eigenvalues) pairwise interactions, prove that negative eigenvalues can induce high-frequency-dominant (HFD) dynamics (Prop. 3.1, Thm. 4.3), show that common continuous GNNs (PDE-GCN_D, CGNN, GRAND) are smoothing/LFD (Prop. 4.1), give a symmetry-based recipe (Lemma 4.2) for casting standard architectures as gradient flows, and validate with synthetic homophily ablations and real-world benchmarks.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological idea—parametrizing a learnable energy whose gradient flow yields GNN-style evolution, with a symmetric channel-mixing W whose positive/negative spectrum encodes attraction/repulsion—is a conceptually clean and non-obvious reformulation that produces a genuinely new class of models rather than a minor tweak.\n  evidence_anchors: [SRC-001, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: Add a concise table contrasting GRAFF's parametrization (energy-level, shared symmetric W, residual from Euler discretization) against standard layer-level GNN parametrizations to make the design delta explicit.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The spectral analysis linking the sign/mass of W's spectrum to low- vs high-frequency-dominant dynamics (Prop. 3.1, Thm. 4.3) is a substantive theoretical insight that extends prior over-smoothing results by accounting for the channel-mixing spectrum, and the claim that without a residual connection the dynamics is LFD regardless of W's spectrum is a sharp, non-trivial statement.\n  evidence_anchors: [SRC-013, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: State the HFD/LFD conditions as a single consolidated theorem with explicit constants, and clarify the role of the step size τ and the bipartiteness caveat in the converse direction.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Proposition 4.1 provides a useful critical characterization of existing continuous GNNs (PDE-GCN_D smoothing, CGNN never HFD, GRAND over-smoothing to the mean), which deepens understanding of known methods through the new lens.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Extend this comparison to at least one discrete heterophily-oriented baseline (e.g., GPRGNN, H2GCN) to show the framework's diagnostic reach beyond continuous models.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines gradient-flow/PDE techniques from geometry and image processing with graph spectral filtering and Neural-ODE-style discretization, and the rationale (energy dissipation, shared weights, residual from explicit Euler) is articulated clearly.\n  evidence_anchors: [SRC-003, SRC-005, SRC-017]\n  confidence: 4\n  actionable_suggestion: Make the connection to spectral GNNs (eq. 15–16) more prominent, since the per-eigenvector low-pass/high-pass interpretation is the most concrete bridge to existing filter-based methods.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem setting—node classification with a framework that can induce either LFD or HFD dynamics—is a useful reframing of the homophily/heterophily challenge rather than a fundamentally new task; the definitions of smoothing/LFD/HFD are adapted from prior over-smoothing work.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Sharpen what is genuinely new in the problem formulation (e.g., a unified criterion covering both homophilic and heterophilic regimes) and state it as an explicit design objective.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The synthetic Cora experiments with controlled homophily, together with the prod/neg-prod/sum/(DD) spectrum-controlled variants and the prediction-homophily diagnostic, constitute a meaningful experimental setup that directly tests the theoretical claims about W's spectrum.\n  evidence_anchors: [SRC-021, SRC-022, SRC-023]\n  confidence: 4\n  actionable_suggestion: Report the synthetic results with error bars/seeds and add a quantitative measure of the induced frequency content (e.g., Rayleigh quotient of Δ) to complement the homophily proxy.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The real-world evaluation reuses standard benchmarks and splits from prior work (Geom-GCN splits, results from Yan et al.), so the experimental contribution is primarily a new evaluation angle rather than new data or protocols.\n  evidence_anchors: [SRC-024, SRC-025, SRC-026]\n  confidence: 4\n  actionable_suggestion: Add a benchmark or protocol tailored to the framework, e.g., a spectrum-controlled suite or a runtime/parameter-matched comparison, to substantiate the efficiency and explainability claims.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The instantiated model is a linear, residual, symmetric graph convolutional model, and the paper itself notes no gains from non-linear activations or learned attention A, so the practical algorithmic novelty is concentrated in the energy parametrization and the (DD) spectrum-control trick rather than in a new nonlinear mechanism.\n  evidence_anchors: [SRC-014, SRC-015, SRC-022]\n  confidence: 3\n  actionable_suggestion: Either demonstrate a setting where the framework's added expressivity (nonlinear activations, learned A, non-constant W) yields gains, or explicitly scope the contribution as an explainability/analysis framework with a simple instantiation.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper presents a critical assessment of the folklore that graph convolutional models are low-pass filters, showing via Thm. 4.3 and the GCN-curve that the LFD conclusion depends on the absence of a residual connection, which challenges a common assumption.\n  evidence_anchors: [SRC-019, SRC-023]\n  confidence: 4\n  actionable_suggestion: Strengthen this negative/critical result by explicitly stating the conditions under which prior low-pass claims hold and where they break, ideally with a small counterexample figure.\n\nKey questions for the authors:\n- Can the HFD/LFD conditions (Prop. 3.1, Thm. 4.3) be consolidated into a single theorem with explicit constants, and how tight is the bound in eq. (14) in practice?\n- Beyond the energy parametrization and the (DD) spectrum-control trick, what is the essential algorithmic novelty relative to existing residual/spectral GNNs, given that nonlinearities and learned A gave no gains?\n- How does the framework's diagnostic power extend to discrete heterophily-oriented baselines (GPRGNN, H2GCN, GGCN), and can it predict their failure modes?\n- Is the synthetic homophily experiment reproducible with seeds/error bars, and can the induced frequency content be measured directly rather than via the homophily proxy?\n- Does the framework offer any advantage (accuracy, efficiency, or explainability) in a regime where the simple linear instantiation is insufficient?\n\nRecommendation: Weak Accept",
+  "request_sha256": "c401d0651e63134f0a168743f3285d83c2220089e82f45013e7816f5eb03933d",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "e6bf3d902bd864d6e41ab3f4474828896d0e0b5ace2b76dd6375c562ba08d6be"
+  },
+  "review_plan_identity_sha256": "b98b30848ab5fada3fede120f94c20c06bcdb27c625f262afa21d3524abd46dc",
+  "role": "ORIG",
+  "run_id": "feedback-0002-e0"
+}

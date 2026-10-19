@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:38:13.349531+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "6b6f292973dd8c61aac32055d3e5932772a017a8df443c4f554fe49cd6c776e3",
+    "request_sha256": "1b9a8678d6a7e8bee6396bfdbe31ac010bc8b647491533a6d9026876aff6051c",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial Huber-style contamination. Its central claim is that the classical iterative trimmed maximum likelihood estimator (trimmed MLE), previously analyzed only for Gaussian/least-squares regression, in fact achieves minimax near-optimal parameter recovery for a broad family of GLMs (Gaussian, Poisson, Binomial, and a general smooth class) under label corruption. The paper then extends the estimator to the harder setting of simultaneous label and covariate corruption by replacing the subset-selection step with a semidefinite program (SDP) enforcing a bounded-covariance/PSD constraint, and proves analogous near-optimal rates. The technical engine is the resilience property of \"nice\" distributions, applied to the surviving uncorrupted subset (or weighted subset) to control both the lower bound on the good-data term and the upper bound on the adversary-controlled term.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The paper's core methodological contribution is a general analysis showing that a simple, practical heuristic (iterative trimmed MLE) attains minimax near-optimal rates across a wide class of GLMs, which is a genuine conceptual advance over prior analyses restricted to Gaussian/least-squares regression.\n  evidence_anchors: [SRC-003, SRC-005, SRC-010]\n  confidence: 4\n  actionable_suggestion: Make the generality claim more explicit by stating precisely which structural conditions on the GLM (e.g., boundedness of b'' or the Poisson-specific b'=b'' property) are needed, so readers can judge the true scope of the \"broad family\" claim.\n\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The extension to simultaneous label and covariate corruption via an SDP that enforces a PSD/bounded-covariance constraint on the selected weighted subset is a meaningful algorithmic design that restores the resilience property broken by covariate corruption.\n  evidence_anchors: [SRC-017, SRC-019, SRC-004]\n  confidence: 4\n  actionable_suggestion: Clarify the computational cost and practical solvability of the SDP, and discuss whether the PSD constraint is essential or whether cheaper relaxations suffice.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines three existing ingredients—iterative trimmed MLE (Shen & Sanghavi), resilience-based robust statistics (Steinhardt et al.; Zhu et al.), and SDP-based bounded-covariance filtering (Chen et al.; Cheng et al.)—into a unified framework that yields new capabilities (near-optimal rates for non-Gaussian GLMs and for covariate corruption).\n  evidence_anchors: [SRC-005, SRC-017, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add an explicit discussion of why this particular combination is non-trivial and where naive combinations would fail (e.g., the Poisson non-smoothness issue), to strengthen the novelty argument.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The proof sketch reveals a non-obvious technical insight: for Poisson regression, where b''(θ)=exp(θ) is unbounded and standard smoothness fails, the special property b'(θ)=b''(θ) is exploited to recover an approximate-stationarity guarantee, which is a genuinely novel analytical observation.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Expand this Poisson-specific argument into a more general principle characterizing which exponential families admit the same treatment, since this could be a reusable analytical tool.\n\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The analysis is largely an adaptation of the resilience framework to the trimmed-MLE setting; the paper does not clearly delineate which proof components are genuinely new versus standard resilience arguments, making the depth of the analytical novelty hard to assess.\n  evidence_anchors: [SRC-012, SRC-013, SRC-014]\n  confidence: 3\n  actionable_suggestion: Add a short \"technical novelty\" paragraph distinguishing new lemmas from routine applications of known resilience results.\n\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem setup (Huber ε-contamination for GLMs under label-only and label+covariate corruption) is a well-established formulation rather than a new problem; the novelty lies in the analysis and algorithm, not the problem definition.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 4\n  actionable_suggestion: Since the problem is standard, foreground the analytical/algorithmic novelty more prominently and avoid framing the setup as a contribution.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and provides no experimental validation, so it introduces no new experimental setup, benchmark, or dataset; the empirical effectiveness of the trimmed MLE heuristic is only cited from prior work.\n  evidence_anchors: [SRC-005, SRC-018]\n  confidence: 4\n  actionable_suggestion: Even a small synthetic experiment comparing the SDP-based Algorithm 2 against baselines under varying ε would substantially strengthen the practical claims, especially given the paper's own admission that the SDP may be impractical.\n\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it is a constructive theoretical contribution, so this sub-dimension is largely inapplicable.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The label-corruption algorithm (Algorithm 1) is essentially the existing iterative trimmed MLE heuristic with an added initialization and stopping criterion, so the algorithmic novelty in that setting is limited; the contribution there is analytical rather than methodological.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 3\n  actionable_suggestion: Be explicit that Algorithm 1 is a known heuristic and position the contribution as its first general theoretical guarantee, rather than implying algorithmic novelty.\n\nKey questions for the authors:\n- Which structural properties of a GLM are sufficient for the trimmed-MLE analysis to yield near-optimal rates, and can you characterize the full class beyond the three examples plus the \"general smooth\" case?\n- How much of the proof is a direct application of existing resilience results versus new lemmas, and can you isolate the genuinely novel technical steps?\n- Is the PSD constraint in Algorithm 2 necessary, or could a simpler bounded-covariance filter achieve the same rates?\n- Given the paper is purely theoretical, what evidence supports the practical relevance of the SDP-based Algorithm 2, and can you provide at least synthetic experiments?\n- How does the covariate-corruption result compare to prior work (e.g., Chen et al. 2020) in terms of both rate and assumptions, given the identity/known-covariance restriction?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "b45ca47d73b07ee5bc30959b44e8e320a9d634b530be51ce5c233f08d4ed4a26",
+      "prompt_sha256": "1b9a8678d6a7e8bee6396bfdbe31ac010bc8b647491533a6d9026876aff6051c"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model\nWe study the problem of learning generalized linear models under adversarial corruptions.\nWe analyze a classical heuristic called the \\textit{iterative trimmed maximum likelihood estimator} which is known to be effective against \\textit{label corruptions} in practice. Under label corruptions, we prove that this simple estimator achieves minimax near-optimal risk on a wide range of generalized linear models, including Gaussian regression, Poisson regression and Binomial regression. Finally, we extend the estimator to the much more challenging setting of \\textit{label and covariate corruptions} and demonstrate its robustness and optimality in that setting as well.",
+        "reviewer_dimension": "ORIG"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "945ce7d856e71bf87b872f26e9d41a264ac170a0bab4df14965292078f67ff8e",
+  "review_text": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial Huber-style contamination. Its central claim is that the classical iterative trimmed maximum likelihood estimator (trimmed MLE), previously analyzed only for Gaussian/least-squares regression, in fact achieves minimax near-optimal parameter recovery for a broad family of GLMs (Gaussian, Poisson, Binomial, and a general smooth class) under label corruption. The paper then extends the estimator to the harder setting of simultaneous label and covariate corruption by replacing the subset-selection step with a semidefinite program (SDP) enforcing a bounded-covariance/PSD constraint, and proves analogous near-optimal rates. The technical engine is the resilience property of \"nice\" distributions, applied to the surviving uncorrupted subset (or weighted subset) to control both the lower bound on the good-data term and the upper bound on the adversary-controlled term.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The paper's core methodological contribution is a general analysis showing that a simple, practical heuristic (iterative trimmed MLE) attains minimax near-optimal rates across a wide class of GLMs, which is a genuine conceptual advance over prior analyses restricted to Gaussian/least-squares regression.\n  evidence_anchors: [SRC-003, SRC-005, SRC-010]\n  confidence: 4\n  actionable_suggestion: Make the generality claim more explicit by stating precisely which structural conditions on the GLM (e.g., boundedness of b'' or the Poisson-specific b'=b'' property) are needed, so readers can judge the true scope of the \"broad family\" claim.\n\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The extension to simultaneous label and covariate corruption via an SDP that enforces a PSD/bounded-covariance constraint on the selected weighted subset is a meaningful algorithmic design that restores the resilience property broken by covariate corruption.\n  evidence_anchors: [SRC-017, SRC-019, SRC-004]\n  confidence: 4\n  actionable_suggestion: Clarify the computational cost and practical solvability of the SDP, and discuss whether the PSD constraint is essential or whether cheaper relaxations suffice.\n\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines three existing ingredients—iterative trimmed MLE (Shen & Sanghavi), resilience-based robust statistics (Steinhardt et al.; Zhu et al.), and SDP-based bounded-covariance filtering (Chen et al.; Cheng et al.)—into a unified framework that yields new capabilities (near-optimal rates for non-Gaussian GLMs and for covariate corruption).\n  evidence_anchors: [SRC-005, SRC-017, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add an explicit discussion of why this particular combination is non-trivial and where naive combinations would fail (e.g., the Poisson non-smoothness issue), to strengthen the novelty argument.\n\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The proof sketch reveals a non-obvious technical insight: for Poisson regression, where b''(θ)=exp(θ) is unbounded and standard smoothness fails, the special property b'(θ)=b''(θ) is exploited to recover an approximate-stationarity guarantee, which is a genuinely novel analytical observation.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 4\n  actionable_suggestion: Expand this Poisson-specific argument into a more general principle characterizing which exponential families admit the same treatment, since this could be a reusable analytical tool.\n\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The analysis is largely an adaptation of the resilience framework to the trimmed-MLE setting; the paper does not clearly delineate which proof components are genuinely new versus standard resilience arguments, making the depth of the analytical novelty hard to assess.\n  evidence_anchors: [SRC-012, SRC-013, SRC-014]\n  confidence: 3\n  actionable_suggestion: Add a short \"technical novelty\" paragraph distinguishing new lemmas from routine applications of known resilience results.\n\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem setup (Huber ε-contamination for GLMs under label-only and label+covariate corruption) is a well-established formulation rather than a new problem; the novelty lies in the analysis and algorithm, not the problem definition.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 4\n  actionable_suggestion: Since the problem is standard, foreground the analytical/algorithmic novelty more prominently and avoid framing the setup as a contribution.\n\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and provides no experimental validation, so it introduces no new experimental setup, benchmark, or dataset; the empirical effectiveness of the trimmed MLE heuristic is only cited from prior work.\n  evidence_anchors: [SRC-005, SRC-018]\n  confidence: 4\n  actionable_suggestion: Even a small synthetic experiment comparing the SDP-based Algorithm 2 against baselines under varying ε would substantially strengthen the practical claims, especially given the paper's own admission that the SDP may be impractical.\n\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it is a constructive theoretical contribution, so this sub-dimension is largely inapplicable.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The label-corruption algorithm (Algorithm 1) is essentially the existing iterative trimmed MLE heuristic with an added initialization and stopping criterion, so the algorithmic novelty in that setting is limited; the contribution there is analytical rather than methodological.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 3\n  actionable_suggestion: Be explicit that Algorithm 1 is a known heuristic and position the contribution as its first general theoretical guarantee, rather than implying algorithmic novelty.\n\nKey questions for the authors:\n- Which structural properties of a GLM are sufficient for the trimmed-MLE analysis to yield near-optimal rates, and can you characterize the full class beyond the three examples plus the \"general smooth\" case?\n- How much of the proof is a direct application of existing resilience results versus new lemmas, and can you isolate the genuinely novel technical steps?\n- Is the PSD constraint in Algorithm 2 necessary, or could a simpler bounded-covariance filter achieve the same rates?\n- Given the paper is purely theoretical, what evidence supports the practical relevance of the SDP-based Algorithm 2, and can you provide at least synthetic experiments?\n- How does the covariate-corruption result compare to prior work (e.g., Chen et al. 2020) in terms of both rate and assumptions, given the identity/known-covariance restriction?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer ORIG",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+    "task_id": "ORIG"
+  },
+  "role": "ORIG",
+  "run_id": "no-memory-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

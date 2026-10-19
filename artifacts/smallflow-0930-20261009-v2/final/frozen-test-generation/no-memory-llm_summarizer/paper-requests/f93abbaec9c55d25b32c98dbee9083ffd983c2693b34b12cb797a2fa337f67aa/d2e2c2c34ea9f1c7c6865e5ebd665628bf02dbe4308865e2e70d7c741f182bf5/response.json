@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "Reviewer dimension: POL\nPaper summary: The paper provides a theoretical analysis of the iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via a semidefinite-programming-based algorithm to handle simultaneous label and covariate corruption. It proves near-minimax parameter estimation error bounds for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. The work is purely theoretical/methodological, using synthetic generative models and no human-subjects or personal data.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, listing \"Anonymous Author(s)\" with placeholder affiliation and email, and contains no self-identifying text, acknowledgements, or author-specific URLs.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper studies robustness to adversarial data corruption, a topic with potential dual-use relevance (e.g., adversarial manipulation of statistical estimators), but it does not discuss any ethical implications, misuse potential, or fairness considerations.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/dual-use discussion clarifying that the corruption model is a theoretical abstraction for robustness and noting any foreseeable misuse or fairness implications of robust GLM estimation.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies exclusively on mathematically defined synthetic data-generating processes (sub-Gaussian designs, Gaussian/Poisson/Binomial GLMs) and introduces no real-world, personal, or licensed datasets, so there are no privacy or data-consent concerns.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original theoretical contributions with a comprehensive related-work section and full reference list; there is no evidence of textual/figure overlap or dual submission.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no discussion of societal considerations, and no mention of required conference checklists (e.g., NeurIPS broader impact / ethics checklist), which is a compliance gap for a NeurIPS submission.\n  evidence_anchors: [SRC-001, SRC-022]\n  confidence: 4\n  actionable_suggestion: Include the required NeurIPS broader-impact statement and complete the paper checklist, explicitly addressing societal implications and any limitations of the robustness guarantees.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not use external software, code, or licensed datasets, so there are no software/data licensing compliance issues to evaluate; the SDP-based algorithm is described mathematically without reliance on third-party licensed artifacts.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The corruption model assumes an adversary with full inspection and arbitrary replacement of an ε fraction of data, which is a standard theoretical abstraction; the paper does not discuss whether such threat models could be repurposed, but this is typical for theory papers.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: Optionally note the threat-model assumptions and their limitations to preempt concerns about adversarial misuse.\n\nKey questions for the authors:\n- Does the submission include the required NeurIPS broader-impact statement and paper checklist? If so, where?\n- Are there any ethical or dual-use considerations the authors wish to acknowledge given the adversarial corruption threat model?\n- Can the authors confirm that no real, personal, or licensed data were used and that all experiments are synthetic/theoretical?\n\nRecommendation: Weak Accept",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791542810,
+    "id": "02179154280926455eac14dce3bb90e0d7c435405ce6caf8d0d56",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 902,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 13772,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 13696
+      },
+      "total_tokens": 14674
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper provides a theoretical analysis of the iterative trimmed maximum likelihood estimator for robust learning in generalized linear models (GLMs) under adversarial label corruption, and extends it via a semidefinite-programming-based algorithm to handle simultaneous label and covariate corruption. It proves near-minimax parameter estimation error bounds for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. The work is purely theoretical/methodological, using synthetic generative models and no human-subjects or personal data.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, listing \"Anonymous Author(s)\" with placeholder affiliation and email, and contains no self-identifying text, acknowledgements, or author-specific URLs.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper studies robustness to adversarial data corruption, a topic with potential dual-use relevance (e.g., adversarial manipulation of statistical estimators), but it does not discuss any ethical implications, misuse potential, or fairness considerations.\n  evidence_anchors: [SRC-002, SRC-007]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/dual-use discussion clarifying that the corruption model is a theoretical abstraction for robustness and noting any foreseeable misuse or fairness implications of robust GLM estimation.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work relies exclusively on mathematically defined synthetic data-generating processes (sub-Gaussian designs, Gaussian/Poisson/Binomial GLMs) and introduces no real-world, personal, or licensed datasets, so there are no privacy or data-consent concerns.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original theoretical contributions with a comprehensive related-work section and full reference list; there is no evidence of textual/figure overlap or dual submission.\n  evidence_anchors: [SRC-005, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no discussion of societal considerations, and no mention of required conference checklists (e.g., NeurIPS broader impact / ethics checklist), which is a compliance gap for a NeurIPS submission.\n  evidence_anchors: [SRC-001, SRC-022]\n  confidence: 4\n  actionable_suggestion: Include the required NeurIPS broader-impact statement and complete the paper checklist, explicitly addressing societal implications and any limitations of the robustness guarantees.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not use external software, code, or licensed datasets, so there are no software/data licensing compliance issues to evaluate; the SDP-based algorithm is described mathematically without reliance on third-party licensed artifacts.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The corruption model assumes an adversary with full inspection and arbitrary replacement of an ε fraction of data, which is a standard theoretical abstraction; the paper does not discuss whether such threat models could be repurposed, but this is typical for theory papers.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: Optionally note the threat-model assumptions and their limitations to preempt concerns about adversarial misuse.\n\nKey questions for the authors:\n- Does the submission include the required NeurIPS broader-impact statement and paper checklist? If so, where?\n- Are there any ethical or dual-use considerations the authors wish to acknowledge given the adversarial corruption threat model?\n- Can the authors confirm that no real, personal, or licensed data were used and that all experiments are synthetic/theoretical?\n\nRecommendation: Weak Accept",
+  "request_id": "d2e2c2c34ea9f1c7c6865e5ebd665628bf02dbe4308865e2e70d7c741f182bf5",
+  "response_sha256": "a88a2c1fe428507944cdb6bda6eb46dbbe7ff28c1c15697aa5f3a9b8a150432e",
+  "tokens": {
+    "input_tokens": 13771,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

@@ -1,0 +1,1401 @@
+{
+  "build_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "sources": [
+      {
+        "evaluation_id": "",
+        "evaluation_sha256": "",
+        "ordinal": 0,
+        "review_id": "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692",
+        "review_sha256": "b1aa352b50e5f21b24219886cc2aa2cd88b296d2a949f2ec46ee8cf0c2da59f1"
+      },
+      {
+        "evaluation_id": "",
+        "evaluation_sha256": "",
+        "ordinal": 1,
+        "review_id": "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287",
+        "review_sha256": "f0470bd521c1fc3e1bb9c5a38b18959b111c0b9014403f54367043713c7aba4a"
+      },
+      {
+        "evaluation_id": "",
+        "evaluation_sha256": "",
+        "ordinal": 2,
+        "review_id": "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd",
+        "review_sha256": "e11bb39c7e071c08a5b05c67cd7d64e91313aec3eeba32935b046f76cdf351ea"
+      },
+      {
+        "evaluation_id": "",
+        "evaluation_sha256": "",
+        "ordinal": 3,
+        "review_id": "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e",
+        "review_sha256": "0556e6bee092089e8d90980b5486b50ba5bbae1423496dd824c3e219d3f83924"
+      }
+    ],
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "capability_manifest": {
+    "interface_version": "evolvable-review-plan-v1",
+    "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+    "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+  },
+  "completion_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "embedding_identity": {
+    "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "provider": "qwen3_embedding",
+    "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+  },
+  "items": [
+    {
+      "derivation_version": "candidate-0002",
+      "experience_sha256": "1561a536dca37e4349ae2e8924a78542311be2974b59c23a5ca507e274b88823",
+      "item_id": "c7903623efe2a3adb3727ff3985a9b12c345ba48e53b5149d57598e1016278f5",
+      "payload": {
+        "content": "Reusable CLAR reviewing heuristics for papers proposing taxonomy/WordNet-based soft-label losses (e.g., soft-NLL) applied to selective classification and zero-shot learning:\n\n1. CLAR-WRT (prose quality): Check for pervasive grammar/typo errors that impede comprehension (e.g., 'may poses', 'we presents', 'coconvolutional', 'sotmax-NLL', 'Shirk factor', 'predicated label', 'the hit meter'). If present, flag as weakness and recommend native-speaker proofreading plus terminology standardization (consistently 'soft-NLL' vs 'softmax-NLL' vs 'hard-NLL').\n\n2. CLAR-WRT (algorithm presentation): Super-group / super-class retrieval procedures are often given as prose steps rather than self-contained pseudocode. Flag when key quantities (e.g., '1-hCorrectSet') are used before definition, and when ambiguous glyphs (lowercase ell 'l' vs digit '1') appear. Recommend numbered pseudocode with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, and clearly named variables.\n\n3. CLAR-WRT (selective classification mechanism): Watch for undefined symbols in the selection function and threshold (e.g., g(x), theta, 'SR_top-1(x)', 'theta_o'). Recommend defining SR_top-1(x) (top-1 softmax response) and theta explicitly and stating how theta is set from a target risk level.\n\n4. CLAR-NOT (notation consistency): Check whether the target distribution symbol is used consistently (e.g., pi(y|x) vs Pi_{y0,y} in the loss) and whether the taxonomy probability map (Pi_{i,j} = pi(i|j)) is used with a clear index convention. Recommend a dedicated notation table and stating the index convention (row = true class).\n\n5. CLAR-NOT (hyper-parameter / normalization clarity): Shrink-factor descriptions are often confusing: an equation may define Pi_{i,i}/Pi_{i,j} = f_d while a table mixes 'distance level', 'shrink factor', and 'probability weights' without showing how a normalization percentage is derived, and grouped-index vector notation like [f_2, f_{3,4}, f_{5,6}] may be unexplained. Recommend a worked example for a specific row and explicit explanation of grouped-index notation.\n\n6. CLAR-FIG (strength): A clear, well-labelled taxonomy figure that concretely illustrates super-group retrieval steps (top-k predictions, candidate set, LCA) is a genuine strength worth praising.\n\n7. CLAR-FIG (weakness): Flag figures whose captions admit partial symbol-to-set mappings, histograms referenced in text but undescribed in captions, and caption typos (e.g., 'super-group hr' for 'hit'). Recommend labelling all curves/symbols, descriptive captions, and typo fixes.\n\n8. CLAR-FIG (tables): Flag result tables reporting hit@k and hierarchical precision@k that lack inline units/definitions and use cryptic model-name rows encoding shrink-vector notation. Recommend a legend/footnote defining the notation and stating that hp@k is a fraction in [0,1].\n\n9. CLAR-WRT (claim-evidence alignment): Check whether abstract/intro quantitative claims match reported results (e.g., claiming 'order of magnitude' improvement when results show 45-63% relative improvements). Recommend aligning claims with actual numbers or clarifying the referent.\n\nCorrection note: Do not assume any specific typo, symbol, or figure defect applies to a new paper; these are candidate checks to verify against the current paper's actual text and anchors.",
+        "reviewer_dimension": "CLAR",
+        "reviewer_name": "CLAR Specialist",
+        "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+      },
+      "role": "CLAR",
+      "source_evaluation_ids": [],
+      "source_review_ids": [
+        "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692"
+      ]
+    },
+    {
+      "derivation_version": "candidate-0002",
+      "experience_sha256": "d1bdf13a9af4813839616f3dfe72c12c961e1d90f0af58cab3b58be58dd29088",
+      "item_id": "370b3608edd84dbe76ec14184cfcacc64820e6943e14316856d1a8a8a9b0fd37",
+      "payload": {
+        "content": "Reusable CLAR reviewing guidance for PTQ/vision-transformer papers. Strengths to look for: standard section organization with a logical methodology narrative (preliminaries -> similarity-aware quantization -> ranking-aware quantization -> bias correction -> mixed-precision); consistent core notation for the transformer forward pass and quantization function; well-structured result tables with clear headers (Model, Dataset, Method, W-bit, A-bit, Model size, accuracy/mAP) and consistent mixed-precision marking. Weaknesses to check: algorithm described only in prose with no pseudocode/step-by-step block for an alternating search (ask for inputs, update order, stopping criterion, outputs); underspecified search-space parameters (e.g., a constant C introduced but never given a value, vague initialization 'in terms of the maximum of weights or inputs'); inconsistent terminology/symbols (e.g., L_ranking vs L_rank; ViT-S in text vs DeiT-S in tables); ranking-loss equation with loosely described indices and an unexplained hinge/margin parameter; mixed-precision sensitivity metric with undefined symbols (Y, Y-hat) and unclear which tensor the nuclear norm/perturbation applies to; bias-correction derivation jumping from expectation identity to practical bias subtraction without intermediate algebra; figures referenced for claims (e.g., attention-order change after quantization, nuclear norms) without enough caption/axis/color-scale detail or quantitative per-layer plots. Correction note: do not assume any specific equation numbers, symbol names, or figure contents apply to a new paper; verify each against the current submission before asserting it.",
+        "reviewer_dimension": "CLAR",
+        "reviewer_name": "CLAR Specialist",
+        "topic": "CLAR review of a PTQ method for vision transformers"
+      },
+      "role": "CLAR",
+      "source_evaluation_ids": [],
+      "source_review_ids": [
+        "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287"
+      ]
+    },
+    {
+      "derivation_version": "candidate-0002",
+      "experience_sha256": "d73bfb6787fa5f67c335831e82fce3ad1de92c3ac578be8d9738a3c5b7ace469",
+      "item_id": "473544169d8ebe4fd2c9e63dd3c6374b535fecd605deccfe89b5b0ff16427f4d",
+      "payload": {
+        "content": "Reusable CLAR review experience for a differentiable quantization (DQ) paper analyzing quantizer parametrizations (U1–U3 uniform; power-of-two variants) and constrained training under memory limits.\n\nStrengths to look for and credit:\n- Well-organized flow from motivation to parametrization analysis to constrained training to experiments, with explicitly enumerated contributions.\n- A central message stated repeatedly and consistently (e.g., directly learning bitwidth is suboptimal; step size + dynamic range is preferred).\n- Upfront, consistent notation definitions (scalars, vectors, matrices, tensors, floor/ceiling, Dirac delta).\n- Figures that directly support the theoretical claim (gradient norm across parametrizations, coupled vs. decoupled partial derivatives, MSE convergence).\n\nWeaknesses commonly present and worth flagging:\n- Inconsistent labeling between uniform and power-of-two parametrizations (e.g., power-of-two cases called 'P3' in text/captions without explicitly naming P1/P2), making it hard to map U1–U3 onto the power-of-two case.\n- Dense experimental setup paragraphs mixing initialization, LR schedules, and bitwidth initialization, hurting reproducibility.\n- Gradient expressions (Eq. 3a–3c, Eq. 6) given with limited step-by-step derivation and only brief STE justification.\n- Hessian argument relying on an outer-product approximation stated but not fully justified; diagonal-Hessian claim for U3 asserted with only brief explanation.\n- Bitwidth inference formulas and power-of-two parameter relationships (e.g., qmax = 2^{2^{b-1}-1} qmin) stated without derivation.\n- Figure captions/labels lacking axis meanings or color encoding (e.g., learned weight bitwidth visualization), limiting standalone interpretability.\n- Tables using compact notation defined only in captions/body and terse headers, slowing comprehension; information-dense tables packing many conditions per row.\n\nCorrection note: Do not assume any specific equation numbers, figure numbers, or symbol names apply to a new paper; verify against the current paper's actual anchors before reusing claims. The above are patterns, not prior-paper facts to be transplanted.\n\nActionable suggestions to offer authors:\n- Explicitly enumerate power-of-two parametrizations to parallel U1–U3 naming.\n- Convert dense setup prose into bulleted lists (initialization, schedule, initial bitwidth, constraints).\n- Add derivation appendix or inline intermediate steps for gradient and bitwidth formulas.\n- Expand Hessian discussion with explicit outer-product form and a short diagonal proof sketch.\n- Add axis labels, color legends, and self-contained captions to figures; expand table headers or add legends beneath tables.\n- Add a column naming the constraint used (e.g., '(8a)', '(8a)+(8b)') in results tables.",
+        "reviewer_dimension": "CLAR",
+        "reviewer_name": "CLAR Specialist",
+        "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+      },
+      "role": "CLAR",
+      "source_evaluation_ids": [],
+      "source_review_ids": [
+        "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd"
+      ]
+    },
+    {
+      "derivation_version": "candidate-0002",
+      "experience_sha256": "8f66672920f10d67275b1fbb6838fac8aaf5a964c5dd157c5a44c0ee27453dfc",
+      "item_id": "c3751059ee7a4a86aeb9b1ba13fd98e6c0f93877224a026ce2d6174a18e734cb",
+      "payload": {
+        "content": "Reusable CLAR reviewing guidance from a prior review of an SPN/MPN representation-learning paper.\n\nStrengths to look for: (1) Clear narrative arc from motivation through background, method, experiments, conclusion, with explicitly stated research questions revisited later. (2) Careful, consistent notation introduced before use (upper-case RVs, lower-case values, boldface sets, restriction operator x|_Y, scope function sc(.), children ch(n), sum weights w_nc, node sets S^+/S^*). (3) Informative architecture figures showing network conversion, bottom-up evaluation, and top-down MPE path with a color legend, plus filter visualizations with a clearly explained visual convention (e.g., checkerboard for out-of-scope pixels).\n\nWeaknesses to check: (1) Central algorithm pseudocode deferred to appendix, leaving main-text description incomplete for step-by-step reproduction; recommend compact main-text pseudocode with named inputs/outputs. (2) Key experimental details (dataset statistics, structural statistics, learning choices, full metric results) relegated to appendices, making the main-text experimental section non-self-contained; recommend a minimal main-text summary table. (3) Loose/inconsistent terminology and typos (e.g., 'kingclass', 'superpassing') and interchangeable use of 'SPN/MPN representations' without specifying which network produced the embedding. (4) MPE objective written as argmax over q~Q of p(o,q) while surrounding text mixes query/observation notation (Q, O) with earlier restriction notation x|_Y without reconciliation; recommend a clarifying sentence. (5) Leaf decoder distance D(phi_n(u) || f_{M_n}(x)) uses an undefined '||' symbol later instantiated as L1; recommend defining D explicitly. (6) Dense tables mixing multiple experimental settings with repeated row labels and no sub-headers/separators; recommend splitting per setting or adding sub-header rows and disambiguating suffixes. (7) Main text reporting only one metric while deferring others to appendix, so central comparative claims cannot be verified from the main text alone; recommend a compact average-rank summary table across all metrics.\n\nCorrection note: no prior erroneous claim was identified in this review; all statements are grounded in the reviewed paper's own anchors.",
+        "reviewer_dimension": "CLAR",
+        "reviewer_name": "CLAR Specialist",
+        "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+      },
+      "role": "CLAR",
+      "source_evaluation_ids": [],
+      "source_review_ids": [
+        "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e"
+      ]
+    }
+  ],
+  "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+  "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+  "program_version": "candidate-0002",
+  "role": "CLAR",
+  "seed_kind": "evolved",
+  "snapshot": {
+    "collections": {
+      "review_experience_v5": {
+        "embedding_reconstruction": "per_record_v1",
+        "ids": [
+          "03edd674bf7b519e35c2aef3a417cba49e22f08c07f0ce6bc5e08827fbb90e62",
+          "0a07086b4d157156a4576008dac187ab6d15dc42a88dd39f70f8c2193698ef53",
+          "0a30a1a9f2c1b357cfeec4a8045acbc45e8583a7c3c2ccf749ab9461f89b497d",
+          "0eac13559297da8aff6605707074108bdddbb23e184a282d7e891f104da689e5",
+          "10145b941b8ee4cb358067af616269f1fcfd5e3470990c01ee8f85bfef430108",
+          "135a29e65a3965d0766f252c62a67f04c77c1ef37fb66a7276076d796336e27a",
+          "147cc6b63ca49d20c755c57721f6874402632edc35e3e0a65badf7f450edc110",
+          "16f6374c0b492e93317db7d52cea9bc0104abe7e8b05d6e4049a76628747bbeb",
+          "17af03eea5f375dfac9a1a5d8dbb4d4d49b881a4d12ff20cd8bf0e0974facb81",
+          "1abf33a0d805bca8d7d5692f4ddc49819cf2b73cac509deaf0dd42080c040124",
+          "1c86f7098f486062170f5a9182161f900e07179957ac442d1d8de52c1a753482",
+          "215292f081305b3ec65ae46ae4debb1ad6da050e23d4ce4eb9ae90627624a9e4",
+          "285ea25c0ece660a514dbd5d9d5a1332408e63cf6be0e56d31706bd4c9a4aced",
+          "2ef27096cc478253bd3a3bc86322bcbe5d11f1509517b8207dbf83ad636fd644",
+          "32a465dfdbeff20a28ce1fa81e1ac2c3e0574a55ca5ce99bde634ff07484d6fe",
+          "33bdbacbecd79cfdc2e8bc525e435a84ac9207e30997bcfe3b1df86a85eab449",
+          "342a4e4bc48d219f5917acc5e7dc8548d6548555ef71e9ec42f2a46e86e7606c",
+          "360de1f45088b5268ec0dc94ac77ada9fa0d5628b3f9d03cbb7f0f1c9c5f61c4",
+          "394e61b088c97e4b5d26479692313c8e071e6ae4b67770ef84f3a7f4e203ab35",
+          "3d9458e6e555ea1fe073b6e89b4c8aaedb2ea85d2902dd61e8cad550908dda75",
+          "4e88c72c984ee258694eedc302d8fcbb3247af6e1fb081c55bdd9cc1efae09dc",
+          "4f854babc07188b447580ea519c8220ac5f52495f430c44fbc4f1551d8058fde",
+          "541c47a22c5158e9665fa4f09e8b5ca1e07bda8a0c8b79bd42ffc2db98847952",
+          "59d2e8acded5b8980aedb22e8bc84e92e36f6b1e72862567df0f66780ff0fa63",
+          "5b9d0e661192a894935892b418df9b8da650e259a69a327c571b3e3ee17c68fc",
+          "5d546776a376a68c6f73eec2cdb66b280851b46d17fdf59747613e340ba48fc1",
+          "61da2129210d6f950d6ca1d02ad28f92e1619733cef6739e6055a3d050764730",
+          "65490f566076178b215969f1124a72874c8f40632b5be09f6717f0d0913e6c16",
+          "65d65027bee776f45eb9ffd717b15c11d3e735b67a66773295715b6b8215f8a6",
+          "682aaa60a2498df7dd6ff2f11c784ec93530ebfab80b0429ce94e0c5adf60d75",
+          "6cab426c0949c315afa09e942c2bc7e5f441b795487b0f73a0c6d4f5d6403419",
+          "6d7bc338dc678e8bd388d470b554701e5094d44f752fe5ed9de7ed3a37338608",
+          "707cfe6f7c0b100dba58f973b76178a1121f92b6b478d5c3f2ef0eb913b4470b",
+          "73b8da3dc3dc149c8195fad0f68875a7d06c7993caa3fe34aabdc9dd901eb3c4",
+          "7a1db3c29155b8f78b07c60eca9071a195750c8c4b68feaed099b004b820f2da",
+          "7a694e6c760a32dfec591492f6744db5c2a9c9e98f46b50ca9deaf3b2cc53cbd",
+          "7abd442105d317d5c794a84ebe5b793e790ac8da96fb017aaa27210f3646598c",
+          "7b747c819e5b3991ba1b99c1cddf002c6832fd160fe6cfeb777d4ef8f7ede1d9",
+          "7e9bdca63a65f15759a3626ff765c8f2b96615b66898635753f3c010a6dfada4",
+          "7e9f5221c5cd7a568be87b873bedfc009e775a350b382f19d2ac323f794bf603",
+          "8115407c4f317a9f1514f749aecb67464e41fc1ef205279bab7487578d9121bb",
+          "8155e684d804ff0c552be299874545fc5b8d953b6234d5aa53a1f5b4a116a488",
+          "85fded5d4a3b951591c7e57324fc7f894751e9d8cce4d3bd530b0e37f8dd730f",
+          "8658074e1ebb61e89246a4610afc92bd8dbfaef7ecbdec1acd58ab21bcaa91a5",
+          "870b02164cef3c37ed1b3f942350ab1b15479e5726c51fa9e2143c0e12e0642a",
+          "8ad7683d142a26bd5ee51c9106bbacd241d261615f9c6405b0b418b6a1b7fc71",
+          "8c5c1984dac97f04ebb51fd084d6892fdf074187a3ff72ca9847ffc18bb495d7",
+          "9d6f9a068bc4cdee4042f5a7d1215465b84da8e2c331ebd52df138bee8dc21ba",
+          "a7c21fadc90cf0a69e9b6abcd9ef32c0fcfb0fd26e6da455c187c62b7307077c",
+          "ab0d36a80607501b7df75b3ce77cba2227c6a9c6c81d43197c7d1cad0d8404ca",
+          "af143ccea61bd0754130bf555a2a4a55c1412c304aca5ea72abe2c7c8f288d22",
+          "af94c9ccf79259c07f97d8860830294b41bb6553ed8e9f37fbd7f353b477ba9b",
+          "b11b4876f45196f0ecfde4d768e57133f5a0947ee16a40fb952041aa5e198f39",
+          "b159cba7d106dd67fb2ebf735c98c33624c73d94c203570deee143e8a7584daa",
+          "b31a876c1855696bf3e64743ad1828f76be6c997bae044665bfeff42dee6df53",
+          "b4f2661ede9ea286942b99d9bbe36bfeaa33630bc62253d584242bcbe01e68ce",
+          "b84b09a9a0efddc6dac92e423dcbd25f2d797995175957964dd57429c5209d09",
+          "c25af91b0ce2e625e8ecaadf8154029802c3837b37b496e68b92dee93fa2fe1e",
+          "c97fb824eeef469482c8c377ac07e6e0acb1e878a1d099230a415f73407469d9",
+          "cb33734e2fc4182e16d8d37ca2cec76915b6fe10c1cf98c9f373a725c5ed26b2",
+          "cc67aff754eddf0d2e42e490cce6e4646aeff09051dca8231a20861dd87e0dcf",
+          "cf1182f009fbf7f7bc14e6e3874b2c8357b5254d3e9396d542f193024f688fb2",
+          "d2a10bab6459560e99758d6bfd3bcd46579b4507de226b4a45095da7dd50692c",
+          "d4fb961a5941faa92fb6cd02ca106637af5933e3e0f1116cb6520ad1dcc6e09a",
+          "dc1f751e8b81b4ef3fbe33bc4f2db3b96bf5e56020ce39a7e61509682e4cd615",
+          "e80a6063a1cb5785820fcb31865046724ee4433582fc4f210d5fa303f23de729",
+          "ed0152bdd91864d0d1065e6df4ca84339ff91129c03c730d33aa5cd313d00c0f",
+          "ee3e922a286f5ae9877613a8d3860848d749d93850d0e9820a51a82ac4ffb070",
+          "f2d35837ff99b2a8dd60fbeec65a8e99ba0ce53f474a6abf93df431bfb2d626c",
+          "f424c09fc9c2ecfc22b0cff896bda94a5d6499cf71d3fdbcd3230e0dc683f0df",
+          "f9ef4fb696ca672e166118a9cca39e9ada709ca00556c61156fc18f7dfc0a7ae",
+          "fba314caa83df5b65b0790f81f8f10534bca4f7c1487f45b8845e51f081d12bf",
+          "ff23c5406e5d975608af8540994cc278138e11bcb543990aa067cd2b4d5db00c"
+        ],
+        "records": [
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "28bd120a3860750ef5df8a56f85c97ccf3fb044364e7e42f60ab98f599090c17",
+            "id": "cf1182f009fbf7f7bc14e6e3874b2c8357b5254d3e9396d542f193024f688fb2",
+            "metadata": {
+              "chars": 231,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\nSOURCE REVIEW ID: 952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692 ROLE: CLAR"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "06af949acecc48643cb9f12ca2a9b331583d9c5ab322cdade2f67d876b39a501",
+            "id": "285ea25c0ece660a514dbd5d9d5a1332408e63cf6be0e56d31706bd4c9a4aced",
+            "metadata": {
+              "chars": 701,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,EXP,STA,CMP,SOT,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\nCOMPLETE SPECIALIST REVIEW: Reviewer dimension: CLAR Paper summary: The paper proposes a \"soft-NLL\" loss that replaces the one-hot target in cross-entropy with a graph-distance-based probability distribution over classes derived from a WordNet-style taxonomy, and applies the resulting model to (i) selective classification (returning a super-class on low-confidence cases) and (ii) zero-shot learning (returning a hierarchically related super-group for unseen classes). Experiments are on ILSVRC12 1K with Resnet50/Alexnet, comparing against hard-NLL and DeViSE."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "66dcae69d07060f42b07a1434c66281fa0a9ef5c64faca3b6aa4d0c04b155f75",
+            "id": "3d9458e6e555ea1fe073b6e89b4c8aaedb2ea85d2902dd61e8cad550908dda75",
+            "metadata": {
+              "chars": 183,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\nDimension score (1-10): 5 Confidence (1-5): 4"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "2ec5d8084164b1c7f040247b14adda782e539ec21a25eeebc88db7c846ae87b4",
+            "id": "b4f2661ede9ea286942b99d9bbe36bfeaa33630bc62253d584242bcbe01e68ce",
+            "metadata": {
+              "chars": 822,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA,WRT,NOT",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-WRTpolarity: weakness claim: The paper is organized into conventional sections, but the prose is riddled with grammatical errors and typos that repeatedly impede comprehension (e.g., \"each object instance may poses many visual forms\", \"we presents the results\", \"coconvolutional networks\", \"sotmax-NLL\", \"Shirk factor\", \"predicated label\", \"the hit meter\"). evidence_anchors: [SRC-001, SRC-003, SRC-007, SRC-008, SRC-014] confidence: 5 actionable_suggestion: Perform a thorough language edit (native-speaker proofreading) before resubmission; fix the specific typos listed and standardize terminology (e.g., consistently \"soft-NLL\" vs \"softmax-NLL\" vs \"hard-NLL\")."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "7c39afb2ba3289e5cd93cd0a34f12e1f3aef000e4e3ee16cca8fcc0afde8cd18",
+            "id": "707cfe6f7c0b100dba58f973b76178a1121f92b6b478d5c3f2ef0eb913b4470b",
+            "metadata": {
+              "chars": 795,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,REP,WRT,NOT,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-WRTpolarity: weakness claim: The super-group retrieval algorithm in Section 2.2 is presented as prose steps rather than self-contained pseudocode, and key quantities are introduced without definition—e.g., \"1-hCorrectSet\" is used before being defined, and the notation \"l-hCorrectSet\" vs \"1-hCorrectSet\" is ambiguous (lowercase L vs digit one). evidence_anchors: [SRC-005] confidence: 4 actionable_suggestion: Provide a numbered pseudocode block with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, and clearly named variables; disambiguate the \"l\" (ell) hyper-parameter from the digit \"1\" throughout."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ec5958071156e18b9d8b1db99f3fd4d902f5ef5dfa3ef5fdf92dcf83fa78dd5e",
+            "id": "c25af91b0ce2e625e8ecaadf8154029802c3837b37b496e68b92dee93fa2fe1e",
+            "metadata": {
+              "chars": 660,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,IMP,PROB,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-WRTpolarity: weakness claim: The selective-classification mechanism in Section 4.2 is described with undefined symbols: the selection function g(x) and the threshold θ are introduced, but \"SR_top-1(x)\" and \"θ_o\" appear without definition, and the relationship between θ and the desired risk is only gestured at. evidence_anchors: [SRC-013] confidence: 4 actionable_suggestion: Define SR_top-1(x) (top-1 softmax response) and θ explicitly, and state the procedure for setting θ from a target risk level."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "8dcd03ec338215ade42f80e6715468e8b3baa8d7f715537076d9c6f8a78fb270",
+            "id": "65d65027bee776f45eb9ffd717b15c11d3e735b67a66773295715b6b8215f8a6",
+            "metadata": {
+              "chars": 715,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-NOTpolarity: weakness claim: Notation is inconsistent and under-specified: the NLL loss is written with π(y|x) as the target in one place and Π_{y0,y} in Equation 1, the taxonomy probability map is defined as Π_{i,j} ≜ π(i|j) but then used as Π_{y0,y} in the loss, and the distance metric d_G is defined parenthetically mid-sentence. evidence_anchors: [SRC-004] confidence: 4 actionable_suggestion: Introduce a dedicated notation table; consistently use one symbol for the target distribution and clearly state the index convention (row = true class) for Π."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "af3c3ab32d41674e74995610d01a71675397ae92f420b56842a1a181a3252b9d",
+            "id": "61da2129210d6f950d6ca1d02ad28f92e1619733cef6739e6055a3d050764730",
+            "metadata": {
+              "chars": 693,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA,NOT,FIG",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-NOTpolarity: weakness claim: The shrink-factor hyper-parameter description is confusing: Equation 2 defines Π_{i,i}/Π_{i,j} = f_d, but Table 1 mixes \"distance level\", \"shrink factor\", and \"probability weights\" without showing how the 61.9% normalization is derived, and the vector notation [f_2, f_{3,4}, f_{5,6}] is not explained. evidence_anchors: [SRC-008] confidence: 4 actionable_suggestion: Add a worked example showing the normalization computation for the 'tabby' row, and explain the grouped-index notation f_{3,4} explicitly."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "05bd8d76d3085dbd957cefce06a50203e2804468de4689820f99b19c855084f0",
+            "id": "9d6f9a068bc4cdee4042f5a7d1215465b84da8e2c331ebd52df138bee8dc21ba",
+            "metadata": {
+              "chars": 427,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,FIG",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-FIGpolarity: strength claim: Figure 1 provides a clear, well-labelled taxonomy example that concretely illustrates the super-group retrieval steps (top-3 predictions 0,1,6; candidates A,B,D; LCA = D). evidence_anchors: [SRC-005] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "3495051806e7fed90a02fa6dea61e9653bea37ba20276876afe793aabfaebc70",
+            "id": "8ad7683d142a26bd5ee51c9106bbacd241d261615f9c6405b0b418b6a1b7fc71",
+            "metadata": {
+              "chars": 719,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG,ANL",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-FIGpolarity: weakness claim: Several figures are hard to interpret: Figure 2's caption admits the symbol-to-set mapping is only shown for one curve per figure, Figure 4 (taxonomy statistics) is referenced in the text but its two histograms are not described in the caption, and Figure 5's caption uses \"super-group hr\" (likely a typo for \"hit\"). evidence_anchors: [SRC-009, SRC-011, SRC-006] confidence: 4 actionable_suggestion: Label all curves/symbols in every figure, add descriptive captions for Figure 4's histograms, and correct the \"hr\" typo in Figure 5."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "564bb192944afbed06142c75aaeea9d3b1b5934dcc328153d8eb5f266c53b1ba",
+            "id": "af143ccea61bd0754130bf555a2a4a55c1412c304aca5ea72abe2c7c8f288d22",
+            "metadata": {
+              "chars": 637,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-FIGpolarity: weakness claim: Table 2 and Table 3 report flat hit@k and hierarchical precision@k, but the tables lack units/definitions inline and the \"Model name\" rows (e.g., \"[4] f2,f3,4,f5,6=0,100,1K\") are cryptic without cross-referencing the shrink-vector notation. evidence_anchors: [SRC-008, SRC-012] confidence: 3 actionable_suggestion: Add a legend or footnote defining the shrink-vector notation used in the model-name column, and state that hp@k is a fraction in [0,1]."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "c1430b8852a466ea5ebeb9d3d8f1884fa89bc314dc0f2b80a447b29f7e2d74aa",
+            "id": "cb33734e2fc4182e16d8d37ca2cec76915b6fe10c1cf98c9f373a725c5ed26b2",
+            "metadata": {
+              "chars": 682,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- subcategory: CLAR-WRTpolarity: weakness claim: The abstract and introduction make claims that are not clearly supported by the presented exposition—e.g., \"significant improvement ... in an order of magnitude\" is asserted in the intro but the results section reports relative improvements of 45–63%, which is not an order of magnitude. evidence_anchors: [SRC-002, SRC-012] confidence: 4 actionable_suggestion: Align the quantitative claims in the abstract/intro with the actual reported numbers, or clarify what \"order of magnitude\" refers to."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "912371265815ee008be9909c926fcd476c2b73f24c679ac850bef4846012fe2f",
+            "id": "7a1db3c29155b8f78b07c60eca9071a195750c8c4b68feaed099b004b820f2da",
+            "metadata": {
+              "chars": 267,
+              "role": "CLAR",
+              "subcategory": "REP",
+              "tags": "REP,NOT,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=REP topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- Can you provide explicit pseudocode for the super-group retrieval algorithm with all inputs, outputs, and variable definitions?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ba947d8ac27059ccdf336fffdd38a4e72065aad6fd154d7776640448b33d139d",
+            "id": "8115407c4f317a9f1514f749aecb67464e41fc1ef205279bab7487578d9121bb",
+            "metadata": {
+              "chars": 264,
+              "role": "CLAR",
+              "subcategory": "IMP",
+              "tags": "IMP,MTH",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=IMP topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- How exactly is the threshold θ in the selective-classification mechanism chosen from a target risk, and what is SR_top-1(x)?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "069365241c33d06c2882a45006875d02537762e7c5b5c0de6722e964a76b7d93",
+            "id": "32a465dfdbeff20a28ce1fa81e1ac2c3e0574a55ca5ce99bde634ff07484d6fe",
+            "metadata": {
+              "chars": 262,
+              "role": "CLAR",
+              "subcategory": "NOT",
+              "tags": "NOT,FIG",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- Can you clarify the index convention and normalization for Π, and provide a worked example for the 'tabby' row in Table 1?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "7483c5834f66f3ca253fff11c58caa91be1e4db321504003d581f442f4013a33",
+            "id": "0a07086b4d157156a4576008dac187ab6d15dc42a88dd39f70f8c2193698ef53",
+            "metadata": {
+              "chars": 241,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers]\n- What does \"order of magnitude\" improvement refer to, given the reported 45–63% relative improvements?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "9388b42fa9d40e5ed3c9e8edf722f7bc7af2a8bff7d409a65159efc5cc970686",
+            "id": "8155e684d804ff0c552be299874545fc5b8d953b6234d5aa53a1f5b4a116a488",
+            "metadata": {
+              "chars": 197,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of a PTQ method for vision transformers]\nSOURCE REVIEW ID: 827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287 ROLE: CLAR"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "01e12da619c0e4aa6926712189cd85928abd6225581b2e9e8589a7dcdc75761a",
+            "id": "5b9d0e661192a894935892b418df9b8da650e259a69a327c571b3e3ee17c68fc",
+            "metadata": {
+              "chars": 497,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,MTH,COM",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of a PTQ method for vision transformers]\nCOMPLETE SPECIALIST REVIEW: Reviewer dimension: CLAR Paper summary: The paper proposes a post-training quantization (PTQ) method for vision transformers, combining similarity-aware quantization for linear layers, ranking-aware quantization for self-attention, bias correction, and nuclear-norm-based mixed-precision bit allocation. Experiments cover ViT/DeiT classification and DETR detection."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ba8f7e80cf9f4fd14aa33469cb28997543a783c0357691b021a681f11a12bb01",
+            "id": "6cab426c0949c315afa09e942c2bc7e5f441b795487b0f73a0c6d4f5d6403419",
+            "metadata": {
+              "chars": 149,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\nDimension score (1-10): 6 Confidence (1-5): 4"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "d39a5d11ba5f56425317e21b0b8cc1912e1efdc965d92ee9cdf9619f9edc0cd1",
+            "id": "394e61b088c97e4b5d26479692313c8e071e6ae4b67770ef84f3a7f4e203ab35",
+            "metadata": {
+              "chars": 547,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,WRT,MTH",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-WRTpolarity: strength claim: The paper is organized into standard, easy-to-follow sections (Introduction, Related Works, Methodology, Experiments, Conclusion), and the methodology narrative proceeds logically from preliminaries to similarity-aware quantization, ranking-aware quantization, bias correction, and mixed-precision. evidence_anchors: [SRC-006, SRC-008, SRC-011, SRC-012] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "fc672e57085746f7ac67db7c9a4f00b94ed07e8a8f78bbe5ecf3897a4833a5c6",
+            "id": "73b8da3dc3dc149c8195fad0f68875a7d06c7993caa3fe34aabdc9dd901eb3c4",
+            "metadata": {
+              "chars": 619,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,REP,WRT,MTH",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-WRTpolarity: weakness claim: The algorithm is described only in prose; there is no pseudocode or step-by-step algorithm block for the alternating search over quantization intervals, making the procedure harder to reproduce exactly. evidence_anchors: [SRC-009, SRC-010] confidence: 4 actionable_suggestion: Add a self-contained algorithm box specifying inputs (calibration set, candidate intervals, bit-widths), the alternating update order, convergence/iteration stopping criterion, and outputs."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "72f566d309edf4bf1a015791a5bb84b0231cdddc80126d438fc412c5c3c19c3c",
+            "id": "e80a6063a1cb5785820fcb31865046724ee4433582fc4f210d5fa303f23de729",
+            "metadata": {
+              "chars": 601,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,REP,NOT",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-WRTpolarity: weakness claim: Several key implementation details are underspecified, e.g., the search-space parameters alpha, beta, and C are introduced but C is never given a value, and the initialization \"in terms of the maximum of weights or inputs\" is vague. evidence_anchors: [SRC-009, SRC-014] confidence: 4 actionable_suggestion: State the value of C, define exactly how Delta_l^W and Delta_l^X are initialized, and clarify how the candidate interval grid is constructed."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "439b91288116308b6450c4392ed250d6c429b02f6af8a572fd6a981764ab5da7",
+            "id": "147cc6b63ca49d20c755c57721f6874402632edc35e3e0a65badf7f450edc110",
+            "metadata": {
+              "chars": 525,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,WRT,NOT,FIG",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-WRTpolarity: weakness claim: Terminology is occasionally inconsistent or imprecise, e.g., \"L_ranking\" in Eq. (12) versus \"L_rank\" in the following sentence, and \"ViT-S\" appears in the text while the tables report \"DeiT-S\". evidence_anchors: [SRC-010, SRC-015] confidence: 4 actionable_suggestion: Use a single symbol for the ranking loss throughout and correct \"ViT-S\" to \"DeiT-S\" to match the tables."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "486f3c6020c203015a76065d9c801506cb6c3d607203485fe18b623a2d82a726",
+            "id": "cc67aff754eddf0d2e42e490cce6e4646aeff09051dca8231a20861dd87e0dcf",
+            "metadata": {
+              "chars": 436,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-NOTpolarity: strength claim: Core notation for the transformer forward pass (Eqs. 1-7) and the quantization function (Eq. 8) is defined and used consistently, with clear definitions of Delta, b, and the clip/round operations. evidence_anchors: [SRC-006, SRC-007, SRC-008] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "a1285adf338bb69ca649cb127a33153a50739b1c731a776aa8838c1cd304ad78",
+            "id": "ff23c5406e5d975608af8540994cc278138e11bcb543990aa067cd2b4d5db00c",
+            "metadata": {
+              "chars": 575,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,SOT",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-NOTpolarity: weakness claim: The ranking loss in Eq. (13) is not fully explained: the indices k, i, j and the roles of h and w are only loosely described, and the hinge parameter theta is not connected clearly to the margin discussion. evidence_anchors: [SRC-010] confidence: 4 actionable_suggestion: Explicitly define each index and dimension in Eq. (13), and explain how theta controls the margin and how the sign term enforces the correct ordering."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "4120066de9cdde0b448ae9de728c086cfac231d29d8e4b1a41cab0f01c7284d1",
+            "id": "215292f081305b3ec65ae46ae4debb1ad6da050e23d4ce4eb9ae90627624a9e4",
+            "metadata": {
+              "chars": 615,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-NOTpolarity: weakness claim: The mixed-precision sensitivity metric in Eq. (18) is ambiguous: Y and Y-hat are not defined in that equation, and it is unclear whether the nuclear norm and the perturbation term are computed on the attention map, the output feature, or both. evidence_anchors: [SRC-012] confidence: 4 actionable_suggestion: Define Y and Y-hat explicitly, state which tensor (attention map vs. output feature) each term refers to, and explain how Omega_i aggregates over layers."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "7ab3b1692a5cab265a1aa0d5084cb4ad7ac22ce2703027fa43d63e97c32cd6c7",
+            "id": "541c47a22c5158e9665fa4f09e8b5ca1e07bda8a0c8b79bd42ffc2db98847952",
+            "metadata": {
+              "chars": 586,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-NOTpolarity: weakness claim: The bias correction derivation (Eqs. 14-16) jumps from the expectation identity to the practical \"subtract from the layer's bias\" step without showing the intermediate algebra or clarifying the shape/aggregation of the expected error. evidence_anchors: [SRC-011] confidence: 3 actionable_suggestion: Add the intermediate derivation and specify how the expected error vector is computed from calibration data and folded into the bias."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "6a83c61c27821bb966aaa168a2f6ed98eef26caae7f37bac6aea66e09fb869d0",
+            "id": "65490f566076178b215969f1124a72874c8f40632b5be09f6717f0d0913e6c16",
+            "metadata": {
+              "chars": 630,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,FIG,MTH",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-FIGpolarity: weakness claim: Figure 1 is referenced both as the architecture diagram and as evidence for the claim that the relative order of the attention map changes after quantization, but the figure is not described in enough detail to verify this claim from the text alone. evidence_anchors: [SRC-008, SRC-010] confidence: 3 actionable_suggestion: Add a dedicated, clearly labeled sub-figure or caption text showing the pre-/post-quantization attention ordering, and describe the axes and color scale."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "24d15906e1156ec3ab8bf32090dfa20b4f56fae8986bac663e8e7a79c293ecfd",
+            "id": "f2d35837ff99b2a8dd60fbeec65a8e99ba0ce53f474a6abf93df431bfb2d626c",
+            "metadata": {
+              "chars": 454,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,CMP,WRT,FIG,MTH",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-FIGpolarity: strength claim: Tables 1-3 are well structured with clear column headers (Model, Dataset, Method, W-bit, A-bit, Model size, accuracy/mAP) and consistently mark mixed-precision entries, making the comparisons easy to read. evidence_anchors: [SRC-016, SRC-017, SRC-019, SRC-020] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "3b17c34339723900f97b271374306f786d995481a63b306418c0c2e0a4c73857",
+            "id": "b84b09a9a0efddc6dac92e423dcbd25f2d797995175957964dd57429c5209d09",
+            "metadata": {
+              "chars": 578,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,FIG",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of a PTQ method for vision transformers]\n- subcategory: CLAR-FIGpolarity: weakness claim: The paper states that the nuclear norms of attention maps and output features are shown in Figure 1, but no quantitative plot or per-layer values are provided to support the mixed-precision allocation, limiting the figure's informativeness. evidence_anchors: [SRC-012] confidence: 3 actionable_suggestion: Provide a per-layer plot of nuclear norms and the resulting bit-width assignments, with labeled axes and layer indices."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "74433cf4f9a84c67402270ae418e9534987aecdac9375a43cd04d62a5f1022c9",
+            "id": "16f6374c0b492e93317db7d52cea9bc0104abe7e8b05d6e4049a76628747bbeb",
+            "metadata": {
+              "chars": 218,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of a PTQ method for vision transformers]\n- What is the value of C (number of candidate intervals), and how exactly are Delta_l^W and Delta_l^X initialized?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ae08f66c52ecbebf45bcf99d90995fffc2f6f55ba809535661b6d4d0b00c46d9",
+            "id": "870b02164cef3c37ed1b3f942350ab1b15479e5726c51fa9e2143c0e12e0642a",
+            "metadata": {
+              "chars": 211,
+              "role": "CLAR",
+              "subcategory": "REP",
+              "tags": "REP",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=REP topic=CLAR review of a PTQ method for vision transformers]\n- Can you provide pseudocode for the alternating search, including the stopping criterion and update order?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "435f703e3c1ae157b63dc1868ba1ed90d96360518aa41ab99eaca4e772d8ac8a",
+            "id": "7e9f5221c5cd7a568be87b873bedfc009e775a350b382f19d2ac323f794bf603",
+            "metadata": {
+              "chars": 196,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of a PTQ method for vision transformers]\n- In Eq. (18), what do Y and Y-hat denote, and on which tensor is the nuclear norm computed?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "5fad5233528eabe4160818d93d0da7211b08b83606d4448e0a77281e65cab054",
+            "id": "7e9bdca63a65f15759a3626ff765c8f2b96615b66898635753f3c010a6dfada4",
+            "metadata": {
+              "chars": 183,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of a PTQ method for vision transformers]\n- Can you clarify the indices and dimensions in Eq. (13) and the role of theta?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "0c5178e3dddad6353193fec379ac512eca7e21b1c0bda71a30bc465d4a051b9b",
+            "id": "360de1f45088b5268ec0dc94ac77ada9fa0d5628b3f9d03cbb7f0f1c9c5f61c4",
+            "metadata": {
+              "chars": 213,
+              "role": "CLAR",
+              "subcategory": "FIG",
+              "tags": "FIG",
+              "topic": "CLAR review of a PTQ method for vision transformers"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=FIG topic=CLAR review of a PTQ method for vision transformers]\n- Can Figure 1 be expanded to quantitatively show the attention-order change and the per-layer nuclear norms?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "a87d6dc19607f193bf5d143aae6f041df3d3cd13dd0836b4823da0a07dceff39",
+            "id": "2ef27096cc478253bd3a3bc86322bcbe5d11f1509517b8207dbf83ad636fd644",
+            "metadata": {
+              "chars": 233,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\nSOURCE REVIEW ID: 72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd ROLE: CLAR"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "c99375816cd1face8bdb63ebe1fd4ea9e098e777c3df33b80d72feb644f05f84",
+            "id": "7abd442105d317d5c794a84ebe5b793e790ac8da96fb017aaa27210f3646598c",
+            "metadata": {
+              "chars": 884,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,FIG,PROB",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\nCOMPLETE SPECIALIST REVIEW: Reviewer dimension: CLAR Paper summary: The paper studies differentiable quantization (DQ) for DNNs and argues that the choice of quantizer parametrization is decisive for stable training and final performance. It analyzes three equivalent parametrizations for uniform quantization (U1: [b,d], U2: [b,qmax], U3: [d,qmax]) and three for power-of-two quantization, showing that the parametrization using step size and dynamic range yields bounded, decoupled gradients and a diagonal Hessian. It then formulates training under weight/activation memory constraints as a constrained optimization problem solved via penalties, and validates the approach on CIFAR-10 and ImageNet with ResNet-20, ResNet-18, and MobileNetV2."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "b77bd6059f8e31455485b684da9f878a9c0f540d4d166cba6cabf2c07a8d6038",
+            "id": "b159cba7d106dd67fb2ebf735c98c33624c73d94c203570deee143e8a7584daa",
+            "metadata": {
+              "chars": 185,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\nDimension score (1-10): 7 Confidence (1-5): 4"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "8b6feb112d6bdd2db473e44bb68e7b33695434e708685a7f27e467802e85cb16",
+            "id": "03edd674bf7b519e35c2aef3a417cba49e22f08c07f0ce6bc5e08827fbb90e62",
+            "metadata": {
+              "chars": 512,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,WRT,ANL",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-WRTpolarity: strength claim: The paper is well organized, with a clear logical flow from motivation (Sec. 1) to parametrization analysis (Sec. 2), constrained training (Sec. 3), experiments (Sec. 4), and conclusions (Sec. 5), and the contributions are explicitly enumerated. evidence_anchors: [SRC-001, SRC-004] confidence: 5 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ef5742f2b724c4e938d167fd88868e2de8ae4db8a014a8c0171aca882311258e",
+            "id": "682aaa60a2498df7dd6ff2f11c784ec93530ebfab80b0429ce94e0c5adf60d75",
+            "metadata": {
+              "chars": 487,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-WRTpolarity: strength claim: The core argument that directly learning the bitwidth is suboptimal and that step size plus dynamic range is the preferred parametrization is stated repeatedly and consistently, making the central message easy to follow. evidence_anchors: [SRC-001, SRC-008] confidence: 5 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "88a9ed557b5a9d6b94e4dc31947f4a9b8a86d653f077112d144a94570aca8d7b",
+            "id": "5d546776a376a68c6f73eec2cdb66b280851b46d17fdf59747613e340ba48fc1",
+            "metadata": {
+              "chars": 841,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-WRTpolarity: weakness claim: The notation for the three parametrizations is introduced with inconsistent labeling between the uniform and power-of-two cases: the power-of-two cases are referred to as \"P3\" in the text and figure captions but the corresponding parametrization labels are not consistently enumerated (e.g., \"P1\"/\"P2\" are never explicitly named), which can confuse readers mapping the uniform U1–U3 discussion onto the power-of-two case. evidence_anchors: [SRC-009, SRC-010] confidence: 3 actionable_suggestion: Explicitly name and enumerate the power-of-two parametrizations (e.g., P1, P2, P3) in the text and in the figure captions so they parallel the U1–U3 naming."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ad0590be5b8cb89bef08700c22e696bf011faf222babe1def999c2bd51c865b8",
+            "id": "10145b941b8ee4cb358067af616269f1fcfd5e3470990c01ee8f85bfef430108",
+            "metadata": {
+              "chars": 633,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,REP,CMP",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-WRTpolarity: weakness claim: The description of the experimental setup for the CIFAR-10 parametrization comparison is dense and mixes initialization details, learning-rate schedules, and bitwidth initialization in a single paragraph, making it hard to extract the exact protocol. evidence_anchors: [SRC-012] confidence: 3 actionable_suggestion: Break the setup into a short bulleted list (initialization, schedule, initial bitwidth, constraints) to improve reproducibility."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "7dfd88220d1690ccce2268b31dd7475d463ac563a28b2f451a66ae54fe63ce24",
+            "id": "ab0d36a80607501b7df75b3ce77cba2227c6a9c6c81d43197c7d1cad0d8404ca",
+            "metadata": {
+              "chars": 450,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA,WRT,NOT",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-NOTpolarity: strength claim: The paper clearly defines its notation upfront (scalars, vectors, matrices, tensors, floor/ceiling, Dirac delta) and consistently uses it, which aids readability of the subsequent derivations. evidence_anchors: [SRC-004] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "f8d2870d114fad7086334240af062497f7c74e0edf3c502c1b429e770911571e",
+            "id": "ee3e922a286f5ae9877613a8d3860848d749d93850d0e9820a51a82ac4ffb070",
+            "metadata": {
+              "chars": 704,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-NOTpolarity: weakness claim: The gradient expressions in Eq. (3a)–(3c) and Eq. (6) are presented with limited step-by-step derivation, and the transition from the exact derivative to the STE-based derivative is only briefly justified, so a reader must reconstruct intermediate steps. evidence_anchors: [SRC-005, SRC-006, SRC-007] confidence: 4 actionable_suggestion: Add a short derivation appendix or inline intermediate steps showing how each partial derivative in Eq. (3a)–(3c) and Eq. (6) is obtained from Eq. (1) and Eq. (4) under the STE."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "eddc16f8a5ace3046adcc9682dde647aa6d5d4ef24f9853597846dca8e64f067",
+            "id": "59d2e8acded5b8980aedb22e8bc84e92e36f6b1e72862567df0f66780ff0fa63",
+            "metadata": {
+              "chars": 654,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-NOTpolarity: weakness claim: The Hessian argument relies on an outer-product approximation that is stated but not fully justified, and the claim that the Hessian is diagonal for U3 is asserted with only a brief explanation, leaving the mathematical reasoning under-explained. evidence_anchors: [SRC-008] confidence: 3 actionable_suggestion: Expand the Hessian discussion with the explicit form of the outer-product approximation and a short proof sketch that the expectation is diagonal for U3."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "0392a6b9dbaa683608beb63a94aada30f64e8e5b6178cd7e505c62a5fa7755ee",
+            "id": "342a4e4bc48d219f5917acc5e7dc8548d6548555ef71e9ec42f2a46e86e7606c",
+            "metadata": {
+              "chars": 610,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-NOTpolarity: weakness claim: The bitwidth inference formulas in Sec. 4 (b(θ_U) and b(θ_P)) are given without derivation, and the relationship qmax = 2^{2^{b-1}-1} qmin for power-of-two quantization is stated without explanation, which may confuse readers. evidence_anchors: [SRC-009, SRC-018] confidence: 3 actionable_suggestion: Provide a brief derivation or intuition for the bitwidth inference formulas and the power-of-two parameter relationship."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "d7888218b1756b6d7a1777bdf705c4890fd6e0d20965b9900d2ca894b278d2a5",
+            "id": "dc1f751e8b81b4ef3fbe33bc4f2db3b96bf5e56020ce39a7e61509682e4cd615",
+            "metadata": {
+              "chars": 544,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,STA,FIG",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-FIGpolarity: strength claim: Figures 1–3 effectively illustrate the central theoretical claim: Fig. 1 shows the maximum gradient norm across parametrizations, Fig. 2 shows coupled vs. decoupled partial derivatives, and Fig. 3 shows convergence of MSE, all directly supporting the U3/P3 conclusion. evidence_anchors: [SRC-005, SRC-008, SRC-010] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "0bbf0cc4d24b2e14f9e6f9ee489a3cb73a98b2c5f0d9e4444f2f965c6b4c7671",
+            "id": "a7c21fadc90cf0a69e9b6abcd9ef32c0fcfb0fd26e6da455c187c62b7307077c",
+            "metadata": {
+              "chars": 621,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG,ANL",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-FIGpolarity: weakness claim: Figure 5, which visualizes the learned weight bitwidth assignment over layers, is described only briefly in the text and the caption does not specify the axis meanings or the color encoding, limiting its standalone interpretability. evidence_anchors: [SRC-021] confidence: 3 actionable_suggestion: Add axis labels and a color legend to Fig. 5, and clarify in the caption what each bar/color represents (layer index, bitwidth value)."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ebabec7be7801fb03956f3427c038ec4e73164d9639bcc8b7f87318a87e1ff55",
+            "id": "b11b4876f45196f0ecfde4d768e57133f5a0947ee16a40fb952041aa5e198f39",
+            "metadata": {
+              "chars": 598,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-FIGpolarity: weakness claim: Table 2 uses compact notation (C_l^mul, C_l^add, S_l^w, S_l^x) that is defined only in the caption and body text, and the table's column headers are terse, which may slow comprehension for readers skimming the memory-constraint section. evidence_anchors: [SRC-016] confidence: 3 actionable_suggestion: Expand the table headers or add a short legend directly beneath Table 2 to make the symbols self-contained."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "04216a3966230b205cf183a8397f963c7e5683107ffb26c455423b8c5a48c3b6",
+            "id": "d2a10bab6459560e99758d6bfd3bcd46579b4507de226b4a45095da7dd50692c",
+            "metadata": {
+              "chars": 615,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,REP,FIG,DOM",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- subcategory: CLAR-FIGpolarity: neutral claim: Table 3 and Table 4 are information-dense and pack many conditions (bitwidth, qmax, size, error) into single rows, which is informative but requires careful reading to map each row to its constraint configuration. evidence_anchors: [SRC-011, SRC-019] confidence: 3 actionable_suggestion: Consider splitting the tables or adding a column that explicitly names the constraint used (e.g., \"(8a)\", \"(8a)+(8b)\") to reduce ambiguity."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "f54f56af5e124ac4424c93f6e89addd41fe1890f9b3a9f843b2fa7f0e751df56",
+            "id": "17af03eea5f375dfac9a1a5d8dbb4d4d49b881a4d12ff20cd8bf0e0974facb81",
+            "metadata": {
+              "chars": 288,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you provide explicit derivations for the gradient expressions in Eq. (3a)–(3c) and Eq. (6), and for the bitwidth inference formulas in Sec. 4?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "63b5ff43ee2d984ee14cc8aac45da5e4fc9c2906b7d0a6ed91c4908faac523dd",
+            "id": "b31a876c1855696bf3e64743ad1828f76be6c997bae044665bfeff42dee6df53",
+            "metadata": {
+              "chars": 270,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you clarify the naming of the power-of-two parametrizations so they parallel the U1–U3 labels used for uniform quantization?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "21f8b60db4ea48ad0ba47edadeb6315f14a42103da12b793e85a58d6b65efaea",
+            "id": "8658074e1ebb61e89246a4610afc92bd8dbfaef7ecbdec1acd58ab21bcaa91a5",
+            "metadata": {
+              "chars": 261,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you expand the Hessian discussion to justify the outer-product approximation and the diagonal-Hessian claim for U3?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "84ebdcbac1c9ccdb487beda60843489d211bbcd1a727f0d2205035b1fa2914c2",
+            "id": "8c5c1984dac97f04ebb51fd084d6892fdf074187a3ff72ca9847ffc18bb495d7",
+            "metadata": {
+              "chars": 231,
+              "role": "CLAR",
+              "subcategory": "FIG",
+              "tags": "FIG",
+              "topic": "CLAR review of differentiable quantization paper: writing, notation, and figure clarity"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=FIG topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you improve the captions and labels of Fig. 5 and Table 2 so they are self-contained?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "a0aa058729549417f620629f705332765847346f5239da1d28f13cdd4712bc61",
+            "id": "f9ef4fb696ca672e166118a9cca39e9ada709ca00556c61156fc18f7dfc0a7ae",
+            "metadata": {
+              "chars": 197,
+              "role": "CLAR",
+              "subcategory": "GEN",
+              "tags": "",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of SPN/MPN generative autoencoder paper]\nSOURCE REVIEW ID: 2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e ROLE: CLAR"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "ae75c30b02631ae4563993b47ed8eb0d3c99de82c8e9c5f90d44483d8e3ac84c",
+            "id": "ed0152bdd91864d0d1065e6df4ca84339ff91129c03c730d33aa5cd313d00c0f",
+            "metadata": {
+              "chars": 753,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,EXP,DOM,SOT,ANL",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of SPN/MPN generative autoencoder paper]\nCOMPLETE SPECIALIST REVIEW: Reviewer dimension: CLAR Paper summary: The paper proposes using Sum-Product Networks (SPNs) as hierarchical feature extractors for unsupervised representation learning, and their Max-Product Network (MPN) counterparts as decoders that can reconstruct inputs via approximate MPE inference, effectively acting as \"generative autoencoders.\" It characterizes conditions under which MPNs are perfect encoder-decoders (Propositions 1 and 2), describes encoding/decoding procedures including handling of incomplete embeddings, and evaluates the approach on multi-label classification benchmarks against RBMs, MADEs, and MANIAC."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "e055c83a2fc53f0a0ae77b960209a8548f4aef73aae9a30a48558e95d342f536",
+            "id": "33bdbacbecd79cfdc2e8bc525e435a84ac9207e30997bcfe3b1df86a85eab449",
+            "metadata": {
+              "chars": 149,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\nDimension score (1-10): 6 Confidence (1-5): 4"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "b1ca465fdfb185332cca58342d25dc5c6a40ce389f08fc790d7d8c0071b0b215",
+            "id": "4e88c72c984ee258694eedc302d8fcbb3247af6e1fb081c55bdd9cc1efae09dc",
+            "metadata": {
+              "chars": 479,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,WRT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-WRTpolarity: strength claim: The paper is well organized, with a clear narrative arc from motivation (GL vs. RL) through SPN/MPN background, encoding, decoding, experiments, and conclusion, and the research questions Q1–Q3 are explicitly stated and revisited. evidence_anchors: [SRC-001, SRC-003, SRC-004, SRC-016] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "eeedd3868eee167ea5b9b19b7b8b09c8ef2c14a2cee0be37f67f3bdf59112f65",
+            "id": "c97fb824eeef469482c8c377ac07e6e0acb1e878a1d099230a415f73407469d9",
+            "metadata": {
+              "chars": 719,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,REP,MTH",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-WRTpolarity: weakness claim: The decoding procedure is central to the paper's contribution, yet its pseudocode is deferred to Appendix A and is not present in the main text, so the main-text description of the algorithm is incomplete for a reader trying to follow the procedure step-by-step. evidence_anchors: [SRC-014, SRC-015] confidence: 4 actionable_suggestion: Include a compact pseudocode block (or numbered step list) for the full decoding procedure in the main text, with clearly named inputs (embedding e, MPN M) and outputs (reconstruction x̂), rather than only referencing Appendix A."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "e96a3857937cd43fdc50ff39852f4822e97fde688e931730a1c762decdf640ff",
+            "id": "1c86f7098f486062170f5a9182161f900e07179957ac442d1d8de52c1a753482",
+            "metadata": {
+              "chars": 737,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,REP,FIG,DAT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-WRTpolarity: weakness claim: Several key experimental details are relegated to appendices (dataset statistics in Appendix B, structural statistics in Appendix D, learning choices in Appendix E.1, full metric results in Appendix E.3), which makes the main-text experimental section hard to assess on its own. evidence_anchors: [SRC-016, SRC-017, SRC-018] confidence: 4 actionable_suggestion: Move a minimal but self-contained summary of dataset statistics, embedding sizes, and hyperparameter choices into the main text (or a compact main-text table) so the experimental setup is reproducible without the appendix."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "eb2d8fa8d8974d0f1a7b832d24e94f05d326dbc7bcef5a1b3a6b0f06db6be0b0",
+            "id": "85fded5d4a3b951591c7e57324fc7f894751e9d8cce4d3bd530b0e37f8dd730f",
+            "metadata": {
+              "chars": 650,
+              "role": "CLAR",
+              "subcategory": "MET",
+              "tags": "MET,EXP,STA,WRT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=MET topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-WRTpolarity: weakness claim: Terminology is occasionally used loosely or inconsistently, e.g. \"kingclass\" (likely \"king-class\"/\"king\" typo), \"superpassing\" for \"surpassing,\" and the interchangeable use of \"SPN/MPN representations\" without always specifying which network produced the embedding. evidence_anchors: [SRC-002, SRC-018] confidence: 3 actionable_suggestion: Proofread for typos and consistently qualify embeddings as SPN-derived or MPN-derived at each usage, especially in the experiments section where both appear."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "bca9efa9924a3f15ee8a974e183439f39ec07b23d8301f54506ca114b5d8e653",
+            "id": "0a30a1a9f2c1b357cfeec4a8045acbc45e8583a7c3c2ccf749ab9461f89b497d",
+            "metadata": {
+              "chars": 482,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-NOTpolarity: strength claim: Core notation is introduced carefully and consistently: RVs in upper case, values in lower case, boldface for sets, the restriction operator x|_Y, the scope function sc(·), children ch(n), sum weights w_nc, and the node sets S^⊕/S^⊗ are all defined before use. evidence_anchors: [SRC-005] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "15baf4b37c24ee80139ca5029848b951a340c36c541b8eaa0495b8e80718b07e",
+            "id": "af94c9ccf79259c07f97d8860830294b41bb6553ed8e9f37fbd7f353b477ba9b",
+            "metadata": {
+              "chars": 672,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-NOTpolarity: weakness claim: The MPE objective in Eq. (1) is written as argmax over q~Q of p(o,q), but the surrounding text mixes the query/observation notation (Q, O) with the earlier x|_Y restriction notation without explicitly reconciling them, which can confuse the reader about what is being maximized. evidence_anchors: [SRC-007] confidence: 3 actionable_suggestion: Add a one-sentence clarification tying Eq. (1) to the restriction notation, e.g. stating explicitly that q ranges over assignments to Q and o is the observed restriction x|_O."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "44d8ac7562ebeee71d9ea636febb7c3e7c9b51b6189693c44de26981b0f3099e",
+            "id": "135a29e65a3965d0766f252c62a67f04c77c1ef37fb66a7276076d796336e27a",
+            "metadata": {
+              "chars": 624,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-NOTpolarity: weakness claim: The leaf decoder definition uses a distance D(φ_n(u) || f_{M_n}(x)) with a \"||\" symbol that is not defined (it is later instantiated as L1 |φ_n(u) − f_{M_n}(x)|), leaving the general notation ambiguous. evidence_anchors: [SRC-013, SRC-014] confidence: 3 actionable_suggestion: Define D explicitly (e.g. as a divergence/distance between a distribution value and an activation) and state that the \"||\" is notational shorthand, or replace it with a clearly defined operator."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "e88389a493d733cbc8e90d2e5864621917a224f0c1b075c8e2b53eb3f026f15d",
+            "id": "7b747c819e5b3991ba1b99c1cddf002c6832fd160fe6cfeb777d4ef8f7ede1d9",
+            "metadata": {
+              "chars": 496,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,FIG,COM",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-FIGpolarity: strength claim: Figure 1 is informative and well-integrated: it shows the SPN, its MPN conversion, the bottom-up evaluation, and the top-down MPE path, with a color legend (orange inner / blue leaf activations, violet/purple leaves) that directly supports the encoding/decoding explanation. evidence_anchors: [SRC-006] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "c03d74747a892272374c447a5991d4caf9ac74d78d2041a97e2fca6ced90c7d8",
+            "id": "0eac13559297da8aff6605707074108bdddbb23e184a282d7e891f104da689e5",
+            "metadata": {
+              "chars": 432,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,NOT,FIG",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-FIGpolarity: strength claim: Figure 2 effectively visualizes learned SPN filters as MPE reconstructions at different scope lengths, and the checkerboard pattern for out-of-scope pixels is a clear, well-explained visual convention. evidence_anchors: [SRC-010, SRC-011] confidence: 4 actionable_suggestion: N/A"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "967ad2999a296956813f2decb37756ddb534cadd1ae04b1e5c53088eb0616630",
+            "id": "1abf33a0d805bca8d7d5692f4ddc49819cf2b73cac509deaf0dd42080c040124",
+            "metadata": {
+              "chars": 716,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,STA,FIG,PROB,MTH",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-FIGpolarity: weakness claim: Table 1 is dense and hard to parse: it mixes multiple experimental settings (X→Y, X→E_Y, E_X→E_Y, kNN variants) in one table with repeated row labels (e.g. \"MPNfull\", \"MPNinner\", \"MADEh=200\" appear in multiple row groups) and no visual separators or sub-headers, making it difficult to map rows to settings. evidence_anchors: [SRC-019, SRC-020, SRC-021] confidence: 4 actionable_suggestion: Split Table 1 into separate tables per setting (or add explicit sub-header rows and horizontal rules), and disambiguate repeated model names with setting-specific suffixes."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "3cfd1aba1a454b63c5d13f87f5ab3e1d014fd60dda9d0f8ec2129b091e05d474",
+            "id": "fba314caa83df5b65b0790f81f8f10534bca4f7c1487f45b8845e51f081d12bf",
+            "metadata": {
+              "chars": 638,
+              "role": "CLAR",
+              "subcategory": "STA",
+              "tags": "STA,CMP,FIG",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=STA topic=CLAR review of SPN/MPN generative autoencoder paper]\n- subcategory: CLAR-FIGpolarity: weakness claim: The main text reports only EXACT MATCH results and defers JACCARD and HAMMING to Appendix E.3, so the main-text visual evidence for the paper's claims is partial and the reader cannot verify the \"all measures\" claims from the main text alone. evidence_anchors: [SRC-018, SRC-022] confidence: 3 actionable_suggestion: Include at least a compact summary table of average ranks across all three metrics in the main text, so the central comparative claim is supported without the appendix."
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "f4639cad50e86946d65d90a8c94c4da96c53f6bf432a52b615070b5b2f618c7a",
+            "id": "f424c09fc9c2ecfc22b0cff896bda94a5d6499cf71d3fdbcd3230e0dc683f0df",
+            "metadata": {
+              "chars": 250,
+              "role": "CLAR",
+              "subcategory": "REP",
+              "tags": "REP",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=REP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- Can you provide the full decoding pseudocode in the main text with explicit inputs, outputs, and variable names, rather than only in Appendix A?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "9477989c99213a80d88e93ce36105dfa324578df6adf4fa2f38ad99676acc81f",
+            "id": "d4fb961a5941faa92fb6cd02ca106637af5933e3e0f1116cb6520ad1dcc6e09a",
+            "metadata": {
+              "chars": 264,
+              "role": "CLAR",
+              "subcategory": "NOT",
+              "tags": "NOT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review of SPN/MPN generative autoencoder paper]\n- How exactly is the distance D(·||·) in the leaf decoder defined in general, and is the \"||\" notation intended as a divergence or a simple absolute difference?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "b01171e16a7f31897d0d92eb9f04288eed75eb34a4852d54b75337dcc5cfc959",
+            "id": "6d7bc338dc678e8bd388d470b554701e5094d44f752fe5ed9de7ed3a37338608",
+            "metadata": {
+              "chars": 233,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,WRT,FIG,PROB,MTH",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- Can Table 1 be restructured so that each experimental setting is visually separated and repeated model names are disambiguated?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "744198f6eee31a634ac5ae70f6c1dbeb2dac0c58764428b109a6dd6ab1a21b85",
+            "id": "7a694e6c760a32dfec591492f6744db5c2a9c9e98f46b50ca9deaf3b2cc53cbd",
+            "metadata": {
+              "chars": 253,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- Which embedding (SPN vs. MPN) produces the representations in each reported result, and can this be stated consistently throughout the experiments?"
+          },
+          {
+            "embedding_dimension": 4096,
+            "embedding_reconstruction": "toolkit_embed_text_v1",
+            "embedding_sha256": "354b78bad823cbe569bd3fce982818ded6cbc924d08d773da5792f624ddd97c4",
+            "id": "4f854babc07188b447580ea519c8220ac5f52495f430c44fbc4f1551d8058fde",
+            "metadata": {
+              "chars": 252,
+              "role": "CLAR",
+              "subcategory": "EXP",
+              "tags": "EXP,DAT",
+              "topic": "CLAR review of SPN/MPN generative autoencoder paper"
+            },
+            "text": "[REVIEW EXPERIENCE role=CLAR subcategory=EXP topic=CLAR review of SPN/MPN generative autoencoder paper]\n- Can the essential dataset statistics, embedding sizes, and hyperparameter choices be summarized in the main text to make the setup self-contained?"
+          }
+        ]
+      }
+    },
+    "knowledge_base_state": {
+      "collection": {
+        "__mstar_type__": "collection",
+        "name": "review_experience_v5"
+      },
+      "role_counts": {
+        "CLAR": 73
+      },
+      "seen": {
+        "__mstar_type__": "set",
+        "items": [
+          "03edd674bf7b519e35c2aef3a417cba49e22f08c07f0ce6bc5e08827fbb90e62",
+          "0a07086b4d157156a4576008dac187ab6d15dc42a88dd39f70f8c2193698ef53",
+          "0a30a1a9f2c1b357cfeec4a8045acbc45e8583a7c3c2ccf749ab9461f89b497d",
+          "0eac13559297da8aff6605707074108bdddbb23e184a282d7e891f104da689e5",
+          "10145b941b8ee4cb358067af616269f1fcfd5e3470990c01ee8f85bfef430108",
+          "135a29e65a3965d0766f252c62a67f04c77c1ef37fb66a7276076d796336e27a",
+          "147cc6b63ca49d20c755c57721f6874402632edc35e3e0a65badf7f450edc110",
+          "16f6374c0b492e93317db7d52cea9bc0104abe7e8b05d6e4049a76628747bbeb",
+          "17af03eea5f375dfac9a1a5d8dbb4d4d49b881a4d12ff20cd8bf0e0974facb81",
+          "1abf33a0d805bca8d7d5692f4ddc49819cf2b73cac509deaf0dd42080c040124",
+          "1c86f7098f486062170f5a9182161f900e07179957ac442d1d8de52c1a753482",
+          "215292f081305b3ec65ae46ae4debb1ad6da050e23d4ce4eb9ae90627624a9e4",
+          "285ea25c0ece660a514dbd5d9d5a1332408e63cf6be0e56d31706bd4c9a4aced",
+          "2ef27096cc478253bd3a3bc86322bcbe5d11f1509517b8207dbf83ad636fd644",
+          "32a465dfdbeff20a28ce1fa81e1ac2c3e0574a55ca5ce99bde634ff07484d6fe",
+          "33bdbacbecd79cfdc2e8bc525e435a84ac9207e30997bcfe3b1df86a85eab449",
+          "342a4e4bc48d219f5917acc5e7dc8548d6548555ef71e9ec42f2a46e86e7606c",
+          "360de1f45088b5268ec0dc94ac77ada9fa0d5628b3f9d03cbb7f0f1c9c5f61c4",
+          "394e61b088c97e4b5d26479692313c8e071e6ae4b67770ef84f3a7f4e203ab35",
+          "3d9458e6e555ea1fe073b6e89b4c8aaedb2ea85d2902dd61e8cad550908dda75",
+          "4e88c72c984ee258694eedc302d8fcbb3247af6e1fb081c55bdd9cc1efae09dc",
+          "4f854babc07188b447580ea519c8220ac5f52495f430c44fbc4f1551d8058fde",
+          "541c47a22c5158e9665fa4f09e8b5ca1e07bda8a0c8b79bd42ffc2db98847952",
+          "59d2e8acded5b8980aedb22e8bc84e92e36f6b1e72862567df0f66780ff0fa63",
+          "5b9d0e661192a894935892b418df9b8da650e259a69a327c571b3e3ee17c68fc",
+          "5d546776a376a68c6f73eec2cdb66b280851b46d17fdf59747613e340ba48fc1",
+          "61da2129210d6f950d6ca1d02ad28f92e1619733cef6739e6055a3d050764730",
+          "65490f566076178b215969f1124a72874c8f40632b5be09f6717f0d0913e6c16",
+          "65d65027bee776f45eb9ffd717b15c11d3e735b67a66773295715b6b8215f8a6",
+          "682aaa60a2498df7dd6ff2f11c784ec93530ebfab80b0429ce94e0c5adf60d75",
+          "6cab426c0949c315afa09e942c2bc7e5f441b795487b0f73a0c6d4f5d6403419",
+          "6d7bc338dc678e8bd388d470b554701e5094d44f752fe5ed9de7ed3a37338608",
+          "707cfe6f7c0b100dba58f973b76178a1121f92b6b478d5c3f2ef0eb913b4470b",
+          "73b8da3dc3dc149c8195fad0f68875a7d06c7993caa3fe34aabdc9dd901eb3c4",
+          "7a1db3c29155b8f78b07c60eca9071a195750c8c4b68feaed099b004b820f2da",
+          "7a694e6c760a32dfec591492f6744db5c2a9c9e98f46b50ca9deaf3b2cc53cbd",
+          "7abd442105d317d5c794a84ebe5b793e790ac8da96fb017aaa27210f3646598c",
+          "7b747c819e5b3991ba1b99c1cddf002c6832fd160fe6cfeb777d4ef8f7ede1d9",
+          "7e9bdca63a65f15759a3626ff765c8f2b96615b66898635753f3c010a6dfada4",
+          "7e9f5221c5cd7a568be87b873bedfc009e775a350b382f19d2ac323f794bf603",
+          "8115407c4f317a9f1514f749aecb67464e41fc1ef205279bab7487578d9121bb",
+          "8155e684d804ff0c552be299874545fc5b8d953b6234d5aa53a1f5b4a116a488",
+          "85fded5d4a3b951591c7e57324fc7f894751e9d8cce4d3bd530b0e37f8dd730f",
+          "8658074e1ebb61e89246a4610afc92bd8dbfaef7ecbdec1acd58ab21bcaa91a5",
+          "870b02164cef3c37ed1b3f942350ab1b15479e5726c51fa9e2143c0e12e0642a",
+          "8ad7683d142a26bd5ee51c9106bbacd241d261615f9c6405b0b418b6a1b7fc71",
+          "8c5c1984dac97f04ebb51fd084d6892fdf074187a3ff72ca9847ffc18bb495d7",
+          "9d6f9a068bc4cdee4042f5a7d1215465b84da8e2c331ebd52df138bee8dc21ba",
+          "a7c21fadc90cf0a69e9b6abcd9ef32c0fcfb0fd26e6da455c187c62b7307077c",
+          "ab0d36a80607501b7df75b3ce77cba2227c6a9c6c81d43197c7d1cad0d8404ca",
+          "af143ccea61bd0754130bf555a2a4a55c1412c304aca5ea72abe2c7c8f288d22",
+          "af94c9ccf79259c07f97d8860830294b41bb6553ed8e9f37fbd7f353b477ba9b",
+          "b11b4876f45196f0ecfde4d768e57133f5a0947ee16a40fb952041aa5e198f39",
+          "b159cba7d106dd67fb2ebf735c98c33624c73d94c203570deee143e8a7584daa",
+          "b31a876c1855696bf3e64743ad1828f76be6c997bae044665bfeff42dee6df53",
+          "b4f2661ede9ea286942b99d9bbe36bfeaa33630bc62253d584242bcbe01e68ce",
+          "b84b09a9a0efddc6dac92e423dcbd25f2d797995175957964dd57429c5209d09",
+          "c25af91b0ce2e625e8ecaadf8154029802c3837b37b496e68b92dee93fa2fe1e",
+          "c97fb824eeef469482c8c377ac07e6e0acb1e878a1d099230a415f73407469d9",
+          "cb33734e2fc4182e16d8d37ca2cec76915b6fe10c1cf98c9f373a725c5ed26b2",
+          "cc67aff754eddf0d2e42e490cce6e4646aeff09051dca8231a20861dd87e0dcf",
+          "cf1182f009fbf7f7bc14e6e3874b2c8357b5254d3e9396d542f193024f688fb2",
+          "d2a10bab6459560e99758d6bfd3bcd46579b4507de226b4a45095da7dd50692c",
+          "d4fb961a5941faa92fb6cd02ca106637af5933e3e0f1116cb6520ad1dcc6e09a",
+          "dc1f751e8b81b4ef3fbe33bc4f2db3b96bf5e56020ce39a7e61509682e4cd615",
+          "e80a6063a1cb5785820fcb31865046724ee4433582fc4f210d5fa303f23de729",
+          "ed0152bdd91864d0d1065e6df4ca84339ff91129c03c730d33aa5cd313d00c0f",
+          "ee3e922a286f5ae9877613a8d3860848d749d93850d0e9820a51a82ac4ffb070",
+          "f2d35837ff99b2a8dd60fbeec65a8e99ba0ce53f474a6abf93df431bfb2d626c",
+          "f424c09fc9c2ecfc22b0cff896bda94a5d6499cf71d3fdbcd3230e0dc683f0df",
+          "f9ef4fb696ca672e166118a9cca39e9ada709ca00556c61156fc18f7dfc0a7ae",
+          "fba314caa83df5b65b0790f81f8f10534bca4f7c1487f45b8845e51f081d12bf",
+          "ff23c5406e5d975608af8540994cc278138e11bcb543990aa067cd2b4d5db00c"
+        ]
+      },
+      "toolkit": {
+        "__mstar_type__": "toolkit"
+      }
+    },
+    "snapshot_version": "mstar-memory-snapshot-v2",
+    "sqlite_dump": [
+      "BEGIN TRANSACTION;",
+      "COMMIT;"
+    ]
+  },
+  "snapshot_id": "fab639f1012c970c016dc7219f78f6d8a19a079f2f7bb96db35f20ae7a2cc841",
+  "snapshot_protocol": "research-v2-memory-snapshot-v1",
+  "source_evaluation_ids": [],
+  "source_review_ids": [
+    "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692",
+    "827eee33fde41b718a94f12e219542d620e031be78f7d2419d1454e7fe753287",
+    "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd",
+    "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e"
+  ]
+}

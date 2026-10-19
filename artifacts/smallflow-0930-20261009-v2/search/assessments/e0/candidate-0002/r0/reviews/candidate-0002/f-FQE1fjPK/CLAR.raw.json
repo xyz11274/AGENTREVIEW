@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:37:13.778083+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "fab639f1012c970c016dc7219f78f6d8a19a079f2f7bb96db35f20ae7a2cc841",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus stochastic local search) and #SAT (via learning the Bethe approximation of the partition function). The paper motivates the approach, rewrites BP for satisfiability, defines a new bipartite graph representation with assignment and clause nodes, presents a message-passing scheme with neural operators, and reports experiments on SATLIB and BIRD benchmarks.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from motivation (interpretability of neural SAT solvers) through preliminaries, methodology, experiments, related work, and discussion, and the prose is generally concise and readable.\n  evidence_anchors: [SRC-001, SRC-002, SRC-003, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The methodology is presented in a logical progression—rewriting BP for satisfiability, then introducing the graph representation, then the message-passing scheme, then SAT and #SAT objectives—which makes the framework easy to follow step by step.\n  evidence_anchors: [SRC-007, SRC-008, SRC-010, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The message-passing equations (6)-(7) are described in prose but no self-contained pseudocode or algorithm block is provided, so a reader cannot easily trace the full training/inference workflow (initialization, iteration count, belief computation, and how marginals feed the SLS solver) without reconstructing it from scattered text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a compact algorithm box (or pseudocode) covering initialization of h_c2a/h_a2c, the T-iteration update loop, belief/marginal computation, and the SLS initialization step, with clearly named inputs and outputs.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The enumeration subscript notation \"x_a^* \\ x_i\" is used in Equations (5), (7), and (10) but its precise semantics (which assignments are enumerated, and the \"at least one satisfying edge\" constraint) is only explained in prose after the equations, which can confuse readers following the math.\n  evidence_anchors: [SRC-007, SRC-009]\n  confidence: 4\n  actionable_suggestion: Define the enumeration operator formally at first use (e.g., as a set over satisfying assignments of clause a with X_i fixed) and reference it consistently.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core notation is introduced before use and used consistently: factor graph joint distribution and partition function Z (Eq. 1), BP messages m_{i→a}/m_{a→i} and beliefs b_i/b_a (Eqs. 2-3), Bethe free energy F (Eq. 4), and the neural embeddings m_{i→a}(x_i)/m_{a→i}(x_i) with operators A_1, A_2, A_3.\n  evidence_anchors: [SRC-005, SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The normalization constant z_{i→a}^{(k)} in Equation (5) is introduced with a constraint (sum of exp equals 1) but its role relative to the neural operator A_2 in Equation (6) is not fully reconciled, leaving a gap between the BP rewrite and the neural generalization.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 3\n  actionable_suggestion: Explicitly state how z_{i→a}^{(k)} corresponds to the normalization function A_2(a,b)=a−log(exp(a)+exp(b)) in the BP special case, and clarify whether NSNet retains an analogous normalization.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The derivation of the unsupervised SAT loss in Equation (9) jumps from the Bayesian framing to the per-clause product decomposition without explaining the independence assumption that licenses factoring P_θ(S=1) over clauses.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a sentence stating the (approximate) independence assumption across clauses and justify why the product decomposition is a reasonable surrogate objective.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 (pipeline overview) and Figure 2 (graph representation of a concrete CNF formula with solid/dashed edges for satisfying/dissatisfying assignments) are informative and directly support understanding of the framework and the new graph encoding.\n  evidence_anchors: [SRC-001, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is terse (\"RMSE between estimated log countings and ground truth for each solver on the BIRD benchmark\" / \"Cactus plots of runtime\"), and the figure lacks axis-label detail and category legend explanation in the caption, making it not fully self-contained.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define axes, units, the meaning of each curve/color, and the number of instances, so the figure is interpretable without the main text.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 reports accuracy across many iteration counts and training regimes but the caption does not explain the \"Learning\" column values (N/A, Supervised, Unsupervised) or what T_best represents beyond a brief phrase, reducing standalone readability.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Make Table 1 self-contained by defining the Learning categories and T_best in the caption, and clarify whether reported numbers are single runs or averaged.\n\nKey questions for the authors:\n- Can you provide a self-contained algorithm/pseudocode block for the full NSNet training and inference pipeline, including initialization, the T-iteration loop, belief computation, and SLS initialization?\n- How exactly does the normalization constant z_{i→a}^{(k)} in Equation (5) map to the neural operator A_2 in Equation (6), and is any normalization retained in NSNet?\n- What independence assumption justifies the per-clause product decomposition in Equation (9), and how sensitive is training to it?\n- Can the captions of Figure 3 and Table 1 be expanded so each is interpretable without the main text (axes, units, legends, and column definitions)?\n- Can the enumeration subscript x_a^* \\ x_i be defined formally at first use to avoid ambiguity in Equations (5), (7), and (10)?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d60afb463c02df95ad7447106fd8bcc0447e5f5096e774dc35cdc216a40fd97f",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "075ccf1ef165a9a3da3cbe1c4fff80fc927c709c18af119f3b885b1d7f9ad82d"
+  },
+  "review_plan_identity_sha256": "f2ca82f185154490e3e1f3c44e41c2fa22c31a14e0e8f7fa299a6f75026d81b5",
+  "role": "CLAR",
+  "run_id": "candidate-0002"
+}

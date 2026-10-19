@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:09:51.905576+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "a3764ddd9d1a367a9bcdc6bfffa2769fe97e379dfc7e5f8ad3afe7cdf6b8cfe7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a purely theoretical NeurIPS 2022 submission on learning Linear Sorting Functions (LSFs) under bounded (Massart-style) noise with Gaussian marginals. It provides efficient non-proper and proper algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The paper contains no human-subjects experiments, no datasets, and no code; it is a mathematical/algorithmic contribution. The only policy-relevant content is the anonymity block, the absence of any ethics/broader-impact discussion, and a single closing sentence asserting no negative social impact.\n\nDimension score (1-10): 8\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the author block uses \"Anonymous Author(s) / Affiliation / Address / email\" placeholders and no author names, affiliations, or self-identifying URLs appear in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A — maintain the current anonymization through the review cycle and only de-anonymize at camera-ready.\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The reference list contains only third-party citations with no self-identifying phrasing (e.g., no \"our prior work\" or \"following the initial work of [Author] et al.\"), so no indirect anonymity leakage is evident from the references.\n  evidence_anchors: [SRC-026, SRC-032]\n  confidence: 3\n  actionable_suggestion: N/A — no change needed; authors should continue to avoid self-referential phrasing in any supplementary material.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper provides no discussion of ethical considerations, fairness, bias, or potential harms, despite motivating the work with ad targeting, a deployment context with known fairness and manipulation concerns.\n  evidence_anchors: [SRC-002, SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a short ethics paragraph acknowledging that ranking/ad-targeting applications can raise fairness, filter-bubble, and manipulation concerns, and clarify that the theoretical guarantees are distribution-specific and not a deployment endorsement.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact statement is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of foreseeable misuse, dual-use, or mitigations, and no evidence of a completed venue-required checklist.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Replace the one-line claim with a concise societal-considerations paragraph and complete the NeurIPS broader-impact/ethics checklist, even if the assessed risk is low.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses no datasets, no human-subject data, and no pretrained checkpoints; all inputs are synthetic Gaussian samples, so there is no privacy, consent, or licensing exposure to evaluate.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A — no data-usage statement is required for a purely theoretical paper, though a one-line note that no data were collected would preempt reviewer questions.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism, self-plagiarism, or dual submission is present; the paper positions itself against prior work with citations and does not reuse figures or text from other sources.\n  evidence_anchors: [SRC-011, SRC-026]\n  confidence: 3\n  actionable_suggestion: N/A — no action needed; the absence of an explicit originality assertion is a neutral observation, not a defect.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not state whether code or models will be released, but for a purely theoretical contribution with no experiments this is a minor transparency gap rather than a compliance failure.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Optionally state in the conclusion whether reference implementations of the algorithms will be released and under what license.\n\nKey questions for the authors:\n- Will you add an ethics/societal-considerations paragraph that addresses the ad-targeting motivation and any fairness or manipulation risks of ranking systems?\n- Have you completed the NeurIPS broader-impact/ethics checklist, and can you confirm the one-line \"no negative social impact\" claim is supported by a fuller discussion?\n- Do you plan to release reference code for the algorithms, and if so under what license?\n- Can you confirm that no author-identifying information appears in the supplementary material (which is not visible in this review copy)?\n\nRecommendation: Accept",
+  "request_sha256": "8ca80fdf72a3b0a9f0c51233fd4ab18a6c4e54ae16d6c763ae14ea90c049c389",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "56154a77bc045434ea35be61803bd8f5889fd55ea5c2fdb7597c5a2365a32d57"
+  },
+  "review_plan_identity_sha256": "39ea2228fefe7331dae2f253dd244b24611ff602d03350298e32364f1d93045e",
+  "role": "POL",
+  "run_id": "seed-llm_summarizer"
+}

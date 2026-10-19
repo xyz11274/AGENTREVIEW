@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:53:55.757613+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "0467414bf6ba204b5f5e760e0946d2a346b777e7989e4dc2bd7c4550bac92573",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: NSNet proposes a general neural probabilistic framework for satisfiability problems, parameterizing Belief Propagation in a latent space via a novel edge-based GNN. It unifies SAT (via marginal inference plus stochastic local search) and #SAT (via learned Bethe approximation of the partition function), with unsupervised MLE training for SAT and supervised training for #SAT. Evaluations are on SATLIB (SAT and #SAT) and BIRD (#SAT) benchmarks.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important and foundational problem (SAT and #SAT) and offers a general, interpretable framework that connects neural message passing to Belief Propagation, which is likely to interest both the neural inference and the satisfiability communities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The unification of SAT and #SAT under a single probabilistic-inference framework, with a proven subsumption of BP (Proposition 1) and permutation/negation equivariance (Proposition 2), provides a conceptual contribution that could influence how neural architectures for logical reasoning are designed.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: To strengthen the generality claim, demonstrate the framework on at least one additional logical/constraint domain (e.g., MaxSAT or weighted model counting) beyond SAT and #SAT.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: In the SAT domain, NSNet's unsupervised marginal inference substantially outperforms the neural baseline NeuroSAT on initial-assignment accuracy (27.9% vs. 7.8%) and, when used to initialize the SLS solver Sparrow, achieves the best overall solving accuracy (71.1% vs. 63.6% for default Sparrow).\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: In the #SAT domain, NSNet provides competitive approximate model counting, achieving an RMSE of 0.94 on BIRD (nearly three times more precise than F2 and BPNN) and being the most time-efficient solver, while remaining less precise than the exact-ish ApproxMC3 (RMSE 0.03).\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report the precision/efficiency trade-off more explicitly (e.g., accuracy-vs-time Pareto curves) so practitioners can judge when NSNet's approximation is preferable to ApproxMC3.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: NSNet demonstrates consistent and statistically supported gains over strong baselines: it outperforms BP and NeuroSAT across SATLIB categories, and the SLS results include mean and standard deviation over 10 runs, supporting the significance of the improvement.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement over the strongest SLS baseline is modest in absolute terms (71.1% vs. 70.5% for BP-Sparrow, a ~0.6 point gain), and NSNet does not surpass ApproxMC3 on #SAT accuracy, so the SOTA advance is incremental in some settings.\n  evidence_anchors: [SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: Provide a significance test (e.g., paired test across instances) for the NSNet-Sparrow vs. BP-Sparrow gap and clarify on which instance classes the gain is meaningful.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact, fairness, or environmental discussion, despite the potential dual-use of highly efficient SAT/#SAT solvers (e.g., in verification, security, and hardware design) and the energy implications of GPU-based batch inference.\n  evidence_anchors: [SRC-014, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add a brief impact statement covering beneficial applications, potential misuse, and the energy/accessibility trade-offs of GPU-batched inference versus CPU-based solvers.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has clear practical value: NSNet is a standalone, parallelizable GPU solver that achieves more than three orders of magnitude speedup over ApproxMC3 on #SAT while maintaining competitive precision, which is directly useful for practitioners needing fast approximate counting.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you demonstrate that the framework's generality extends beyond SAT/#SAT to at least one additional logical or constraint domain, to substantiate the \"general framework\" claim?\n- What is the statistical significance of the NSNet-Sparrow improvement over BP-Sparrow, and on which instance categories is the gain concentrated?\n- How should practitioners decide between NSNet and ApproxMC3 given the accuracy/efficiency trade-off, and can you provide a Pareto-style comparison?\n- What are the societal, fairness, and environmental implications of deploying fast GPU-based SAT/#SAT solvers, and can you add an impact statement?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d238180fdaf8b4bdc26018b8f468188ea3e2a54c4c1fe199c27ef38772d04a77",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "0d27383d25fc0e08eb9cb4098f552593f563bf0cc8e883af7c8894d950d2d72d"
+  },
+  "review_plan_identity_sha256": "45f4f10762c9eeb5b80a9af50d27897099d5ae95eb651dc4a2cef6625c10c8d1",
+  "role": "SIGN",
+  "run_id": "candidate-0001"
+}

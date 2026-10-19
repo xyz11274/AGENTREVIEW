@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## SIGN Guidance\n\n**BRD**\n- Check whether the core claim (validation sets contain trivial/impossible images that mask model differences) is demonstrated beyond ImageNet. Ask: can the diagnostic be reproduced on another dataset or taxonomy, and does the effect persist? [03fde79cb00b]\n- Test transfer beyond the original modality/task. Ask: does the trivial/impossible-image phenomenon appear in non-classification or non-vision settings, with at least one worked example? [a0d61eb1aaf4]\n- Probe generality of the \"masking\" mechanism: is it specific to this benchmark, or a broader property of large-scale evaluation sets?\n\n**DOM**\n- No DOM-specific guidance was present in the retrieved experiences.\n\n**SOT**\n- Decompose the headline effect: how much of the reported masking/difference is attributable to each component (e.g., trivial vs. impossible subsets) versus the overall metric? Are compared models matched in relevant capacity/size when SOTA-style claims are made? [eddc21175dc3]\n- Require that claimed gains over prior evaluation practice be isolated from confounds, not bundled.\n\n**IMP**\n- Ask for measured real-world evidence (latency/energy on actual hardware) before accepting practical-deployment implications. [e552227cb455]\n- Require an impact statement covering societal, fairness, and environmental effects of the proposed change (here: revised benchmarking practice). [4316720b4aa7] [817a5037c5b8]\n- Check downstream consequences: does re-scoring benchmarks change model rankings, resource allocation, or fairness across subgroups?\n\n**Explicit corrections to preserve**\n- Original erroneous claim: SOTA improvement attributed to the full method. Correction: improvement must be decomposed, and model sizes matched when making SOTA claims. [eddc21175dc3]\n- Original erroneous claim: practical deployment benefits asserted without hardware evidence. Correction: provide measured inference latency/energy on real hardware. [e552227cb455]\n- Original erroneous claim: super-group retrieval benefit assumed general. Correction: demonstrate on a taxonomy/domain other than ImageNet/WordNet. [03fde79cb00b]\n- Original erroneous claim: parametrization insight assumed transferable. Correction: demonstrate at least one non-classification or non-vision case. [a0d61eb1aaf4]\n- Original erroneous claim: impact treated as implicit. Correction: add an impact statement addressing societal/environmental effects and fairness concerns. [4316720b4aa7] [817a5037c5b8]",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791536027,
+    "id": "0217915360259953749365b55318faa75db47eb4778acb3a03697",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 534,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 573,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1107
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## SIGN Guidance\n\n**BRD**\n- Check whether the core claim (validation sets contain trivial/impossible images that mask model differences) is demonstrated beyond ImageNet. Ask: can the diagnostic be reproduced on another dataset or taxonomy, and does the effect persist? [03fde79cb00b]\n- Test transfer beyond the original modality/task. Ask: does the trivial/impossible-image phenomenon appear in non-classification or non-vision settings, with at least one worked example? [a0d61eb1aaf4]\n- Probe generality of the \"masking\" mechanism: is it specific to this benchmark, or a broader property of large-scale evaluation sets?\n\n**DOM**\n- No DOM-specific guidance was present in the retrieved experiences.\n\n**SOT**\n- Decompose the headline effect: how much of the reported masking/difference is attributable to each component (e.g., trivial vs. impossible subsets) versus the overall metric? Are compared models matched in relevant capacity/size when SOTA-style claims are made? [eddc21175dc3]\n- Require that claimed gains over prior evaluation practice be isolated from confounds, not bundled.\n\n**IMP**\n- Ask for measured real-world evidence (latency/energy on actual hardware) before accepting practical-deployment implications. [e552227cb455]\n- Require an impact statement covering societal, fairness, and environmental effects of the proposed change (here: revised benchmarking practice). [4316720b4aa7] [817a5037c5b8]\n- Check downstream consequences: does re-scoring benchmarks change model rankings, resource allocation, or fairness across subgroups?\n\n**Explicit corrections to preserve**\n- Original erroneous claim: SOTA improvement attributed to the full method. Correction: improvement must be decomposed, and model sizes matched when making SOTA claims. [eddc21175dc3]\n- Original erroneous claim: practical deployment benefits asserted without hardware evidence. Correction: provide measured inference latency/energy on real hardware. [e552227cb455]\n- Original erroneous claim: super-group retrieval benefit assumed general. Correction: demonstrate on a taxonomy/domain other than ImageNet/WordNet. [03fde79cb00b]\n- Original erroneous claim: parametrization insight assumed transferable. Correction: demonstrate at least one non-classification or non-vision case. [a0d61eb1aaf4]\n- Original erroneous claim: impact treated as implicit. Correction: add an impact statement addressing societal/environmental effects and fairness concerns. [4316720b4aa7] [817a5037c5b8]",
+  "request_id": "2a43212ac65a5f52bf69d926ea89e2b68d7a7c2bbc90dc2641f38b420c6099f3",
+  "response_sha256": "52072a41756836a2a7931a468f5c6063840f592a83ebb961bc0135fd125d45ec",
+  "tokens": {
+    "input_tokens": 573,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

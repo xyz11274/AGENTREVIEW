@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "d4a86b0e870284365be46646e0148f20bb601222edf234ea19aa94e09a7f3cc3",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "7b0920ddc2606743a5b3af504216544e1ba3a4e442a6cb12407e7b9db4026a68",
+      "review_sha256": "b7ce2d08521f2cd0c85ebac5897dddc49b2a67651ebb2b51341b670e0274a62f"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "e514109c772cfab479354347f68442638d039482de699206f594f1dcfb27a05b",
+    "item_id": "9d6856c63ff31f6c99d1a708779d3d37301237a29d71cd321f2641fe90ce431b",
+    "payload": {
+      "content": "Reusable QUAL review guidance: For papers proposing probabilistic graphical models (e.g., SPNs) as feature extractors with a decoder via approximate MPE inference, check whether the theoretical encoder-decoder characterization is only a sufficient condition and trivial for deterministic/selective cases; ask for a necessity direction or a quantitative bound linking non-determinism (e.g., top-1 vs top-2 margin) to reconstruction error. Verify that the leaf decoding function (argmin over a distance D) is well-specified; ambiguity for continuous leaf distributions (e.g., Gaussians) is a common gap. On experiments, check whether all metrics are reported in the main text or deferred to appendices, and whether degenerate datasets (near-0.00 scores for all methods) are discussed or excluded. Claims of being 'highly competitive or superior' based on average ranks over datasets require per-dataset significance tests (e.g., Wilcoxon) and variance reporting; absence is a QUAL-STA weakness. Reproducibility: LearnSPN hyperparameters, embedding sizes, structural statistics, leaf distribution families, distance D, and imputation details must be in the main text or clearly referenced supplementary; note if no code release is mentioned. Comparisons: check for missing SPN-specific baselines such as discriminative SPN training, in addition to RBMs/MADEs/MANIAC. Correction note: do not assume a prior paper's specific propositions, datasets, or baselines apply to the current paper; verify each claim against the current paper's own anchors.",
+      "reviewer_dimension": "QUAL",
+      "topic": "SPN/MPN generative autoencoders for unsupervised representation learning"
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "7b0920ddc2606743a5b3af504216544e1ba3a4e442a6cb12407e7b9db4026a68"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

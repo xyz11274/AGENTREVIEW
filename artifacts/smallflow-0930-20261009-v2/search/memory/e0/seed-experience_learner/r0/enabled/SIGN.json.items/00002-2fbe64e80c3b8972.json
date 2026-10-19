@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "3d0a583f6a28ff294c5367e88c8311e0e74ff1d8d0eb0b22bf9b4c9efa2b21ab",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "b8d632487f067c1311344192e2505482059e17443d6f1af9f41a96d0425100c2",
+      "review_sha256": "0eb7aacd669516eef5c80069d55c8401e2a7e956d68133682a08b55f61f9efcc"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "24a120255bd789f6a0a6175ad6370e7eedecfac3b73850208dbca3aea6c021a8",
+    "item_id": "d8d7d24c1d87e3e88df624051e37cb3d14ba23ac2f900540f7adb5b460bcaa1e",
+    "payload": {
+      "evidence_to_check": "Check for: benchmark tables with strong baselines and clear deltas; seed-level variance or significance tests for small margins; explicit statements of comparison scope (e.g., whether first/last layers are quantized, step-size constraints); evidence of transfer beyond the main task/modality; discussion of deployment constraints beyond memory/compute; and any societal/fairness/environmental impact statement.",
+      "failure_mode": "Reviewers may over-credit headline benchmark numbers without checking whether comparisons are apples-to-apples or statistically supported, and may under-credit the practical value of training-cost parity with float32. Conversely, they may dismiss a broadly transferable optimization insight because experiments are confined to one task, or overlook the absence of societal/environmental impact discussion.",
+      "review_heuristic": "Assess significance across four axes: (1) Domain impact—does it solve a practically important problem and demonstrate it on domain-relevant benchmarks? (2) SOTA improvement—are gains substantial and consistent, with variance/seed statistics and apples-to-apples comparison protocols? (3) Broad research impact—is the core insight transferable beyond the tested setting, or is the framing narrow? (4) Real-world/societal impact—does the paper discuss deployment constraints beyond the headline metric (latency, energy, hardware support) and societal/fairness/environmental implications? Reward concrete, controlled comparisons and transferable insights; penalize marginal or non-controlled SOTA claims and missing impact discussion.",
+      "reviewer_dimension": "SIGN",
+      "trigger": "Reviewing the SIGN dimension of a paper that proposes a new method for an applied efficiency problem (e.g., differentiable quantization, compression, efficient inference) and reports benchmark gains over prior art.",
+      "why_it_matters": "SIGN judgments determine whether a paper is seen as a niche incremental result or a broadly useful contribution. Grounding significance claims in controlled comparisons, transfer evidence, and impact discussion prevents both inflated SOTA claims and unfair dismissal of practically valuable or transferable ideas."
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "b8d632487f067c1311344192e2505482059e17443d6f1af9f41a96d0425100c2"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T10:50:50.142800+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ce284b74ccaf2ba318e92f4da4b1bf43daaf6f8c4018a3b343d1a821e8e5c612",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper revisits EigenGame (Gemp et al., 2021), which frames top-k eigendecomposition as a k-player competitive game whose Nash equilibrium is the SVD. The authors identify that α-EigenGame's gradient contains a nonlinear ratio term (a penalty coefficient) that cannot be estimated unbiasedly from minibatches, which blocks data-parallel aggregation. They propose μ-EigenGame, which replaces the penalty coefficient with a penalty direction, yielding an update that is linear in C and therefore decomposes over data partitions (Lemma 2, zero bias) while remaining asymptotically equivalent to α-EigenGame when parents are exact (Lemma 1). They prove global stochastic convergence (Theorem 1), reverse-engineer a pseudo-utility via a stop-gradient operator and prove SVD is its unique Nash (Theorem 2), and demonstrate data-parallel scaling on MNIST, a 14B-sample Meena embedding dataset, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological move is genuinely novel and conceptually clean: the authors shift from estimating a penalty coefficient (the ratio in α-EigenGame's gradient) to estimating a penalty direction, which makes C appear strictly linearly and thus admits unbiased minibatch estimates and clean decomposition over data partitions.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The reverse-engineering of a pseudo-utility u_i^μ via the stop-gradient operator, together with the proof that SVD is its unique Nash (Theorem 2), is a creative methodological contribution that goes beyond a mere re-derivation of an existing update.\n  evidence_anchors: [SRC-013, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper offers a useful analytical insight by explicitly diagnosing why α-EigenGame's updates are biased (the nonlinear appearance of C in the denominator of the penalty term, plus Jensen's inequality overestimation) and by showing the μ-update is asymptotically equivalent to α-EigenGame with exact parents.\n  evidence_anchors: [SRC-007, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The theoretical analysis is largely incremental relative to the predecessor: Theorem 1 is an asymptotic stochastic convergence result explicitly described as complementary to the deterministic finite-sample result of Gemp et al. (2021), and finite-sample convergence is deferred to future work, so the analysis does not substantially deepen understanding beyond the original EigenGame theory.\n  evidence_anchors: [SRC-012]\n  confidence: 4\n  actionable_suggestion: Provide a finite-sample / non-asymptotic convergence rate for μ-EigenGame, or a bias-variance characterization quantifying the advantage over α-EigenGame, to make the analysis a genuine advance rather than a complement.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines game-theoretic formulation, deflation-based spectral methods, and the deep-learning stop-gradient trick, and it articulates the rationale for the combination (linearity in C enables unbiasedness and parallelism) rather than applying techniques superficially.\n  evidence_anchors: [SRC-013, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The discussion connecting μ-EigenGame to the Hebbian Generalized Hebbian Algorithm (GHA) is an original and thought-provoking synthesis, noting that GHA's update is structurally similar but lacks a utility-function motivation, thereby bridging neuroscience-inspired and optimization/game-theoretic viewpoints.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 3\n  actionable_suggestion: Strengthen this bridge by empirically or theoretically characterizing when the game-theoretic view yields benefits over the Hebbian view, rather than leaving the connection as an observation.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The experimental setup is unusually ambitious and adds value beyond existing benchmarks: a 14-billion-sample, 131TB Meena embedding dataset with a computed ground-truth solution, plus a large Facebook social-network spectral clustering task, demonstrating data-parallel scaling that α-EigenGame cannot exploit.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The evaluation protocols themselves are inherited from prior work (longest correct eigenvector streak and normalized subspace distance from Gemp et al., 2021), so the paper does not introduce a new benchmark or evaluation methodology; the novelty lies in scale rather than in the protocol.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Introduce or justify a task-specific evaluation that isolates the benefit of unbiasedness (e.g., a controlled bias-vs-batch-size study) to complement the inherited metrics.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The paper does not introduce a fundamentally new problem or task; it reformulates an existing problem (top-k eigendecomposition / SVD) and its contribution is a new algorithm and game formulation rather than a new problem definition.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical assessment of the predecessor method by pinpointing the source of α-EigenGame's minibatch degradation and empirically demonstrating (Figure 4) that increasing data parallelism has no effect on α-EigenGame, a negative result that challenges the assumption that biased updates can be linearly combined.\n  evidence_anchors: [SRC-008, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Beyond asymptotic equivalence and asymptotic convergence, can you provide a non-asymptotic or finite-sample guarantee that quantifies μ-EigenGame's advantage over α-EigenGame as a function of minibatch size?\n- The pseudo-utility relies on a stop-gradient operator; how sensitive are the results to this design choice, and does the alternative true-gradient variant (Appendix H.1) reveal anything about the necessity of the game-theoretic framing?\n- Is the Hebbian/GHA connection merely structural, or can it be leveraged to derive new algorithms or convergence guarantees?\n- Since the evaluation metrics are inherited from Gemp et al. (2021), what evidence most directly isolates unbiasedness (rather than other acceleration effects) as the cause of the observed gains?\n\nRecommendation: Weak Accept",
+  "request_sha256": "40cc00ed24501cbc99dbfadd3afba42cf9d3170b6ac7c604b3aeaa79da628274",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "508cd48689253bb9e3cbe822eb3437ef6a08bda79a51d626b45a716934b7538a"
+  },
+  "review_plan_identity_sha256": "c5bd07b1a5e673766a65a39f9802f1f8526d844c502386b703c3bcc2112d709a",
+  "role": "ORIG",
+  "run_id": "no-memory-vector_search"
+}

@@ -1,0 +1,807 @@
+{
+  "created_at": "2026-10-09T09:57:21.191323+00:00",
+  "final_review_id": "ad7ba6fcdcdc03e70fbbd041633b3815422d16d50ccfbce50cd11b4454eb8811",
+  "generation_config": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "temperature": 0.0
+  },
+  "meta_identity": {
+    "identity_version": "meta-synthesis-identity-v2",
+    "name": "Final Meta Synthesizer",
+    "output_protocol_version": "meta-synthesis-output-v2",
+    "rendering_protocol_version": "meta-opinion-markdown-v3",
+    "request_protocol_version": "meta-synthesis-request-v2",
+    "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+    "source_path": "META_SYNTHESIS_Request_v2.md",
+    "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+    "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+  },
+  "mode": "meta",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0tpZgkAKVjB",
+  "review_text": "- QUAL: The algorithm is internally coherent: the potential Φ_t is defined by convex conjugacy with the multiscale entropy (Eq. 4), the corrections Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t are chosen so that ΔΦ_t=0 via Eq. 6, and Lemma 2.1 plus Eq. 7 yield the regret decomposition in Proposition 2.2, so the core derivation is mathematically consistent. Evidence anchors: SRC-010, SRC-011, SRC-012.\n\n- QUAL: The central quantity v_t is defined only implicitly as the Δv≥0 satisfying Eq. 6, and the paper itself notes that multiscale analogues of Bernstein/Hoeffding bounds on Δv_t are unavailable except when all learning rates are below 1/(2σ_max), so the tightness claim for v_t is not established in the general multiscale regime. Evidence anchors: SRC-011, SRC-017.\n\n- Suggested revision for QUAL opinion 2: State explicitly the regime in which the variance bound on Δv_t holds, and provide either a counterexample or a quantitative gap showing how loose v_t can be when learning rates exceed 1/(2σ_max).\n\n- QUAL: The regret bounds are asymptotic (t→∞) with unspecified constants in several places (e.g., c in Eq. 1, the o(1) in Eq. 2, and the O(1) remainder), and the paper does not give finite-time non-asymptotic versions of the main theorems. Evidence anchors: SRC-006, SRC-015.\n\n- Suggested revision for QUAL opinion 3: Provide finite-t versions of Theorems 1.1 and 1.4 with explicit constants, or clearly delimit which claims are asymptotic-only.\n\n- QUAL: The experimental section is thin: it consists of synthetic i.i.d. Massart data and a synthetic multiscale zero-sum game, with no real-world or standard benchmark, and the main text defers all details to Appendix A. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 4: Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. 2019) and report the key setup in the main text.\n\n- QUAL: The experiments do not include an ablation isolating the contribution of the second-order correction Δμ_t versus the multiscale entropy regularizer alone, so the claimed benefit of the \"tightest possible\" variance adaptation is not experimentally separated from the base regularizer. Evidence anchors: SRC-020, SRC-003.\n\n- Suggested revision for QUAL opinion 5: Add an ablation comparing MUSCADA against the same algorithm with the correction term removed (or against Bubeck et al. 2019's FTRL) on the same instances.\n\n- QUAL: No code or data release is mentioned, and the main text does not specify the exact experimental hyperparameters (e.g., number of experts, scales σ_k, prior π, number of rounds, seeds) needed to reproduce Figure 4. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 6: Release code and specify all experimental parameters (K, σ_k, π, T, seeds) in the main text or a clearly referenced appendix.\n\n- QUAL: The paper positions itself against the relevant multiscale prior work (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021) and same-scale luckiness work (De Rooij et al. 2014, Koolen et al. 2016, Mourtada and Gaiffas 2019), and explicitly explains why Chen et al.'s stochastic-luckiness technique does not extend to the multiscale case. Evidence anchors: SRC-005, SRC-016.\n\n- QUAL: The experimental comparison in Figure 4 is against \"other methods\" generically, without naming or quantitatively tabulating the specific baselines (e.g., Bubeck et al. 2019 FTRL, Chen et al. 2021) under matched settings. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 8: Name each baseline, report its regret/gap numbers in a table under identical settings, and include the same-scale Hedge/AdaHedge as a reference.\n\n- QUAL: The synthetic experiment reports empirical mean and quartiles over 2000 realizations of the regret, which provides distributional evidence rather than a single-run point estimate. Evidence anchors: SRC-020.\n\n- QUAL: The game experiment's claim of a σ_real/t rate is supported by a single plotted trajectory, and the paper itself states the general rate is only conjectured with a weaker σ_real/√t result proven, so the empirical rate claim is not statistically validated. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 10: Report the game experiment over multiple seeds with confidence bands, and clearly separate the conjectured σ_real/t rate from the proven σ_real/√t rate in the figure caption.\n\n- CLAR: The paper is well organized with a clear narrative arc: the introduction states the main question, Section 1.1 summarizes the main results, and the outline at the end of Section 1 maps the remaining sections. Evidence anchors: SRC-001, SRC-006.\n\n- CLAR: The algorithm is presented as a self-contained numbered workflow in Figure 1 with explicit parameters, initialization, and per-round steps, and the tunings are separately boxed in Figure 2. Evidence anchors: SRC-011, SRC-013.\n\n- CLAR: The prose contains several typos and grammatical slips that slightly impede reading, e.g., \"Chose p concentrated on each expert\" and \"Our method is an refinement\". Evidence anchors: SRC-012, SRC-021.\n\n- Suggested revision for CLAR opinion 3: Perform a careful language edit to fix typos and article/agreement errors before resubmission.\n\n- CLAR: The regret definition in the introduction uses an inconsistent index: the min over experts is written as min_{k∈K}∑_{s=1}^t ℓ_{t,k}, mixing the summation index s with the expert index t. Evidence anchors: SRC-004.\n\n- Suggested revision for CLAR opinion 4: Correct the regret definition to min_{k∈K}∑_{s=1}^t ℓ_{s,k} and check all subsequent restatements of the regret for the same index consistency.\n\n- CLAR: The algorithm's key implicit quantity Δv_t is defined only through an implicit equation (6) involving the potential, and the main text does not give a closed-form or worked example of how to evaluate it, which makes the update hard to follow step-by-step. Evidence anchors: SRC-010, SRC-011.\n\n- Suggested revision for CLAR opinion 5: Add a short worked example or a closed-form special case (e.g., the single-scale uniform-prior case already discussed in Section 2.1) directly next to the definition of Δv_t to make the implicit update concrete.\n\n- CLAR: The optimistic variant is presented as a patch to Figure 1 (\"given as update w.r.t. Figure 1\") with steps labeled 1', 3', and tunings 1'/2', which forces the reader to mentally merge two algorithm boxes to reconstruct the full procedure. Evidence anchors: SRC-019.\n\n- Suggested revision for CLAR opinion 6: Provide a single self-contained algorithm box for Optimistic MUSCADA with all steps numbered in order, rather than a diff against Figure 1.\n\n- CLAR: The notation section explicitly states conventions for boldface vectors/distributions, the round-indexing convention, and the asymptotic symbols O, ∼, and ≲, which aids readability of the derivations. Evidence anchors: SRC-009.\n\n- CLAR: Several symbols are used before being formally defined or are only defined in appendices, e.g., the normalizing scalar a_{t-1}^* is introduced in the weight formula with a pointer to Lemma F.7, and the tilted distribution w̃_{t,k}∝w_{t,k}η_{t-1,k} appears in Theorem 1.2 without prior definition. Evidence anchors: SRC-007, SRC-010.\n\n- Suggested revision for CLAR opinion 8: Define a_t^* and w̃_t at first use in the main text, even briefly, and add a notation table collecting all symbols with their definitions and index conventions.\n\n- CLAR: The potential function Φ_t is defined by convex conjugacy in (4) but the text does not unpack the definition or explain why the max over the simplex yields the stated form, leaving a key mathematical object under-explained. Evidence anchors: SRC-010.\n\n- Suggested revision for CLAR opinion 9: Add a sentence or two of intuition after (4) explaining the convex-conjugate construction and how it specializes to the familiar log-sum-exp form in the single-scale case.\n\n- CLAR: The bound in Theorem 1.2 is stated with Δv_t ≤ 4 var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ ≤ 4, but the text does not explain the origin of the constant 4 or the tilted-distribution weighting, which the authors themselves flag as potentially surprising. Evidence anchors: SRC-007.\n\n- Suggested revision for CLAR opinion 10: Add a brief derivation sketch or intuition for the constant 4 and the choice of tilted weights, or point explicitly to the relevant step in Appendix G.\n\n- CLAR: Figure 4 directly illustrates the central theoretical claims: the left panel shows constant regret for easy Massart data versus Ω(√t) for hard data, and the right panel shows the optimistic method achieving a σ_real/t gap. Evidence anchors: SRC-020.\n\n- CLAR: The caption of Figure 4 describes the curves and colors but the figure itself (as rendered) lacks clearly labeled axes and a legend identifying the compared methods, making the quantitative claims hard to verify from the plot alone. Evidence anchors: SRC-020.\n\n- Suggested revision for CLAR opinion 12: Add axis labels (regret vs. rounds, gap vs. rounds), a legend naming each method, and units/scales so the figure is self-contained.\n\n- CLAR: Figure 3 is a partial update (\"given as update w.r.t. Figure 1\") rather than a complete visual workflow, so the figure does not by itself aid understanding of the optimistic algorithm. Evidence anchors: SRC-019.\n\n- Suggested revision for CLAR opinion 13: Replace Figure 3 with a complete standalone algorithm box or workflow diagram for Optimistic MUSCADA.\n\n- SIGN: The paper addresses a broadly relevant theoretical problem—combining worst-case multiscale robustness with stochastic luckiness—that sits at the intersection of online learning, model selection, and game solving, and it explicitly connects to Freund's open problem, which is likely to interest multiple theory sub-communities. Evidence anchors: SRC-001, SRC-002, SRC-003, SRC-022.\n\n- SIGN: The broader-impact framing is largely programmatic: the paper asserts impact on online convex optimization, model selection, boosting, and probabilistic inequalities, but the only concrete downstream demonstration is a synthetic multiscale zero-sum game, so cross-area influence remains asserted rather than evidenced. Evidence anchors: SRC-001, SRC-020, SRC-021.\n\n- Suggested revision for SIGN opinion 2: Add at least one non-synthetic downstream application (e.g., an online auction/pricing or model-selection task) or explicitly scope the broad-impact claims to the theoretical multiscale experts setting.\n\n- SIGN: Within the multiscale online learning domain, the paper provides a genuine technical advance: it identifies that Bernstein-style same-scale luckiness arguments lack a multiscale upgrade and supplies a variance-like quantity v_t that is argued to be the tightest allowed by the analysis, yielding both worst-case and constant stochastic regret. Evidence anchors: SRC-003, SRC-007, SRC-017.\n\n- SIGN: Domain evidence is thin: the empirical section is confined to synthetic data, with no real-world benchmark or standard multiscale application, so the practical domain benefit is not convincingly demonstrated. Evidence anchors: SRC-020.\n\n- Suggested revision for SIGN opinion 4: Evaluate on at least one established multiscale application (e.g., online auctions/pricing or model selection) with real or semi-synthetic data, and report the relevant domain metric.\n\n- SIGN: The paper claims a clear qualitative improvement over prior multiscale algorithms (Foster et al. 2017; Bubeck et al. 2019; Chen et al. 2021): those achieve minimax multiscale regret but not constant regret in stochastic lucky cases, whereas MUSCADA is claimed to achieve both simultaneously. Evidence anchors: SRC-002, SRC-005, SRC-006.\n\n- SIGN: The state-of-the-art comparison is primarily asymptotic and theoretical; the paper does not report finite-time constants, statistical significance, or variance across runs for the headline regret claims, and the experimental comparison against existing single-scale algorithms is limited to synthetic settings. Evidence anchors: SRC-006, SRC-015, SRC-020.\n\n- Suggested revision for SIGN opinion 6: Report finite-time regret curves with confidence intervals over multiple seeds and compare against the strongest multiscale baselines (e.g., Chen et al. 2021) under an identical protocol, clearly separating asymptotic guarantees from observed finite-time behavior.\n\n- SIGN: The paper contains no discussion of societal impact, fairness, environmental cost, accessibility, or who benefits or may be harmed; the potential practical ramifications of the algorithm are not addressed. Evidence anchors: SRC-021, SRC-022.\n\n- Suggested revision for SIGN opinion 7: Add a brief impact statement covering the practical deployment contexts of multiscale online learning (e.g., auctions, pricing, resource allocation), any fairness or accessibility considerations, and the computational/environmental cost of the algorithm.\n\n- SIGN: The paper does provide a concrete practical angle by applying the optimistic variant to multiscale zero-sum games, showing a sub-optimality gap of order σ_real/t rather than σ_max/t, which is a plausible practical benefit for game solving with heterogeneous payoff scales. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 8: Strengthen this practical claim by demonstrating the game-solving benefit on a real or larger-scale game instance and quantifying the wall-clock or iteration savings relative to standard optimistic methods.\n\n- ORIG: The paper formulates a meaningful new question — whether a single algorithm can simultaneously achieve multiscale worst-case regret scaling with the best expert's range and constant (pseudo-)regret in stochastic lucky cases — and explicitly motivates it by the failure of existing multiscale algorithms to guarantee lower regret in benign statistical cases. Evidence anchors: SRC-001, SRC-002, SRC-005.\n\n- Suggested revision for ORIG opinion 1: Add a short formal statement of the problem setting (assumptions on σ_k, known/unknown horizon, prior π) in a dedicated definition to make the new problem formulation self-contained.\n\n- ORIG: MUSCADA introduces a genuinely new algorithmic ingredient: a second-order variance-like adaptation through the implicitly defined v_t and additive corrections Δμ_{t,k} = σ_k^2 η_{t-1,k} Δv_t, which the authors argue is the tightest allowed by the multiscale-entropy analysis and is not a mere re-implementation of AdaHedge or Chen et al. [2021]. Evidence anchors: SRC-003, SRC-010, SRC-011, SRC-013.\n\n- Suggested revision for ORIG opinion 2: Provide a compact side-by-side algorithmic comparison (pseudocode diff) against AdaHedge and Chen et al. [2021] to make the precise locus of novelty unmistakable.\n\n- ORIG: The paper contributes original analysis: the negativity of the potential Φ_t (Lemma 2.1), the regret decomposition in Proposition 2.2, and Theorem 1.2 bounding Δv_t by a tilted-distribution variance, which the authors present as the natural second-order quantity for this regularizer. Evidence anchors: SRC-007, SRC-010, SRC-012, SRC-017.\n\n- Suggested revision for ORIG opinion 3: State explicitly which steps of the analysis fail for the multiscale analogue of Bernstein's inequality and where the 1/(2σ_max) learning-rate condition is essential, to sharpen the claimed technical contribution.\n\n- ORIG: The paper creatively combines multiscale entropy regularization (Bubeck et al. [2019]) with a variance-adaptive correction in the spirit of AdaHedge (De Rooij et al. [2014]) and the second-order correction of Chen et al. [2021], and the rationale for the combination is articulated via the Riemann-sum approximation of √v_t. Evidence anchors: SRC-003, SRC-013, SRC-014, SRC-016.\n\n- Suggested revision for ORIG opinion 4: Add a design-principle mapping (error source → algorithmic component → expected effect) to make the combination rationale more systematic.\n\n- ORIG: The experimental setup is thin and derivative: it consists of synthetic i.i.d. Massart vs. hard data and a synthetic multiscale zero-sum game, with no new benchmark, dataset, or evaluation protocol introduced, and the game experiment is described as a conjecture with only a weaker non-optimistic result proved. Evidence anchors: SRC-020, SRC-019.\n\n- Suggested revision for ORIG opinion 5: Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. [2019]) and report variance across seeds and sensitivity to the prior π and to σ_min.\n\n- ORIG: The paper offers a thoughtful critical assessment of why Freund's 2016 open problem remains hard, showing that relating Δv_t to var_{w_t}(ℓ_t) incurs a multiplicative ratio η_{t,max}/η_{t,min} of order √(ln K), turning a prior-in-the-square-root bound into a prior-outside-the-square-root bound. Evidence anchors: SRC-021, SRC-022.\n\n- Suggested revision for ORIG opinion 6: Extend this critical discussion to explicitly compare against the impossibility results of Marinov and Zimmert [2021] and clarify the exact regime in which the negative conclusion holds.\n\n- ORIG: The optimistic extension and its application to multiscale zero-sum games is a useful but incremental extension of the standard optimism-in-online-learning template (Rakhlin and Sridharan [2013], Syrgkanis et al. [2015]) rather than a new problem formulation. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for ORIG opinion 7: Clarify what is genuinely new in the optimistic variant beyond substituting the multiscale regularizer and halved starting learning rate, and state the assumptions under which the σ_real/t rate is conjectured.\n\n- POL: The submission uses an anonymous author block (\"Anonymous Author(s) / Affiliation / Address / email\") with no names, affiliations, or contact emails in the main text, consistent with double-blind requirements. Evidence anchors: SRC-001.\n\n- POL: The paper contains no acknowledgements section and no self-identifying phrasing or project-specific URLs in the body; references are standard citations, so no anonymity leak is evident from the frozen text. Evidence anchors: SRC-021, SRC-023, SRC-024.\n\n- POL: The work uses only synthetic data generated by the authors (i.i.d. Massart distributions and synthetic multiscale zero-sum games), so there are no third-party datasets, no personally identifiable information, and no consent or licensing concerns. Evidence anchors: SRC-020.\n\n- POL: The paper does not include any explicit ethics, fairness, bias, or dual-use discussion, even though it is a low-risk theoretical contribution; the absence is a minor but present gap. Evidence anchors: SRC-021.\n\n- Suggested revision for POL opinion 4: Add a brief ethics/broader-impact note stating that the method is a general-purpose online-learning algorithm, that no sensitive data or human subjects are involved, and that foreseeable misuse is limited.\n\n- POL: The paper ends with a discussion and references but contains no broader-impact statement, no societal-considerations section, and no visible evidence of the venue-required checklist. Evidence anchors: SRC-021, SRC-022, SRC-023.\n\n- Suggested revision for POL opinion 5: Include the NeurIPS broader-impact/checklist section and a concise societal-considerations paragraph, even if the expected impact is minimal.\n\n- POL: The paper does not state whether code will be released or under what license, and experimental details are deferred to appendices, limiting reproducibility and reuse transparency. Evidence anchors: SRC-020.\n\n- Suggested revision for POL opinion 6: State code release plans and license, and summarize key experimental setup (data generation, hyperparameters, number of runs) in the main text or supplementary material.\n\n- POL: The paper presents original methodology with a consistent citation apparatus and no evidence of textual or figure duplication or dual submission in the frozen text. Evidence anchors: SRC-003, SRC-023, SRC-024.\n\nFinal recommendation: Weak Accept",
+  "run_id": "feedback-0003-e0",
+  "schema_version": "research-core-v2-artifact-v1",
+  "source_review_ids": [
+    "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce",
+    "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56",
+    "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb",
+    "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e",
+    "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+  ],
+  "structured_meta": {
+    "paper_context_sha256": "eff630b6c5941dbd88379d1985b421c1d634713488fed29c20ab89917d310c61",
+    "protocol": "meta-synthesis-output-v2",
+    "recommendation": "Weak Accept",
+    "rendering_protocol": "meta-opinion-markdown-v3",
+    "sections": [
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-011",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The algorithm is internally coherent: the potential Φ_t is defined by convex conjugacy with the multiscale entropy (Eq. 4), the corrections Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t are chosen so that ΔΦ_t=0 via Eq. 6, and Lemma 2.1 plus Eq. 7 yield the regret decomposition in Proposition 2.2, so the core derivation is mathematically consistent.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The central quantity v_t is defined only implicitly as the Δv≥0 satisfying Eq. 6, and the paper itself notes that multiscale analogues of Bernstein/Hoeffding bounds on Δv_t are unavailable except when all learning rates are below 1/(2σ_max), so the tightness claim for v_t is not established in the general multiscale regime.",
+            "suggestions": [
+              "State explicitly the regime in which the variance bound on Δv_t holds, and provide either a counterexample or a quantitative gap showing how loose v_t can be when learning rates exceed 1/(2σ_max)."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The regret bounds are asymptotic (t→∞) with unspecified constants in several places (e.g., c in Eq. 1, the o(1) in Eq. 2, and the O(1) remainder), and the paper does not give finite-time non-asymptotic versions of the main theorems.",
+            "suggestions": [
+              "Provide finite-t versions of Theorems 1.1 and 1.4 with explicit constants, or clearly delimit which claims are asymptotic-only."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The experimental section is thin: it consists of synthetic i.i.d. Massart data and a synthetic multiscale zero-sum game, with no real-world or standard benchmark, and the main text defers all details to Appendix A.",
+            "suggestions": [
+              "Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. 2019) and report the key setup in the main text."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020",
+              "SRC-003"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The experiments do not include an ablation isolating the contribution of the second-order correction Δμ_t versus the multiscale entropy regularizer alone, so the claimed benefit of the \"tightest possible\" variance adaptation is not experimentally separated from the base regularizer.",
+            "suggestions": [
+              "Add an ablation comparing MUSCADA against the same algorithm with the correction term removed (or against Bubeck et al. 2019's FTRL) on the same instances."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "No code or data release is mentioned, and the main text does not specify the exact experimental hyperparameters (e.g., number of experts, scales σ_k, prior π, number of rounds, seeds) needed to reproduce Figure 4.",
+            "suggestions": [
+              "Release code and specify all experimental parameters (K, σ_k, π, T, seeds) in the main text or a clearly referenced appendix."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper positions itself against the relevant multiscale prior work (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021) and same-scale luckiness work (De Rooij et al. 2014, Koolen et al. 2016, Mourtada and Gaiffas 2019), and explicitly explains why Chen et al.'s stochastic-luckiness technique does not extend to the multiscale case.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The experimental comparison in Figure 4 is against \"other methods\" generically, without naming or quantitatively tabulating the specific baselines (e.g., Bubeck et al. 2019 FTRL, Chen et al. 2021) under matched settings.",
+            "suggestions": [
+              "Name each baseline, report its regret/gap numbers in a table under identical settings, and include the same-scale Hedge/AdaHedge as a reference."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The synthetic experiment reports empirical mean and quartiles over 2000 realizations of the regret, which provides distributional evidence rather than a single-run point estimate.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The game experiment's claim of a σ_real/t rate is supported by a single plotted trajectory, and the paper itself states the general rate is only conjectured with a weaker σ_real/√t result proven, so the empirical rate claim is not statistically validated.",
+            "suggestions": [
+              "Report the game experiment over multiple seeds with confidence bands, and clearly separate the conjectured σ_real/t rate from the proven σ_real/√t rate in the figure caption."
+            ]
+          }
+        ],
+        "role": "QUAL"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper is well organized with a clear narrative arc: the introduction states the main question, Section 1.1 summarizes the main results, and the outline at the end of Section 1 maps the remaining sections.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The algorithm is presented as a self-contained numbered workflow in Figure 1 with explicit parameters, initialization, and per-round steps, and the tunings are separately boxed in Figure 2.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The prose contains several typos and grammatical slips that slightly impede reading, e.g., \"Chose p concentrated on each expert\" and \"Our method is an refinement\".",
+            "suggestions": [
+              "Perform a careful language edit to fix typos and article/agreement errors before resubmission."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-004"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The regret definition in the introduction uses an inconsistent index: the min over experts is written as min_{k∈K}∑_{s=1}^t ℓ_{t,k}, mixing the summation index s with the expert index t.",
+            "suggestions": [
+              "Correct the regret definition to min_{k∈K}∑_{s=1}^t ℓ_{s,k} and check all subsequent restatements of the regret for the same index consistency."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The algorithm's key implicit quantity Δv_t is defined only through an implicit equation (6) involving the potential, and the main text does not give a closed-form or worked example of how to evaluate it, which makes the update hard to follow step-by-step.",
+            "suggestions": [
+              "Add a short worked example or a closed-form special case (e.g., the single-scale uniform-prior case already discussed in Section 2.1) directly next to the definition of Δv_t to make the implicit update concrete."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The optimistic variant is presented as a patch to Figure 1 (\"given as update w.r.t. Figure 1\") with steps labeled 1', 3', and tunings 1'/2', which forces the reader to mentally merge two algorithm boxes to reconstruct the full procedure.",
+            "suggestions": [
+              "Provide a single self-contained algorithm box for Optimistic MUSCADA with all steps numbered in order, rather than a diff against Figure 1."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The notation section explicitly states conventions for boldface vectors/distributions, the round-indexing convention, and the asymptotic symbols O, ∼, and ≲, which aids readability of the derivations.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-010"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Several symbols are used before being formally defined or are only defined in appendices, e.g., the normalizing scalar a_{t-1}^* is introduced in the weight formula with a pointer to Lemma F.7, and the tilted distribution w̃_{t,k}∝w_{t,k}η_{t-1,k} appears in Theorem 1.2 without prior definition.",
+            "suggestions": [
+              "Define a_t^* and w̃_t at first use in the main text, even briefly, and add a notation table collecting all symbols with their definitions and index conventions."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The potential function Φ_t is defined by convex conjugacy in (4) but the text does not unpack the definition or explain why the max over the simplex yields the stated form, leaving a key mathematical object under-explained.",
+            "suggestions": [
+              "Add a sentence or two of intuition after (4) explaining the convex-conjugate construction and how it specializes to the familiar log-sum-exp form in the single-scale case."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The bound in Theorem 1.2 is stated with Δv_t ≤ 4 var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ ≤ 4, but the text does not explain the origin of the constant 4 or the tilted-distribution weighting, which the authors themselves flag as potentially surprising.",
+            "suggestions": [
+              "Add a brief derivation sketch or intuition for the constant 4 and the choice of tilted weights, or point explicitly to the relevant step in Appendix G."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 4 directly illustrates the central theoretical claims: the left panel shows constant regret for easy Massart data versus Ω(√t) for hard data, and the right panel shows the optimistic method achieving a σ_real/t gap.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The caption of Figure 4 describes the curves and colors but the figure itself (as rendered) lacks clearly labeled axes and a legend identifying the compared methods, making the quantitative claims hard to verify from the plot alone.",
+            "suggestions": [
+              "Add axis labels (regret vs. rounds, gap vs. rounds), a legend naming each method, and units/scales so the figure is self-contained."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 3 is a partial update (\"given as update w.r.t. Figure 1\") rather than a complete visual workflow, so the figure does not by itself aid understanding of the optimistic algorithm.",
+            "suggestions": [
+              "Replace Figure 3 with a complete standalone algorithm box or workflow diagram for Optimistic MUSCADA."
+            ]
+          }
+        ],
+        "role": "CLAR"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-003",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper addresses a broadly relevant theoretical problem—combining worst-case multiscale robustness with stochastic luckiness—that sits at the intersection of online learning, model selection, and game solving, and it explicitly connects to Freund's open problem, which is likely to interest multiple theory sub-communities.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-020",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The broader-impact framing is largely programmatic: the paper asserts impact on online convex optimization, model selection, boosting, and probabilistic inequalities, but the only concrete downstream demonstration is a synthetic multiscale zero-sum game, so cross-area influence remains asserted rather than evidenced.",
+            "suggestions": [
+              "Add at least one non-synthetic downstream application (e.g., an online auction/pricing or model-selection task) or explicitly scope the broad-impact claims to the theoretical multiscale experts setting."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-007",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Within the multiscale online learning domain, the paper provides a genuine technical advance: it identifies that Bernstein-style same-scale luckiness arguments lack a multiscale upgrade and supplies a variance-like quantity v_t that is argued to be the tightest allowed by the analysis, yielding both worst-case and constant stochastic regret.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "Domain evidence is thin: the empirical section is confined to synthetic data, with no real-world benchmark or standard multiscale application, so the practical domain benefit is not convincingly demonstrated.",
+            "suggestions": [
+              "Evaluate on at least one established multiscale application (e.g., online auctions/pricing or model selection) with real or semi-synthetic data, and report the relevant domain metric."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-002",
+              "SRC-005",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper claims a clear qualitative improvement over prior multiscale algorithms (Foster et al. 2017; Bubeck et al. 2019; Chen et al. 2021): those achieve minimax multiscale regret but not constant regret in stochastic lucky cases, whereas MUSCADA is claimed to achieve both simultaneously.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-006",
+              "SRC-015",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The state-of-the-art comparison is primarily asymptotic and theoretical; the paper does not report finite-time constants, statistical significance, or variance across runs for the headline regret claims, and the experimental comparison against existing single-scale algorithms is limited to synthetic settings.",
+            "suggestions": [
+              "Report finite-time regret curves with confidence intervals over multiple seeds and compare against the strongest multiscale baselines (e.g., Chen et al. 2021) under an identical protocol, clearly separating asymptotic guarantees from observed finite-time behavior."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper contains no discussion of societal impact, fairness, environmental cost, accessibility, or who benefits or may be harmed; the potential practical ramifications of the algorithm are not addressed.",
+            "suggestions": [
+              "Add a brief impact statement covering the practical deployment contexts of multiscale online learning (e.g., auctions, pricing, resource allocation), any fairness or accessibility considerations, and the computational/environmental cost of the algorithm."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper does provide a concrete practical angle by applying the optimistic variant to multiscale zero-sum games, showing a sub-optimality gap of order σ_real/t rather than σ_max/t, which is a plausible practical benefit for game solving with heterogeneous payoff scales.",
+            "suggestions": [
+              "Strengthen this practical claim by demonstrating the game-solving benefit on a real or larger-scale game instance and quantifying the wall-clock or iteration savings relative to standard optimistic methods."
+            ]
+          }
+        ],
+        "role": "SIGN"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper formulates a meaningful new question — whether a single algorithm can simultaneously achieve multiscale worst-case regret scaling with the best expert's range and constant (pseudo-)regret in stochastic lucky cases — and explicitly motivates it by the failure of existing multiscale algorithms to guarantee lower regret in benign statistical cases.",
+            "suggestions": [
+              "Add a short formal statement of the problem setting (assumptions on σ_k, known/unknown horizon, prior π) in a dedicated definition to make the new problem formulation self-contained."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-010",
+              "SRC-011",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "MUSCADA introduces a genuinely new algorithmic ingredient: a second-order variance-like adaptation through the implicitly defined v_t and additive corrections Δμ_{t,k} = σ_k^2 η_{t-1,k} Δv_t, which the authors argue is the tightest allowed by the multiscale-entropy analysis and is not a mere re-implementation of AdaHedge or Chen et al. [2021].",
+            "suggestions": [
+              "Provide a compact side-by-side algorithmic comparison (pseudocode diff) against AdaHedge and Chen et al. [2021] to make the precise locus of novelty unmistakable."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-010",
+              "SRC-012",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper contributes original analysis: the negativity of the potential Φ_t (Lemma 2.1), the regret decomposition in Proposition 2.2, and Theorem 1.2 bounding Δv_t by a tilted-distribution variance, which the authors present as the natural second-order quantity for this regularizer.",
+            "suggestions": [
+              "State explicitly which steps of the analysis fail for the multiscale analogue of Bernstein's inequality and where the 1/(2σ_max) learning-rate condition is essential, to sharpen the claimed technical contribution."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-013",
+              "SRC-014",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper creatively combines multiscale entropy regularization (Bubeck et al. [2019]) with a variance-adaptive correction in the spirit of AdaHedge (De Rooij et al. [2014]) and the second-order correction of Chen et al. [2021], and the rationale for the combination is articulated via the Riemann-sum approximation of √v_t.",
+            "suggestions": [
+              "Add a design-principle mapping (error source → algorithmic component → expected effect) to make the combination rationale more systematic."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The experimental setup is thin and derivative: it consists of synthetic i.i.d. Massart vs. hard data and a synthetic multiscale zero-sum game, with no new benchmark, dataset, or evaluation protocol introduced, and the game experiment is described as a conjecture with only a weaker non-optimistic result proved.",
+            "suggestions": [
+              "Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. [2019]) and report variance across seeds and sensitivity to the prior π and to σ_min."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper offers a thoughtful critical assessment of why Freund's 2016 open problem remains hard, showing that relating Δv_t to var_{w_t}(ℓ_t) incurs a multiplicative ratio η_{t,max}/η_{t,min} of order √(ln K), turning a prior-in-the-square-root bound into a prior-outside-the-square-root bound.",
+            "suggestions": [
+              "Extend this critical discussion to explicitly compare against the impossibility results of Marinov and Zimmert [2021] and clarify the exact regime in which the negative conclusion holds."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The optimistic extension and its application to multiscale zero-sum games is a useful but incremental extension of the standard optimism-in-online-learning template (Rakhlin and Sridharan [2013], Syrgkanis et al. [2015]) rather than a new problem formulation.",
+            "suggestions": [
+              "Clarify what is genuinely new in the optimistic variant beyond substituting the multiscale regularizer and halved starting learning rate, and state the assumptions under which the σ_real/t rate is conjectured."
+            ]
+          }
+        ],
+        "role": "ORIG"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The submission uses an anonymous author block (\"Anonymous Author(s) / Affiliation / Address / email\") with no names, affiliations, or contact emails in the main text, consistent with double-blind requirements.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-023",
+              "SRC-024"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper contains no acknowledgements section and no self-identifying phrasing or project-specific URLs in the body; references are standard citations, so no anonymity leak is evident from the frozen text.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The work uses only synthetic data generated by the authors (i.i.d. Massart distributions and synthetic multiscale zero-sum games), so there are no third-party datasets, no personally identifiable information, and no consent or licensing concerns.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper does not include any explicit ethics, fairness, bias, or dual-use discussion, even though it is a low-risk theoretical contribution; the absence is a minor but present gap.",
+            "suggestions": [
+              "Add a brief ethics/broader-impact note stating that the method is a general-purpose online-learning algorithm, that no sensitive data or human subjects are involved, and that foreseeable misuse is limited."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-021",
+              "SRC-022",
+              "SRC-023"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper ends with a discussion and references but contains no broader-impact statement, no societal-considerations section, and no visible evidence of the venue-required checklist.",
+            "suggestions": [
+              "Include the NeurIPS broader-impact/checklist section and a concise societal-considerations paragraph, even if the expected impact is minimal."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper does not state whether code will be released or under what license, and experimental details are deferred to appendices, limiting reproducibility and reuse transparency.",
+            "suggestions": [
+              "State code release plans and license, and summarize key experimental setup (data generation, hyperparameters, number of runs) in the main text or supplementary material."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-023",
+              "SRC-024"
+            ],
+            "source_review_ids": [
+              "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper presents original methodology with a consistent citation apparatus and no evidence of textual or figure duplication or dual submission in the frozen text.",
+            "suggestions": []
+          }
+        ],
+        "role": "POL"
+      }
+    ],
+    "source_anchors": {
+      "SRC-001": "SRC-001 | chars=[0,2000) | type=text | text=# Luckiness in Multiscale Online Learning Anonymous Author(s) Affiliation Address email # Abstract Algorithms for full-i",
+      "SRC-002": "SRC-002 | chars=[2000,4000) | type=text | text=ntee both this minimax regret and lower or even constant regret when the sequence of losses is more benign [see De Rooij",
+      "SRC-003": "SRC-003 | chars=[4000,6000) | type=text | text=ck et al. [2019]. Its crucial improvement is a second-order variance-like adaptation, the tightest possible for the anal",
+      "SRC-004": "SRC-004 | chars=[6000,8000) | type=text | text=oss $\\ell_{t} = (\\ell_{t,k})_{k\\in K}$ , and judge the performance of our aggregation strategy by the $w_{t}$ -weighted",
+      "SRC-005": "SRC-005 | chars=[8000,10000) | type=text | text=in advance. Bubeck et al. [2019, Theorem 20] also showed an instance of the experts problem in which there exists an exp",
+      "SRC-006": "SRC-006 | chars=[10000,12000) | type=text | text=s In this section we present succinctly the regret guarantees for MUSCADA in two parts. Firstly, we present multiscale w",
+      "SRC-007": "SRC-007 | chars=[12000,14000) | type=text | text=y MUSCADA at round $t$ and $\\eta_{t-1,k}$ its learning rates, $v_{t}$ is bounded by variance over experts of the losses",
+      "SRC-009": "SRC-009 | chars=[16000,18000) | type=text | text=(t) / g(t) \\leq c$ . Similarly, $f(t) \\sim g(t)$ if $\\lim_{t \\to \\infty} f(t) / g(t) = 1$ , and $f \\lesssim g$ if there",
+      "SRC-010": "SRC-010 | chars=[18000,20000) | type=text | text=a} _ {t}\\right) = \\max _ {\\boldsymbol {w} \\in \\mathcal {P} (K)} \\left\\langle \\boldsymbol {w}, \\boldsymbol {R} _ {t} - \\b",
+      "SRC-011": "SRC-011 | chars=[20000,22000) | type=text | text=ses) $$ \\boldsymbol {w} _ {t} = \\underset {\\boldsymbol {w} \\in \\mathcal {P} (K)} {\\arg \\min } \\left\\langle \\boldsymbol {",
+      "SRC-012": "SRC-012 | chars=[22000,24000) | type=text | text=$t \\geq 0$ . Once we prove that the potential $\\Phi_t$ is negative, we are ready to derive regret guarantees for MUSCADA",
+      "SRC-013": "SRC-013 | chars=[24000,26000) | type=text | text== H_{2,k}(0) = 1$ and, as $v_{t} \\to \\infty$ , decreasing as $$ \\eta_ {t, k} ^ {(1)} \\sim \\frac {\\sqrt {2}}{\\sigma_ {k}}",
+      "SRC-014": "SRC-014 | chars=[26000,28000) | type=text | text=replaced by $\\ln (1 / \\pi_k)$ . Finally, with the bound (9) from Proposition 2.2 in mind, the learning rates were chosen",
+      "SRC-015": "SRC-015 | chars=[28000,30000) | type=text | text=(\\sqrt {\\frac {v _ {t}}{\\ln v _ {t}}}\\right) a s v _ {t} \\to \\infty . $$ Proof of Main Theorem 1.1. With Proposition 2.3",
+      "SRC-016": "SRC-016 | chars=[30000,32000) | type=text | text=ge, where De Rooij et al. [2014] called $\\Delta \\mu_{t}$ the mixability gap, the difference between the average $\\langle",
+      "SRC-017": "SRC-017 | chars=[32000,34000) | type=text | text=ta v_{t}$ is only available when all the learning rates are smaller than $1 / (2\\sigma_{\\mathrm{max}})$ (see the proof o",
+      "SRC-019": "SRC-019 | chars=[36000,38000) | type=text | text=^\\circ$ be the value $\\Delta v^{\\circ} \\geq 0$ such that $$ \\Phi \\left(\\boldsymbol {R} _ {t} - \\boldsymbol {\\mu} _ {t -",
+      "SRC-020": "SRC-020 | chars=[38000,40000) | type=text | text=- 1}{\\eta_ {t - 1 , k}} \\leq 0. $$ # 6 Experiments on Synthetic Data We investigate the performance of our multiscale me",
+      "SRC-021": "SRC-021 | chars=[40000,42000) | type=text | text=es. Our method is an refinement of the Follow the Regularized Leader template with a weighted entropy. The main innovati",
+      "SRC-022": "SRC-022 | chars=[42000,44000) | type=text | text=$v_{t}$ which we believe our results suggest is a rather useful notion, the answer is yes. However, to relate $\\Delta v_",
+      "SRC-023": "SRC-023 | chars=[44000,46000) | type=text | text=ductions for Parameter-free Online Learning in Banach Spaces. In Conference On Learning Theory, pages 1493-1529. PMLR, J",
+      "SRC-024": "SRC-024 | chars=[46000,46928) | type=text | text=, 20(83):1-28, 2019. Alexander Rakhlin and Karthik Sridharan. On Equivalence of Martingale Tail Bounds and Deterministic"
+    },
+    "source_review_ids_by_role": {
+      "CLAR": "7b184fd5d3e687366d7909b8737b4de763270168dd9643b084089e8454783c56",
+      "ORIG": "08f047699c9d09c31c736b156cc25a439b4f9ca207343f6ef678fd9decd0612e",
+      "POL": "3fe90848e65823461b0a51005d4acc246387abd45f657cb47ca715a1de043431",
+      "QUAL": "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce",
+      "SIGN": "cc4bfe6d245ea5a94ded4ba07ccedab17bc2efde6ef1df2765694c9ea967d9eb"
+    }
+  }
+}

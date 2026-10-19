@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T08:13:57.007650+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "dbd727f4e6407c861a963510b7bed6ecc9c80f4aa62956426ae4ad0d42efcf7d",
+    "request_sha256": "64f495e13e660910c4c2ae902fe89277fa2a45a81393b4386aeabf189cfc4ef4",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper reframes adversarial robustness as a stand-alone mathematical property, formalizing four definitions (SR, LR, CR, SCR), analyzing their logical relationships, interpretability, and dataset assumptions, and then using these definitions modularly to define training modes, evaluation metrics, and attacks. Experiments on FASHION-MNIST and GTSRB compare data augmentation, adversarial training, and logical-constraint training under these definitions.\n\nDimension score (1-10): 5\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant conceptual gap by systematically comparing competing formalizations of robustness that are often used implicitly and inconsistently across the adversarial robustness literature.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact framing by explicitly mapping each of the four definitions to the specific prior methods that implicitly optimize for it, so readers outside the constraint-training subfield can see the general relevance.\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broad-impact claim is demonstrated only on two small image-classification datasets with a two-layer fully connected network, so the generality of the conceptual framework beyond this setting is asserted rather than shown.\n  evidence_anchors: [SRC-017, SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add at least one non-image or non-classification task, or explicitly scope the broad-impact claim to classification robustness and constraint-driven training.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the robustness domain, the paper provides a useful conceptual contribution by showing that training and attack constraints can be chosen independently and that stronger constraints (LR over SR, SCR over CR) protect against corresponding attacks.\n  evidence_anchors: [SRC-009, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide a compact decision table mapping desired deployment threat model to recommended training constraint and evaluation metric.\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is confined to FASHION-MNIST and GTSRB with a small fully connected architecture, and the paper itself notes that constraint satisfaction experiments with verifiers such as Marabou/ERAN are left to future work, so the domain benefit for verification-oriented users is not demonstrated.\n  evidence_anchors: [SRC-014, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Include at least one verification-based constraint-satisfaction result, or clearly delimit the claims to sampled/attack-based evaluation.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The paper does not claim or demonstrate substantial improvement over state-of-the-art robust training; it reports that Constraint Loss (SR) is \"almost as good as adversarial training\" while adversarial training incurs an 11% accuracy drop, which is a trade-off observation rather than a SOTA gain.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Report multiple-run means and standard deviations or significance tests for the headline comparisons, and clarify whether any method improves over strong adversarial-training baselines rather than merely matching them.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The empirical comparisons rely on a limited set of baselines (baseline cross-entropy, data augmentation, FGSM adversarial training, and constraint losses) without comparison to more recent robust-training methods, and results are presented largely as curves without numeric summaries or statistical support.\n  evidence_anchors: [SRC-018, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add stronger and more recent robust-training baselines and provide tabulated numbers with error bars for the key figures.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal impact, fairness, dual-use risks of improved robustness or of the proposed attacks, or who benefits and who may be harmed, despite operating in the safety/security space.\n  evidence_anchors: [SRC-001, SRC-002, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering safety-critical deployment implications, potential dual-use of the attack definitions, and fairness considerations across classes/datasets.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper offers practical value by clarifying interpretability trade-offs (CR most interpretable, LR least) and by providing evaluation metrics (constraint satisfaction, security, accuracy) that practitioners can use to assess robustness claims.\n  evidence_anchors: [SRC-013, SRC-014, SRC-015]\n  confidence: 3\n  actionable_suggestion: Demonstrate the proposed evaluation metrics on a downstream or user-facing robustness assessment to make the practical value concrete.\n\nKey questions for the authors:\n- Are the headline comparisons (e.g., Constraint Loss SR vs. adversarial training) statistically significant across seeds, and can variance estimates be provided?\n- Does the conceptual framework and the relative-strength conclusions transfer beyond two small image-classification datasets and a two-layer network?\n- Can you provide any constraint-satisfaction (verifier-based) results, or explicitly scope claims to sampled/attack-based evaluation?\n- What are the societal, fairness, and dual-use implications of formalizing robustness definitions that also define attacks, and who benefits or may be harmed?\n- How do the results change under a strictly identical comparison protocol with stronger, more recent robust-training baselines?\n\nRecommendation: Borderline",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "39f1f054efc62c3cfb8201ba78962b7e4cbf3e7c23c3e41da147d8a1520aa10a",
+      "prompt_sha256": "64f495e13e660910c4c2ae902fe89277fa2a45a81393b4386aeabf189cfc4ef4"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "57f494445940f2b836e3f895c274a5981c77d5221896dee24715eedfebbb5413",
+              "tokens": 1351
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "e388953cd6f95ba17787bd27192fa2b774343885f74fa5812fa2824d37085a2f",
+              "tokens": 1299
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "6e6a32886d470a74c0ee47d39e8a93136cd4edc03f61b852bbecc686a9c517ff",
+              "tokens": 1222
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "f4b6c88fd4d0dcad3f3bb71c7149d39e4879caaa62342520b132e7e43ef28ea9",
+              "tokens": 1372
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 5247
+        }
+      ],
+      "context": "## Reusable Peer-Review Guidance (SIGN dimension)\n\nScope note: The guidance below is synthesized only from the supplied REVIEW EXPERIENCE hits. It does not assert that any prior-paper facts apply to the current paper. Where a hit contains an explicit correction of an original erroneous claim, the correction is preserved and distinguished from the original claim.\n\n### 1. Broad relevance (SIGN-BRD)\n- **Assess whether the problem is broadly relevant beyond a single application area.** Prior hits rewarded work framed as addressing a widely relevant problem (e.g., semantically meaningful errors in large-scale classifiers; compressing vision transformers for resource-constrained deployment; reframing tractable probabilistic models as reusable representation learners). [f33ef223…; 74d991bc…; ce117632…]\n- **Distinguish incremental modification from conceptual advance.** A weakness noted was that softening targets by taxonomic distance was a relatively incremental modification of standard cross-entropy, without a new paradigm or theoretical insight. [f33ef223…]\n- **Check whether broad-impact claims are demonstrated, not just asserted.** Weaknesses included broader-impact framing confined to image classification with standard architectures, and programmatic cross-domain claims not shown beyond multi-label classification. [cccd56fe…; ce117632…]\n- **Actionable expectations:** Position the contribution explicitly against prior related objectives; clarify the conceptual advance beyond re-weighting; generalize the core insight (e.g., gradient-conditioning argument) beyond the specific setting; add at least one non-classification task or explicitly scope the broad-impact claim. [f33ef223…; cccd56fe…; ce117632…]\n\n### 2. Domain relevance and evidence (SIGN-DOM)\n- **Reward domain-relevant benefits demonstrated across multiple architectures/benchmarks.** Strengths included improvements across two architectures and beating a baseline on the same metric; demonstration across ViT-B/L, DeiT-S/B, CIFAR-10/100, ImageNet, and DETR on COCO; and a concrete, well-motivated structured-prediction/MLC application. [f33ef223…; 74d991bc…; ce117632…]\n- **Flag confinement to a single dataset family or taxonomy.** A weakness was that domain evidence was confined to ILSVRC12 1K / ImageNet 2011 2-hop, leaving generality to other taxonomies or modalities unestablished. [f33ef223…]\n- **Flag limited domain evaluation and unanalyzed conditions.** Weaknesses included evaluation confined to 10 binary MLC datasets, with the paper itself noting the E_X→Y setting is hard and that dependencies in X may not contribute to Y. [ce117632…]\n- **Actionable expectations:** Add at least one additional hierarchical dataset or taxonomy; add at least one additional vision-transformer family (e.g., Swin) or a segmentation task; include datasets where input-label dependence is known to be strong, or analyze when the method helps versus not; report per-dataset statistical significance (e.g., corrected paired tests). [f33ef223…; 74d991bc…; ce117632…]\n\n### 3. State-of-the-art comparison (SIGN-SOT)\n- **Reward large, consistent, non-trivial gains over strong baselines.** Strengths included large and consistent hierarchical-precision improvements across k; substantial gains over fixed quantization and TQT-style learned dynamic range; consistent non-trivial gains over strong PTQ baselines; and substantial consistent gains over RBMs, MADEs, and MANIAC on average. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Flag thin or outdated baselines and missing significance testing.** A weakness was that only DeViSE (2013) and hard-NLL were used, with no comparison to more recent hierarchical or soft-label methods and no statistical significance testing. [f33ef223…]\n- **Flag marginal or non-apples-to-apples comparisons.** Weaknesses included ResNet-18 29.92% vs. Esser et al. 29.91%, with the paper itself noting the competitor did not quantize first/last layers and used non-power-of-two step sizes; and marginal improvements possibly within run-to-run noise (e.g., DETR 6-bit mixed-precision 40.5 vs 40.1 non-mixed; ViT-B ImageNet 8-bit 76.98 vs 76.49 without mixed-precision) with no statistical support. [cccd56fe…; 74d991bc…]\n- **Flag unquantified trade-offs and curve-only results.** A weakness was that the flat-accuracy trade-off was asserted to be \"minor\" but not quantified with statistical support, and selective-classification and zero-shot gains were presented only as curves without numeric summary or significance. [f33ef223…]\n- **Flag dataset-dependent SOTA claims.** A weakness was that improvements were not uniformly dominant—on several datasets (e.g., Flags, Scene) MPN/SPN variants were beaten by RBMs or MANIAC, and the paper acknowledged MPN and MANIAC performances were \"comparable\" on many datasets. [ce117632…]\n- **Actionable expectations:** Include stronger and more recent baselines; report variance/confidence intervals or significance tests for headline metric differences; provide a controlled comparison under identical protocol (including first/last layers, identical step-size constraints) and clearly separate \"better under our constraints\" from \"better overall\"; provide multiple-run means and standard deviations and mark non-significant differences; provide tabulated numbers with error bars for selective-classification and zero-shot results and quantify the flat-accuracy drop explicitly; clearly delineate regimes where the method wins and loses and avoid overgeneralizing the SOTA claim. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n\n### 4. Practical impact (SIGN-IMP)\n- **Reward concrete practical value.** Strengths included the selective-classification framing (returning a super-class rather than abstaining when top-1 confidence is low) as plausible for risk-controlled deployment; training cost comparable to float32 training, unlike reinforcement-learning bitwidth search; reduced memory and compute (e.g., 6-bit models saving ~25% memory and ~44% compute versus 8-bit PTQ) without fine-tuning; and decoding/imputation for incomplete embeddings with value for data compression and missing-data scenarios. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Flag missing societal/impact discussion.** Weaknesses across hits: no discussion of societal impact, fairness, or who benefits or may be harmed by semantically coarse predictions (e.g., safety-critical deployment where returning a super-class instead of abstaining could mislead users); no discussion of societal, fairness, environmental, or accessibility implications of aggressive quantization; no discussion of societal or ethical ramifications, fairness, accessibility, or environmental impact of enabling broader vision-transformer deployment; no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by the proposed representation/decoding methods. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Actionable expectations:** Add a brief impact/fairness discussion covering risks of super-class predictions in deployment and environmental cost of the training regime; add an impact statement covering energy savings from reduced precision, potential accuracy disparities across deployment settings, and risks of over-compression; add an impact statement covering efficiency/energy benefits, potential dual-use or privacy implications of on-device vision models, and fairness considerations from quantization-induced accuracy shifts across classes; add a brief impact statement covering potential applications, limitations, and fairness or resource considerations. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Actionable expectations for strengthening practical claims:** Demonstrate the selective-classification mechanism on a downstream task or with a user-facing evaluation rather than only risk-coverage curves; quantify the training-cost comparison (e.g., wall-clock or GPU-hours vs. RL-based baselines); add measured latency/energy on actual hardware (or a realistic simulator) since model size alone does not establish wall-clock speedups; quantify compression ratios and reconstruction fidelity trade-offs. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n\n### 5. Cross-cutting reviewer questions to pose\n- Are the headline gains statistically significant across seeds, and can variance estimates be provided? [cccd56fe…; 74d991bc…; ce117632…]\n- How do results change under a strictly identical comparison protocol (e.g., quantizing first/last layers, power-of-two step sizes)? [cccd56fe…]\n- Does the method or insight transfer to other tasks, modalities, taxonomies, or architectures? [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- What are the practical deployment implications (latency, energy, hardware support) beyond the analyzed constraints? [cccd56fe…; 74d991bc…]\n- What are the societal, fairness, privacy, and environmental implications, and who benefits or may be harmed? [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- What is the exact magnitude of any asserted trade-off (e.g., flat top-k accuracy drop), and is it consistent across architectures and k? [f33ef223…]\n- Under what data conditions does the method provide the largest benefit, and when does it fail relative to baselines? [ce117632…]\n\n### 6. Explicit corrections preserved\n- In the quantization hit, the original claim of state-of-the-art superiority is corrected/qualified: the ResNet-18 comparison (29.92% vs. Esser et al. 29.91%) is marginal or not fully apples-to-apples, and the paper itself notes the competitor did not quantize first/last layers and used non-power-of-two step sizes. This correction should be distinguished from the original erroneous claim of clear superiority. [cccd56fe…]\n- In the SPN/MPN hit, the original SOTA claim is corrected/qualified: improvements are not uniformly dominant—on several datasets (e.g., Flags, Scene) MPN/SPN variants are beaten by RBMs or MANIAC, and the paper acknowledges MPN and MANIAC performances are \"comparable\" on many datasets, so the SOTA claim is dataset-dependent. This correction should be distinguished from the original erroneous claim of uniform dominance. [ce117632…]",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034",
+              "role": "SIGN",
+              "score": 0.452500254906752
+            },
+            {
+              "id": "cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351",
+              "role": "SIGN",
+              "score": 0.4427211628692026
+            },
+            {
+              "id": "74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434",
+              "role": "SIGN",
+              "score": 0.39044622661864425
+            },
+            {
+              "id": "ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7",
+              "role": "SIGN",
+              "score": 0.3714025419931512
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## Reusable Peer-Review Guidance (SIGN dimension)\n\nScope note: The guidance below is synthesized only from the supplied REVIEW EXPERIENCE hits. It does not assert that any prior-paper facts apply to the current paper. Where a hit contains an explicit correction of an original erroneous claim, the correction is preserved and distinguished from the original claim.\n\n### 1. Broad relevance (SIGN-BRD)\n- **Assess whether the problem is broadly relevant beyond a single application area.** Prior hits rewarded work framed as addressing a widely relevant problem (e.g., semantically meaningful errors in large-scale classifiers; compressing vision transformers for resource-constrained deployment; reframing tractable probabilistic models as reusable representation learners). [f33ef223…; 74d991bc…; ce117632…]\n- **Distinguish incremental modification from conceptual advance.** A weakness noted was that softening targets by taxonomic distance was a relatively incremental modification of standard cross-entropy, without a new paradigm or theoretical insight. [f33ef223…]\n- **Check whether broad-impact claims are demonstrated, not just asserted.** Weaknesses included broader-impact framing confined to image classification with standard architectures, and programmatic cross-domain claims not shown beyond multi-label classification. [cccd56fe…; ce117632…]\n- **Actionable expectations:** Position the contribution explicitly against prior related objectives; clarify the conceptual advance beyond re-weighting; generalize the core insight (e.g., gradient-conditioning argument) beyond the specific setting; add at least one non-classification task or explicitly scope the broad-impact claim. [f33ef223…; cccd56fe…; ce117632…]\n\n### 2. Domain relevance and evidence (SIGN-DOM)\n- **Reward domain-relevant benefits demonstrated across multiple architectures/benchmarks.** Strengths included improvements across two architectures and beating a baseline on the same metric; demonstration across ViT-B/L, DeiT-S/B, CIFAR-10/100, ImageNet, and DETR on COCO; and a concrete, well-motivated structured-prediction/MLC application. [f33ef223…; 74d991bc…; ce117632…]\n- **Flag confinement to a single dataset family or taxonomy.** A weakness was that domain evidence was confined to ILSVRC12 1K / ImageNet 2011 2-hop, leaving generality to other taxonomies or modalities unestablished. [f33ef223…]\n- **Flag limited domain evaluation and unanalyzed conditions.** Weaknesses included evaluation confined to 10 binary MLC datasets, with the paper itself noting the E_X→Y setting is hard and that dependencies in X may not contribute to Y. [ce117632…]\n- **Actionable expectations:** Add at least one additional hierarchical dataset or taxonomy; add at least one additional vision-transformer family (e.g., Swin) or a segmentation task; include datasets where input-label dependence is known to be strong, or analyze when the method helps versus not; report per-dataset statistical significance (e.g., corrected paired tests). [f33ef223…; 74d991bc…; ce117632…]\n\n### 3. State-of-the-art comparison (SIGN-SOT)\n- **Reward large, consistent, non-trivial gains over strong baselines.** Strengths included large and consistent hierarchical-precision improvements across k; substantial gains over fixed quantization and TQT-style learned dynamic range; consistent non-trivial gains over strong PTQ baselines; and substantial consistent gains over RBMs, MADEs, and MANIAC on average. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Flag thin or outdated baselines and missing significance testing.** A weakness was that only DeViSE (2013) and hard-NLL were used, with no comparison to more recent hierarchical or soft-label methods and no statistical significance testing. [f33ef223…]\n- **Flag marginal or non-apples-to-apples comparisons.** Weaknesses included ResNet-18 29.92% vs. Esser et al. 29.91%, with the paper itself noting the competitor did not quantize first/last layers and used non-power-of-two step sizes; and marginal improvements possibly within run-to-run noise (e.g., DETR 6-bit mixed-precision 40.5 vs 40.1 non-mixed; ViT-B ImageNet 8-bit 76.98 vs 76.49 without mixed-precision) with no statistical support. [cccd56fe…; 74d991bc…]\n- **Flag unquantified trade-offs and curve-only results.** A weakness was that the flat-accuracy trade-off was asserted to be \"minor\" but not quantified with statistical support, and selective-classification and zero-shot gains were presented only as curves without numeric summary or significance. [f33ef223…]\n- **Flag dataset-dependent SOTA claims.** A weakness was that improvements were not uniformly dominant—on several datasets (e.g., Flags, Scene) MPN/SPN variants were beaten by RBMs or MANIAC, and the paper acknowledged MPN and MANIAC performances were \"comparable\" on many datasets. [ce117632…]\n- **Actionable expectations:** Include stronger and more recent baselines; report variance/confidence intervals or significance tests for headline metric differences; provide a controlled comparison under identical protocol (including first/last layers, identical step-size constraints) and clearly separate \"better under our constraints\" from \"better overall\"; provide multiple-run means and standard deviations and mark non-significant differences; provide tabulated numbers with error bars for selective-classification and zero-shot results and quantify the flat-accuracy drop explicitly; clearly delineate regimes where the method wins and loses and avoid overgeneralizing the SOTA claim. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n\n### 4. Practical impact (SIGN-IMP)\n- **Reward concrete practical value.** Strengths included the selective-classification framing (returning a super-class rather than abstaining when top-1 confidence is low) as plausible for risk-controlled deployment; training cost comparable to float32 training, unlike reinforcement-learning bitwidth search; reduced memory and compute (e.g., 6-bit models saving ~25% memory and ~44% compute versus 8-bit PTQ) without fine-tuning; and decoding/imputation for incomplete embeddings with value for data compression and missing-data scenarios. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Flag missing societal/impact discussion.** Weaknesses across hits: no discussion of societal impact, fairness, or who benefits or may be harmed by semantically coarse predictions (e.g., safety-critical deployment where returning a super-class instead of abstaining could mislead users); no discussion of societal, fairness, environmental, or accessibility implications of aggressive quantization; no discussion of societal or ethical ramifications, fairness, accessibility, or environmental impact of enabling broader vision-transformer deployment; no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by the proposed representation/decoding methods. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Actionable expectations:** Add a brief impact/fairness discussion covering risks of super-class predictions in deployment and environmental cost of the training regime; add an impact statement covering energy savings from reduced precision, potential accuracy disparities across deployment settings, and risks of over-compression; add an impact statement covering efficiency/energy benefits, potential dual-use or privacy implications of on-device vision models, and fairness considerations from quantization-induced accuracy shifts across classes; add a brief impact statement covering potential applications, limitations, and fairness or resource considerations. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- **Actionable expectations for strengthening practical claims:** Demonstrate the selective-classification mechanism on a downstream task or with a user-facing evaluation rather than only risk-coverage curves; quantify the training-cost comparison (e.g., wall-clock or GPU-hours vs. RL-based baselines); add measured latency/energy on actual hardware (or a realistic simulator) since model size alone does not establish wall-clock speedups; quantify compression ratios and reconstruction fidelity trade-offs. [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n\n### 5. Cross-cutting reviewer questions to pose\n- Are the headline gains statistically significant across seeds, and can variance estimates be provided? [cccd56fe…; 74d991bc…; ce117632…]\n- How do results change under a strictly identical comparison protocol (e.g., quantizing first/last layers, power-of-two step sizes)? [cccd56fe…]\n- Does the method or insight transfer to other tasks, modalities, taxonomies, or architectures? [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- What are the practical deployment implications (latency, energy, hardware support) beyond the analyzed constraints? [cccd56fe…; 74d991bc…]\n- What are the societal, fairness, privacy, and environmental implications, and who benefits or may be harmed? [f33ef223…; cccd56fe…; 74d991bc…; ce117632…]\n- What is the exact magnitude of any asserted trade-off (e.g., flat top-k accuracy drop), and is it consistent across architectures and k? [f33ef223…]\n- Under what data conditions does the method provide the largest benefit, and when does it fail relative to baselines? [ce117632…]\n\n### 6. Explicit corrections preserved\n- In the quantization hit, the original claim of state-of-the-art superiority is corrected/qualified: the ResNet-18 comparison (29.92% vs. Esser et al. 29.91%) is marginal or not fully apples-to-apples, and the paper itself notes the competitor did not quantize first/last layers and used non-power-of-two step sizes. This correction should be distinguished from the original erroneous claim of clear superiority. [cccd56fe…]\n- In the SPN/MPN hit, the original SOTA claim is corrected/qualified: improvements are not uniformly dominant—on several datasets (e.g., Flags, Scene) MPN/SPN variants are beaten by RBMs or MANIAC, and the paper acknowledges MPN and MANIAC performances are \"comparable\" on many datasets, so the SOTA claim is dataset-dependent. This correction should be distinguished from the original erroneous claim of uniform dominance. [ce117632…]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Network robustness as a mathematical property: training, evaluation and attack. Neural networks are widely used in AI for their ability to detect general patterns in noisy data. Paradoxically, by default they are also known to not be particularly robust, i.e. moving a small distance in the input space can result in the network's output changing significantly. Many methods for improving neural network robustness have been proposed recently. This growing body of research gave rise to numerous explicit or implicit notions of robustness. Connections between these notions are often subtle, and a systematic comparison of these different definitions was lacking in the literature. In this paper we attempt to address this gap by performing an in-depth comparison of the different definitions of robustness, by analysing their relationships, assumptions, interpretability and verifiability. By abstracting robustness as a stand-alone mathematical property, we are able to show that, having a choice of several definitions of robustness, one can combine them in a modular way when defining training modes, evaluation metrics, and attacks on neural networks. We also perform experiments to compare the applicability and efficacy of different training methods for ensuring the network obeys these different definitions.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 11522,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 15.606674606911838,
+        "prompt_chars": 29436,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "4e9cdaf7497d22b231474e1505e71d9db076e1f7c35456c9cd2c6149cc795ec2",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper reframes adversarial robustness as a stand-alone mathematical property, formalizing four definitions (SR, LR, CR, SCR), analyzing their logical relationships, interpretability, and dataset assumptions, and then using these definitions modularly to define training modes, evaluation metrics, and attacks. Experiments on FASHION-MNIST and GTSRB compare data augmentation, adversarial training, and logical-constraint training under these definitions.\n\nDimension score (1-10): 5\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant conceptual gap by systematically comparing competing formalizations of robustness that are often used implicitly and inconsistently across the adversarial robustness literature.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact framing by explicitly mapping each of the four definitions to the specific prior methods that implicitly optimize for it, so readers outside the constraint-training subfield can see the general relevance.\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broad-impact claim is demonstrated only on two small image-classification datasets with a two-layer fully connected network, so the generality of the conceptual framework beyond this setting is asserted rather than shown.\n  evidence_anchors: [SRC-017, SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add at least one non-image or non-classification task, or explicitly scope the broad-impact claim to classification robustness and constraint-driven training.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the robustness domain, the paper provides a useful conceptual contribution by showing that training and attack constraints can be chosen independently and that stronger constraints (LR over SR, SCR over CR) protect against corresponding attacks.\n  evidence_anchors: [SRC-009, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide a compact decision table mapping desired deployment threat model to recommended training constraint and evaluation metric.\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is confined to FASHION-MNIST and GTSRB with a small fully connected architecture, and the paper itself notes that constraint satisfaction experiments with verifiers such as Marabou/ERAN are left to future work, so the domain benefit for verification-oriented users is not demonstrated.\n  evidence_anchors: [SRC-014, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Include at least one verification-based constraint-satisfaction result, or clearly delimit the claims to sampled/attack-based evaluation.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The paper does not claim or demonstrate substantial improvement over state-of-the-art robust training; it reports that Constraint Loss (SR) is \"almost as good as adversarial training\" while adversarial training incurs an 11% accuracy drop, which is a trade-off observation rather than a SOTA gain.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Report multiple-run means and standard deviations or significance tests for the headline comparisons, and clarify whether any method improves over strong adversarial-training baselines rather than merely matching them.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The empirical comparisons rely on a limited set of baselines (baseline cross-entropy, data augmentation, FGSM adversarial training, and constraint losses) without comparison to more recent robust-training methods, and results are presented largely as curves without numeric summaries or statistical support.\n  evidence_anchors: [SRC-018, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add stronger and more recent robust-training baselines and provide tabulated numbers with error bars for the key figures.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal impact, fairness, dual-use risks of improved robustness or of the proposed attacks, or who benefits and who may be harmed, despite operating in the safety/security space.\n  evidence_anchors: [SRC-001, SRC-002, SRC-014]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering safety-critical deployment implications, potential dual-use of the attack definitions, and fairness considerations across classes/datasets.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper offers practical value by clarifying interpretability trade-offs (CR most interpretable, LR least) and by providing evaluation metrics (constraint satisfaction, security, accuracy) that practitioners can use to assess robustness claims.\n  evidence_anchors: [SRC-013, SRC-014, SRC-015]\n  confidence: 3\n  actionable_suggestion: Demonstrate the proposed evaluation metrics on a downstream or user-facing robustness assessment to make the practical value concrete.\n\nKey questions for the authors:\n- Are the headline comparisons (e.g., Constraint Loss SR vs. adversarial training) statistically significant across seeds, and can variance estimates be provided?\n- Does the conceptual framework and the relative-strength conclusions transfer beyond two small image-classification datasets and a two-layer network?\n- Can you provide any constraint-satisfaction (verifier-based) results, or explicitly scope claims to sampled/attack-based evaluation?\n- What are the societal, fairness, and dual-use implications of formalizing robustness definitions that also define attacks, and who benefits or may be harmed?\n- How do the results change under a strictly identical comparison protocol with stronger, more recent robust-training baselines?\n\nRecommendation: Borderline",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "feedback-0001-e0",
+  "schema_version": "research-core-v2-artifact-v1"
+}

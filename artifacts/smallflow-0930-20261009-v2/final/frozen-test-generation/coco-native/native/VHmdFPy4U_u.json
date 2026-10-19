@@ -1,0 +1,115 @@
+{
+  "artifact_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/frozen-test-generation/coco-native/native-raw/f93abbaec9c55d25b32c98dbee9083ffd983c2693b34b12cb797a2fa337f67aa/review.json",
+  "identity": {
+    "native": {
+      "fewshot_assets": [],
+      "mode": "ai-scientist",
+      "num_fewshot": 0,
+      "source_files": [
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/perform_llm_review.py",
+          "sha256": "342e0d5a29c1468732f5b23b2869897d62d216b50ea8b92e9519a02fc51f2ffb"
+        },
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/llm.py",
+          "sha256": "73ed5e450897867d7a72526d3db409a311db6844b33cde7dd2ddc7c54a94f9f3"
+        },
+        {
+          "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/_1_query_ai_reviewer.py",
+          "sha256": "c44af965a0b1101df053567a858c37871358c211b1e1726325c03cb04143f1e2"
+        }
+      ]
+    },
+    "request_id": "9cb162f4e7e82a02ca4fe78498754f9d61f44aace562ec27d2fda5d8b3edf24c"
+  },
+  "input_policy": "complete_paper_text",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "native_identity": {
+    "fewshot_assets": [],
+    "mode": "ai-scientist",
+    "num_fewshot": 0,
+    "source_files": [
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/perform_llm_review.py",
+        "sha256": "342e0d5a29c1468732f5b23b2869897d62d216b50ea8b92e9519a02fc51f2ffb"
+      },
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/ai_scientist/llm.py",
+        "sha256": "73ed5e450897867d7a72526d3db409a311db6844b33cde7dd2ddc7c54a94f9f3"
+      },
+      {
+        "path": "/data/xyj/shengao/CoCoReviewBench_official_2580687/src/evaluation/_1_query_ai_reviewer.py",
+        "sha256": "c44af965a0b1101df053567a858c37871358c211b1e1726325c03cb04143f1e2"
+      }
+    ]
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "protocol": "research-v2-coco-native-review-v1",
+  "raw": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/frozen-test-generation/coco-native/native-raw/f93abbaec9c55d25b32c98dbee9083ffd983c2693b34b12cb797a2fa337f67aa/raw.json",
+    "sha256": "7d837313a56f44e1d2effed1157e23450db7ff6cb5d08171ca96c47f558152b5"
+  },
+  "raw_model_output": "```json\n{\n  \"Summary\": \"This paper studies robust learning of generalized linear models (GLMs) under adversarial corruptions. The authors analyze the iterative trimmed maximum likelihood estimator (MLE), a classical heuristic, and prove that under label corruptions it achieves minimax near-optimal risk for a wide range of GLMs including Gaussian, Poisson, and Binomial regression. They also extend the estimator to handle both label and covariate corruptions by incorporating a semidefinite programming (SDP) constraint, and demonstrate near-optimality in that setting as well. The main contributions are theoretical: general analysis of trimmed MLE for GLMs, improved error rates compared to prior work, and an SDP-based extension for sample corruption.\",\n  \"Strengths\": [\n    \"Provides a general theoretical analysis of the iterative trimmed MLE for a broad family of GLMs, significantly extending prior work that only covered Gaussian regression.\",\n    \"Achieves minimax near-optimal error rates under label corruptions, with explicit rates for Gaussian, Poisson, and Binomial regression.\",\n    \"Extends the approach to the more challenging setting of simultaneous label and covariate corruptions using an SDP-based algorithm, with theoretical guarantees.\",\n    \"The paper is well-organized, with clear theorem statements, proof sketches, and a detailed example for Poisson regression.\",\n    \"The results improve upon existing bounds, e.g., for Gaussian regression the error is O(ε log(1/ε)) versus previous O(σ) or O(ε) bounds, and nearly matches the minimax lower bound.\"\n  ],\n  \"Weaknesses\": [\n    \"The algorithm for sample corruption requires the covariance matrix to be identity or known, which limits its applicability compared to the label corruption case that works for general covariance.\",\n    \"The SDP-based algorithm may be computationally expensive for large-scale problems, and the paper does not provide empirical validation or practical considerations.\",\n    \"The analysis relies on sub-Gaussian design and specific properties of the GLMs; it is unclear how sensitive the results are to violations of these assumptions.\",\n    \"The paper does not discuss the choice of hyperparameters (e.g., ε, η) in practice, nor does it provide guidance on setting them without knowledge of the true corruption level.\",\n    \"The proof sketches are helpful but some technical details are deferred to the appendix; the main text could benefit from more intuition on the resilience property and its application.\"\n  ],\n  \"Originality\": \"high\",\n  \"Quality\": \"high\",\n  \"Clarity\": \"high\",\n  \"Significance\": \"high\",\n  \"Questions\": [\n    \"Can the SDP-based algorithm be made more practical, e.g., by using first-order methods or approximations, and what is the empirical performance compared to existing robust GLM methods?\",\n    \"How does the algorithm perform when the corruption fraction ε is unknown? Is there a way to adaptively estimate it?\",\n    \"The paper assumes sub-Gaussian covariates; how do the results extend to heavier-tailed distributions or to cases where the covariance is unknown but estimable?\",\n    \"For the sample corruption model, the requirement of known covariance is restrictive. Can the algorithm be modified to handle unknown covariance, perhaps by jointly estimating it?\",\n    \"The error rates for Poisson and Binomial regression have exponential or logarithmic factors; are these factors necessary, or can they be improved to match the minimax lower bound more closely?\"\n  ],\n  \"Limitations\": \"The authors acknowledge that the SDP-based algorithm for sample corruption requires known covariance and may be computationally intensive. They also note that extending to more general exponential families is left for future work. However, potential negative societal impacts are not discussed, such as the use of robust GLMs in sensitive applications where adversarial corruptions could be malicious. The paper could benefit from a broader discussion of limitations and ethical considerations.\",\n  \"Ethical Concerns\": false,\n  \"Soundness\": \"good\",\n  \"Presentation\": \"good\",\n  \"Contribution\": \"good\",\n  \"Overall\": 7,\n  \"Confidence\": 4,\n  \"Decision\": \"Accept\"\n}\n```",
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/frozen-test-generation/coco-native/native-raw/f93abbaec9c55d25b32c98dbee9083ffd983c2693b34b12cb797a2fa337f67aa/request.json",
+    "sha256": "08442af78919dc63caadee368577abd6472d24b1eba7da57aa016413642395b7"
+  },
+  "request_id": "9cb162f4e7e82a02ca4fe78498754f9d61f44aace562ec27d2fda5d8b3edf24c",
+  "review_text": "## Strengths\n1. Provides a general theoretical analysis of the iterative trimmed MLE for a broad family of GLMs, significantly extending prior work that only covered Gaussian regression.\n\n2. Achieves minimax near-optimal error rates under label corruptions, with explicit rates for Gaussian, Poisson, and Binomial regression.\n\n3. Extends the approach to the more challenging setting of simultaneous label and covariate corruptions using an SDP-based algorithm, with theoretical guarantees.\n\n4. The paper is well-organized, with clear theorem statements, proof sketches, and a detailed example for Poisson regression.\n\n5. The results improve upon existing bounds, e.g., for Gaussian regression the error is O(ε log(1/ε)) versus previous O(σ) or O(ε) bounds, and nearly matches the minimax lower bound.\n\n\n## Weaknesses\n1. The algorithm for sample corruption requires the covariance matrix to be identity or known, which limits its applicability compared to the label corruption case that works for general covariance.\n\n2. The SDP-based algorithm may be computationally expensive for large-scale problems, and the paper does not provide empirical validation or practical considerations.\n\n3. The analysis relies on sub-Gaussian design and specific properties of the GLMs; it is unclear how sensitive the results are to violations of these assumptions.\n\n4. The paper does not discuss the choice of hyperparameters (e.g., ε, η) in practice, nor does it provide guidance on setting them without knowledge of the true corruption level.\n\n5. The proof sketches are helpful but some technical details are deferred to the appendix; the main text could benefit from more intuition on the resilience property and its application.\n\n\n## Questions\n1. Can the SDP-based algorithm be made more practical, e.g., by using first-order methods or approximations, and what is the empirical performance compared to existing robust GLM methods?\n\n2. How does the algorithm perform when the corruption fraction ε is unknown? Is there a way to adaptively estimate it?\n\n3. The paper assumes sub-Gaussian covariates; how do the results extend to heavier-tailed distributions or to cases where the covariance is unknown but estimable?\n\n4. For the sample corruption model, the requirement of known covariance is restrictive. Can the algorithm be modified to handle unknown covariance, perhaps by jointly estimating it?\n\n5. The error rates for Poisson and Binomial regression have exponential or logarithmic factors; are these factors necessary, or can they be improved to match the minimax lower bound more closely?\n\n\n## Limitations\n1. T\n\n2. h\n\n3. e\n\n4.  \n\n5. a\n\n6. u\n\n7. t\n\n8. h\n\n9. o\n\n10. r\n\n11. s\n\n12.  \n\n13. a\n\n14. c\n\n15. k\n\n16. n\n\n17. o\n\n18. w\n\n19. l\n\n20. e\n\n21. d\n\n22. g\n\n23. e\n\n24.  \n\n25. t\n\n26. h\n\n27. a\n\n28. t\n\n29.  \n\n30. t\n\n31. h\n\n32. e\n\n33.  \n\n34. S\n\n35. D\n\n36. P\n\n37. -\n\n38. b\n\n39. a\n\n40. s\n\n41. e\n\n42. d\n\n43.  \n\n44. a\n\n45. l\n\n46. g\n\n47. o\n\n48. r\n\n49. i\n\n50. t\n\n51. h\n\n52. m\n\n53.  \n\n54. f\n\n55. o\n\n56. r\n\n57.  \n\n58. s\n\n59. a\n\n60. m\n\n61. p\n\n62. l\n\n63. e\n\n64.  \n\n65. c\n\n66. o\n\n67. r\n\n68. r\n\n69. u\n\n70. p\n\n71. t\n\n72. i\n\n73. o\n\n74. n\n\n75.  \n\n76. r\n\n77. e\n\n78. q\n\n79. u\n\n80. i\n\n81. r\n\n82. e\n\n83. s\n\n84.  \n\n85. k\n\n86. n\n\n87. o\n\n88. w\n\n89. n\n\n90.  \n\n91. c\n\n92. o\n\n93. v\n\n94. a\n\n95. r\n\n96. i\n\n97. a\n\n98. n\n\n99. c\n\n100. e\n\n101.  \n\n102. a\n\n103. n\n\n104. d\n\n105.  \n\n106. m\n\n107. a\n\n108. y\n\n109.  \n\n110. b\n\n111. e\n\n112.  \n\n113. c\n\n114. o\n\n115. m\n\n116. p\n\n117. u\n\n118. t\n\n119. a\n\n120. t\n\n121. i\n\n122. o\n\n123. n\n\n124. a\n\n125. l\n\n126. l\n\n127. y\n\n128.  \n\n129. i\n\n130. n\n\n131. t\n\n132. e\n\n133. n\n\n134. s\n\n135. i\n\n136. v\n\n137. e\n\n138. .\n\n139.  \n\n140. T\n\n141. h\n\n142. e\n\n143. y\n\n144.  \n\n145. a\n\n146. l\n\n147. s\n\n148. o\n\n149.  \n\n150. n\n\n151. o\n\n152. t\n\n153. e\n\n154.  \n\n155. t\n\n156. h\n\n157. a\n\n158. t\n\n159.  \n\n160. e\n\n161. x\n\n162. t\n\n163. e\n\n164. n\n\n165. d\n\n166. i\n\n167. n\n\n168. g\n\n169.  \n\n170. t\n\n171. o\n\n172.  \n\n173. m\n\n174. o\n\n175. r\n\n176. e\n\n177.  \n\n178. g\n\n179. e\n\n180. n\n\n181. e\n\n182. r\n\n183. a\n\n184. l\n\n185.  \n\n186. e\n\n187. x\n\n188. p\n\n189. o\n\n190. n\n\n191. e\n\n192. n\n\n193. t\n\n194. i\n\n195. a\n\n196. l\n\n197.  \n\n198. f\n\n199. a\n\n200. m\n\n201. i\n\n202. l\n\n203. i\n\n204. e\n\n205. s\n\n206.  \n\n207. i\n\n208. s\n\n209.  \n\n210. l\n\n211. e\n\n212. f\n\n213. t\n\n214.  \n\n215. f\n\n216. o\n\n217. r\n\n218.  \n\n219. f\n\n220. u\n\n221. t\n\n222. u\n\n223. r\n\n224. e\n\n225.  \n\n226. w\n\n227. o\n\n228. r\n\n229. k\n\n230. .\n\n231.  \n\n232. H\n\n233. o\n\n234. w\n\n235. e\n\n236. v\n\n237. e\n\n238. r\n\n239. ,\n\n240.  \n\n241. p\n\n242. o\n\n243. t\n\n244. e\n\n245. n\n\n246. t\n\n247. i\n\n248. a\n\n249. l\n\n250.  \n\n251. n\n\n252. e\n\n253. g\n\n254. a\n\n255. t\n\n256. i\n\n257. v\n\n258. e\n\n259.  \n\n260. s\n\n261. o\n\n262. c\n\n263. i\n\n264. e\n\n265. t\n\n266. a\n\n267. l\n\n268.  \n\n269. i\n\n270. m\n\n271. p\n\n272. a\n\n273. c\n\n274. t\n\n275. s\n\n276.  \n\n277. a\n\n278. r\n\n279. e\n\n280.  \n\n281. n\n\n282. o\n\n283. t\n\n284.  \n\n285. d\n\n286. i\n\n287. s\n\n288. c\n\n289. u\n\n290. s\n\n291. s\n\n292. e\n\n293. d\n\n294. ,\n\n295.  \n\n296. s\n\n297. u\n\n298. c\n\n299. h\n\n300.  \n\n301. a\n\n302. s\n\n303.  \n\n304. t\n\n305. h\n\n306. e\n\n307.  \n\n308. u\n\n309. s\n\n310. e\n\n311.  \n\n312. o\n\n313. f\n\n314.  \n\n315. r\n\n316. o\n\n317. b\n\n318. u\n\n319. s\n\n320. t\n\n321.  \n\n322. G\n\n323. L\n\n324. M\n\n325. s\n\n326.  \n\n327. i\n\n328. n\n\n329.  \n\n330. s\n\n331. e\n\n332. n\n\n333. s\n\n334. i\n\n335. t\n\n336. i\n\n337. v\n\n338. e\n\n339.  \n\n340. a\n\n341. p\n\n342. p\n\n343. l\n\n344. i\n\n345. c\n\n346. a\n\n347. t\n\n348. i\n\n349. o\n\n350. n\n\n351. s\n\n352.  \n\n353. w\n\n354. h\n\n355. e\n\n356. r\n\n357. e\n\n358.  \n\n359. a\n\n360. d\n\n361. v\n\n362. e\n\n363. r\n\n364. s\n\n365. a\n\n366. r\n\n367. i\n\n368. a\n\n369. l\n\n370.  \n\n371. c\n\n372. o\n\n373. r\n\n374. r\n\n375. u\n\n376. p\n\n377. t\n\n378. i\n\n379. o\n\n380. n\n\n381. s\n\n382.  \n\n383. c\n\n384. o\n\n385. u\n\n386. l\n\n387. d\n\n388.  \n\n389. b\n\n390. e\n\n391.  \n\n392. m\n\n393. a\n\n394. l\n\n395. i\n\n396. c\n\n397. i\n\n398. o\n\n399. u\n\n400. s\n\n401. .\n\n402.  \n\n403. T\n\n404. h\n\n405. e\n\n406.  \n\n407. p\n\n408. a\n\n409. p\n\n410. e\n\n411. r\n\n412.  \n\n413. c\n\n414. o\n\n415. u\n\n416. l\n\n417. d\n\n418.  \n\n419. b\n\n420. e\n\n421. n\n\n422. e\n\n423. f\n\n424. i\n\n425. t\n\n426.  \n\n427. f\n\n428. r\n\n429. o\n\n430. m\n\n431.  \n\n432. a\n\n433.  \n\n434. b\n\n435. r\n\n436. o\n\n437. a\n\n438. d\n\n439. e\n\n440. r\n\n441.  \n\n442. d\n\n443. i\n\n444. s\n\n445. c\n\n446. u\n\n447. s\n\n448. s\n\n449. i\n\n450. o\n\n451. n\n\n452.  \n\n453. o\n\n454. f\n\n455.  \n\n456. l\n\n457. i\n\n458. m\n\n459. i\n\n460. t\n\n461. a\n\n462. t\n\n463. i\n\n464. o\n\n465. n\n\n466. s\n\n467.  \n\n468. a\n\n469. n\n\n470. d\n\n471.  \n\n472. e\n\n473. t\n\n474. h\n\n475. i\n\n476. c\n\n477. a\n\n478. l\n\n479.  \n\n480. c\n\n481. o\n\n482. n\n\n483. s\n\n484. i\n\n485. d\n\n486. e\n\n487. r\n\n488. a\n\n489. t\n\n490. i\n\n491. o\n\n492. n\n\n493. s\n\n494. .\n\n",
+  "run_id": "coco-native",
+  "structured_review": {
+    "Clarity": "high",
+    "Confidence": 4,
+    "Contribution": "good",
+    "Decision": "Accept",
+    "Ethical Concerns": false,
+    "Limitations": "The authors acknowledge that the SDP-based algorithm for sample corruption requires known covariance and may be computationally intensive. They also note that extending to more general exponential families is left for future work. However, potential negative societal impacts are not discussed, such as the use of robust GLMs in sensitive applications where adversarial corruptions could be malicious. The paper could benefit from a broader discussion of limitations and ethical considerations.",
+    "Originality": "high",
+    "Overall": 7,
+    "Presentation": "good",
+    "Quality": "high",
+    "Questions": [
+      "Can the SDP-based algorithm be made more practical, e.g., by using first-order methods or approximations, and what is the empirical performance compared to existing robust GLM methods?",
+      "How does the algorithm perform when the corruption fraction ε is unknown? Is there a way to adaptively estimate it?",
+      "The paper assumes sub-Gaussian covariates; how do the results extend to heavier-tailed distributions or to cases where the covariance is unknown but estimable?",
+      "For the sample corruption model, the requirement of known covariance is restrictive. Can the algorithm be modified to handle unknown covariance, perhaps by jointly estimating it?",
+      "The error rates for Poisson and Binomial regression have exponential or logarithmic factors; are these factors necessary, or can they be improved to match the minimax lower bound more closely?"
+    ],
+    "Significance": "high",
+    "Soundness": "good",
+    "Strengths": [
+      "Provides a general theoretical analysis of the iterative trimmed MLE for a broad family of GLMs, significantly extending prior work that only covered Gaussian regression.",
+      "Achieves minimax near-optimal error rates under label corruptions, with explicit rates for Gaussian, Poisson, and Binomial regression.",
+      "Extends the approach to the more challenging setting of simultaneous label and covariate corruptions using an SDP-based algorithm, with theoretical guarantees.",
+      "The paper is well-organized, with clear theorem statements, proof sketches, and a detailed example for Poisson regression.",
+      "The results improve upon existing bounds, e.g., for Gaussian regression the error is O(ε log(1/ε)) versus previous O(σ) or O(ε) bounds, and nearly matches the minimax lower bound."
+    ],
+    "Summary": "This paper studies robust learning of generalized linear models (GLMs) under adversarial corruptions. The authors analyze the iterative trimmed maximum likelihood estimator (MLE), a classical heuristic, and prove that under label corruptions it achieves minimax near-optimal risk for a wide range of GLMs including Gaussian, Poisson, and Binomial regression. They also extend the estimator to handle both label and covariate corruptions by incorporating a semidefinite programming (SDP) constraint, and demonstrate near-optimality in that setting as well. The main contributions are theoretical: general analysis of trimmed MLE for GLMs, improved error rates compared to prior work, and an SDP-based extension for sample corruption.",
+    "Weaknesses": [
+      "The algorithm for sample corruption requires the covariance matrix to be identity or known, which limits its applicability compared to the label corruption case that works for general covariance.",
+      "The SDP-based algorithm may be computationally expensive for large-scale problems, and the paper does not provide empirical validation or practical considerations.",
+      "The analysis relies on sub-Gaussian design and specific properties of the GLMs; it is unclear how sensitive the results are to violations of these assumptions.",
+      "The paper does not discuss the choice of hyperparameters (e.g., ε, η) in practice, nor does it provide guidance on setting them without knowledge of the true corruption level.",
+      "The proof sketches are helpful but some technical details are deferred to the appendix; the main text could benefit from more intuition on the resilience property and its application."
+    ]
+  },
+  "variant_kind": "coco_native"
+}

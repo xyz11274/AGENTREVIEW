@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "e28026e1f535faf6b5b0bfd1a8dd81d276f9002b89afe262d76281a7e4384950",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e",
+      "review_sha256": "0556e6bee092089e8d90980b5486b50ba5bbae1423496dd824c3e219d3f83924"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "8f66672920f10d67275b1fbb6838fac8aaf5a964c5dd157c5a44c0ee27453dfc",
+    "item_id": "01348d604ecc85b314fdfb8bd4f61f821d29a9033ef3d3e7c932c1a4e1734d19",
+    "payload": {
+      "content": "Reusable CLAR review guidance for papers proposing SPNs as hierarchical feature extractors and MPNs as decoders (generative autoencoders).\n\nStrengths to look for and credit:\n- Clear narrative arc from motivation (generative vs. representation learning) through SPN/MPN background, encoding, decoding, experiments, and conclusion, with explicitly stated research questions revisited later.\n- Careful, consistent core notation: RVs upper case, values lower case, boldface for sets, restriction operator x|_Y, scope function sc(.), children ch(n), sum weights w_nc, node sets S^+/S^x defined before use.\n- Informative architecture figure showing SPN, its MPN conversion, bottom-up evaluation, and top-down MPE path with a color legend supporting the encoding/decoding explanation.\n- Effective visualization of learned SPN filters as MPE reconstructions at different scope lengths, with a clear convention (e.g., checkerboard) for out-of-scope pixels.\n\nWeaknesses to check for:\n- Central decoding procedure pseudocode deferred to an appendix, leaving the main-text algorithm description incomplete for step-by-step following; recommend a compact main-text pseudocode block with named inputs (embedding e, MPN M) and outputs (reconstruction x-hat).\n- Key experimental details (dataset statistics, structural statistics, learning choices, full metric results) relegated to appendices, making the main-text experimental section hard to assess standalone; recommend a minimal self-contained main-text summary or compact table.\n- Loose/inconsistent terminology and typos (e.g., 'kingclass', 'superpassing'), and interchangeable use of 'SPN/MPN representations' without always specifying which network produced the embedding; recommend proofreading and consistently qualifying embeddings as SPN- or MPN-derived.\n- MPE objective written as argmax over q~Q of p(o,q) while surrounding text mixes query/observation notation (Q, O) with earlier restriction notation x|_Y without reconciliation; recommend a sentence tying Eq. (1) to the restriction notation (q ranges over assignments to Q, o is observed restriction x|_O).\n- Leaf decoder distance D(phi_n(u) || f_{M_n}(x)) uses an undefined '||' symbol later instantiated as L1; recommend defining D explicitly or replacing '||' with a clearly defined operator.\n- Dense comparison table mixing multiple experimental settings (X->Y, X->E_Y, E_X->E_Y, kNN variants) with repeated row labels and no visual separators; recommend splitting per setting or adding sub-headers/rules and disambiguating repeated model names.\n- Main text reporting only one metric (e.g., EXACT MATCH) while deferring JACCARD and HAMMING to an appendix, so main-text visual evidence is partial; recommend a compact main-text summary table of average ranks across all metrics.\n\nCorrection note: Do not treat any specific typo, table label, or appendix location as a fact about a different paper; these are patterns to verify against the current paper's own text and anchors.",
+      "reviewer_dimension": "CLAR",
+      "topic": "CLAR review of SPN/MPN generative autoencoder paper: organization, notation, and figure/table clarity"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

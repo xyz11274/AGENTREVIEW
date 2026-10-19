@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "cf2a416d1231191be61d363de309b7e7ba963fc72452ae8c6221fef13fdb6ad5",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 0,
+      "review_id": "3138327c635be4837791ab19f33aa345125936918d13c406a5602de0482a3473",
+      "review_sha256": "2b1d1946b5da455c8659a670773a720253ac04130949b10cbf09c7621e761aaf"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "483331faba4a5a3adc617b4f94416d8c496c66bc49721e7d6eef64be8e2c8d6f",
+    "item_id": "6c864537641bd8d6673cf7d6bd9fbd600ff495e3c3588aee5444db8015540a19",
+    "payload": {
+      "content": "For a paper proposing a taxonomy-derived soft-NLL loss (replacing one-hot targets with a row-wise class-relationship probability map Π) evaluated on ILSVRC12 1K with ResNet50/AlexNet and downstream super-group retrieval, selective classification, and zero-shot settings, reusable QUAL review guidance is: (1) QUAL-MET strength — the soft-NLL formulation is mathematically coherent as a generalization of NLL, and a shrink-factor construction (Π_{i,i}/Π_{i,j}=f_d for graph distance d) is a well-defined weighting scheme. (2) QUAL-MET weakness — check whether each row of Π is normalized; if not, the weighted sum over log-probabilities has per-class-varying scale and the probability interpretation is not guaranteed. (3) QUAL-MET weakness — super-group retrieval algorithms that borrow constructs (e.g., l-hCorrectSet from Frome et al. 2013) without self-contained definitions and leave LCA tie-breaking/candidate-set construction unspecified are under-specified. (4) QUAL-EXP strength — broad validation across two architectures, flat and hierarchical metrics, hyperparameter sweeps, and two downstream scenarios supports the central claim. (5) QUAL-EXP weakness — a 'zero-shot' evaluation that only retrieves a super-group for unseen classes rather than classifying them, with no standard ZSL baselines, overstates the ZSL framing. (6) QUAL-EXP weakness — selective classification that reuses the same model, compares only to a standard softmax, omits the imported risk-coverage baseline (Geifman & El-Yaniv 2017), and reports no variance/confidence intervals. (7) QUAL-REP weakness — deferring all training details to prior papers, releasing no code, and only partially specifying f_d, p_thresh, and label construction limits reproducibility. (8) QUAL-CMP weakness — thin external comparisons (only DeViSE) and cited-but-unused hierarchical baselines (e.g., Norouzi et al. 2013) weaken positioning. (9) QUAL-STA weakness — no significance tests or variance reporting; single-run 'significant' and 'order of magnitude' gains are unvalidated. (10) QUAL-CMP strength — concrete quantitative positioning against DeViSE (e.g., ~2%/5% vs 45%/63% relative hp@k improvement at k=5/10) is useful. Correction note: do not treat any prior-paper fact as applying to the current paper; these are reusable review heuristics, not evidence about a specific submission.",
+      "reviewer_dimension": "QUAL",
+      "topic": "Soft-NLL hierarchical loss: methodological, experimental, reproducibility, comparison, and statistical quality concerns"
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "3138327c635be4837791ab19f33aa345125936918d13c406a5602de0482a3473"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

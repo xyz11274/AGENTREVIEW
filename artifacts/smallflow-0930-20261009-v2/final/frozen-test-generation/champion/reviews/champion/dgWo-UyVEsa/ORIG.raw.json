@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:30:44.315115+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "9b6ff19459bd387c82734efe35a0d16d9ed8cdd4f817aee3b7711f4820335cdc",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: ORIG\n\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) noise, where the observed ranking may invert any pair with probability at most η<1/2. It gives the first efficient algorithms with provable guarantees for this setting: a non-proper learner that decomposes the problem into O(k²) binary Massart halfspace subproblems and aggregates via a 3-approximation MFAS routine, a proper learner that \"compresses\" the O(k²) classifiers into a k×d matrix W via a second-order conic program, and a top-r disagreement learner whose sample complexity is improved by a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W,W*).\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper formulates noisy linear label ranking under Gaussian marginals with a bounded pairwise-inversion noise model, and explicitly positions it as a strict generalization of Massart halfspace learning (k=2), which is a meaningful new problem formulation with clear motivation.\n  evidence_anchors: [SRC-004, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add a short discussion of whether the bounded-noise ranking model is the \"right\" noise model versus alternatives (e.g., Mallows with known temperature), and state which natural distributions satisfy Definition 1 beyond the two cited.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The proper learning algorithm is a genuinely new algorithmic construction: it reduces LR to O(k²) Massart halfspace problems and then solves a novel second-order conic program to compress the pairwise classifiers into a single k×d matrix W, with a feasibility/condition-number analysis (Claims 1–2).\n  evidence_anchors: [SRC-008, SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Clarify the dependence of the CP's conditioning and the ellipsoid runtime on k, d, ε, and 1/(1−2η) in the main text, since Claim 2's radius is stated only as 2^{−poly(...)}.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The combination of pairwise binary decomposition, MFAS-based ranking aggregation, and convex compression is well-motivated and non-superficial: the paper explicitly argues that standard reductions cannot tolerate noise and that the MFAS constant-factor approximation suffices because the binary errors are O(ε).\n  evidence_anchors: [SRC-008, SRC-015]\n  confidence: 4\n  actionable_suggestion: State explicitly which components are reused verbatim from prior work (e.g., MassartLTF, MFAS) versus newly designed, so the novelty boundary of the combination is unambiguous.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Lemma 1 (top-r disagreement bounded by Õ(kr)·d_angle) is a novel and non-trivial geometric insight, proved via Gaussian surface area computations over homogeneous polyhedral cones and Nazarov's bound, and the paper flags it as a general tool for distribution-specific multiclass learning.\n  evidence_anchors: [SRC-010, SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Provide intuition in the main text for why the √log k factor arises and whether the bound is tight; also discuss the open question of extending it to isotropic log-concave distributions.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: Lemma 2 connecting KT distance to the angle metric d_angle(W,W*) is a useful analytical bridge that justifies why controlling the geometric parameter distance suffices for the ranking objective.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Give a brief proof sketch of Lemma 2 in the main text and discuss whether the bound is tight or improvable.\n- subcategory: ORIG-EXP\n  polarity: neutral\n  claim: The paper is purely theoretical and introduces no new datasets, benchmarks, or empirical evaluation protocols; its \"experimental\" contribution is limited to sample-complexity and runtime guarantees.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: If space permits, add a small synthetic experiment validating the predicted sample-complexity scaling in d, k, and 1/(1−2η), or clearly state that empirical validation is out of scope.\n- subcategory: ORIG-NEG\n  polarity: neutral\n  claim: The paper does not present negative results or critical assessments of existing methods; it cites known hardness results (e.g., SQ lower bounds for Massart halfspaces) as motivation rather than as a new critical contribution.\n  evidence_anchors: [SRC-004, SRC-011]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: ORIG-PROB\n  polarity: weakness\n  claim: The top-r disagreement metric is defined as a binary indicator Δ_top-r(π,τ)=1{π_{1..r}≠τ_{1..r}}, which is a strict/exact-match variant of the standard top-r classification loss; the paper motivates it but does not fully establish it as a distinct new task rather than a variation of existing top-r losses.\n  evidence_anchors: [SRC-005, SRC-007]\n  confidence: 3\n  actionable_suggestion: Clarify how this exact-order top-r metric relates to standard top-r classification and to Kendall-tau-truncated metrics, and justify why exact ordering (not set membership) is the appropriate target.\n\nKey questions for the authors:\n- How does the bounded-noise ranking model (Definition 1) compare in generality and tractability to the Mallows and Bradley-Terry-Mallows models, and are there natural ranking distributions that satisfy Definition 1 but not these?\n- Is the Õ(kr) factor in Lemma 1 tight, and can the Gaussian-surface-area argument be extended to isotropic log-concave marginals as you conjecture?\n- What is the explicit polynomial dependence of the ellipsoid runtime and the CP conditioning on k, d, ε, and 1/(1−2η), given that Claim 2 only states a 2^{−poly(...)} radius?\n- Which algorithmic components (MassartLTF, MFAS) are used off-the-shelf, and what precisely is the novel contribution of the compression CP beyond combining them?\n- For r=k, you note O(dk) samples may suffice information-theoretically but leave efficiency open; is there any evidence that the O(k²d) bound of your algorithm is inherent to the proper-learning approach?\n\nRecommendation: Weak Accept",
+  "request_sha256": "39c33d12bd1f38fb8e29b4868364bdf21b9720084347042a14c35358feb0c2bc",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "472b80a093590be9385b9910d3fe99ed1827d6b79061cc462902bd647e22380a"
+  },
+  "review_plan_identity_sha256": "2bf6bef05ee7cdc6bc5385d01d9e7504b8b8ec6194c88dfd74381669de0bfa14",
+  "role": "ORIG",
+  "run_id": "champion"
+}

@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T11:29:37.549123+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "fa02fe8f564ad1f01fec5d75a1763f0720e06bbeaef084c4ed0381838e21e1bd",
+    "request_sha256": "0e573eae47899357090d64fd1b14d920b1d617251d3ab14d0f529dc7fab713aa",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "eb3ed728b7fef2daef8e655b16b087226ae3dca82ea34e5e33c526d7ea0f48a0",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise, where the observed ranking flips each pair with probability at most η<1/2. It gives (i) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with Õ(d log(k)/ε) samples, built from an improper reduction to O(k²) Massart halfspace problems plus a second-order-cone \"compression\" program, and (ii) a proper algorithm for top-r disagreement with Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by the angle metric d_angle. The work is theoretical: no experiments are reported.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core reduction is technically coherent: each pair (i,j) yields a binary Massart-noise halfspace problem with target normal W*_i−W*_j, and the paper correctly argues the induced noise is at most η<1/2, so existing Gaussian-marginal Massart learners apply.\n  evidence_anchors: [SRC-014, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proper-learning step is well-formulated: the second-order-cone program enforces (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂, and the paper connects the resulting angle metric to KT distance via Lemma 2 and to top-r disagreement via Lemma 1, giving a clean chain from binary classifiers to a k×d matrix.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The feasibility/conditioning argument for the convex program is only sketched: the choice φ=2(cε)² and the claim that the feasible set contains a ball of radius r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} (Claim 2) are asserted with the proof deferred, and the dependence of the ellipsoid runtime on this tiny r is not made explicit in the main text.\n  evidence_anchors: [SRC-017, SRC-018, SRC-009]\n  confidence: 3\n  actionable_suggestion: State the explicit polynomial runtime bound obtained from the ellipsoid method as a function of r, and give the full conditioning proof (or a precise pointer) so the \"sample-polynomial time\" claim is verifiable.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The aggregation step relies on a 3-approximation for Minimum Feedback Arc Set to convert the tournament graph into a ranking, and the resulting KT error is stated as ε′+3ε′=4ε′; the constant-factor loss and its interaction with the per-pair accuracy ε′ are only briefly justified in the main text.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide the full derivation of the 4ε′ bound (including how MFAS approximation error composes with per-pair disagreement) in the main body or a clearly referenced appendix section.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper contains no experimental evaluation whatsoever; all claims are theoretical and validated only by proofs, so there is no empirical demonstration that the algorithms behave as predicted on synthetic or real ranking data.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add at least a synthetic experiment (Gaussian features, known W*, controlled η) comparing the proper and improper learners against a baseline on KT and top-r metrics to empirically confirm the sample-complexity and error trends.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The theoretical evaluation is appropriately benchmarked against information-theoretic limits: the paper notes the Õ(d/ε) sample complexity is qualitatively optimal because the k=2 case subsumes Massart halfspace learning with Ω(d/ε) lower bounds, and it discusses the r=k regime against known O(dk) ranking-sample results.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited for a theory paper: key algorithmic components (the MassartLTF subroutine, the MFAS routine, and the ellipsoid-based CP solver) are referenced to supplementary material and prior work rather than fully specified, and no code or pseudocode-level constants (e.g., the exact φ, the ellipsoid initialization) are given in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide a self-contained appendix with the exact MassartLTF and MFAS instantiations, the concrete φ value, and the ellipsoid initialization/termination criteria so the algorithms can be re-implemented.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough and positions the contribution well against Massart halfspace learning (distribution-independent vs. distribution-specific), the Mallows and Bradley-Terry-Mallows noise models, and prior label-ranking literature, and it explicitly notes that standard reductions cannot tolerate ranking noise.\n  evidence_anchors: [SRC-011, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to prior label-ranking theory is largely qualitative; the paper does not tabulate its sample-complexity and runtime guarantees against the closest theoretical LR/ranking-aggregation results (e.g., noiseless LSF learning via LP, or the cited nonparametric-regression LR work) in a directly comparable form.\n  evidence_anchors: [SRC-011, SRC-003]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity, runtime, noise tolerance, and metric (KT vs. top-r) against the most relevant prior theoretical results.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is confined to high-probability (1−δ) statements and expectation bounds; there are no confidence intervals, variance reporting, or empirical significance tests, which is expected for a theory paper but means the practical magnitude of the guarantees is unvalidated.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 3\n  actionable_suggestion: If any empirical component is added, report variance over multiple seeds; otherwise, explicitly state that guarantees are worst-case/high-probability and discuss the looseness of the Õ constants.\n\nKey questions for the authors:\n- Can you provide the explicit polynomial runtime of the ellipsoid-based CP solver as a function of the feasible-ball radius r in Claim 2, and confirm it is polynomial in d, k, 1/ε, log(1/δ)?\n- How exactly does the 3-approximation MFAS error compose with the per-pair Massart accuracy ε′ to yield the stated 4ε′ KT bound, and is the constant tight?\n- Is the top-r bound in Lemma 1 (Õ(kr)·d_angle) tight, and how does it degrade for r=k relative to the O(k²) trivial bound?\n- Do the guarantees extend beyond Gaussian marginals to isotropic log-concave distributions, as hinted, and if so under what additional conditions?\n- Can you supply a self-contained specification of MassartLTF and MFAS as used, plus the concrete φ and ellipsoid parameters, to enable reproduction?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "2879f5573028ccc5285a3b44553f52731f08392e7d2bd8fd4324c2bdfa867bcd",
+      "prompt_sha256": "0e573eae47899357090d64fd1b14d920b1d617251d3ab14d0f529dc7fab713aa"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "fdb529dfedda4163a59ed9b347ecd9981b2121973df2abc642d8c569a5823a38",
+              "tokens": 55
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "be960ccb864ddbb1caf6569717245dc7140754e1dfa5cdcc46668ddebd520e10",
+              "tokens": 175
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "77124c75a15de80b89557d4953f32709aba605554cb00259c3c8756182dfae01",
+              "tokens": 164
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "bbed3330e3e5060da4c2a8187d839e7bcea20bfaf89eabc79702f785376bdd14",
+              "tokens": 156
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "f90b2a83a7cb51e3f4a623fec0ffcd2d8ac9a23e68f7a563f77ff1a4ded03fc5",
+              "tokens": 159
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "190d532accbf84abd018a7da39e37489fdeab07092b76b73154a497d641d3d33",
+              "tokens": 129
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 842
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=QUAL retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for QUAL: MET, EXP, STA, REP, CMP.\n\n[STA | 291f5edea37d]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Differentiable quantization parametrization and constrained bitwidth learning]\nDimension score (1-10): 7 Confidence (1-5): 4\n\n[EXP | e2c790a5aea9]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-REPpolarity: weakness claim: Reproducibility is limited: training details are deferred entirely to He et al. (2015) and Krizhevsky et al. (2012) (\"We use the data preprocessing, training procedures, and hyperparameters as described in these papers\"), no code is released, and the exact f_d values, p_thresh, and the zero-shot 2-hop label construction are only partially specified. evidence_anchors: [SRC-007, SRC-014] confidence: 4 actionable_suggestion: Provide a full hyperparameter table (f_d va\n\n[MET | 86c5de222d97]\n[REVIEW EXPERIENCE role=QUAL subcategory=MET topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-METpolarity: weakness claim: The paper does not specify how the row-wise Π is normalized (or whether it is normalized at all), which matters because the loss in Eq. 1 is a weighted sum over log-probabilities; without normalization the effective loss scale varies per class and the \"probability\" interpretation is not guaranteed. evidence_anchors: [SRC-004, SRC-008] confidence: 4 actionable_suggestion: State explicitly whether each row of Π sums to 1, and if not, justify the resulting loss scalin\n\n[STA | a76e56c35535]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=Soft-NLL hierarchical classification: methodological, experimental, reproducibility, comparison, and statistical quality concerns]\n- subcategory: QUAL-STApolarity: weakness claim: No statistical significance testing or variance reporting is provided for any of the reported improvements; all results appear to be single runs, so the claimed \"significant improvement\" and \"order of magnitude\" gains in hp@k are not statistically validated. evidence_anchors: [SRC-009, SRC-012] confidence: 4 actionable_suggestion: Report mean and standard deviation over multiple seeds and apply significance tests (e.g., paired tests) for the hp@k and SG metric comp\n\n[STA | 9a83420cfcf7]\n[REVIEW EXPERIENCE role=QUAL subcategory=STA topic=QUAL review of PTQ for vision transformers: similarity/ranking-aware quantization with nuclear-norm mixed precision]\n- subcategory: QUAL-METpolarity: weakness claim: The ranking loss is applied to attention maps, but the paper does not specify which attention matrix is used (pre-softmax scores A_l vs. post-softmax probabilities), nor how the hinge margin θ and trade-off γ interact with the similarity objective. evidence_anchors: [SRC-010] confidence: 4 actionable_suggestion: Clarify whether ranking is applied to pre- or post-softmax attention, and justify the choice of θ and γ with sensitivity analysis.\n\n[EXP | ddcc66ac5731]\n[REVIEW EXPERIENCE role=QUAL subcategory=EXP topic=Differentiable quantization parametrization and constrained bitwidth learning]\n- subcategory: QUAL-REPpolarity: weakness claim: The paper does not state whether code will be released, and some implementation details such as the exact rounding/STE handling of constrained parameters and the precise dataset splits are only partially described. evidence_anchors: [SRC-006, SRC-012] confidence: 3 actionable_suggestion: Release code and provide a precise description of the forward/backward rounding procedure and data splits.",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "291f5edea37d98781267445f0dcb2b5f94b17d48f7ee832360a840365a739409",
+              "role": "QUAL",
+              "score": 0.5641,
+              "subcategory": "STA"
+            },
+            {
+              "id": "e2c790a5aea9e97867f0a2e753fdf4df7f5c43686217616ebd244eacd1d92217",
+              "role": "QUAL",
+              "score": 0.5578,
+              "subcategory": "EXP"
+            },
+            {
+              "id": "86c5de222d97ac31c326225175bcb175a99fb671506cc556404d6defce82a6d6",
+              "role": "QUAL",
+              "score": 0.5555,
+              "subcategory": "MET"
+            },
+            {
+              "id": "a76e56c35535adbe8e0900c7117daefa89d209f28107d09e9d301ebc630a325a",
+              "role": "QUAL",
+              "score": 0.5527,
+              "subcategory": "STA"
+            },
+            {
+              "id": "9a83420cfcf72a9c86e982fe80497abcee99d111b203e7daf20e2f5817818520",
+              "role": "QUAL",
+              "score": 0.5514,
+              "subcategory": "STA"
+            },
+            {
+              "id": "ddcc66ac573142d5c8f4a2fe940a9fee71bd3ec61ccb4620b42aa8cfe6b5176a",
+              "role": "QUAL",
+              "score": 0.5277,
+              "subcategory": "EXP"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 3931,
+            "role": "QUAL"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+      "program_version": "candidate-0002",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 87,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 2.252772173844278,
+        "prompt_chars": 6422,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "eb3ed728b7fef2daef8e655b16b087226ae3dca82ea34e5e33c526d7ea0f48a0",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "116342f467c8eb244574fb6f5385404229ba2ebb2636464df298e5359ee7d07f",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise, where the observed ranking flips each pair with probability at most η<1/2. It gives (i) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with Õ(d log(k)/ε) samples, built from an improper reduction to O(k²) Massart halfspace problems plus a second-order-cone \"compression\" program, and (ii) a proper algorithm for top-r disagreement with Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by the angle metric d_angle. The work is theoretical: no experiments are reported.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core reduction is technically coherent: each pair (i,j) yields a binary Massart-noise halfspace problem with target normal W*_i−W*_j, and the paper correctly argues the induced noise is at most η<1/2, so existing Gaussian-marginal Massart learners apply.\n  evidence_anchors: [SRC-014, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proper-learning step is well-formulated: the second-order-cone program enforces (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂, and the paper connects the resulting angle metric to KT distance via Lemma 2 and to top-r disagreement via Lemma 1, giving a clean chain from binary classifiers to a k×d matrix.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The feasibility/conditioning argument for the convex program is only sketched: the choice φ=2(cε)² and the claim that the feasible set contains a ball of radius r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} (Claim 2) are asserted with the proof deferred, and the dependence of the ellipsoid runtime on this tiny r is not made explicit in the main text.\n  evidence_anchors: [SRC-017, SRC-018, SRC-009]\n  confidence: 3\n  actionable_suggestion: State the explicit polynomial runtime bound obtained from the ellipsoid method as a function of r, and give the full conditioning proof (or a precise pointer) so the \"sample-polynomial time\" claim is verifiable.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The aggregation step relies on a 3-approximation for Minimum Feedback Arc Set to convert the tournament graph into a ranking, and the resulting KT error is stated as ε′+3ε′=4ε′; the constant-factor loss and its interaction with the per-pair accuracy ε′ are only briefly justified in the main text.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide the full derivation of the 4ε′ bound (including how MFAS approximation error composes with per-pair disagreement) in the main body or a clearly referenced appendix section.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper contains no experimental evaluation whatsoever; all claims are theoretical and validated only by proofs, so there is no empirical demonstration that the algorithms behave as predicted on synthetic or real ranking data.\n  evidence_anchors: [SRC-001, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add at least a synthetic experiment (Gaussian features, known W*, controlled η) comparing the proper and improper learners against a baseline on KT and top-r metrics to empirically confirm the sample-complexity and error trends.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The theoretical evaluation is appropriately benchmarked against information-theoretic limits: the paper notes the Õ(d/ε) sample complexity is qualitatively optimal because the k=2 case subsumes Massart halfspace learning with Ω(d/ε) lower bounds, and it discusses the r=k regime against known O(dk) ranking-sample results.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited for a theory paper: key algorithmic components (the MassartLTF subroutine, the MFAS routine, and the ellipsoid-based CP solver) are referenced to supplementary material and prior work rather than fully specified, and no code or pseudocode-level constants (e.g., the exact φ, the ellipsoid initialization) are given in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide a self-contained appendix with the exact MassartLTF and MFAS instantiations, the concrete φ value, and the ellipsoid initialization/termination criteria so the algorithms can be re-implemented.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough and positions the contribution well against Massart halfspace learning (distribution-independent vs. distribution-specific), the Mallows and Bradley-Terry-Mallows noise models, and prior label-ranking literature, and it explicitly notes that standard reductions cannot tolerate ranking noise.\n  evidence_anchors: [SRC-011, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to prior label-ranking theory is largely qualitative; the paper does not tabulate its sample-complexity and runtime guarantees against the closest theoretical LR/ranking-aggregation results (e.g., noiseless LSF learning via LP, or the cited nonparametric-regression LR work) in a directly comparable form.\n  evidence_anchors: [SRC-011, SRC-003]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity, runtime, noise tolerance, and metric (KT vs. top-r) against the most relevant prior theoretical results.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is confined to high-probability (1−δ) statements and expectation bounds; there are no confidence intervals, variance reporting, or empirical significance tests, which is expected for a theory paper but means the practical magnitude of the guarantees is unvalidated.\n  evidence_anchors: [SRC-007, SRC-001]\n  confidence: 3\n  actionable_suggestion: If any empirical component is added, report variance over multiple seeds; otherwise, explicitly state that guarantees are worst-case/high-probability and discuss the looseness of the Õ constants.\n\nKey questions for the authors:\n- Can you provide the explicit polynomial runtime of the ellipsoid-based CP solver as a function of the feasible-ball radius r in Claim 2, and confirm it is polynomial in d, k, 1/ε, log(1/δ)?\n- How exactly does the 3-approximation MFAS error compose with the per-pair Massart accuracy ε′ to yield the stated 4ε′ KT bound, and is the constant tight?\n- Is the top-r bound in Lemma 1 (Õ(kr)·d_angle) tight, and how does it degrade for r=k relative to the O(k²) trivial bound?\n- Do the guarantees extend beyond Gaussian marginals to isotropic log-concave distributions, as hinted, and if so under what additional conditions?\n- Can you supply a self-contained specification of MassartLTF and MFAS as used, plus the concrete φ and ellipsoid parameters, to enable reproduction?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "champion",
+  "schema_version": "research-core-v2-artifact-v1"
+}

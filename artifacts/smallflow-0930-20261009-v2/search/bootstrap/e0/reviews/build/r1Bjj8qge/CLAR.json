@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T06:39:41.702463+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "d201d5b2aaf6a3829ae984587ae3e58c1dd1c82cea77c6483a54be41562f0426",
+    "request_sha256": "fc680d7425071b746dd4c40e12c3de7ddd003d4cf8e91d26b277040ef23772bb",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "19111a8119e9390e5b2e50cf091aca53b4a940b7fcea8c72d3664adabd27fdb1",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "r1Bjj8qge",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes using Sum-Product Networks (SPNs) as hierarchical feature extractors for unsupervised representation learning, and their Max-Product Network (MPN) counterparts as decoders that can reconstruct inputs via approximate MPE inference, effectively acting as \"generative autoencoders.\" It characterizes conditions under which MPNs are perfect encoder-decoders (Propositions 1 and 2), describes encoding/decoding procedures including handling of incomplete embeddings, and evaluates the approach on multi-label classification benchmarks against RBMs, MADEs, and MANIAC.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from motivation (GL vs. RL) through SPN/MPN background, encoding, decoding, experiments, and conclusion, and the research questions Q1–Q3 are explicitly stated and revisited.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The decoding procedure is central to the paper's contribution, yet its pseudocode is deferred to Appendix A and is not present in the main text, so the main-text description of the algorithm is incomplete for a reader trying to follow the procedure step-by-step.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Include a compact pseudocode block (or numbered step list) for the full decoding procedure in the main text, with clearly named inputs (embedding e, MPN M) and outputs (reconstruction x̂), rather than only referencing Appendix A.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Several key experimental details are relegated to appendices (dataset statistics in Appendix B, structural statistics in Appendix D, learning choices in Appendix E.1, full metric results in Appendix E.3), which makes the main-text experimental section hard to assess on its own.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Move a minimal but self-contained summary of dataset statistics, embedding sizes, and hyperparameter choices into the main text (or a compact main-text table) so the experimental setup is reproducible without the appendix.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally used loosely or inconsistently, e.g. \"kingclass\" (likely \"king-class\"/\"king\" typo), \"superpassing\" for \"surpassing,\" and the interchangeable use of \"SPN/MPN representations\" without always specifying which network produced the embedding.\n  evidence_anchors: [SRC-002, SRC-018]\n  confidence: 3\n  actionable_suggestion: Proofread for typos and consistently qualify embeddings as SPN-derived or MPN-derived at each usage, especially in the experiments section where both appear.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core notation is introduced carefully and consistently: RVs in upper case, values in lower case, boldface for sets, the restriction operator x|_Y, the scope function sc(·), children ch(n), sum weights w_nc, and the node sets S^⊕/S^⊗ are all defined before use.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The MPE objective in Eq. (1) is written as argmax over q~Q of p(o,q), but the surrounding text mixes the query/observation notation (Q, O) with the earlier x|_Y restriction notation without explicitly reconciling them, which can confuse the reader about what is being maximized.\n  evidence_anchors: [SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a one-sentence clarification tying Eq. (1) to the restriction notation, e.g. stating explicitly that q ranges over assignments to Q and o is the observed restriction x|_O.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The leaf decoder definition uses a distance D(φ_n(u) || f_{M_n}(x)) with a \"||\" symbol that is not defined (it is later instantiated as L1 |φ_n(u) − f_{M_n}(x)|), leaving the general notation ambiguous.\n  evidence_anchors: [SRC-013, SRC-014]\n  confidence: 3\n  actionable_suggestion: Define D explicitly (e.g. as a divergence/distance between a distribution value and an activation) and state that the \"||\" is notational shorthand, or replace it with a clearly defined operator.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and well-integrated: it shows the SPN, its MPN conversion, the bottom-up evaluation, and the top-down MPE path, with a color legend (orange inner / blue leaf activations, violet/purple leaves) that directly supports the encoding/decoding explanation.\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 effectively visualizes learned SPN filters as MPE reconstructions at different scope lengths, and the checkerboard pattern for out-of-scope pixels is a clear, well-explained visual convention.\n  evidence_anchors: [SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 is dense and hard to parse: it mixes multiple experimental settings (X→Y, X→E_Y, E_X→E_Y, kNN variants) in one table with repeated row labels (e.g. \"MPNfull\", \"MPNinner\", \"MADEh=200\" appear in multiple row groups) and no visual separators or sub-headers, making it difficult to map rows to settings.\n  evidence_anchors: [SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Split Table 1 into separate tables per setting (or add explicit sub-header rows and horizontal rules), and disambiguate repeated model names with setting-specific suffixes.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The main text reports only EXACT MATCH results and defers JACCARD and HAMMING to Appendix E.3, so the main-text visual evidence for the paper's claims is partial and the reader cannot verify the \"all measures\" claims from the main text alone.\n  evidence_anchors: [SRC-018, SRC-022]\n  confidence: 3\n  actionable_suggestion: Include at least a compact summary table of average ranks across all three metrics in the main text, so the central comparative claim is supported without the appendix.\n\nKey questions for the authors:\n- Can you provide the full decoding pseudocode in the main text with explicit inputs, outputs, and variable names, rather than only in Appendix A?\n- How exactly is the distance D(·||·) in the leaf decoder defined in general, and is the \"||\" notation intended as a divergence or a simple absolute difference?\n- Can Table 1 be restructured so that each experimental setting is visually separated and repeated model names are disambiguated?\n- Which embedding (SPN vs. MPN) produces the representations in each reported result, and can this be stated consistently throughout the experiments?\n- Can the essential dataset statistics, embedding sizes, and hyperparameter choices be summarized in the main text to make the setup self-contained?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "edde4fa1bc99cd1a1f6a74fbb8dc885665cb3709b879410214f3d6bbc5a83632",
+      "prompt_sha256": "fc680d7425071b746dd4c40e12c3de7ddd003d4cf8e91d26b277040ef23772bb"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "Encoding and Decoding Representations with Sum- and Max-Product Networks\nSum-Product networks (SPNs) are expressive deep architectures for representing probability distributions, yet allowing exact and efficient inference. SPNs have been successfully applied in several domains, however always as black-box distribution estimators. In this paper, we argue that due to their recursive definition, SPNs can also be naturally employed as hierarchical feature extractors and thus for unsupervised representation learning. Moreover, when converted into Max-Product Networks (MPNs), it is possible to decode such representations back into the original input space. In this way, MPNs can be interpreted as a kind of generative autoencoder, even if they were never trained to reconstruct the input data. We show how these learned representations, if visualized, indeed correspond to \"meaningful parts\" of the training data. They also yield a large improvement when used in structured prediction tasks. As shown in extensive experiments, SPN and MPN encoding and decoding schemes prove very competitive  against the ones employing RBMs and other stacked autoencoder architectures.",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "19111a8119e9390e5b2e50cf091aca53b4a940b7fcea8c72d3664adabd27fdb1",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "2f315afea0ad0250301e97619717d1a306bf8ff5a68e351a0d63da0f8ecec23e",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper proposes using Sum-Product Networks (SPNs) as hierarchical feature extractors for unsupervised representation learning, and their Max-Product Network (MPN) counterparts as decoders that can reconstruct inputs via approximate MPE inference, effectively acting as \"generative autoencoders.\" It characterizes conditions under which MPNs are perfect encoder-decoders (Propositions 1 and 2), describes encoding/decoding procedures including handling of incomplete embeddings, and evaluates the approach on multi-label classification benchmarks against RBMs, MADEs, and MANIAC.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from motivation (GL vs. RL) through SPN/MPN background, encoding, decoding, experiments, and conclusion, and the research questions Q1–Q3 are explicitly stated and revisited.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The decoding procedure is central to the paper's contribution, yet its pseudocode is deferred to Appendix A and is not present in the main text, so the main-text description of the algorithm is incomplete for a reader trying to follow the procedure step-by-step.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Include a compact pseudocode block (or numbered step list) for the full decoding procedure in the main text, with clearly named inputs (embedding e, MPN M) and outputs (reconstruction x̂), rather than only referencing Appendix A.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Several key experimental details are relegated to appendices (dataset statistics in Appendix B, structural statistics in Appendix D, learning choices in Appendix E.1, full metric results in Appendix E.3), which makes the main-text experimental section hard to assess on its own.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Move a minimal but self-contained summary of dataset statistics, embedding sizes, and hyperparameter choices into the main text (or a compact main-text table) so the experimental setup is reproducible without the appendix.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally used loosely or inconsistently, e.g. \"kingclass\" (likely \"king-class\"/\"king\" typo), \"superpassing\" for \"surpassing,\" and the interchangeable use of \"SPN/MPN representations\" without always specifying which network produced the embedding.\n  evidence_anchors: [SRC-002, SRC-018]\n  confidence: 3\n  actionable_suggestion: Proofread for typos and consistently qualify embeddings as SPN-derived or MPN-derived at each usage, especially in the experiments section where both appear.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core notation is introduced carefully and consistently: RVs in upper case, values in lower case, boldface for sets, the restriction operator x|_Y, the scope function sc(·), children ch(n), sum weights w_nc, and the node sets S^⊕/S^⊗ are all defined before use.\n  evidence_anchors: [SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The MPE objective in Eq. (1) is written as argmax over q~Q of p(o,q), but the surrounding text mixes the query/observation notation (Q, O) with the earlier x|_Y restriction notation without explicitly reconciling them, which can confuse the reader about what is being maximized.\n  evidence_anchors: [SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a one-sentence clarification tying Eq. (1) to the restriction notation, e.g. stating explicitly that q ranges over assignments to Q and o is the observed restriction x|_O.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The leaf decoder definition uses a distance D(φ_n(u) || f_{M_n}(x)) with a \"||\" symbol that is not defined (it is later instantiated as L1 |φ_n(u) − f_{M_n}(x)|), leaving the general notation ambiguous.\n  evidence_anchors: [SRC-013, SRC-014]\n  confidence: 3\n  actionable_suggestion: Define D explicitly (e.g. as a divergence/distance between a distribution value and an activation) and state that the \"||\" is notational shorthand, or replace it with a clearly defined operator.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 is informative and well-integrated: it shows the SPN, its MPN conversion, the bottom-up evaluation, and the top-down MPE path, with a color legend (orange inner / blue leaf activations, violet/purple leaves) that directly supports the encoding/decoding explanation.\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 effectively visualizes learned SPN filters as MPE reconstructions at different scope lengths, and the checkerboard pattern for out-of-scope pixels is a clear, well-explained visual convention.\n  evidence_anchors: [SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 is dense and hard to parse: it mixes multiple experimental settings (X→Y, X→E_Y, E_X→E_Y, kNN variants) in one table with repeated row labels (e.g. \"MPNfull\", \"MPNinner\", \"MADEh=200\" appear in multiple row groups) and no visual separators or sub-headers, making it difficult to map rows to settings.\n  evidence_anchors: [SRC-019, SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Split Table 1 into separate tables per setting (or add explicit sub-header rows and horizontal rules), and disambiguate repeated model names with setting-specific suffixes.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The main text reports only EXACT MATCH results and defers JACCARD and HAMMING to Appendix E.3, so the main-text visual evidence for the paper's claims is partial and the reader cannot verify the \"all measures\" claims from the main text alone.\n  evidence_anchors: [SRC-018, SRC-022]\n  confidence: 3\n  actionable_suggestion: Include at least a compact summary table of average ranks across all three metrics in the main text, so the central comparative claim is supported without the appendix.\n\nKey questions for the authors:\n- Can you provide the full decoding pseudocode in the main text with explicit inputs, outputs, and variable names, rather than only in Appendix A?\n- How exactly is the distance D(·||·) in the leaf decoder defined in general, and is the \"||\" notation intended as a divergence or a simple absolute difference?\n- Can Table 1 be restructured so that each experimental setting is visually separated and repeated model names are disambiguated?\n- Which embedding (SPN vs. MPN) produces the representations in each reported result, and can this be stated consistently throughout the experiments?\n- Can the essential dataset statistics, embedding sizes, and hyperparameter choices be summarized in the main text to make the setup self-contained?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "build",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T11:30:18.749097+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "be9517c26156bd40e5a99e0f04eec328cc8d5fdc11db45e4d4cfcfcb044e263a",
+    "request_sha256": "d9cbcb341b5e360a66ddc203c704514d18015fdea7238a63134b2e2017f0d114",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "cd59a64dbf98dc284961dfd1cd8cad50e39a7b92a1cf634578a0f8fc342e2478",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where each pairwise order is flipped with probability at most η<1/2. It gives the first efficient algorithms with provable guarantees for this setting: a proper learner achieving ε expected normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner achieving ε top-r disagreement with Õ(dkr/ε) samples, both with poly(N,k) runtime. The technical core is a reduction to O(k²) Massart halfspace problems, a voting/MFAS aggregation, a second-order conic \"compression\" program to recover a k×d matrix W, and a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W,W*) via Gaussian surface area arguments.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant theoretical gap—provable, noise-tolerant learning for label ranking—by giving the first efficient algorithms for LSFs with bounded noise, which is likely to influence both the ranking-learning and robust-supervised-learning communities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The top-r disagreement bound via the angle metric (Lemma 1) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, extending beyond the specific LR application.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: To strengthen the broad-impact claim, the authors could explicitly state which other multiclass/ranking settings the cone-disagreement lemma (Lemma 4) directly applies to, and whether it extends to isotropic log-concave marginals as they conjecture.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: Within the LR domain, the work provides the first provable guarantees for noisy linear ranking and demonstrates concrete domain benefits: a compact proper representation (O(kd) memory, O(kd + k log k) evaluation) versus O(k²) classifiers for the improper learner.\n  evidence_anchors: [SRC-006, SRC-009, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The domain relevance is argued largely through motivation (e.g., ad targeting) rather than demonstrated on any domain-specific benchmark or real ranking dataset, so the practical domain benefit remains theoretical.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add at least a small synthetic or real LR experiment (e.g., a Mallows/Bradley-Terry-Mallows noise simulation) to empirically corroborate the sample-complexity and runtime claims, even if the main contribution is theoretical.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexities are argued to be qualitatively optimal: for k=2 the problem subsumes Massart halfspace learning, for which Ω(d/ε) samples are information-theoretically necessary, and for r=O(1) the top-r bound is essentially tight against the Θ(kd) lower bound for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement over prior work is established only against the absence of provable noisy-LR algorithms rather than against a quantitative state-of-the-art baseline; the paper itself notes the r=k case (O(k²d) vs. a possible O(dk)) is not resolved, leaving the SOTA gap partially open.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: Clarify explicitly, in a comparison table, how the bounds compare to the best known noiseless LR and to the binary Massart baselines, and state the open r=k gap as a concrete target.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper's only societal-impact statement is a single sentence asserting no negative social impact, with no discussion of fairness, who benefits or may be harmed, or environmental cost of the algorithms.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering potential fairness concerns of ranking/ad-targeting applications, the assumption of bounded noise (η<1/2) as a limitation, and the computational/environmental footprint of the ellipsoid-based convex program.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The work is theoretical with no direct deployment, so real-world and societal ramifications are indirect and depend on downstream ranking applications such as ad targeting.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Discuss how the bounded-noise assumption maps to realistic ranking noise and what happens when it is violated, to help practitioners judge applicability.\n\nKey questions for the authors:\n- Beyond the k=2 Massart reduction, can you give a concrete quantitative comparison of your sample complexity against the best prior noiseless or heuristic LR methods to substantiate the SOTA claim?\n- Can the top-r/angle-metric geometric lemma (Lemma 1 / Lemma 4) be instantiated in another multiclass or ranking setting to support the claimed broad impact?\n- What is the practical runtime of the ellipsoid-based convex program (CP 1) as a function of d, k, and ε, and does it remain feasible for realistic problem sizes?\n- How sensitive are the guarantees to the bounded-noise assumption, and what happens if the pairwise flip probability exceeds η or is instance-dependent?\n- Can you provide any empirical validation (even synthetic) of the predicted sample-complexity and top-r behavior?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "a23f942eff3e177597bdb10b18a64e952665fa46749f6a681bf41dc6ccc82000",
+      "prompt_sha256": "d9cbcb341b5e360a66ddc203c704514d18015fdea7238a63134b2e2017f0d114"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "e8bc1c0553a08f506c303b123a45dc0661350d0a10fdd4603c4fed0196585294",
+              "tokens": 66
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "48efe48149aaa6bfec1647f2317f4c2586aa29f3a90590c3657777c4ed9074c2",
+              "tokens": 60
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "a38cc0751c04006a3c20305d57a1ff87e2e0757413243f23ea3de0f65a66fe74",
+              "tokens": 64
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "d0386e429eadd0867191b4fbf93361825b8d3087902be35f6958db9e7c1975e7",
+              "tokens": 67
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "e98fe628d92b1c1d6706bd5dcb8f96d871d100dd885d403d7c6d478f3e5e6c68",
+              "tokens": 68
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "b00e6f535a818b84163f20405436be5db61100b9cb2fc4f7b4683076a49423e5",
+              "tokens": 57
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 382
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=SIGN retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for SIGN: BRD, DOM, SOT, IMP.\n\n[IMP | 5e8411a35c5b]\n[REVIEW EXPERIENCE role=SIGN subcategory=IMP topic=SIGN review of soft-NLL hierarchical classification paper]\n- What are the practical risks of returning a super-class instead of abstaining in safety-critical settings, and how should users interpret such predictions?\n\n[BRD | 537e1fb9894f]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review of soft-NLL hierarchical classification paper]\n- Can the super-group retrieval benefit be demonstrated on a taxonomy or domain other than ImageNet/WordNet?\n\n[BRD | 17d362d08181]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review guidance for SPN/MPN representation learning papers]\n- Do you foresee any fairness, privacy, or environmental implications of using SPN/MPN representations in downstream applications?\n\n[BRD | f419d4635126]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review guidance for SPN/MPN representation learning papers]\n- How do SPN/MPN representations perform on non-MLC domains, and does the encoder/decoder framework transfer as claimed?\n\n[BRD | 7a95aefa161e]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN dimension review of differentiable quantization parametrization paper]\n- Does the parametrization insight transfer to non-classification tasks or non-vision modalities, and can you demonstrate at least one such case?\n\n[IMP | e4626f574e10]\n[REVIEW EXPERIENCE role=SIGN subcategory=IMP topic=SIGN dimension review of differentiable quantization parametrization paper]\n- Can you add an impact statement addressing societal/environmental effects and potential fairness concerns of aggressive quantization?",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "5e8411a35c5b3247498f31950a9cdcc148fff9e9895229f777ec3918df110121",
+              "role": "SIGN",
+              "score": 0.4203,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "537e1fb9894f0473fa312948cd330fe428cbae179e96156f77b111121be1d0c9",
+              "role": "SIGN",
+              "score": 0.4183,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "17d362d081810d396406e0895a48f1d0c0cbab02365d4b4fcaaaea3840c0b9b9",
+              "role": "SIGN",
+              "score": 0.4055,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "f419d46351269925c1d61d7a30c4128a9cb0913f34f34eedc04a59e0c1ac420e",
+              "role": "SIGN",
+              "score": 0.3915,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "7a95aefa161e03897568c4b71e3515b719f7c98fe50a3992daf5217f91ed22cc",
+              "role": "SIGN",
+              "score": 0.3915,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "e4626f574e103325b86b068bf60ac27a485a483731d7629f4149b522fbd606e0",
+              "role": "SIGN",
+              "score": 0.3901,
+              "subcategory": "IMP"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 1917,
+            "role": "SIGN"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+      "program_version": "candidate-0002",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise. Label Ranking (LR) is the supervised task of learning a sorting function that maps feature vectors x in R^d to rankings sigma(x) in S_k over a finite set of k labels. We focus on the fundamental case of learning linear sorting functions (LSFs) under Gaussian marginals: x is sampled from the d-dimensional standard normal and the ground truth ranking sigma*(x) is the ordering induced by sorting the coordinates of the vector W* x, where W* in R^{k x d} is unknown. We consider learning LSFs in the presence of bounded noise: assuming that a noiseless example is of the form (x, sigma*(x)), we observe (x, pi), where for any pair of elements i != j, the probability that the order of i, j is different in pi than in sigma*(x) is at most eta < 1/2. We design efficient non-proper and proper learning algorithms that learn hypotheses within normalized Kendall's Tau distance epsilon from the ground truth with N = O~(d log(k)/epsilon) labeled examples and runtime poly(N, k). For the more challenging top-r disagreement loss, we give an efficient proper learning algorithm that achieves epsilon top-r disagreement with the ground truth with N = O~(d k r / epsilon) samples and poly(N) runtime.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 1286,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 2.2475144807249308,
+        "prompt_chars": 5909,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "cd59a64dbf98dc284961dfd1cd8cad50e39a7b92a1cf634578a0f8fc342e2478",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "98ec0014c4f41e13bff0db68f27f58fb0a305d0aa019c27ea82eb32119e292ec",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where each pairwise order is flipped with probability at most η<1/2. It gives the first efficient algorithms with provable guarantees for this setting: a proper learner achieving ε expected normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner achieving ε top-r disagreement with Õ(dkr/ε) samples, both with poly(N,k) runtime. The technical core is a reduction to O(k²) Massart halfspace problems, a voting/MFAS aggregation, a second-order conic \"compression\" program to recover a k×d matrix W, and a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W,W*) via Gaussian surface area arguments.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant theoretical gap—provable, noise-tolerant learning for label ranking—by giving the first efficient algorithms for LSFs with bounded noise, which is likely to influence both the ranking-learning and robust-supervised-learning communities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The top-r disagreement bound via the angle metric (Lemma 1) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, extending beyond the specific LR application.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: To strengthen the broad-impact claim, the authors could explicitly state which other multiclass/ranking settings the cone-disagreement lemma (Lemma 4) directly applies to, and whether it extends to isotropic log-concave marginals as they conjecture.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: Within the LR domain, the work provides the first provable guarantees for noisy linear ranking and demonstrates concrete domain benefits: a compact proper representation (O(kd) memory, O(kd + k log k) evaluation) versus O(k²) classifiers for the improper learner.\n  evidence_anchors: [SRC-006, SRC-009, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The domain relevance is argued largely through motivation (e.g., ad targeting) rather than demonstrated on any domain-specific benchmark or real ranking dataset, so the practical domain benefit remains theoretical.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add at least a small synthetic or real LR experiment (e.g., a Mallows/Bradley-Terry-Mallows noise simulation) to empirically corroborate the sample-complexity and runtime claims, even if the main contribution is theoretical.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexities are argued to be qualitatively optimal: for k=2 the problem subsumes Massart halfspace learning, for which Ω(d/ε) samples are information-theoretically necessary, and for r=O(1) the top-r bound is essentially tight against the Θ(kd) lower bound for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement over prior work is established only against the absence of provable noisy-LR algorithms rather than against a quantitative state-of-the-art baseline; the paper itself notes the r=k case (O(k²d) vs. a possible O(dk)) is not resolved, leaving the SOTA gap partially open.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: Clarify explicitly, in a comparison table, how the bounds compare to the best known noiseless LR and to the binary Massart baselines, and state the open r=k gap as a concrete target.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper's only societal-impact statement is a single sentence asserting no negative social impact, with no discussion of fairness, who benefits or may be harmed, or environmental cost of the algorithms.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering potential fairness concerns of ranking/ad-targeting applications, the assumption of bounded noise (η<1/2) as a limitation, and the computational/environmental footprint of the ellipsoid-based convex program.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The work is theoretical with no direct deployment, so real-world and societal ramifications are indirect and depend on downstream ranking applications such as ad targeting.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Discuss how the bounded-noise assumption maps to realistic ranking noise and what happens when it is violated, to help practitioners judge applicability.\n\nKey questions for the authors:\n- Beyond the k=2 Massart reduction, can you give a concrete quantitative comparison of your sample complexity against the best prior noiseless or heuristic LR methods to substantiate the SOTA claim?\n- Can the top-r/angle-metric geometric lemma (Lemma 1 / Lemma 4) be instantiated in another multiclass or ranking setting to support the claimed broad impact?\n- What is the practical runtime of the ellipsoid-based convex program (CP 1) as a function of d, k, and ε, and does it remain feasible for realistic problem sizes?\n- How sensitive are the guarantees to the bounded-noise assumption, and what happens if the pairwise flip probability exceeds η or is instance-dependent?\n- Can you provide any empirical validation (even synthetic) of the predicted sample-complexity and top-r behavior?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "champion",
+  "schema_version": "research-core-v2-artifact-v1"
+}

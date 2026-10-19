@@ -1,0 +1,885 @@
+{
+  "created_at": "2026-10-09T10:17:38.492528+00:00",
+  "final_review_id": "5e2c20a6a6bd737406bdecfb14b7f5c85035cb80d22d3316cc40090b46583883",
+  "generation_config": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "temperature": 0.0
+  },
+  "meta_identity": {
+    "identity_version": "meta-synthesis-identity-v2",
+    "name": "Final Meta Synthesizer",
+    "output_protocol_version": "meta-synthesis-output-v2",
+    "rendering_protocol_version": "meta-opinion-markdown-v3",
+    "request_protocol_version": "meta-synthesis-request-v2",
+    "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+    "source_path": "META_SYNTHESIS_Request_v2.md",
+    "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+    "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+  },
+  "mode": "meta",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "review_text": "- QUAL: The message passing scheme is well-formulated and internally consistent: it explicitly subsumes BP as a special case (d=1, identity A1/A3, normalization A2), and the edge-based representation is shown to exactly express BP's variable-to-factor and factor-to-variable messages. Evidence anchors: SRC-008, SRC-009.\n\n- QUAL: The unsupervised SAT objective is derived coherently from a Bayesian perspective, decomposing P_θ(S=1) per clause, and the paper explicitly distinguishes it from QuerySAT's query mechanism. Evidence anchors: SRC-011, SRC-012.\n\n- QUAL: The #SAT training objective is a plain MSE regression to ground-truth log counts, which is a supervised surrogate rather than a principled likelihood; the paper does not analyze whether minimizing MSE on ln Z preserves the probabilistic interpretation claimed for the Bethe approximation. Evidence anchors: SRC-013.\n\n- Suggested revision for QUAL opinion 3: Justify the MSE-on-ln-Z objective theoretically (e.g., relation to Bethe free energy minimization) or add an ablation comparing alternative losses.\n\n- QUAL: The SAT evaluation is reasonably comprehensive: it uses the diverse SATLIB suite (5 categories, 46,200 instances, 100–600 variables), compares initial-assignment accuracy across iteration counts, and evaluates SLS initialization against multiple neural and SLS baselines. Evidence anchors: SRC-015, SRC-016.\n\n- QUAL: The #SAT evaluation on BIRD is data-limited (20–150 formulas per category, 70/30 split), and the paper reports that BPNN fails to converge on SATLIB and is discarded, leaving only ApproxMC3 and F2 as #SAT baselines on that benchmark. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for QUAL opinion 5: Report per-category sample sizes and add at least one additional neural #SAT baseline on SATLIB, or explain why BPNN's failure is not a training-budget artifact.\n\n- QUAL: The claim that NSNet \"outperforms BP\" is confounded because BP is non-parametric and the comparison mixes learned marginals with a fixed algorithm; the paper does not isolate how much gain comes from the neural parameterization versus the graph encoding. Evidence anchors: SRC-017, SRC-016.\n\n- Suggested revision for QUAL opinion 6: Add an ablation that fixes the graph encoding and varies only the learnable operators (A1/A2/A3) to isolate the source of improvement.\n\n- QUAL: Reproducibility is only partially supported: the main text gives d=64, T=10, 3 hidden layers of 64 units, ReLU, and hardware, but defers \"more implementation details\" to an Appendix that is not included, and no code release is stated. Evidence anchors: SRC-014.\n\n- Suggested revision for QUAL opinion 7: Provide a complete hyperparameter table (learning rate, optimizer, batch size, epochs, SLS flip budget) and state code availability.\n\n- QUAL: Key experimental protocol details are underspecified in the main text, e.g., how the \"best number of iterations\" is selected for BP/NeuroSAT/NSNet initialization and how the 1000-assignment cap is applied across solvers. Evidence anchors: SRC-016, SRC-015.\n\n- Suggested revision for QUAL opinion 8: Specify the model-selection criterion and the exact assignment-generation budget per solver.\n\n- QUAL: The paper compares against a broad and recent set of baselines for both tasks (BP, NeuroSAT, PDP, QuerySAT, Sparrow, BPNN, ApproxMC3, F2) and situates itself against related neural inference work (NEBP, BPNN, FE-NBP, FGNN, FE-GNN). Evidence anchors: SRC-020, SRC-021.\n\n- QUAL: The comparison to NLocalSAT, which also guides SLS initialization, is discussed only qualitatively; no empirical head-to-head is provided despite the close methodological overlap. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 10: Add an empirical comparison to NLocalSAT under matched settings.\n\n- QUAL: Statistical rigor is uneven: SLS results report mean and standard deviation over 10 runs, but the neural initial-assignment results (Table 1) and the #SAT RMSE results appear to be single runs with no variance or significance testing. Evidence anchors: SRC-015, SRC-016.\n\n- Suggested revision for QUAL opinion 11: Report mean/std over multiple seeds for Table 1 and the #SAT RMSE, and apply paired significance tests for the NSNet-vs-BP and NSNet-vs-baseline comparisons.\n\n- QUAL: The headline \"three orders of magnitude speedup\" over ApproxMC3 compares GPU-batched neural inference against sequential CPU solvers, which is not an apples-to-apples runtime comparison and is not statistically characterized. Evidence anchors: SRC-019.\n\n- Suggested revision for QUAL opinion 12: Report per-instance wall-clock on comparable hardware or explicitly qualify the batching advantage.\n\n- CLAR: The paper is well organized with a logical flow from preliminaries to methodology to experiments, and the narrative clearly motivates the probabilistic-inference framing of SAT/#SAT. Evidence anchors: SRC-001, SRC-002, SRC-003.\n\n- CLAR: The core conceptual distinction from prior neural SAT solvers is stated crisply via Question 1 and the marginal-inference argument, which makes the paper's motivation easy to follow. Evidence anchors: SRC-010, SRC-011.\n\n- CLAR: The message-passing scheme is presented as equations with neural operators A1, A2, A3 but no pseudocode or workflow diagram, so a reader cannot easily reconstruct the step-by-step algorithm (initialization, iteration order, readout) from the text alone. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 3: Add a self-contained algorithm box (Algorithm 1) listing inputs, initialization of h_c2a/h_a2c, the per-iteration update order for m_{i→a} and m_{a→i}, the readout for b_i and b_a, and the loss computation.\n\n- CLAR: The enumeration subscript x_a*\\x_i in Equations 5, 7, and 10 is described only in prose and remains ambiguous about exactly which assignments are enumerated and how the \"at least one satisfying edge\" constraint is enforced. Evidence anchors: SRC-009, SRC-005.\n\n- Suggested revision for CLAR opinion 4: Define the enumeration set formally (e.g., as a set of assignments to N(a)\\{i} restricted to satisfying configurations) and give a small worked example on the Figure 2 formula.\n\n- CLAR: The claim that NSNet \"subsumes BP\" (Proposition 1) is stated and then justified only by a single sentence about setting d=1 and choosing specific A1/A2/A3, without a derivation or pointer to a proof. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 5: Provide a short derivation or appendix pointer showing the equivalence of Equations 6–7 to Equation 5 under the stated parameterization.\n\n- CLAR: Core notation is introduced before use and used consistently: factor graph joint p(x), partition function Z, messages m_{i→a}/m_{a→i}, beliefs b_i/b_a, and the Bethe free energy F are all defined in the preliminaries. Evidence anchors: SRC-004, SRC-005, SRC-006.\n\n- CLAR: The notation for the neural embeddings reuses the same symbols as BP messages (m_{i→a}(x_i), m_{a→i}(x_i)) while switching from scalars to vectors in R^d, which can confuse readers about when a symbol denotes a BP message versus a learned embedding. Evidence anchors: SRC-008, SRC-005.\n\n- Suggested revision for CLAR opinion 7: Use a distinct font or superscript (e.g., h_{i→a}) for learned embeddings, or explicitly state at first use that the same symbol is overloaded to denote the vector-valued latent analogue.\n\n- CLAR: The normalization constant z_{i→a}^{(k)} in Equation 5 is introduced with a constraint (sum of exp equals 1) but its exact computation is not given, and the statement that there is \"no such a normalization\" for m_{a→i} is asserted without explanation of why this is consistent. Evidence anchors: SRC-005, SRC-007.\n\n- Suggested revision for CLAR opinion 8: Add the explicit formula for z_{i→a}^{(k)} and a one-sentence justification for the asymmetric normalization.\n\n- CLAR: Equation 10 defines b_a(x_a) via a subtraction of an LSE term, but the probabilistic interpretation and the relationship to the factor belief in Equation 3 are not explained, leaving the derivation of Equation 11 hard to follow. Evidence anchors: SRC-013, SRC-006.\n\n- Suggested revision for CLAR opinion 9: Explain how Equation 10 corresponds to the factor belief in Equation 3 and how substituting it into Equation 4 yields Equation 11.\n\n- CLAR: Figure 2 is an informative visual aid: it concretely illustrates the proposed graph representation on a small CNF formula and uses solid/dashed edges to encode satisfying/dissatisfying assignments, matching the message semantics. Evidence anchors: SRC-008.\n\n- CLAR: Figure 1's caption describes the pipeline but the figure itself is a high-level overview; the caption does not explain the internal components or the flow between marginal inference and the SLS solver, limiting its standalone value. Evidence anchors: SRC-001, SRC-003.\n\n- Suggested revision for CLAR opinion 11: Expand the Figure 1 caption to name each block (NSNet marginal inference, rounding, SLS initialization) and the data flow, so the figure is self-contained.\n\n- CLAR: Figure 3's caption labels the left and right panels but does not specify axis units, the number of instances, or what the cactus plot's axes represent, making the plots harder to interpret without the body text. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for CLAR opinion 12: Add axis labels/units and a brief description of the cactus-plot axes and instance counts to the Figure 3 caption.\n\n- CLAR: Table 1 reports accuracy across iteration counts but the caption does not define what \"initial assignment\" accuracy means operationally (e.g., fraction of instances solved by rounding alone), which is needed to read the table independently. Evidence anchors: SRC-015, SRC-016.\n\n- Suggested revision for CLAR opinion 13: Clarify in the Table 1 caption the exact metric (e.g., percentage of instances satisfied by the rounded marginal assignment) and the dataset split used.\n\n- SIGN: The paper targets SAT and #SAT, two foundational problems with broad relevance across verification, hardware design, and planning, and offers a unified probabilistic-inference framing that could interest both the neural-inference and the SAT-solving communities. Evidence anchors: SRC-001, SRC-004, SRC-013.\n\n- SIGN: The conceptual contribution of parameterizing BP in latent space while retaining its probabilistic interpretation, and showing BP is a special case, is a transferable idea likely to be reused beyond satisfiability. Evidence anchors: SRC-007, SRC-008, SRC-021.\n\n- Suggested revision for SIGN opinion 2: Add a short discussion of which other factor-graph inference tasks (beyond SAT/#SAT) the framework could plausibly extend to, to make the generality claim concrete.\n\n- SIGN: On the SAT domain, NSNet's unsupervised marginal inference substantially improves initial-assignment solving accuracy over NeuroSAT (27.9% vs 7.8%) and, when used to initialize Sparrow, yields the best total accuracy (71.1% vs 63.6% for default Sparrow) across five SATLIB categories. Evidence anchors: SRC-015, SRC-016, SRC-017.\n\n- SIGN: On the #SAT domain, NSNet provides tighter estimates than BPNN and F2 on BIRD (RMSE 0.94) and is the most time-efficient solver, running all 257 test instances in 4.83 seconds, i.e., over three orders of magnitude faster than ApproxMC3. Evidence anchors: SRC-018, SRC-019.\n\n- SIGN: The headline #SAT accuracy claim is qualified: NSNet cannot compete with ApproxMC3 (RMSE 0.94 vs 0.03 on BIRD; 1.71 vs 0.05 on SATLIB), so the improvement over the true state of the art is a speed/accuracy trade-off rather than a dominance, and the paper does not quantify the acceptable precision loss. Evidence anchors: SRC-018, SRC-019.\n\n- Suggested revision for SIGN opinion 5: Report a precision-vs-runtime Pareto analysis and specify the tolerance regime in which NSNet's approximation is practically usable relative to ApproxMC3.\n\n- SIGN: For SAT, the gains over strong baselines are consistent and statistically supported: NSNet-Sparrow leads in most categories with reported mean±std over 10 runs, and NSNet converges in ~50 iterations versus BP's saturation after 500 while achieving higher accuracy. Evidence anchors: SRC-016, SRC-017.\n\n- SIGN: The SATLIB SAT results show NSNet-Sparrow's advantage over BP-Sparrow is marginal in several categories (e.g., SW-GCP 32.2 vs 32.7, GCP 50.6 vs 50.2), so the incremental benefit of the learned component over plain BP is not uniformly established. Evidence anchors: SRC-016.\n\n- Suggested revision for SIGN opinion 7: Provide a per-category significance test or effect-size analysis to clarify where NSNet meaningfully exceeds BP versus where differences are within noise.\n\n- SIGN: The paper does not include a societal-impact, fairness, or environmental discussion; the only limitations noted are unsatisfiable-instance coverage and labeled-data needs for #SAT, leaving benefits/harms and who is affected unaddressed. Evidence anchors: SRC-022.\n\n- Suggested revision for SIGN opinion 8: Add an impact statement covering potential dual-use of faster SAT/#SAT solvers, energy implications of GPU-batched inference, and any fairness considerations in deployment.\n\n- SIGN: The practical value is well-motivated by efficiency: NSNet calls the network only once and runs batched on GPU, reducing solver overhead, which is a concrete real-world benefit for downstream verification and design pipelines. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 9: Quantify end-to-end wall-clock and energy savings in a realistic solver pipeline to substantiate the practical-impact claim.\n\n- ORIG: The core methodological idea—recasting BP's variable-to-factor and factor-to-variable updates as learnable MLP operators over directed-edge embeddings, with BP recovered as a special case—is a genuine conceptual advance over node-level GNNs for SAT, and the paper states the subsumption formally. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for ORIG opinion 1: Strengthen the claim by empirically demonstrating the BP special case (e.g., initialize/constrain NSNet to the identity/normalization setting and show it reproduces BP outputs), rather than relying only on the analytical Proposition 1.\n\n- ORIG: The paper creatively combines BP-style probabilistic inference with GNN message passing and then couples the learned marginals to an SLS solver (Sparrow) for SAT and to the Bethe free energy for #SAT, yielding a unified framework for two distinct tasks. Evidence anchors: SRC-001, SRC-003, SRC-013.\n\n- Suggested revision for ORIG opinion 2: Articulate more explicitly why this particular combination (edge-level BP parameterization + SLS initialization + Bethe approximation) is necessary, and ablate the components to show each contributes.\n\n- ORIG: Reframing SAT solving as marginal inference over the solution space, rather than direct assignment prediction, is a meaningful problem-formulation shift that the paper motivates with a clear question about which satisfying solution a network should produce. Evidence anchors: SRC-003, SRC-010.\n\n- Suggested revision for ORIG opinion 3: Formalize the claim that marginals are \"more feasible to learn\" with a controlled experiment isolating the target (marginals vs. single assignment) while holding architecture fixed.\n\n- ORIG: The paper offers an insightful probabilistic interpretation of the rewritten BP messages (variable-to-clause as log-probability of a value when the clause is ignored; clause-to-variable as log-probability the clause is satisfied) and derives an unsupervised MLE objective from a Bayesian view. Evidence anchors: SRC-007, SRC-011, SRC-012.\n\n- Suggested revision for ORIG opinion 4: Provide a more rigorous derivation or analysis connecting the unsupervised loss to the true marginal objective, and discuss when the clause-independence factorization in Eq. 9 is a good approximation.\n\n- ORIG: The negation-equivariance and permutation-invariance properties (Proposition 2) are asserted with proofs deferred to the appendix and are not empirically validated, so their practical significance for the reported gains is not established. Evidence anchors: SRC-009.\n\n- Suggested revision for ORIG opinion 5: Add an experiment or ablation showing that violating these symmetries degrades performance, to substantiate that the property matters.\n\n- ORIG: The evaluation moves beyond small synthetic datasets used by prior neural SAT solvers to the more diverse and challenging SATLIB suite (100–600 variables, five distributions) and the BIRD benchmark, and it introduces a hybrid SLS-initialization evaluation protocol with multiple baselines. Evidence anchors: SRC-014, SRC-015, SRC-018.\n\n- Suggested revision for ORIG opinion 6: Report per-category variance and statistical significance for the headline comparisons, and clarify the fairness of the 1000-assignment cap across neural and SLS solvers.\n\n- ORIG: The experimental setup largely reuses existing benchmarks (SATLIB, BIRD) and existing baselines rather than introducing a new dataset, benchmark, or evaluation protocol specific to the probabilistic-inference framing. Evidence anchors: SRC-015, SRC-018.\n\n- Suggested revision for ORIG opinion 7: Consider releasing a benchmark or protocol that directly measures marginal-estimation quality (e.g., against exact marginals on tractable instances) to complement the downstream solving metrics.\n\n- ORIG: The paper provides a useful critical assessment of existing neural SAT solvers, arguing that predicting a single satisfying assignment leads to poor generalization, and supports this with supervised-vs-unsupervised comparisons where supervised training underperforms. Evidence anchors: SRC-010, SRC-015, SRC-017.\n\n- Suggested revision for ORIG opinion 8: Extend the critical analysis to explain the mechanism (e.g., via solution-space coverage or loss-landscape diagnostics) rather than inferring it from accuracy gaps alone.\n\n- ORIG: The unsupervised training loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation rests on framing (Bayesian derivation, training-only use) rather than a fundamentally new objective, which somewhat limits the methodological novelty of the SAT component. Evidence anchors: SRC-012.\n\n- Suggested revision for ORIG opinion 9: Clarify precisely how the derived objective differs in behavior from QuerySAT's and demonstrate the difference empirically (e.g., same architecture with each loss).\n\n- POL: The submission is properly anonymized, presenting only \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying acknowledgements or author-specific URLs. Evidence anchors: SRC-001.\n\n- POL: The paper relies on public, open benchmarks (SATLIB and BIRD) and does not introduce or collect new human-subject or personally identifiable data, so no consent or privacy concerns arise. Evidence anchors: SRC-014, SRC-018.\n\n- Suggested revision for POL opinion 2: Add an explicit statement of the license/usage terms under which SATLIB and BIRD are used to make data-compliance evidence complete.\n\n- POL: The paper does not state the licensing or usage terms of the SATLIB and BIRD datasets it trains and evaluates on, leaving data-use compliance implicit. Evidence anchors: SRC-014, SRC-018.\n\n- Suggested revision for POL opinion 3: Add a short data-availability/licensing note naming the licenses or terms of use for SATLIB and BIRD and confirming compliant use.\n\n- POL: The work is a general-purpose solver framework with no direct human-subject or fairness-sensitive application, and the paper does not discuss potential dual-use or misuse of efficient SAT/#SAT solvers. Evidence anchors: SRC-022.\n\n- Suggested revision for POL opinion 4: Add a brief note on potential dual-use (e.g., use in verification vs. circumvention) and any mitigations considered.\n\n- POL: The paper contains no broader-impact statement, no ethics/IRB statement, and no evidence of the venue-required checklists; it ends with a limitations/conclusion discussion and references only. Evidence anchors: SRC-022, SRC-025.\n\n- Suggested revision for POL opinion 5: Complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph.\n\n- POL: The paper includes an honest limitations discussion, explicitly noting that the probabilistic formulation does not apply to unsatisfiable instances and that #SAT training requires labeled data. Evidence anchors: SRC-022.\n\n- POL: The paper properly attributes prior work (e.g., BP, NeuroSAT, BPNN, QuerySAT) and explicitly distinguishes its unsupervised loss from QuerySAT's query mechanism, with no evidence of plagiarism or dual submission. Evidence anchors: SRC-012, SRC-020, SRC-021.\n\nFinal recommendation: Weak Accept",
+  "run_id": "candidate-0003",
+  "schema_version": "research-core-v2-artifact-v1",
+  "source_review_ids": [
+    "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8",
+    "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd",
+    "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603",
+    "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244",
+    "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+  ],
+  "structured_meta": {
+    "paper_context_sha256": "eb0bc37a396c792162628577556d1dd59637f5652c620f4286741d64887e7b08",
+    "protocol": "meta-synthesis-output-v2",
+    "recommendation": "Weak Accept",
+    "rendering_protocol": "meta-opinion-markdown-v3",
+    "sections": [
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The message passing scheme is well-formulated and internally consistent: it explicitly subsumes BP as a special case (d=1, identity A1/A3, normalization A2), and the edge-based representation is shown to exactly express BP's variable-to-factor and factor-to-variable messages.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-011",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The unsupervised SAT objective is derived coherently from a Bayesian perspective, decomposing P_θ(S=1) per clause, and the paper explicitly distinguishes it from QuerySAT's query mechanism.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The #SAT training objective is a plain MSE regression to ground-truth log counts, which is a supervised surrogate rather than a principled likelihood; the paper does not analyze whether minimizing MSE on ln Z preserves the probabilistic interpretation claimed for the Bethe approximation.",
+            "suggestions": [
+              "Justify the MSE-on-ln-Z objective theoretically (e.g., relation to Bethe free energy minimization) or add an ablation comparing alternative losses."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The SAT evaluation is reasonably comprehensive: it uses the diverse SATLIB suite (5 categories, 46,200 instances, 100–600 variables), compares initial-assignment accuracy across iteration counts, and evaluates SLS initialization against multiple neural and SLS baselines.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The #SAT evaluation on BIRD is data-limited (20–150 formulas per category, 70/30 split), and the paper reports that BPNN fails to converge on SATLIB and is discarded, leaving only ApproxMC3 and F2 as #SAT baselines on that benchmark.",
+            "suggestions": [
+              "Report per-category sample sizes and add at least one additional neural #SAT baseline on SATLIB, or explain why BPNN's failure is not a training-budget artifact."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-017",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The claim that NSNet \"outperforms BP\" is confounded because BP is non-parametric and the comparison mixes learned marginals with a fixed algorithm; the paper does not isolate how much gain comes from the neural parameterization versus the graph encoding.",
+            "suggestions": [
+              "Add an ablation that fixes the graph encoding and varies only the learnable operators (A1/A2/A3) to isolate the source of improvement."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Reproducibility is only partially supported: the main text gives d=64, T=10, 3 hidden layers of 64 units, ReLU, and hardware, but defers \"more implementation details\" to an Appendix that is not included, and no code release is stated.",
+            "suggestions": [
+              "Provide a complete hyperparameter table (learning rate, optimizer, batch size, epochs, SLS flip budget) and state code availability."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-015"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Key experimental protocol details are underspecified in the main text, e.g., how the \"best number of iterations\" is selected for BP/NeuroSAT/NSNet initialization and how the 1000-assignment cap is applied across solvers.",
+            "suggestions": [
+              "Specify the model-selection criterion and the exact assignment-generation budget per solver."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The paper compares against a broad and recent set of baselines for both tasks (BP, NeuroSAT, PDP, QuerySAT, Sparrow, BPNN, ApproxMC3, F2) and situates itself against related neural inference work (NEBP, BPNN, FE-NBP, FGNN, FE-GNN).",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The comparison to NLocalSAT, which also guides SLS initialization, is discussed only qualitatively; no empirical head-to-head is provided despite the close methodological overlap.",
+            "suggestions": [
+              "Add an empirical comparison to NLocalSAT under matched settings."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "Statistical rigor is uneven: SLS results report mean and standard deviation over 10 runs, but the neural initial-assignment results (Table 1) and the #SAT RMSE results appear to be single runs with no variance or significance testing.",
+            "suggestions": [
+              "Report mean/std over multiple seeds for Table 1 and the #SAT RMSE, and apply paired significance tests for the NSNet-vs-BP and NSNet-vs-baseline comparisons."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8"
+            ],
+            "source_roles": [
+              "QUAL"
+            ],
+            "statement": "The headline \"three orders of magnitude speedup\" over ApproxMC3 compares GPU-batched neural inference against sequential CPU solvers, which is not an apples-to-apples runtime comparison and is not statistically characterized.",
+            "suggestions": [
+              "Report per-instance wall-clock on comparable hardware or explicitly qualify the batching advantage."
+            ]
+          }
+        ],
+        "role": "QUAL"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-002",
+              "SRC-003"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The paper is well organized with a logical flow from preliminaries to methodology to experiments, and the narrative clearly motivates the probabilistic-inference framing of SAT/#SAT.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-011"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The core conceptual distinction from prior neural SAT solvers is stated crisply via Question 1 and the marginal-inference argument, which makes the paper's motivation easy to follow.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The message-passing scheme is presented as equations with neural operators A1, A2, A3 but no pseudocode or workflow diagram, so a reader cannot easily reconstruct the step-by-step algorithm (initialization, iteration order, readout) from the text alone.",
+            "suggestions": [
+              "Add a self-contained algorithm box (Algorithm 1) listing inputs, initialization of h_c2a/h_a2c, the per-iteration update order for m_{i→a} and m_{a→i}, the readout for b_i and b_a, and the loss computation."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The enumeration subscript x_a*\\x_i in Equations 5, 7, and 10 is described only in prose and remains ambiguous about exactly which assignments are enumerated and how the \"at least one satisfying edge\" constraint is enforced.",
+            "suggestions": [
+              "Define the enumeration set formally (e.g., as a set of assignments to N(a)\\{i} restricted to satisfying configurations) and give a small worked example on the Figure 2 formula."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The claim that NSNet \"subsumes BP\" (Proposition 1) is stated and then justified only by a single sentence about setting d=1 and choosing specific A1/A2/A3, without a derivation or pointer to a proof.",
+            "suggestions": [
+              "Provide a short derivation or appendix pointer showing the equivalence of Equations 6–7 to Equation 5 under the stated parameterization."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-004",
+              "SRC-005",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Core notation is introduced before use and used consistently: factor graph joint p(x), partition function Z, messages m_{i→a}/m_{a→i}, beliefs b_i/b_a, and the Bethe free energy F are all defined in the preliminaries.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-005"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The notation for the neural embeddings reuses the same symbols as BP messages (m_{i→a}(x_i), m_{a→i}(x_i)) while switching from scalars to vectors in R^d, which can confuse readers about when a symbol denotes a BP message versus a learned embedding.",
+            "suggestions": [
+              "Use a distinct font or superscript (e.g., h_{i→a}) for learned embeddings, or explicitly state at first use that the same symbol is overloaded to denote the vector-valued latent analogue."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-005",
+              "SRC-007"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "The normalization constant z_{i→a}^{(k)} in Equation 5 is introduced with a constraint (sum of exp equals 1) but its exact computation is not given, and the statement that there is \"no such a normalization\" for m_{a→i} is asserted without explanation of why this is consistent.",
+            "suggestions": [
+              "Add the explicit formula for z_{i→a}^{(k)} and a one-sentence justification for the asymmetric normalization."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-013",
+              "SRC-006"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Equation 10 defines b_a(x_a) via a subtraction of an LSE term, but the probabilistic interpretation and the relationship to the factor belief in Equation 3 are not explained, leaving the derivation of Equation 11 hard to follow.",
+            "suggestions": [
+              "Explain how Equation 10 corresponds to the factor belief in Equation 3 and how substituting it into Equation 4 yields Equation 11."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-008"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 2 is an informative visual aid: it concretely illustrates the proposed graph representation on a small CNF formula and uses solid/dashed edges to encode satisfying/dissatisfying assignments, matching the message semantics.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-003"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 1's caption describes the pipeline but the figure itself is a high-level overview; the caption does not explain the internal components or the flow between marginal inference and the SLS solver, limiting its standalone value.",
+            "suggestions": [
+              "Expand the Figure 1 caption to name each block (NSNet marginal inference, rounding, SLS initialization) and the data flow, so the figure is self-contained."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Figure 3's caption labels the left and right panels but does not specify axis units, the number of instances, or what the cactus plot's axes represent, making the plots harder to interpret without the body text.",
+            "suggestions": [
+              "Add axis labels/units and a brief description of the cactus-plot axes and instance counts to the Figure 3 caption."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd"
+            ],
+            "source_roles": [
+              "CLAR"
+            ],
+            "statement": "Table 1 reports accuracy across iteration counts but the caption does not define what \"initial assignment\" accuracy means operationally (e.g., fraction of instances solved by rounding alone), which is needed to read the table independently.",
+            "suggestions": [
+              "Clarify in the Table 1 caption the exact metric (e.g., percentage of instances satisfied by the rounded marginal assignment) and the dataset split used."
+            ]
+          }
+        ],
+        "role": "CLAR"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-004",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper targets SAT and #SAT, two foundational problems with broad relevance across verification, hardware design, and planning, and offers a unified probabilistic-inference framing that could interest both the neural-inference and the SAT-solving communities.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-008",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The conceptual contribution of parameterizing BP in latent space while retaining its probabilistic interpretation, and showing BP is a special case, is a transferable idea likely to be reused beyond satisfiability.",
+            "suggestions": [
+              "Add a short discussion of which other factor-graph inference tasks (beyond SAT/#SAT) the framework could plausibly extend to, to make the generality claim concrete."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-016",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "On the SAT domain, NSNet's unsupervised marginal inference substantially improves initial-assignment solving accuracy over NeuroSAT (27.9% vs 7.8%) and, when used to initialize Sparrow, yields the best total accuracy (71.1% vs 63.6% for default Sparrow) across five SATLIB categories.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "On the #SAT domain, NSNet provides tighter estimates than BPNN and F2 on BIRD (RMSE 0.94) and is the most time-efficient solver, running all 257 test instances in 4.83 seconds, i.e., over three orders of magnitude faster than ApproxMC3.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-018",
+              "SRC-019"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The headline #SAT accuracy claim is qualified: NSNet cannot compete with ApproxMC3 (RMSE 0.94 vs 0.03 on BIRD; 1.71 vs 0.05 on SATLIB), so the improvement over the true state of the art is a speed/accuracy trade-off rather than a dominance, and the paper does not quantify the acceptable precision loss.",
+            "suggestions": [
+              "Report a precision-vs-runtime Pareto analysis and specify the tolerance regime in which NSNet's approximation is practically usable relative to ApproxMC3."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "For SAT, the gains over strong baselines are consistent and statistically supported: NSNet-Sparrow leads in most categories with reported mean±std over 10 runs, and NSNet converges in ~50 iterations versus BP's saturation after 500 while achieving higher accuracy.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-016"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The SATLIB SAT results show NSNet-Sparrow's advantage over BP-Sparrow is marginal in several categories (e.g., SW-GCP 32.2 vs 32.7, GCP 50.6 vs 50.2), so the incremental benefit of the learned component over plain BP is not uniformly established.",
+            "suggestions": [
+              "Provide a per-category significance test or effect-size analysis to clarify where NSNet meaningfully exceeds BP versus where differences are within noise."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The paper does not include a societal-impact, fairness, or environmental discussion; the only limitations noted are unsatisfiable-instance coverage and labeled-data needs for #SAT, leaving benefits/harms and who is affected unaddressed.",
+            "suggestions": [
+              "Add an impact statement covering potential dual-use of faster SAT/#SAT solvers, energy implications of GPU-batched inference, and any fairness considerations in deployment."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-019",
+              "SRC-020"
+            ],
+            "source_review_ids": [
+              "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+            ],
+            "source_roles": [
+              "SIGN"
+            ],
+            "statement": "The practical value is well-motivated by efficiency: NSNet calls the network only once and runs batched on GPU, reducing solver overhead, which is a concrete real-world benefit for downstream verification and design pipelines.",
+            "suggestions": [
+              "Quantify end-to-end wall-clock and energy savings in a realistic solver pipeline to substantiate the practical-impact claim."
+            ]
+          }
+        ],
+        "role": "SIGN"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-008",
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The core methodological idea—recasting BP's variable-to-factor and factor-to-variable updates as learnable MLP operators over directed-edge embeddings, with BP recovered as a special case—is a genuine conceptual advance over node-level GNNs for SAT, and the paper states the subsumption formally.",
+            "suggestions": [
+              "Strengthen the claim by empirically demonstrating the BP special case (e.g., initialize/constrain NSNet to the identity/normalization setting and show it reproduces BP outputs), rather than relying only on the analytical Proposition 1."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-001",
+              "SRC-003",
+              "SRC-013"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper creatively combines BP-style probabilistic inference with GNN message passing and then couples the learned marginals to an SLS solver (Sparrow) for SAT and to the Bethe free energy for #SAT, yielding a unified framework for two distinct tasks.",
+            "suggestions": [
+              "Articulate more explicitly why this particular combination (edge-level BP parameterization + SLS initialization + Bethe approximation) is necessary, and ablate the components to show each contributes."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-003",
+              "SRC-010"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "Reframing SAT solving as marginal inference over the solution space, rather than direct assignment prediction, is a meaningful problem-formulation shift that the paper motivates with a clear question about which satisfying solution a network should produce.",
+            "suggestions": [
+              "Formalize the claim that marginals are \"more feasible to learn\" with a controlled experiment isolating the target (marginals vs. single assignment) while holding architecture fixed."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-007",
+              "SRC-011",
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper offers an insightful probabilistic interpretation of the rewritten BP messages (variable-to-clause as log-probability of a value when the clause is ignored; clause-to-variable as log-probability the clause is satisfied) and derives an unsupervised MLE objective from a Bayesian view.",
+            "suggestions": [
+              "Provide a more rigorous derivation or analysis connecting the unsupervised loss to the true marginal objective, and discuss when the clause-independence factorization in Eq. 9 is a good approximation."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-009"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The negation-equivariance and permutation-invariance properties (Proposition 2) are asserted with proofs deferred to the appendix and are not empirically validated, so their practical significance for the reported gains is not established.",
+            "suggestions": [
+              "Add an experiment or ablation showing that violating these symmetries degrades performance, to substantiate that the property matters."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-015",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The evaluation moves beyond small synthetic datasets used by prior neural SAT solvers to the more diverse and challenging SATLIB suite (100–600 variables, five distributions) and the BIRD benchmark, and it introduces a hybrid SLS-initialization evaluation protocol with multiple baselines.",
+            "suggestions": [
+              "Report per-category variance and statistical significance for the headline comparisons, and clarify the fairness of the 1000-assignment cap across neural and SLS solvers."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-015",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The experimental setup largely reuses existing benchmarks (SATLIB, BIRD) and existing baselines rather than introducing a new dataset, benchmark, or evaluation protocol specific to the probabilistic-inference framing.",
+            "suggestions": [
+              "Consider releasing a benchmark or protocol that directly measures marginal-estimation quality (e.g., against exact marginals on tractable instances) to complement the downstream solving metrics."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-010",
+              "SRC-015",
+              "SRC-017"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The paper provides a useful critical assessment of existing neural SAT solvers, arguing that predicting a single satisfying assignment leads to poor generalization, and supports this with supervised-vs-unsupervised comparisons where supervised training underperforms.",
+            "suggestions": [
+              "Extend the critical analysis to explain the mechanism (e.g., via solution-space coverage or loss-landscape diagnostics) rather than inferring it from accuracy gaps alone."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012"
+            ],
+            "source_review_ids": [
+              "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244"
+            ],
+            "source_roles": [
+              "ORIG"
+            ],
+            "statement": "The unsupervised training loss is acknowledged to resemble QuerySAT's loss, and the paper's differentiation rests on framing (Bayesian derivation, training-only use) rather than a fundamentally new objective, which somewhat limits the methodological novelty of the SAT component.",
+            "suggestions": [
+              "Clarify precisely how the derived objective differs in behavior from QuerySAT's and demonstrate the difference empirically (e.g., same architecture with each loss)."
+            ]
+          }
+        ],
+        "role": "ORIG"
+      },
+      {
+        "opinions": [
+          {
+            "evidence_anchors": [
+              "SRC-001"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The submission is properly anonymized, presenting only \"Anonymous Author(s)\" with placeholder affiliation/address/email and no self-identifying acknowledgements or author-specific URLs.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper relies on public, open benchmarks (SATLIB and BIRD) and does not introduce or collect new human-subject or personally identifiable data, so no consent or privacy concerns arise.",
+            "suggestions": [
+              "Add an explicit statement of the license/usage terms under which SATLIB and BIRD are used to make data-compliance evidence complete."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-014",
+              "SRC-018"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper does not state the licensing or usage terms of the SATLIB and BIRD datasets it trains and evaluates on, leaving data-use compliance implicit.",
+            "suggestions": [
+              "Add a short data-availability/licensing note naming the licenses or terms of use for SATLIB and BIRD and confirming compliant use."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The work is a general-purpose solver framework with no direct human-subject or fairness-sensitive application, and the paper does not discuss potential dual-use or misuse of efficient SAT/#SAT solvers.",
+            "suggestions": [
+              "Add a brief note on potential dual-use (e.g., use in verification vs. circumvention) and any mitigations considered."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022",
+              "SRC-025"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper contains no broader-impact statement, no ethics/IRB statement, and no evidence of the venue-required checklists; it ends with a limitations/conclusion discussion and references only.",
+            "suggestions": [
+              "Complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph."
+            ]
+          },
+          {
+            "evidence_anchors": [
+              "SRC-022"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper includes an honest limitations discussion, explicitly noting that the probabilistic formulation does not apply to unsatisfiable instances and that #SAT training requires labeled data.",
+            "suggestions": []
+          },
+          {
+            "evidence_anchors": [
+              "SRC-012",
+              "SRC-020",
+              "SRC-021"
+            ],
+            "source_review_ids": [
+              "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13"
+            ],
+            "source_roles": [
+              "POL"
+            ],
+            "statement": "The paper properly attributes prior work (e.g., BP, NeuroSAT, BPNN, QuerySAT) and explicitly distinguishes its unsupervised loss from QuerySAT's query mechanism, with no evidence of plagiarism or dual submission.",
+            "suggestions": []
+          }
+        ],
+        "role": "POL"
+      }
+    ],
+    "source_anchors": {
+      "SRC-001": "SRC-001 | chars=[0,2000) | type=text | text=# NSNet: A General Neural Probabilistic Framework for Satisfiability Problems Anonymous Author(s) Affiliation Address em",
+      "SRC-002": "SRC-002 | chars=[2000,4000) | type=text | text=for satisfiability problems [12]. A line of research focuses on building standalone neural solvers, predicting the satis",
+      "SRC-003": "SRC-003 | chars=[4000,6000) | type=text | text=re can be multiple satisfying solutions, making it unclear which particular solution should be generated. Instead of dir",
+      "SRC-004": "SRC-004 | chars=[6000,8000) | type=text | text=gation). Given a CNF formula, the SAT problem asks whether there exists an assignment to its variables that can satisfy",
+      "SRC-005": "SRC-005 | chars=[8000,10000) | type=text | text=ef Propagation.** BP is a variational inference algorithm to estimate the marginal distributions or the partition functi",
+      "SRC-006": "SRC-006 | chars=[10000,12000) | type=text | text=_ {i = 1} ^ {n} (| \\mathcal {N} (i) | - 1) \\sum_ {x _ {i}} b _ {i} \\left(x _ {i}\\right) \\ln b _ {i} \\left(x _ {i}\\right)",
+      "SRC-007": "SRC-007 | chars=[12000,14000) | type=text | text=preted as the log probability that $X_{i}$ takes value $x_{i}$ when clause $a$ is not considered and the clause to varia",
+      "SRC-008": "SRC-008 | chars=[14000,16000) | type=text | text=On top of our graph representation, we aim to design a learnable message passing scheme that parameterizes BP with neura",
+      "SRC-009": "SRC-009 | chars=[16000,18000) | type=text | text=nt $x_{i}$ and ensures that at least one embedding on a 'satisfying' edge is included during the enumeration. The edge e",
+      "SRC-010": "SRC-010 | chars=[18000,20000) | type=text | text=the SAT problem. Although any satisfying assignment is a valid solution to the SAT problem, we need to consider the foll",
+      "SRC-011": "SRC-011 | chars=[20000,22000) | type=text | text=ginal for each variable. However, obtaining such labels requires us to enumerate all satisfying assignments, which is co",
+      "SRC-012": "SRC-012 | chars=[22000,24000) | type=text | text=. Such a formulation let us minimize the loss $\\mathcal{L} = -\\log P_{\\theta}(S = 1)$ to train NSNet without any supervi",
+      "SRC-013": "SRC-013 | chars=[24000,26000) | type=text | text=research focuses on studying approximate model counting [28, 32, 8, 27, 1, 17], where the goal is to count the number of",
+      "SRC-014": "SRC-014 | chars=[26000,28000) | type=text | text=the activation function. We ran all experiments on a server with a single NVIDIA A100 GPU and 8 CPU cores. For more impl",
+      "SRC-015": "SRC-015 | chars=[28000,30000) | type=text | text=y Table 1: Solving accuracy $(\\%)$ of the initial assignments with different number of iterations $T$ on the SATLIB benc",
+      "SRC-016": "SRC-016 | chars=[30000,32000) | type=text | text=><td>50.2 ± 0.9</td><td>32.7 ± 1.0</td><td>70.5 ± 0.4</td></tr><tr><td>NSNet-Sparrow</td><td>81.3 ± 0.8</td><td>49.1 ± 2",
+      "SRC-017": "SRC-017 | chars=[32000,34000) | type=text | text=ural architecture. Similar to BP's results, the solving accuracy of NSNet increases with more than 10 iterations. While",
+      "SRC-018": "SRC-018 | chars=[34000,36000) | type=text | text=m DQMR networks, grid networks, bit-blasted versions of SMTLIB benchmarks, and ISCAS89 combinatorial circuits. Each cate",
+      "SRC-019": "SRC-019 | chars=[36000,38000) | type=text | text=a GPU. NSNet is the most time-efficient solver than other baselines, which takes only 4.83 seconds for all problems and",
+      "SRC-020": "SRC-020 | chars=[38000,40000) | type=text | text=ve a satisfiability task on their own. NeuroSAT [25] and the following works [16, 7] classify CNF formulas as satisfiabl",
+      "SRC-021": "SRC-021 | chars=[40000,42000) | type=text | text=the idea of enhancing BP with neural networks. In particular, [23] proposes NEBP, a hybrid inference method that augment",
+      "SRC-022": "SRC-022 | chars=[42000,44000) | type=text | text=n to solve SAT and #SAT respectively. Experimental evaluations on SATLIB and BIRD benchmarks demonstrate that our approa",
+      "SRC-025": "SRC-025 | chars=[48000,49539) | type=text | text=ao Tang, and Stefano Ermon. Equivariant neural network for factor graphs. arXiv preprint arXiv:2109.14218, 2021. [30] Pa"
+    },
+    "source_review_ids_by_role": {
+      "CLAR": "dc1f9bd4d3e8b01da99d4d892ebc6cbbbc4079802a1db3b5cc06709cd17da5dd",
+      "ORIG": "5b9921dedba6275118effdde09ddc555dffc182e15a1de972402d7d01bb88244",
+      "POL": "03ca44386447ecb92d5669573ca76e331affec36f4beca25087dc49a27ac8a13",
+      "QUAL": "903958bde1593d3e124066d7a6bad6aaf9dcd38df44ae1a91692f97c519599b8",
+      "SIGN": "bd6f0cc5d4b6d74546a6ee9636b436cd338886bcbe20ce2e7009635b32453603"
+    }
+  }
+}

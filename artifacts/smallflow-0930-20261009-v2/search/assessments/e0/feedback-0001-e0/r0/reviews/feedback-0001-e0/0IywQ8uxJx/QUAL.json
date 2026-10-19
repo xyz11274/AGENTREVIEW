@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T08:20:08.531693+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "f6700de96187d90f7721a2c205af4a72b3255e334eeb197fe4bb9a66624fb6f9",
+    "request_sha256": "742f6faf5f4c5add0056ce05cd8f52d49f7d3b3c109ce0b89656a645fbbd2484",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0IywQ8uxJx",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper proposes GRAFF, a gradient-flow framework for GNNs in which node features evolve by steepest descent of a learnable energy. The energy combines an external field, a pairwise bilinear interaction governed by a symmetric channel-mixing matrix W, and an optional source term. The authors derive continuous and discrete gradient-flow equations, prove spectral results (Prop. 2.4, 3.1; Thm. 4.3) linking the sign structure of W's spectrum to low/high-frequency-dominated (L/HFD) dynamics, show that several existing continuous GNNs (PDE-GCN_D, CGNN, GRAND) are smoothing/LFD, and instantiate a simple linear residual model evaluated on synthetic homophily-controlled graphs and nine real-world homophilic/heterophilic datasets.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core theoretical development is internally consistent: the energy in eq. (7) yields the gradient flow in eq. (8) exactly when Ω and W are symmetric, and the attraction/repulsion decomposition via positive/negative eigenvalues of W (eq. 9) is mathematically coherent.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The HFD characterizations are stated as sufficient conditions (e.g., Prop. 3.1 requires ρ_- > λ_+^W; Thm. 4.3 requires the two-sided inequality in eq. 14), and the paper does not establish necessity or a quantitative bound relating the margin to the rate at which the HFD limit is approached in practice.\n  evidence_anchors: [SRC-013, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a remark or proposition clarifying whether the conditions are necessary, and provide a quantitative bound (e.g., in terms of ε_HFD) on the time/layer count needed to reach the HFD regime.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The claim that \"in all our experiments we have seen no gain in performance when including non-linear activations\" is asserted without supporting numbers, and the non-linear energy derivation is deferred to Appendix B.3, so the linear-only analysis is not empirically justified in the main text.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Report the non-linear vs. linear ablation numbers in the main text (or a clearly referenced table) to substantiate the decision to restrict analysis to the linear case.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The synthetic experiments with controlled homophily directly test the central theoretical claim: neg-prod (non-positive spectrum) outperforms prod (non-negative spectrum) at low homophily and vice versa at high homophily, and the prediction-homophily curves corroborate the smoothing/sharpening interpretation.\n  evidence_anchors: [SRC-021, SRC-023]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The real-world evaluation is a single table (Table 1) with no ablation isolating the contribution of the source term β, the diagonal Ω, or the DD vs. D vs. time-dependent W choices on real datasets; the DD-vs-sum-vs-GCN ablation is deferred to Appendix Figure 4.\n  evidence_anchors: [SRC-022, SRC-024]\n  confidence: 4\n  actionable_suggestion: Move the key real-data ablations (W structure, β, Ω) into the main text and report them across multiple datasets rather than only in the appendix.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The efficiency claim (\"faster than GCN\") is supported only by a figure in the appendix (Figure 5) rather than measured latency/throughput numbers in the main text, and the complexity analysis is asymptotic.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Provide concrete wall-clock/throughput measurements (hardware, batch size, layers) in the main text to back the speed claim.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered: there is no code-release statement, and key training details (learning rate, weight decay, number of layers m, step size τ, hidden dimension d, early-stopping/integration-time selection) are not given in the main text, with dataset details deferred to Appendix D.3.\n  evidence_anchors: [SRC-017, SRC-026]\n  confidence: 4\n  actionable_suggestion: Add a hyperparameter table (τ, m, d, lr, weight decay, dropout, split seeds) and a code-release statement; specify how the integration time T is selected per dataset.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The comparison set is broad and recent, including heterophily-tailored methods (GGCN, Geom-GCN, H2GCN, GPRGNN, Sheaf) plus continuous baselines (CGNN, GRAND) that are also analyzed theoretically, and standard splits from Pei et al. are used.\n  evidence_anchors: [SRC-024, SRC-025]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper claims to \"extend results of [26,27]\" and to refute the low-pass folklore, but the discrete LFD result for the non-residual case is stated without a direct numerical comparison to the specific GCN/oversmoothing analyses it claims to supersede beyond the GCN-curve in Figure 2.\n  evidence_anchors: [SRC-019, SRC-030]\n  confidence: 3\n  actionable_suggestion: Add an explicit quantitative comparison (e.g., measured Dirichlet energy trajectories) against the cited oversmoothing analyses to substantiate the claimed extension.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Table 1 reports mean ± std, but there is no significance testing; several GRAFF gains over strong baselines (e.g., Texas 88.38 vs. Sheaf 85.95; Wisconsin 88.83 vs. Sheaf 89.41) are within overlapping standard deviations, so \"competitive/on par or better\" claims are not statistically validated.\n  evidence_anchors: [SRC-024, SRC-025]\n  confidence: 4\n  actionable_suggestion: Add paired significance tests (e.g., across splits) and report the number of runs/seeds; temper claims where confidence intervals overlap.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The synthetic curves in Figure 2 are reported without variance/confidence bands, so the monotonic trends used to confirm Prop. 3.1 and Thm. 4.3 are not shown to be statistically robust.\n  evidence_anchors: [SRC-021, SRC-023]\n  confidence: 3\n  actionable_suggestion: Add error bars or shaded confidence intervals over multiple seeds to the synthetic homophily curves.\n\nKey questions for the authors:\n- Are the HFD conditions in Prop. 3.1 and Thm. 4.3 necessary as well as sufficient, and can you give a quantitative bound on the time/layers to reach the HFD regime?\n- Can you provide the non-linear-activation ablation numbers that justify restricting the analysis to the linear case?\n- What are the exact hyperparameters (τ, m, d, learning rate, weight decay, seeds) and how is the integration time T selected per dataset?\n- Will code be released, and can the DD/D/time-dependent W ablations be reported on real datasets in the main text?\n- Are the Table 1 improvements statistically significant under paired tests given the overlapping standard deviations?\n- Can the \"faster than GCN\" claim be backed by measured wall-clock/throughput numbers rather than an appendix figure?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "2371c9a4513f2a5f8a7402788d2a5660417e19ef2d3942163e67866359a57481",
+      "prompt_sha256": "742f6faf5f4c5add0056ce05cd8f52d49f7d3b3c109ce0b89656a645fbbd2484"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "b0fa12a4221dc8b92cedd27d13d0fb0b7290017a521c0ea6fd0124c6f22605d3",
+              "tokens": 1601
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "51b9960d3e1bf339815943ff1a82b0ed8d0e41a4e9a9d4e5a42415efc51efcbb",
+              "tokens": 1826
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "e9191e55af3b7e5ec40a5b55d3ece7868269baf3734107d15dc5d1170d82708a",
+              "tokens": 1641
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "50b2f045672dcedb589e43a9475fe7a5f80e65fb5ab420313999ecac44fe0cee",
+              "tokens": 1785
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 6856
+        }
+      ],
+      "context": "## Reusable Peer-Review Guidance (QUAL) — Query: \"Graph Neural Networks as Gradient Flows\"\n\nScope note: The frozen hit set contains no review of a paper on GNNs-as-gradient-flows. The hits are QUAL reviews of three unrelated papers (SPN/MPN autoencoders; ViT post-training quantization; differentiable quantization; soft-NLL hierarchical loss). The guidance below is therefore **transferable QUAL reviewing practice** distilled from those reviews, not substantive findings about the queried paper. No prior-paper facts are asserted to apply to the current paper.\n\n### Method / Theory (QUAL-MET)\n- Check whether theoretical characterizations are only **sufficient** conditions; ask for necessity or a quantitative bound linking the stated condition to the claimed property (e.g., reconstruction error, convergence). [1daa6f71]\n- Verify that any optimization/selection procedure is fully specified: how each quantity is computed per candidate configuration, how frontiers/constraints are constructed and enforced, and how the final choice is made. [730b4335]\n- Check that loss/objective components are unambiguous: which tensor or quantity is operated on (e.g., pre- vs post-activation), and how hyperparameters (margins, trade-off weights) interact and are justified. [730b4335]\n- Check that derived gradients/parametrizations are analyzed for boundedness and coupling, and that any simplifying approximation (e.g., outer-product Hessian) is discussed with its validity regime. [8c7e9b66]\n- Check that any probability/weighting construction is explicitly normalized, and that the resulting loss scale and its interaction with learning rate are justified. [34f6844e]\n- Check that borrowed algorithmic components are defined self-containedly (pseudocode), including tie-breaking and candidate-set construction. [34f6844e]\n- Check that underspecified decoder/inference steps (e.g., argmin over a distance, ambiguous leaf distributions) are given a principled disambiguation scheme and its effect analyzed. [1daa6f71]\n\n### Experiments (QUAL-EXP)\n- Check that the experimental design covers multiple settings/architectures/datasets and multiple metrics, and that any added variant broadens rather than narrows comparison. [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Check that all reported metrics appear in the main text, not deferred to appendices, and that degenerate datasets (e.g., near-zero scores for all methods) are discussed or excluded. [1daa6f71]\n- Check that ablations isolate each proposed component and compare against random/uniform/naive allocation baselines, across more than one model/dataset. [730b4335]\n- Check that claims motivated by deployment/efficiency are backed by measured latency/throughput/energy, or that claims are explicitly scoped to memory only. [730b4335]\n- Check that evaluation framing matches the claim (e.g., \"zero-shot\" vs. super-group retrieval); require standard protocol and baselines or reframing. [34f6844e]\n- Check that imported evaluation mechanisms are compared against their original baselines, with variance/confidence intervals on curves. [34f6844e]\n- Check that external baselines are compared under matched scope/constraints (same layers quantized, same step-size restrictions), or that scope effects are separated from method effects. [8c7e9b66]\n\n### Reproducibility (QUAL-REP)\n- Check that essential hyperparameters, embedding/structural statistics, and dimensions are in the main text or clearly referenced supplementary. [1daa6f71]\n- Check for a code/model-release statement; if absent, require precise specification of leaf distributions, distance functions, imputation, rounding/STE handling, and data splits. [1daa6f71, 8c7e9b66, 34f6844e]\n- Check that training details are not deferred entirely to prior papers; require a full hyperparameter table and dataset split details. [34f6844e]\n- Check that search grids, candidate counts, and per-module assignment mappings are specified. [730b4335]\n\n### Comparisons (QUAL-CMP)\n- Check that the comparison set is broad and recent, including methods specifically tailored to the task. [1daa6f71, 8c7e9b66]\n- Check that the most directly relevant prior work (e.g., same-family methods) is compared, not only cited. [1daa6f71, 34f6844e]\n- Check that baseline coverage is even across all model scales; flag tables where stronger baselines appear only for some models. [730b4335]\n- Check that mixed-precision/bitwidth-learning or hierarchical/semantic baselines are compared numerically under matched settings, not only qualitatively. [8c7e9b66, 34f6844e]\n\n### Statistics (QUAL-STA)\n- Check for confidence intervals, standard deviations, and significance tests; single-run point estimates do not support \"significant\" or \"order of magnitude\" claims. [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Check that average-rank or small-margin gains are validated with paired tests across folds/datasets. [1daa6f71, 730b4335]\n- Check that counterintuitive results (e.g., quantized exceeding full precision) are supported by repeated runs and analysis, or tempered. [730b4335]\n\n### Recurring Author Questions to Reuse\n- Is the theoretical condition necessary as well as sufficient, or can a quantitative bound be given? [1daa6f71]\n- How are underspecified selection/decoding steps computed, and how sensitive are results to their hyperparameters? [1daa6f71, 730b4335]\n- Are all hyperparameters, dimensions, and structural statistics reproducible from the main text? [1daa6f71, 730b4335]\n- Are reported gains statistically significant under paired tests with variance reported? [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Why are certain baselines omitted for some models, and can coverage be made consistent? [730b4335]\n- Will code be released, and can rounding/STE, search grids, and assignment mappings be specified? [8c7e9b66, 730b4335]\n- Does the evaluation framing match the claim, and can standard protocol baselines be added? [34f6844e]\n\n### Explicit Corrections to Preserve\n- The hit set contains **no** review of a \"Graph Neural Networks as Gradient Flows\" paper; do not treat any SPN, ViT-quantization, DQ, or soft-NLL finding as applying to that topic. [all IDs]\n- The SPN/MPN review's \"perfect encoder-decoder\" characterization is reported as **sufficient and essentially trivial for deterministic/selective MPNs**, not as a necessary condition. [1daa6f71]\n- The soft-NLL review notes the zero-shot section is **super-group retrieval, not standard ZSL classification**; the \"zero shot learning\" framing is flagged as overstated. [34f6844e]\n- The DQ review's Hessian justification is noted to rely on the **outer-product approximation ignoring the second term**; this is a limitation, not a validated result. [8c7e9b66]\n\nSource REVIEW EXPERIENCE IDs: 1daa6f712add3dfff436603328394c8a0ff75411247c27e6f9b8f3f54292175e; 730b4335a55c1c80dbbf39d6b934928570959ad6e422bb6ab04af2bb4942e7be; 8c7e9b66821bc6a8e08bd8e9df19f22b2cde87b44ea06daa0269484a05526680; 34f6844ebd1ffdbb2d6ea6c42e603a8b1d6a976569723d129542b4834c229625.",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "1daa6f712add3dfff436603328394c8a0ff75411247c27e6f9b8f3f54292175e",
+              "role": "QUAL",
+              "score": 0.5046712462855607
+            },
+            {
+              "id": "730b4335a55c1c80dbbf39d6b934928570959ad6e422bb6ab04af2bb4942e7be",
+              "role": "QUAL",
+              "score": 0.4918226212615331
+            },
+            {
+              "id": "8c7e9b66821bc6a8e08bd8e9df19f22b2cde87b44ea06daa0269484a05526680",
+              "role": "QUAL",
+              "score": 0.4837921438288716
+            },
+            {
+              "id": "34f6844ebd1ffdbb2d6ea6c42e603a8b1d6a976569723d129542b4834c229625",
+              "role": "QUAL",
+              "score": 0.446003855351153
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## Reusable Peer-Review Guidance (QUAL) — Query: \"Graph Neural Networks as Gradient Flows\"\n\nScope note: The frozen hit set contains no review of a paper on GNNs-as-gradient-flows. The hits are QUAL reviews of three unrelated papers (SPN/MPN autoencoders; ViT post-training quantization; differentiable quantization; soft-NLL hierarchical loss). The guidance below is therefore **transferable QUAL reviewing practice** distilled from those reviews, not substantive findings about the queried paper. No prior-paper facts are asserted to apply to the current paper.\n\n### Method / Theory (QUAL-MET)\n- Check whether theoretical characterizations are only **sufficient** conditions; ask for necessity or a quantitative bound linking the stated condition to the claimed property (e.g., reconstruction error, convergence). [1daa6f71]\n- Verify that any optimization/selection procedure is fully specified: how each quantity is computed per candidate configuration, how frontiers/constraints are constructed and enforced, and how the final choice is made. [730b4335]\n- Check that loss/objective components are unambiguous: which tensor or quantity is operated on (e.g., pre- vs post-activation), and how hyperparameters (margins, trade-off weights) interact and are justified. [730b4335]\n- Check that derived gradients/parametrizations are analyzed for boundedness and coupling, and that any simplifying approximation (e.g., outer-product Hessian) is discussed with its validity regime. [8c7e9b66]\n- Check that any probability/weighting construction is explicitly normalized, and that the resulting loss scale and its interaction with learning rate are justified. [34f6844e]\n- Check that borrowed algorithmic components are defined self-containedly (pseudocode), including tie-breaking and candidate-set construction. [34f6844e]\n- Check that underspecified decoder/inference steps (e.g., argmin over a distance, ambiguous leaf distributions) are given a principled disambiguation scheme and its effect analyzed. [1daa6f71]\n\n### Experiments (QUAL-EXP)\n- Check that the experimental design covers multiple settings/architectures/datasets and multiple metrics, and that any added variant broadens rather than narrows comparison. [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Check that all reported metrics appear in the main text, not deferred to appendices, and that degenerate datasets (e.g., near-zero scores for all methods) are discussed or excluded. [1daa6f71]\n- Check that ablations isolate each proposed component and compare against random/uniform/naive allocation baselines, across more than one model/dataset. [730b4335]\n- Check that claims motivated by deployment/efficiency are backed by measured latency/throughput/energy, or that claims are explicitly scoped to memory only. [730b4335]\n- Check that evaluation framing matches the claim (e.g., \"zero-shot\" vs. super-group retrieval); require standard protocol and baselines or reframing. [34f6844e]\n- Check that imported evaluation mechanisms are compared against their original baselines, with variance/confidence intervals on curves. [34f6844e]\n- Check that external baselines are compared under matched scope/constraints (same layers quantized, same step-size restrictions), or that scope effects are separated from method effects. [8c7e9b66]\n\n### Reproducibility (QUAL-REP)\n- Check that essential hyperparameters, embedding/structural statistics, and dimensions are in the main text or clearly referenced supplementary. [1daa6f71]\n- Check for a code/model-release statement; if absent, require precise specification of leaf distributions, distance functions, imputation, rounding/STE handling, and data splits. [1daa6f71, 8c7e9b66, 34f6844e]\n- Check that training details are not deferred entirely to prior papers; require a full hyperparameter table and dataset split details. [34f6844e]\n- Check that search grids, candidate counts, and per-module assignment mappings are specified. [730b4335]\n\n### Comparisons (QUAL-CMP)\n- Check that the comparison set is broad and recent, including methods specifically tailored to the task. [1daa6f71, 8c7e9b66]\n- Check that the most directly relevant prior work (e.g., same-family methods) is compared, not only cited. [1daa6f71, 34f6844e]\n- Check that baseline coverage is even across all model scales; flag tables where stronger baselines appear only for some models. [730b4335]\n- Check that mixed-precision/bitwidth-learning or hierarchical/semantic baselines are compared numerically under matched settings, not only qualitatively. [8c7e9b66, 34f6844e]\n\n### Statistics (QUAL-STA)\n- Check for confidence intervals, standard deviations, and significance tests; single-run point estimates do not support \"significant\" or \"order of magnitude\" claims. [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Check that average-rank or small-margin gains are validated with paired tests across folds/datasets. [1daa6f71, 730b4335]\n- Check that counterintuitive results (e.g., quantized exceeding full precision) are supported by repeated runs and analysis, or tempered. [730b4335]\n\n### Recurring Author Questions to Reuse\n- Is the theoretical condition necessary as well as sufficient, or can a quantitative bound be given? [1daa6f71]\n- How are underspecified selection/decoding steps computed, and how sensitive are results to their hyperparameters? [1daa6f71, 730b4335]\n- Are all hyperparameters, dimensions, and structural statistics reproducible from the main text? [1daa6f71, 730b4335]\n- Are reported gains statistically significant under paired tests with variance reported? [1daa6f71, 730b4335, 8c7e9b66, 34f6844e]\n- Why are certain baselines omitted for some models, and can coverage be made consistent? [730b4335]\n- Will code be released, and can rounding/STE, search grids, and assignment mappings be specified? [8c7e9b66, 730b4335]\n- Does the evaluation framing match the claim, and can standard protocol baselines be added? [34f6844e]\n\n### Explicit Corrections to Preserve\n- The hit set contains **no** review of a \"Graph Neural Networks as Gradient Flows\" paper; do not treat any SPN, ViT-quantization, DQ, or soft-NLL finding as applying to that topic. [all IDs]\n- The SPN/MPN review's \"perfect encoder-decoder\" characterization is reported as **sufficient and essentially trivial for deterministic/selective MPNs**, not as a necessary condition. [1daa6f71]\n- The soft-NLL review notes the zero-shot section is **super-group retrieval, not standard ZSL classification**; the \"zero shot learning\" framing is flagged as overstated. [34f6844e]\n- The DQ review's Hessian justification is noted to rely on the **outer-product approximation ignoring the second term**; this is a limitation, not a validated result. [8c7e9b66]\n\nSource REVIEW EXPERIENCE IDs: 1daa6f712add3dfff436603328394c8a0ff75411247c27e6f9b8f3f54292175e; 730b4335a55c1c80dbbf39d6b934928570959ad6e422bb6ab04af2bb4942e7be; 8c7e9b66821bc6a8e08bd8e9df19f22b2cde87b44ea06daa0269484a05526680; 34f6844ebd1ffdbb2d6ea6c42e603a8b1d6a976569723d129542b4834c229625."
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Graph Neural Networks as Gradient Flows",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 7092,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 13.95606291666627,
+        "prompt_chars": 34501,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "881d1f66f259ede9e0f1b07106c2e4c1edf1e85cd751453fa1fd917256bcadfd",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper proposes GRAFF, a gradient-flow framework for GNNs in which node features evolve by steepest descent of a learnable energy. The energy combines an external field, a pairwise bilinear interaction governed by a symmetric channel-mixing matrix W, and an optional source term. The authors derive continuous and discrete gradient-flow equations, prove spectral results (Prop. 2.4, 3.1; Thm. 4.3) linking the sign structure of W's spectrum to low/high-frequency-dominated (L/HFD) dynamics, show that several existing continuous GNNs (PDE-GCN_D, CGNN, GRAND) are smoothing/LFD, and instantiate a simple linear residual model evaluated on synthetic homophily-controlled graphs and nine real-world homophilic/heterophilic datasets.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core theoretical development is internally consistent: the energy in eq. (7) yields the gradient flow in eq. (8) exactly when Ω and W are symmetric, and the attraction/repulsion decomposition via positive/negative eigenvalues of W (eq. 9) is mathematically coherent.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The HFD characterizations are stated as sufficient conditions (e.g., Prop. 3.1 requires ρ_- > λ_+^W; Thm. 4.3 requires the two-sided inequality in eq. 14), and the paper does not establish necessity or a quantitative bound relating the margin to the rate at which the HFD limit is approached in practice.\n  evidence_anchors: [SRC-013, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a remark or proposition clarifying whether the conditions are necessary, and provide a quantitative bound (e.g., in terms of ε_HFD) on the time/layer count needed to reach the HFD regime.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The claim that \"in all our experiments we have seen no gain in performance when including non-linear activations\" is asserted without supporting numbers, and the non-linear energy derivation is deferred to Appendix B.3, so the linear-only analysis is not empirically justified in the main text.\n  evidence_anchors: [SRC-015]\n  confidence: 3\n  actionable_suggestion: Report the non-linear vs. linear ablation numbers in the main text (or a clearly referenced table) to substantiate the decision to restrict analysis to the linear case.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The synthetic experiments with controlled homophily directly test the central theoretical claim: neg-prod (non-positive spectrum) outperforms prod (non-negative spectrum) at low homophily and vice versa at high homophily, and the prediction-homophily curves corroborate the smoothing/sharpening interpretation.\n  evidence_anchors: [SRC-021, SRC-023]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The real-world evaluation is a single table (Table 1) with no ablation isolating the contribution of the source term β, the diagonal Ω, or the DD vs. D vs. time-dependent W choices on real datasets; the DD-vs-sum-vs-GCN ablation is deferred to Appendix Figure 4.\n  evidence_anchors: [SRC-022, SRC-024]\n  confidence: 4\n  actionable_suggestion: Move the key real-data ablations (W structure, β, Ω) into the main text and report them across multiple datasets rather than only in the appendix.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The efficiency claim (\"faster than GCN\") is supported only by a figure in the appendix (Figure 5) rather than measured latency/throughput numbers in the main text, and the complexity analysis is asymptotic.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Provide concrete wall-clock/throughput measurements (hardware, batch size, layers) in the main text to back the speed claim.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is hindered: there is no code-release statement, and key training details (learning rate, weight decay, number of layers m, step size τ, hidden dimension d, early-stopping/integration-time selection) are not given in the main text, with dataset details deferred to Appendix D.3.\n  evidence_anchors: [SRC-017, SRC-026]\n  confidence: 4\n  actionable_suggestion: Add a hyperparameter table (τ, m, d, lr, weight decay, dropout, split seeds) and a code-release statement; specify how the integration time T is selected per dataset.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The comparison set is broad and recent, including heterophily-tailored methods (GGCN, Geom-GCN, H2GCN, GPRGNN, Sheaf) plus continuous baselines (CGNN, GRAND) that are also analyzed theoretically, and standard splits from Pei et al. are used.\n  evidence_anchors: [SRC-024, SRC-025]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper claims to \"extend results of [26,27]\" and to refute the low-pass folklore, but the discrete LFD result for the non-residual case is stated without a direct numerical comparison to the specific GCN/oversmoothing analyses it claims to supersede beyond the GCN-curve in Figure 2.\n  evidence_anchors: [SRC-019, SRC-030]\n  confidence: 3\n  actionable_suggestion: Add an explicit quantitative comparison (e.g., measured Dirichlet energy trajectories) against the cited oversmoothing analyses to substantiate the claimed extension.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Table 1 reports mean ± std, but there is no significance testing; several GRAFF gains over strong baselines (e.g., Texas 88.38 vs. Sheaf 85.95; Wisconsin 88.83 vs. Sheaf 89.41) are within overlapping standard deviations, so \"competitive/on par or better\" claims are not statistically validated.\n  evidence_anchors: [SRC-024, SRC-025]\n  confidence: 4\n  actionable_suggestion: Add paired significance tests (e.g., across splits) and report the number of runs/seeds; temper claims where confidence intervals overlap.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The synthetic curves in Figure 2 are reported without variance/confidence bands, so the monotonic trends used to confirm Prop. 3.1 and Thm. 4.3 are not shown to be statistically robust.\n  evidence_anchors: [SRC-021, SRC-023]\n  confidence: 3\n  actionable_suggestion: Add error bars or shaded confidence intervals over multiple seeds to the synthetic homophily curves.\n\nKey questions for the authors:\n- Are the HFD conditions in Prop. 3.1 and Thm. 4.3 necessary as well as sufficient, and can you give a quantitative bound on the time/layers to reach the HFD regime?\n- Can you provide the non-linear-activation ablation numbers that justify restricting the analysis to the linear case?\n- What are the exact hyperparameters (τ, m, d, learning rate, weight decay, seeds) and how is the integration time T selected per dataset?\n- Will code be released, and can the DD/D/time-dependent W ablations be reported on real datasets in the main text?\n- Are the Table 1 improvements statistically significant under paired tests given the overlapping standard deviations?\n- Can the \"faster than GCN\" claim be backed by measured wall-clock/throughput numbers rather than an appendix figure?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "feedback-0001-e0",
+  "schema_version": "research-core-v2-artifact-v1"
+}

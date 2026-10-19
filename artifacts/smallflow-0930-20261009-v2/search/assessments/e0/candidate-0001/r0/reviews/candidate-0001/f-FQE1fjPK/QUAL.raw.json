@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:53:11.237349+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "019a6d02345e76c4996890e2fbc6bbe6a3e29d1459acb5da5781ce351592a4b9",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: NSNet is a graph neural network framework that parameterizes Belief Propagation in a latent space for SAT and #SAT. It defines edge embeddings on a bipartite assignment-clause graph, uses BP-style aggregation (sum and LSE) with learnable MLPs, and provides two objectives: an unsupervised MLE loss for marginal inference (SAT) and an MSE loss on Bethe free energy for partition function estimation (#SAT). Experiments cover SATLIB for SAT and BIRD/SATLIB for #SAT, comparing against BP, NeuroSAT, PDP, QuerySAT, BPNN, ApproxMC3, and F2.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The message passing scheme is well-formulated and Proposition 1 explicitly shows BP is recovered as a special case (d=1, identity A1/A3, normalization A2), grounding the \"neural extension of BP\" claim in a concrete reduction.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The unsupervised SAT loss in Equation 9 factorizes P(S=1) as a product over clauses, which assumes clause satisfiability events are independent; this independence assumption is not justified and may bias the estimated marginals, yet it is central to the training objective.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a discussion/derivation clarifying the independence assumption behind the product decomposition and, if possible, an ablation or analysis of how much this approximation affects marginal quality.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The #SAT objective trains directly on ground-truth log counts via MSE (Section 3.4), which means the model is supervised by a #SAT solver; the paper acknowledges this in Limitations but the method's \"standalone approximate solver\" framing is weakened by this dependence.\n  evidence_anchors: [SRC-013, SRC-022]\n  confidence: 4\n  actionable_suggestion: Report the source and cost of ground-truth labels used for training and quantify how label availability limits applicability to hard instances.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The SAT evaluation is broad, spanning five SATLIB categories (RND3SAT, BMS, CBS, GCP, SW-GCP) with 46,200 instances and variable counts 100–600, and includes both initial-assignment accuracy and SLS-solver accuracy metrics.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The paper includes an ablation over training strategy (supervised vs. unsupervised) and over message-passing iterations T, showing unsupervised NSNet (27.9%) substantially outperforms supervised NSNet (9.4%) and NeuroSAT variants.\n  evidence_anchors: [SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: For #SAT on BIRD, NSNet's RMSE (0.94) is far worse than ApproxMC3 (0.03), and the paper's headline \"competitive precision\" claim rests on being better than BPNN/F2 rather than on parity with the strongest baseline; the accuracy gap is large and under-discussed.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a more explicit error analysis of where NSNet's counting estimates fail relative to ApproxMC3, and temper the \"competitive precision\" framing accordingly.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Core hyperparameters are stated (feature dimension d=64, T=10, 3 hidden layers of 64 units, ReLU, A100 GPU, 8 CPU cores), and dataset splits are given (60/20/20 for SATLIB, 70/30 for BIRD).\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key implementation details are deferred to an Appendix that is not included in the reviewed text, and no code release is mentioned; the exact MLP architectures for A1/A2/A3, the SLS initialization modification, and the LSE enumeration handling are not fully specified in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-014]\n  confidence: 3\n  actionable_suggestion: Provide the full architecture specification and the SLS-initialization modification in the main text or a linked repository to enable reproduction.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: Comparisons are made against directly relevant prior work, including BP, NeuroSAT, PDP, QuerySAT, BPNN, and the SOTA approximate counters ApproxMC3 and F2, with a related-work section distinguishing NSNet from NEBP, BPNN, FE-NBP, FGNN, and FE-GNN.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper notes the loss \"bears a resemblance\" to QuerySAT but does not provide a controlled comparison isolating the effect of the marginal-inference formulation versus the loss itself; the closest same-family baseline (QuerySAT) is compared only at the solver level.\n  evidence_anchors: [SRC-012, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add an ablation that applies the same unsupervised loss to a NeuroSAT-style architecture to disentangle the contribution of the graph representation from the training objective.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Statistical rigor is uneven: SLS-solver results report mean and standard deviation over 10 runs (Table 2), but the initial-assignment results (Table 1) and the #SAT RMSE results (Figure 3, Table 3) report single values without variance or significance tests, so improvements over BP/NeuroSAT cannot be judged statistically meaningful.\n  evidence_anchors: [SRC-015, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report standard deviations or confidence intervals across multiple training seeds for Tables 1 and 3 and Figure 3, and apply a paired significance test on the main comparisons.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The #SAT runtime comparison mixes GPU-batched neural inference against CPU sequential solvers, and the reported \"three orders of magnitude\" speedup is not normalized for hardware or batch parallelism, making the efficiency claim hard to interpret fairly.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Report per-instance wall-clock on comparable hardware or explicitly normalize for batching/GPU parallelism when claiming speedups.\n\nKey questions for the authors:\n- What justifies the clause-independence factorization in Equation 9, and how sensitive are the estimated marginals to this assumption?\n- How are ground-truth log counts obtained for #SAT training, and what is the cost/feasibility for hard instances?\n- Can you provide variance/confidence intervals and significance tests for Tables 1 and 3 and Figure 3?\n- How is the runtime comparison normalized given GPU-batched neural inference versus CPU sequential solvers?\n- Can you isolate the contribution of the marginal-inference formulation from the unsupervised loss via a controlled ablation?\n\nRecommendation: Weak Accept",
+  "request_sha256": "622c00d960a313cb6a0b1a7176186a3a523a34da4423978b05989c0e43db14e3",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "9313efee0e579f152d5ae45f81653feb17459da5b3209152af5fec26b8e4af61"
+  },
+  "review_plan_identity_sha256": "a8b9d11ce30d08ae498711c19b897f7a2d842b2f048e76733646889d04bbfc23",
+  "role": "QUAL",
+  "run_id": "candidate-0001"
+}

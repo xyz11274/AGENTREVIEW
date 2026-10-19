@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "310bcc79a7900407dadacb520508f95dcd25fcf8eb8d3adf5906246ba4707834",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 3,
+      "review_id": "1eb8c4da353db2d37f058e3c98c8ba5e5aab42d9c4a905c74b1054a35488fb0b",
+      "review_sha256": "3f447836b2746c7e7d347871ee03fa5766accc8994dea727a26da9ac4327a79d"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "c338c2a99601c173d3990764f53d8f8f0819fed26b4634e906773315e04c8f90",
+    "item_id": "e48501b546eb85522d064c878d6f5aa3c296f885a8cf7c99ae5295423f7c4534",
+    "payload": {
+      "evidence_to_check": "Check whether the paper demonstrates transfer beyond the single evaluated task (e.g., only 10 binary MLC datasets), whether per-dataset results show losses to baselines (e.g., Flags, Scene) or acknowledged comparability (e.g., MPN vs MANIAC), whether statistical significance tests or confidence intervals are reported for rank improvements, and whether any societal/fairness/environmental impact or practical compression/imputation trade-offs are quantified.",
+      "failure_mode": "Overgeneralizing significance from a single domain: treating best average ranks as uniform SOTA dominance despite dataset-dependent losses, asserting cross-domain generality without non-MLC evidence, and omitting any societal-impact discussion. Also, accepting programmatic broad-impact claims without concrete follow-up demonstrations.",
+      "review_heuristic": "Assess significance along four axes: (1) broad impact — is the conceptual bridge likely to influence multiple sub-communities, and is it demonstrated beyond one task? (2) domain impact — are the domain benchmarks and conditions sufficient to support the claimed benefit? (3) SOTA improvement — are gains consistent across datasets and supported by statistical tests, or dataset-dependent? (4) real-world/societal impact — is there any discussion of benefits, harms, fairness, or resource costs? Reward concrete, well-motivated applications and consistent gains; penalize programmatic broad-impact claims, narrow evaluation, and missing impact statements.",
+      "reviewer_dimension": "SIGN",
+      "trigger": "Reviewing a paper that reframes a tractable probabilistic model (e.g., SPN/MPN) as a reusable representation learner or decoder and claims broad significance from multi-label classification experiments.",
+      "why_it_matters": "Significance judgments determine whether the community should adopt and build on the work; overstating generality or SOTA dominance misleads readers, while missing impact discussion overlooks fairness, privacy, and resource considerations that affect real-world deployment."
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "1eb8c4da353db2d37f058e3c98c8ba5e5aab42d9c4a905c74b1054a35488fb0b"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

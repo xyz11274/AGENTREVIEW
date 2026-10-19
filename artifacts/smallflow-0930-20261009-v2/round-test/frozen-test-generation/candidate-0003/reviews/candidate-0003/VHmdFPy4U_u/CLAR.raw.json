@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:55:11.137795+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ee06e815acace6934a2c8e4a306b0e3ad7501b52ddef905d2e2fff26d9846146",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter) for robust GLMs under label corruption, proving near-minimax rates for Gaussian, Poisson, Binomial, and a general smooth GLM class, and extends the estimator to joint label+covariate corruption via an SDP-based variant. The submission is a theory paper with two algorithms, several formal theorems, and proof sketches.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear roadmap (\"Outline of the paper\") and a logical progression from preliminaries to label corruption, then sample corruption, then conclusion.\n  evidence_anchors: [SRC-001, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1's pseudocode is not self-contained: the loop header reads \"for $t = 1$ to $\\infty$ do do\" (duplicated keyword), the termination branch returns $\\beta^{(t)}$ rather than the just-computed $\\hat{\\beta}^{(t+1)}$, and the roles of $\\eta$ and $R$ are only explained in prose after the listing.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Fix the duplicated \"do\", return the correct iterate, and add a one-line comment per step defining $\\eta$ (improvement threshold) and $R$ (norm constraint) directly in the pseudocode.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2's SDP step is presented as a run-on block of constraints without line breaks or labels, and the termination condition is truncated mid-sentence, making the workflow hard to follow step-by-step.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Format the SDP as a numbered/indented constraint list, name each constraint (e.g., box, support, cardinality, covariance), and complete the termination condition with an explicit return statement.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology and parameter naming are inconsistent across the paper: the corruption fraction is written as both $\\epsilon$ and $\\varepsilon$ (and $\\varepsilon_c$), and the algorithm is invoked with $\\varepsilon = \\varepsilon_c$ in some theorems but $\\varepsilon = 2\\varepsilon_c$ in others without explanation.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Standardize on a single symbol for the corruption level, and add a sentence in each theorem explaining why the algorithm's input $\\varepsilon$ differs from the true $\\varepsilon_c$.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The abstract and introduction promise results for \"a wide range of generalized linear models,\" but the main text only formalizes Gaussian, Poisson, and Binomial, deferring the general smooth GLM class to Appendix A.4, which weakens the reader's ability to verify the central claim from the main body.\n  evidence_anchors: [SRC-001, SRC-003]\n  confidence: 3\n  actionable_suggestion: State explicitly in the main text which GLM class the general theorem covers and summarize its assumptions, rather than only pointing to the appendix.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core definitions (GLM density, mean/variance functions, sub-Gaussian design, corruption models) are stated formally and consistently, giving the reader a solid notational foundation.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof sketch contains notational slips that impede verification: the decomposition of the LHS writes $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ where $\\boldsymbol{\\beta}^{*}$ is intended, and the stationarity condition mixes $\\boldsymbol{\\beta}$ and $\\hat{\\boldsymbol{\\beta}}$ in the same expression.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Proofread the derivations to use $\\beta^{*}$ consistently for the true parameter and $\\hat{\\beta}$ for the estimate, and define each symbol at first use in the sketch.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The $\\gamma$-approximate stationary point definition is introduced with a projection onto $(\\beta^{*}-\\hat{\\beta})/\\|\\beta^{*}-\\hat{\\beta}\\|$, but the subsequent stationarity equation drops the normalization and switches to an unnormalized inner product, so the two conditions are not obviously equivalent.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Reconcile the normalized and unnormalized stationarity statements, or explicitly note that the normalization is absorbed into $\\gamma$.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The resilience property is invoked repeatedly as a key tool but is only illustrated with a single sample-mean example; the general statement and its applicability to sub-exponential and $k$-th moment distributions are asserted without a formal statement in the main text.\n  evidence_anchors: [SRC-013, SRC-014]\n  confidence: 3\n  actionable_suggestion: Add a boxed formal statement of the resilience property (with the relevant tail assumptions) in the preliminaries so the proof sketch is self-contained.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or visual aids at all; the architecture of the two algorithms and the relationship between the label- and sample-corruption analyses are conveyed only through prose and pseudocode.\n  evidence_anchors: [SRC-001, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a schematic diagram contrasting the label-corruption and sample-corruption pipelines (subset selection vs. SDP reweighting) and a table summarizing the rate guarantees per GLM and corruption model.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Theorems 1.1/1.2 and 4.2–4.4/5.1–5.2 present rates in dense inline math with differing constants and iteration counts, but no consolidated table lets the reader compare rates across models and corruption settings.\n  evidence_anchors: [SRC-003, SRC-010, SRC-018]\n  confidence: 3\n  actionable_suggestion: Provide a summary table listing, for each GLM and each corruption model, the estimation rate, sample complexity, and iteration bound.\n\nKey questions for the authors:\n- Can you fix the pseudocode defects in Algorithms 1 and 2 (duplicated \"do\", incorrect return variable, truncated termination condition) and annotate each step with its inputs/outputs?\n- Can you standardize the corruption symbol ($\\epsilon$ vs. $\\varepsilon$ vs. $\\varepsilon_c$) and explain the differing algorithm inputs ($\\varepsilon=\\varepsilon_c$ vs. $\\varepsilon=2\\varepsilon_c$) across theorems?\n- Can you correct the notational slips in the proof sketch (e.g., $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ vs. $b'(\\boldsymbol{\\beta}^{*\\top}\\mathbf{x}_i)$) and reconcile the normalized vs. unnormalized stationarity conditions?\n- Can you state the resilience property formally in the main text rather than only illustrating it with a sample-mean example?\n- Can you add at least one architecture/workflow figure and a consolidated rate-comparison table to aid reader comprehension?\n\nRecommendation: Weak Accept",
+  "request_sha256": "cb6f48813ef08ba103894eacfa5b7c76e3cfc8658a4872f0a412776a64cafb76",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "e96cbc9dbb66829f31d7641add1191eef6f36563e859cff88f824fddae6c4fa1"
+  },
+  "review_plan_identity_sha256": "61a89532442d91742b9296a547d8c816e7a3f109fcfe96301fca2a3a5c17ad79",
+  "role": "CLAR",
+  "run_id": "candidate-0003"
+}

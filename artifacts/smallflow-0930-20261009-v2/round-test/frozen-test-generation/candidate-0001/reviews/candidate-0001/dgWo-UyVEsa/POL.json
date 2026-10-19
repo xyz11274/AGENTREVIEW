@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-10-09T11:41:11.960784+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "1eab012ab4d49f8c999dbf9f9d1fdaa337c3a57219f203c6637c8b7dabaa93aa",
+    "request_sha256": "b6484ab9aaa451375ad33a0d9e7fedcdd774d05262e1eaacc1c4ea74120699d9",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "440f3482d34b8891b49e2bcc0e83559fae9eae2d1ae8dd0bd874a9442cf7acfa",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a purely theoretical NeurIPS 2022 paper on learning Linear Sorting Functions (LSFs) under bounded (Massart-style) noise with Gaussian marginals. It provides efficient non-proper and proper learning algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The paper contains no human-subjects data, no user studies, and no released datasets or code; it is a mathematical/algorithmic contribution.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymised: the title page uses the anonymous placeholder \"Anonymous Author(s) / Affiliation / Address / email\" and no author names, affiliations, or self-identifying URLs appear in the main body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper contains no acknowledgements section and no self-identifying repository or project URLs, so there is no obvious anonymity leak beyond the standard placeholder.\n  evidence_anchors: [SRC-001, SRC-032]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The authors explicitly state that the work is theoretical and has no negative social impact, which is an honest (if brief) ethical assessment appropriate for a pure-theory contribution.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Consider expanding this into a short broader-impact paragraph noting that label-ranking/ad-targeting applications (mentioned in the introduction) could raise fairness or manipulation concerns, even if the paper's contribution is theoretical.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper motivates label ranking via ad targeting, an application with potential fairness and manipulation implications, but does not discuss any ethical risks of that application domain.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: Add one or two sentences acknowledging that ranking/ad-targeting systems can have fairness and societal implications, and clarify that the paper's guarantees are distributional and do not address such harms.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper uses no external datasets, human data, or personally identifiable information; all data are synthetic samples drawn from a standard Gaussian with a bounded-noise ranking distribution, so there are no privacy or consent concerns.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: No dataset licensing or redistribution terms are discussed, which is appropriate given that no datasets are used or released.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper is a standard theoretical contribution with extensive, properly attributed citations to prior work (e.g., Massart-noise halfspace learning, Mallows/Bradley-Terry models, MFAS approximation), and there is no evidence of textual or figure overlap or dual submission.\n  evidence_anchors: [SRC-008, SRC-011, SRC-015]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of beneficiaries, deployment context, or the ad-targeting application mentioned earlier.\n  evidence_anchors: [SRC-025, SRC-002]\n  confidence: 4\n  actionable_suggestion: Replace the one-line statement with a short broader-impact paragraph that (i) identifies potential beneficiaries (ranking/recsys, voting aggregation), (ii) notes the ad-targeting motivation and its fairness caveats, and (iii) states the limitations of the distributional guarantees.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: No IRB or ethics approval is reported, which is expected and appropriate since the work involves no human subjects or sensitive data.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: No software or data licences are declared, consistent with a paper that releases neither code nor datasets; if code is released upon acceptance, an explicit licence should be added.\n  evidence_anchors: [SRC-032]\n  confidence: 3\n  actionable_suggestion: If the authors plan to release code, state an explicit open-source licence in the camera-ready version.\n\nKey questions for the authors:\n- Will you expand the one-sentence broader-impact statement into a short paragraph covering beneficiaries, the ad-targeting application, and the limitations of your distributional guarantees?\n- Do you plan to release code or artifacts, and if so, under what licence?\n- Can you confirm the work is not under concurrent submission and that all reused text/figures are properly attributed?\n\nRecommendation: Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "aa397bcd0ed84f86e581ca56c9d46995ced8f12cb9f03755d26ac9474a9e6c38",
+      "prompt_sha256": "b6484ab9aaa451375ad33a0d9e7fedcdd774d05262e1eaacc1c4ea74120699d9"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper; every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "d7452bb2e1e0713a46ecda7ca65a36e1fc115d0461c7c73cf309558931a77761",
+              "tokens": 84
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "f353265b77e4cca87cd7abcb24b2010e2eb9a11a91e966f8d1f7b05a6444f770",
+              "tokens": 90
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "f8e85c85ea4a834fc4b0255beebb0e3ffd6aaa1d1266ef0a80578fa0fbedc28c",
+              "tokens": 75
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "871cae7d4ca91ce2a7bc173cdd6a6be2f88e35ffc42914dcc7dfbcb6fd06e90a",
+              "tokens": 122
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "6ac237de329f777afd69440895864095d9cfb87a672d3ac63a6d2310ab43c2e6",
+              "tokens": 115
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "845e0445bfd327662c406e96dd9347c90a0f1d5aaf1ddd436308d9184b208066",
+              "tokens": 102
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 590
+        }
+      ],
+      "context": "## POL Peer-Review Guidance (transferable)\n\n**ANO — Anonymity / double-blind**\n- Check the title page, header, and running text for the required anonymous placeholder and \"Paper under double-blind review\"; confirm no author names, affiliations, or self-identifying URLs appear outside permitted sections [461ea40871b1; 1539952d5e8c].\n- Ask: \"Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\" [a5f36c3e7d95].\n- Ask: \"Why is the submission not anonymised, and will the author block and self-identifying references be removed for review?\" [52c138545be3].\n\n**DAT — Data usage, licensing, privacy**\n- Ask: \"What are the licensing/usage terms under which the datasets are used, and are there any privacy or consent concerns?\" [d9407cae9bd2].\n- Verify that dataset licenses, redistribution terms, and any consent/privacy constraints are stated or cited; flag gaps as compliance issues [a5f36c3e7d95; d9407cae9bd2].\n\n**ETH — Ethics / responsible AI**\n- Confirm an ethics statement or equivalent is present; if absent, request one covering human subjects, sensitive data, and misuse potential [a5f36c3e7d95].\n- Check whether consent/IRB requirements apply to any data collection or user study and whether they are documented [d9407cae9bd2].\n\n**IMP — Broader impact / societal considerations**\n- Confirm a broader-impact or societal-considerations section exists; if missing, ask authors to add one addressing potential harms and beneficiaries [a5f36c3e7d95; 52c138545be3].\n- Ask authors to connect impact discussion to the specific application domain and deployment context [a5f36c3e7d95].\n\n**PLG — Plagiarism / dual submission**\n- Check for text overlap and self-identifying references that could reveal authorship or indicate dual submission [52c138545be3].\n- Ask authors to confirm the work is not under concurrent submission and that all reused text/data is properly attributed [52c138545be3].\n\n**Explicit corrections (preserve as stated)**\n- Original erroneous claim: the submission was not anonymised. Correction: the title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments [461ea40871b1].\n- Original erroneous claim: the submission was not anonymised. Correction: the submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text [1539952d5e8c].\n\n**Note:** These are transferable review practices only; do not assert any prior-paper fact about the current paper.",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, with concrete review checks and author questions, preserved corrections, and source REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "a5f36c3e7d957779cc594ce17246116cf53d62bc46cb69b37ee3022c44424744",
+              "role": "POL",
+              "score": 0.6463,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "d9407cae9bd2c58a9f8da644a69e046e6552f170b7cb04b6e374a36557ce4aa6",
+              "role": "POL",
+              "score": 0.6021,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "52c138545be3147529e2b25c5e762d75e12cff55caccd4448acbe6ebe52e8a3b",
+              "role": "POL",
+              "score": 0.5938,
+              "subcategory": "ANO"
+            },
+            {
+              "id": "461ea40871b116302936cbeeaa2d2c0a3560c88fe2733a4b91b45f86a755087f",
+              "role": "POL",
+              "score": 0.71,
+              "subcategory": "STA"
+            },
+            {
+              "id": "1539952d5e8cfa021eb5244091f3c440ea9eba914760b79f8240ff7bee8d380c",
+              "role": "POL",
+              "score": 0.6984,
+              "subcategory": "STA"
+            },
+            {
+              "id": "a34ba34315c2a5653d539f12e5445af3afb28b8cfc493676f28dc62f70a49c43",
+              "role": "POL",
+              "score": 0.6809,
+              "subcategory": "GEN"
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## POL Peer-Review Guidance (transferable)\n\n**ANO — Anonymity / double-blind**\n- Check the title page, header, and running text for the required anonymous placeholder and \"Paper under double-blind review\"; confirm no author names, affiliations, or self-identifying URLs appear outside permitted sections [461ea40871b1; 1539952d5e8c].\n- Ask: \"Why does the submitted version include an Acknowledgments section naming individuals and an institution, and will it be removed to preserve double-blind review?\" [a5f36c3e7d95].\n- Ask: \"Why is the submission not anonymised, and will the author block and self-identifying references be removed for review?\" [52c138545be3].\n\n**DAT — Data usage, licensing, privacy**\n- Ask: \"What are the licensing/usage terms under which the datasets are used, and are there any privacy or consent concerns?\" [d9407cae9bd2].\n- Verify that dataset licenses, redistribution terms, and any consent/privacy constraints are stated or cited; flag gaps as compliance issues [a5f36c3e7d95; d9407cae9bd2].\n\n**ETH — Ethics / responsible AI**\n- Confirm an ethics statement or equivalent is present; if absent, request one covering human subjects, sensitive data, and misuse potential [a5f36c3e7d95].\n- Check whether consent/IRB requirements apply to any data collection or user study and whether they are documented [d9407cae9bd2].\n\n**IMP — Broader impact / societal considerations**\n- Confirm a broader-impact or societal-considerations section exists; if missing, ask authors to add one addressing potential harms and beneficiaries [a5f36c3e7d95; 52c138545be3].\n- Ask authors to connect impact discussion to the specific application domain and deployment context [a5f36c3e7d95].\n\n**PLG — Plagiarism / dual submission**\n- Check for text overlap and self-identifying references that could reveal authorship or indicate dual submission [52c138545be3].\n- Ask authors to confirm the work is not under concurrent submission and that all reused text/data is properly attributed [52c138545be3].\n\n**Explicit corrections (preserve as stated)**\n- Original erroneous claim: the submission was not anonymised. Correction: the title page and header correctly use the anonymous placeholder and \"Paper under double-blind review,\" and no author names or affiliations appear in the main body outside the Acknowledgments [461ea40871b1].\n- Original erroneous claim: the submission was not anonymised. Correction: the submission is properly anonymized, using \"Anonymous authors\" and \"Paper under double-blind review\" with no author names, affiliations, or self-identifying URLs in the main text [1539952d5e8c].\n\n**Note:** These are transferable review practices only; do not assert any prior-paper fact about the current paper."
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+      "program_version": "candidate-0001",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise — review under the POL (Policy/Compliance) dimension: ethics and responsible AI, data usage and privacy compliance, double-blind anonymity, plagiarism and dual submission, broader impact and societal considerations, checklists, licensing, and IRB/consent requirements.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 3075,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 5.792643791995943,
+        "prompt_chars": 9706,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "440f3482d34b8891b49e2bcc0e83559fae9eae2d1ae8dd0bd874a9442cf7acfa",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "ab29b9c708454b50f3156865087f78e533ff473532e5c08c3662b67e5389b5fe",
+  "review_text": "Reviewer dimension: POL\nPaper summary: This is a purely theoretical NeurIPS 2022 paper on learning Linear Sorting Functions (LSFs) under bounded (Massart-style) noise with Gaussian marginals. It provides efficient non-proper and proper learning algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The paper contains no human-subjects data, no user studies, and no released datasets or code; it is a mathematical/algorithmic contribution.\n\nDimension score (1-10): 8\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymised: the title page uses the anonymous placeholder \"Anonymous Author(s) / Affiliation / Address / email\" and no author names, affiliations, or self-identifying URLs appear in the main body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The paper contains no acknowledgements section and no self-identifying repository or project URLs, so there is no obvious anonymity leak beyond the standard placeholder.\n  evidence_anchors: [SRC-001, SRC-032]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: strength\n  claim: The authors explicitly state that the work is theoretical and has no negative social impact, which is an honest (if brief) ethical assessment appropriate for a pure-theory contribution.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Consider expanding this into a short broader-impact paragraph noting that label-ranking/ad-targeting applications (mentioned in the introduction) could raise fairness or manipulation concerns, even if the paper's contribution is theoretical.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper motivates label ranking via ad targeting, an application with potential fairness and manipulation implications, but does not discuss any ethical risks of that application domain.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: Add one or two sentences acknowledging that ranking/ad-targeting systems can have fairness and societal implications, and clarify that the paper's guarantees are distributional and do not address such harms.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper uses no external datasets, human data, or personally identifiable information; all data are synthetic samples drawn from a standard Gaussian with a bounded-noise ranking distribution, so there are no privacy or consent concerns.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: No dataset licensing or redistribution terms are discussed, which is appropriate given that no datasets are used or released.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper is a standard theoretical contribution with extensive, properly attributed citations to prior work (e.g., Massart-noise halfspace learning, Mallows/Bradley-Terry models, MFAS approximation), and there is no evidence of textual or figure overlap or dual submission.\n  evidence_anchors: [SRC-008, SRC-011, SRC-015]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact discussion is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of beneficiaries, deployment context, or the ad-targeting application mentioned earlier.\n  evidence_anchors: [SRC-025, SRC-002]\n  confidence: 4\n  actionable_suggestion: Replace the one-line statement with a short broader-impact paragraph that (i) identifies potential beneficiaries (ranking/recsys, voting aggregation), (ii) notes the ad-targeting motivation and its fairness caveats, and (iii) states the limitations of the distributional guarantees.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: No IRB or ethics approval is reported, which is expected and appropriate since the work involves no human subjects or sensitive data.\n  evidence_anchors: [SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: No software or data licences are declared, consistent with a paper that releases neither code nor datasets; if code is released upon acceptance, an explicit licence should be added.\n  evidence_anchors: [SRC-032]\n  confidence: 3\n  actionable_suggestion: If the authors plan to release code, state an explicit open-source licence in the camera-ready version.\n\nKey questions for the authors:\n- Will you expand the one-sentence broader-impact statement into a short paragraph covering beneficiaries, the ad-targeting application, and the limitations of your distributional guarantees?\n- Do you plan to release code or artifacts, and if so, under what licence?\n- Can you confirm the work is not under concurrent submission and that all reused text/figures are properly attributed?\n\nRecommendation: Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "candidate-0001",
+  "schema_version": "research-core-v2-artifact-v1"
+}

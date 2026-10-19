@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-10-09T07:52:47.523768+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "5046a3ee605f19f2bc764e708fa6e71d9a9573703ccff3876b94063bcbae6302",
+    "request_sha256": "91eac26e8c52ef45c8a9ef14b6067e0323b197c01d4b5e1d1ef13210bd54632a",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose core component is an \"Inception token mixer\" that splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that gradually shifts channel capacity from high- to low-frequency mixers across depth. The motivation is that ViTs behave as low-pass filters and under-capture high-frequency local detail. Experiments cover ImageNet-1K classification, COCO detection/segmentation, and ADE20K semantic segmentation, with ablations on mixer components and channel-ratio schedules.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper's central originality is a creative combination: channel-split parallel routing of max-pooling, depthwise convolution, and self-attention into explicit high-/low-frequency mixers, with a depth-wise channel-ratio schedule, which is a non-trivial synthesis of known hybrid CNN/ViT ideas rather than a single new primitive.\n  evidence_anchors: [SRC-004, SRC-006, SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a compact table explicitly contrasting iFormer's channel-split parallel design against serial hybrids (CvT, CoAtNet, ViT-hybrid) and parallel hybrids (CoaT, ViTAE, GLiT) on the axes of branch type, fusion mechanism, and channel allocation, so the novelty of the combination is unambiguous.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The individual components are largely adaptations of existing techniques—depthwise convolution, max-pooling, self-attention, channel splitting, and pooling-based attention cost reduction—so the algorithmic novelty rests on their arrangement rather than on a genuinely new operation.\n  evidence_anchors: [SRC-006, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Isolate the marginal contribution of each design choice (channel split vs. full-channel parallel branches; max-pooling vs. convolution; fusion module vs. simple sum/concat) under identical parameter and FLOP budgets, and report whether the gains come from the combination or from any single component.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The Fourier-spectrum analysis of ViT vs. iFormer and the per-branch spectra (attention concentrating low frequencies; max-pooling and depthwise convolution enhancing high frequencies) provide a useful, if qualitative, insight that links architecture to frequency behavior.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 3\n  actionable_suggestion: Quantify the frequency analysis (e.g., report energy ratios in defined frequency bands per branch and per layer, with statistics across seeds) rather than relying on visual spectra, and connect the measured frequency content to downstream accuracy.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative: it reuses standard ImageNet-1K, COCO, and ADE20K protocols and standard backbones (Mask R-CNN, Semantic FPN) without introducing new benchmarks, datasets, or evaluation protocols.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Introduce at least one evaluation that directly tests the paper's frequency hypothesis—e.g., a high-frequency-sensitive benchmark or a controlled frequency-perturbation study—so the claimed advantage is measured, not only inferred from aggregate accuracy.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful and clearly motivated framing, but it is a refinement of the known low-pass-filter observation rather than a new task or dataset.\n  evidence_anchors: [SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem statement by specifying which vision tasks or regimes (e.g., fine-grained recognition, texture-heavy scenes) most benefit from high-frequency modeling, and demonstrate that targeted benefit empirically.\n- subcategory: ORIG-NEG\n  polarity: weakness\n  claim: The paper reports only positive ablations (removing branches reduces accuracy; the ramp schedule helps) and does not present negative results or failure cases where the high-frequency mixer hurts, despite the manually tuned channel ratios acknowledged as a limitation.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a failure analysis showing settings or tasks where the frequency-ramp design underperforms a plain attention mixer, and report sensitivity to the channel-ratio hyperparameter to substantiate the limitation.\n\nKey questions for the authors:\n- What is genuinely new beyond combining channel splitting, max-pooling, depthwise convolution, and self-attention—can you isolate the marginal gain of the combination versus each component under matched budgets?\n- How does iFormer differ mechanistically from parallel hybrids like CoaT, ViTAE, and GLiT beyond the channel-split and fusion module, and can you quantify that difference?\n- Can the frequency claims be supported quantitatively (band-energy statistics per branch/layer) rather than by visual spectra alone?\n- Are there tasks or configurations where the high-frequency mixer or the ramp schedule degrades performance, and how sensitive is the model to the manually set channel ratios?\n- Does the design offer any new evaluation protocol or benchmark that directly measures high-frequency modeling capability?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "a43d99d223d4720b61b4caeed427af34643ef098936bc5ecff6824e3aefcb1ef",
+      "prompt_sha256": "91eac26e8c52ef45c8a9ef14b6067e0323b197c01d4b5e1d1ef13210bd54632a"
+    },
+    "memory": {
+      "always_on_knowledge": "Historical Review Experience is guidance, never current-paper evidence.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "0959354104656c32925f7f73900bb5210c231877997849dd34ba2deba34219e6",
+              "tokens": 637
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "3b80ebaec130c55ec9c3bb47e70ed6fb43e8a0bfed34d2cbb1141527b4ac045f",
+              "tokens": 375
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "c9b514b1ca38a91576fae9c6ae035e054227c82969a55cced1064027d2786121",
+              "tokens": 503
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "629e8cf4321bc972db95dd0c501882c8be9e0145c83e7e74a4d8de3bf2520f0f",
+              "tokens": 511
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 2026
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE ORIG:1 SOURCE c800b42a82786d2b8f889cefa63269f19fbc88d8da88bb0fe6d01bc747f504ff]\nTrigger: Reviewing a paper that proposes a new loss or training objective for classification, especially one that replaces hard one-hot targets with soft or graph/taxonomy-derived targets, and/or that reuses an existing evaluation protocol (e.g., DeViSE 2-hop) with a modified output.\nHeuristic: For ORIG, separate the conceptual cleanliness of the reformulation from genuine algorithmic novelty: ask whether the mechanism is a direct instantiation of known soft-target/label-smoothing/hierarchy-aware training, and whether the paper isolates which design choices (distance metric, shrink schedule, normalization) are essential via ablations or comparisons to alternative soft-target constructions. For reused protocols, check whether the new task differs from the prior protocol beyond the output type and whether the rationale for the new output is motivated. For new metrics, check whether they are validated against additional hierarchical baselines to show they discriminate between methods. For empirical hyper-parameter studies, ask for a principled account of observed effects and cross-architecture validation. For claimed risk guarantees, verify the guarantee is formalized for the actual fallback output (e.g., a set/super-class), not only the top-1 branch.\nEvidence to check: Look for: (1) explicit contrast of the new loss against prior soft-label, label-smoothing, and hierarchy-aware losses, with a statement of what is new beyond re-weighting targets by graph distance; (2) ablations isolating distance metric, shrink-factor schedule, and row normalization, plus at least one alternative soft-target construction; (3) a diagnostic showing how top-k distributions differ between the new and hard-target losses and why that suits the downstream retrieval algorithm; (4) formalization of risk-coverage for the super-group fallback branch; (5) a clear statement of how the zero-shot super-group task differs from the reused 2-hop protocol beyond output type; (6) whether new metrics (e.g., SG-hit, SG-specificity) are reported against additional hierarchical baselines; (7) whether any constructed subset is documented/released as a standalone benchmark with statistics; (8) failure analysis of cases where the new loss underperforms the hard-target baseline.\nFailure mode: The review may over-credit a clean but incremental reformulation as a novel method, or under-credit a genuinely useful new problem formulation or evaluation metric. It may also accept a reused evaluation protocol as a new task without checking whether the difference is more than the output type, and may treat empirical hyper-parameter trends as insights without demanding a principled explanation or cross-architecture validation.\nWhy it matters: ORIG scores hinge on distinguishing conceptual clarity from algorithmic novelty and on recognizing valuable new problem formulations, metrics, and analyses even when the method is a combination of existing techniques. Grounding each judgment in explicit comparisons, ablations, and protocol differences prevents both inflated novelty claims and dismissal of meaningful contributions.\n\n[REVIEW EXPERIENCE ORIG:2 SOURCE acd0bb37cf1feecbc8fe0ea57af1e8622ffeaf08b56500fb8eb6e5d4642efea1]\nTrigger: Reviewing a paper that applies an existing technique family (e.g., post-training quantization) to a new architecture or domain (e.g., vision transformers) and claims novelty for the overall problem formulation.\nHeuristic: Separate the problem formulation from the method components: check whether the task is a genuine new problem or a domain transfer, and for each method component determine whether it is a novel design or an adaptation of a known technique. Credit novel components (e.g., a ranking-aware objective targeting an observed failure mode) while flagging adapted ones (e.g., correlation-based interval search, bias correction, Pareto-frontier bit allocation) and asking for marginal-benefit isolation under identical budgets.\nEvidence to check: Look for explicit statements of which components are new versus inspired by prior work, citations to the source methods being adapted, a systematic positioning against concurrent work in the same domain, and component-wise ablations that isolate each contribution under a fixed calibration budget.\nFailure mode: Over-crediting a domain-transfer paper as a novel problem formulation, or conversely dismissing genuinely novel components as mere adaptations; also failing to notice that a 'first to formulate' claim is asserted without a systematic prior-work search, or that a sensitivity proxy (e.g., nuclear norm) is adopted from another method (e.g., HAWQ-v2) without justification.\nWhy it matters: Originality in this setting often lies in a novel combination or a single novel component rather than an entirely new task; reviewers must distinguish real conceptual advances from re-implementations so that credit and criticism are accurately allocated and authors know what to isolate or justify.\n\n[REVIEW EXPERIENCE ORIG:3 SOURCE 38b6c9b284c570cb70d27ba07aa357ee9abdd1454d1967374f500cc2ceedc10c]\nTrigger: Reviewing a differentiable-quantization or mixed-precision paper that claims a new parametrization, constraint formulation, or learned bitwidth scheme, especially when the method builds on STE-based quantization.\nHeuristic: Separate the paper's contributions into (a) novel analysis/insight, (b) novel method/algorithm, (c) novel problem formulation, (d) novel experimental setup, (e) creative combination of existing techniques, and (f) negative/critical results. For each, ask whether the contribution is genuinely new or an incremental extension, and require explicit positioning against the closest prior work. Treat a non-obvious analysis of mathematically equivalent parametrizations as a legitimate originality strength even when the underlying quantization mechanism is standard.\nEvidence to check: Check whether the paper provides formal propositions/lemmas for claimed gradient properties (boundedness, decoupling, diagonal Hessian) rather than only displayed expressions and plots; whether it includes a table or explicit contrast of learned parameters, bitwidth learning, and constraint handling versus prior STE-based methods; whether the penalty formulation is justified against Lagrangian/dual or projection alternatives and sensitivity to penalty weights is reported; whether ablations isolate the parametrization effect from the memory-constraint penalty and report seed variance; and whether the problem formulation is shown to address a new aspect (e.g., joint weight+activation memory constraints with per-tensor quantization) that existing formulations cannot.\nFailure mode: Over-crediting a paper for a new parametrization or constraint framework when the algorithmic novelty is concentrated in a small design choice atop existing STE-based differentiable quantization, while the analysis remains informal and the experimental gains are not ablated from the constraint mechanism. Conversely, under-crediting a paper that offers a genuinely non-obvious analysis showing that among equivalent parametrizations only one yields bounded, decoupled gradients, which is a real originality contribution even without a wholly new quantization mechanism.\nWhy it matters: Originality in this area often lies in analysis, negative results, or creative combinations rather than entirely new mechanisms. Distinguishing these forms prevents both inflated credit for incremental tweaks and unfair dismissal of valuable insights, and it guides authors to formalize claims, position against prior work, and ablate confounded factors.\n\n[REVIEW EXPERIENCE ORIG:4 SOURCE 111576c230ae5e746442fae4ff10d5c709593b8fabce902af3cafb88d09d0771]\nTrigger: Reviewing an ORIG assessment of a paper that repurposes an existing probabilistic architecture (e.g., SPNs/MPNs) as an encoder-decoder or representation-learning framework, especially when the encoding step resembles prior work and the decoding step is the main novelty.\nHeuristic: Separate the encoding and decoding contributions: check whether the encoding mechanism is inherited from prior work (e.g., hidden activations as features) and whether the decoding/imputation components are genuinely new. Credit the new problem framing and algorithmic reuse of inference (e.g., MPE traversal as a decoder) as originality, but require explicit delineation of what is new versus inherited. For theoretical claims, verify whether the analysis covers the models actually used in experiments (e.g., non-selective SPNs) or only idealized cases. For experimental novelty, distinguish a new evaluation protocol from new datasets/benchmarks. For qualitative insights (e.g., abstraction level indexed by scope length), require quantitative support before treating them as established.\nEvidence to check: Look for: (1) explicit statements contrasting the proposed setting with standard autoencoder training and formal assumptions; (2) pseudocode/complexity analysis in the main text rather than only appendix; (3) citations to prior work for the encoding scheme and a clear statement of incremental novelty; (4) whether propositions/theorems apply to the model class used in experiments; (5) whether the evaluation protocol is new versus reused datasets/folds; (6) whether qualitative visualizations are backed by quantitative experiments; (7) honest limitations (e.g., near-perfect decoding only for small models, ambiguity with continuous leaves) and whether they are developed into systematic ablations.\nFailure mode: Over-crediting a paper for a new problem framing while under-crediting the inherited encoding mechanism, or conversely dismissing the work as incremental without recognizing the novel decoding/imputation components. Also failing to notice that theoretical guarantees apply only to idealized model classes not used in experiments, or treating qualitative insights as established without quantitative evidence.\nWhy it matters: ORIG reviews must fairly weigh novel problem formulations, algorithmic reuse, and creative combinations against inherited components. Misjudging the boundary between new and prior work leads to inflated or deflated originality scores and misses actionable guidance for authors to clarify their contributions.",
+      "instruction_response": "Apply retrieved experience conditionally and verify against the Frozen Paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "ORIG:0",
+              "role": "ORIG",
+              "score": null
+            },
+            {
+              "id": "ORIG:1",
+              "role": "ORIG",
+              "score": null
+            },
+            {
+              "id": "ORIG:2",
+              "role": "ORIG",
+              "score": null
+            },
+            {
+              "id": "ORIG:3",
+              "role": "ORIG",
+              "score": null
+            }
+          ]
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Review the ORIG (Originality) dimension of the paper titled \"Inception Transformer\". The abstract describes a novel general-purpose Inception Transformer (iFormer) that learns comprehensive features with both high- and low-frequency information in visual data. It introduces an Inception mixer that grafts convolution and max-pooling advantages for high-frequency capture onto transformers, using a channel splitting mechanism with parallel convolution/max-pooling and self-attention paths as high- and low-frequency mixers. It also introduces a frequency ramp structure that gradually decreases dimensions fed to the high-frequency mixer and increases those to the low-frequency mixer across layers. The paper benchmarks iFormer on image classification, COCO detection, and ADE20K segmentation, with iFormer-S reaching 83.4% top-1 on ImageNet-1K, higher than DeiT-S by 3.6% and slightly better than Swin-B with 1/4 parameters and 1/3 FLOPs. Evaluate originality in problem formulation, methodology, analysis, experimental setup, creative combination of existing methods, and negative results or critical assessments.",
+        "reviewer_dimension": "ORIG"
+      },
+      "resources": {
+        "completion_chars": 1167,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 2.4102467568591237,
+        "prompt_chars": 7138,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "ecc70cfe22d6352195cabe2196d4ba66a70391124a112dfc6ebeb0ce15cf527b",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "1550181ed311d3d863bfd3e70f019d6ceeeb31a4b7c1c0b21b2493133af136f1",
+  "review_text": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose core component is an \"Inception token mixer\" that splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), plus a \"frequency ramp structure\" that gradually shifts channel capacity from high- to low-frequency mixers across depth. The motivation is that ViTs behave as low-pass filters and under-capture high-frequency local detail. Experiments cover ImageNet-1K classification, COCO detection/segmentation, and ADE20K semantic segmentation, with ablations on mixer components and channel-ratio schedules.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper's central originality is a creative combination: channel-split parallel routing of max-pooling, depthwise convolution, and self-attention into explicit high-/low-frequency mixers, with a depth-wise channel-ratio schedule, which is a non-trivial synthesis of known hybrid CNN/ViT ideas rather than a single new primitive.\n  evidence_anchors: [SRC-004, SRC-006, SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: Add a compact table explicitly contrasting iFormer's channel-split parallel design against serial hybrids (CvT, CoAtNet, ViT-hybrid) and parallel hybrids (CoaT, ViTAE, GLiT) on the axes of branch type, fusion mechanism, and channel allocation, so the novelty of the combination is unambiguous.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The individual components are largely adaptations of existing techniques—depthwise convolution, max-pooling, self-attention, channel splitting, and pooling-based attention cost reduction—so the algorithmic novelty rests on their arrangement rather than on a genuinely new operation.\n  evidence_anchors: [SRC-006, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Isolate the marginal contribution of each design choice (channel split vs. full-channel parallel branches; max-pooling vs. convolution; fusion module vs. simple sum/concat) under identical parameter and FLOP budgets, and report whether the gains come from the combination or from any single component.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The Fourier-spectrum analysis of ViT vs. iFormer and the per-branch spectra (attention concentrating low frequencies; max-pooling and depthwise convolution enhancing high frequencies) provide a useful, if qualitative, insight that links architecture to frequency behavior.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 3\n  actionable_suggestion: Quantify the frequency analysis (e.g., report energy ratios in defined frequency bands per branch and per layer, with statistics across seeds) rather than relying on visual spectra, and connect the measured frequency content to downstream accuracy.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative: it reuses standard ImageNet-1K, COCO, and ADE20K protocols and standard backbones (Mask R-CNN, Semantic FPN) without introducing new benchmarks, datasets, or evaluation protocols.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Introduce at least one evaluation that directly tests the paper's frequency hypothesis—e.g., a high-frequency-sensitive benchmark or a controlled frequency-perturbation study—so the claimed advantage is measured, not only inferred from aggregate accuracy.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful and clearly motivated framing, but it is a refinement of the known low-pass-filter observation rather than a new task or dataset.\n  evidence_anchors: [SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem statement by specifying which vision tasks or regimes (e.g., fine-grained recognition, texture-heavy scenes) most benefit from high-frequency modeling, and demonstrate that targeted benefit empirically.\n- subcategory: ORIG-NEG\n  polarity: weakness\n  claim: The paper reports only positive ablations (removing branches reduces accuracy; the ramp schedule helps) and does not present negative results or failure cases where the high-frequency mixer hurts, despite the manually tuned channel ratios acknowledged as a limitation.\n  evidence_anchors: [SRC-020, SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a failure analysis showing settings or tasks where the frequency-ramp design underperforms a plain attention mixer, and report sensitivity to the channel-ratio hyperparameter to substantiate the limitation.\n\nKey questions for the authors:\n- What is genuinely new beyond combining channel splitting, max-pooling, depthwise convolution, and self-attention—can you isolate the marginal gain of the combination versus each component under matched budgets?\n- How does iFormer differ mechanistically from parallel hybrids like CoaT, ViTAE, and GLiT beyond the channel-split and fusion module, and can you quantify that difference?\n- Can the frequency claims be supported quantitatively (band-energy statistics per branch/layer) rather than by visual spectra alone?\n- Are there tasks or configurations where the high-frequency mixer or the ramp schedule degrades performance, and how sensitive is the model to the manually set channel ratios?\n- Does the design offer any new evaluation protocol or benchmark that directly measures high-frequency modeling capability?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer ORIG",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+    "task_id": "ORIG"
+  },
+  "role": "ORIG",
+  "run_id": "seed-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,266 @@
+{
+  "applicability": {
+    "Average": "applicable",
+    "BERT.": "applicable",
+    "BLEU": "applicable",
+    "Clarity": "applicable",
+    "Complete.": "applicable",
+    "Correct.": "applicable",
+    "Ground.": "applicable",
+    "Paper.": "applicable",
+    "ROUGE-L": "applicable",
+    "Thoro.": "applicable",
+    "Verify.": "applicable"
+  },
+  "candidate_id": "candidate-0001",
+  "category_judge_scores": {
+    "category_scores": {
+      "CLAR-FIG": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.6666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "- The authors are suggested to denote the symbols like X_{h1}, X_{h2}, Y_{h1}, and Y_{h2} in Fig. 3, which will make it much easier to relate Fig. 3 back to the text.",
+        "test_text": "- CLAR: Figure 2 (overall architecture and block details) and Figure 3 (Inception mixer) are used effectively to convey the architecture, with color coding (yellow/green for low/high frequency) explained in the caption. Evidence anchors: SRC-004, SRC-019.\n\n- CLAR: Figure 1's caption is not self-contained: it references Fourier spectrum of ViT and iFormer and relative log amplitudes without stating axes, units, or what the curves encode, and the subfigure labels (a)/(b)/(c) appear out of order in the extracted layout. Evidence anchors: SRC-003.\n\n- Suggested revision for CLAR opinion 10: Rewrite the Fig. 1 caption to define each panel's axes/units and the meaning of the plotted quantities, and ensure panel labels are ordered.\n\n- CLAR: Figure 4's caption describes Fourier spectra of the MaxPool, DwConv, and Attention branches but the figure is presented as separate unlabeled image panels without stated axes or a shared color scale, limiting interpretability. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for CLAR opinion 11: Add axis labels, a shared colorbar/legend, and per-panel branch labels to Fig. 4.\n\n- CLAR: Table 5's ablation is hard to parse: the Structure rows use only symbolic entries (C_l/C down, C_h/C up, etc.) without numeric ratios, and the Mixer rows use check/cross marks whose column meaning depends on the header, making the comparison non-self-contained. Evidence anchors: SRC-020.\n\n- Suggested revision for CLAR opinion 12: Add the numeric channel ratios for each Structure row and clarify the check/cross column semantics in the caption.\n\n- CLAR: Table 2's caption notes that models in gray color are trained with larger input size, but the gray encoding is not visible/verifiable in the table content, and the up-384 notation is not defined in the caption. Evidence anchors: SRC-014, SRC-015.\n\n- Suggested revision for CLAR opinion 13: Define the up-384 notation and the gray-shading convention explicitly in the Table 2 caption, or replace shading with an explicit column."
+      },
+      "CLAR-WRT": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.8333333333333335,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "> Strengths\n👍 The motivation is clear and the presented idea is very simple and easy to follow.\n\n- The paper is well-written and easy to follow. I enjoy the writing style that starts from the detailed discussions and analysis on the derived observations and then accordingly elaborates the proposed method.\n[Weaknesses]\n\n- The punctuations for Eq. 1 and Eq. 5 are missing.",
+        "test_text": "- QUAL: The Inception mixer is clearly specified as a channel-split parallel design with explicit equations for the max-pooling, depthwise-convolution, attention, concatenation, and fusion operations, making the architecture internally consistent and implementable. Evidence anchors: SRC-008, SRC-009, SRC-004.\n\n- CLAR: The paper is organized along a conventional and easy-to-follow arc (Abstract, Introduction, Related work, Method, Experiments, Conclusion), and the core idea is stated early and repeated consistently. Evidence anchors: SRC-001, SRC-004, SRC-005.\n\n- CLAR: The motivation is restated at length across the Abstract, Introduction, and Sec. 3.1 (low-frequency bias of ViTs, high-frequency value of CNNs), producing redundancy that could be tightened. Evidence anchors: SRC-001, SRC-003, SRC-007.\n\n- Suggested revision for CLAR opinion 2: State the frequency-bias motivation once in the Introduction and in Sec. 3.1 only briefly reference it, removing duplicated sentences.\n\n- CLAR: The Method section contains a dangling forward reference: the text explains the upsample operation in Eq. (7) before Eq. (7) has been introduced, and Eq. (7) is only defined later under Low-frequency mixer. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 3: Move the fusion-module discussion after Eq. (7), or reorder so the low-frequency mixer (Eq. 7) is defined before it is referenced.\n\n- CLAR: The Inception mixer is described only in prose plus equations; there is no self-contained pseudocode or step-by-step algorithm listing inputs, outputs, and the channel-splitting/fusion order, which makes exact reproduction harder. Evidence anchors: SRC-008, SRC-009.\n\n- Suggested revision for CLAR opinion 4: Add a compact pseudocode block for the Inception token mixer specifying input X, split sizes C_h/C_l, branch operations, concatenation order, and fusion.\n\n- Suggested revision for CLAR opinion 7: Give a small table of per-stage pooling/upsample kernel sizes and strides, and specify the max-pooling kernel used in the high-frequency branch.\n\n- CLAR: The frequency ramp is defined only qualitatively (C_h/C gradually decreases, C_l/C gradually increases), with the actual per-stage ratios deferred to the appendix, so the central structural claim is not self-contained in the main text. Evidence anchors: SRC-010."
+      },
+      "ORIG-MTH": {
+        "judge_scores": {
+          "actionability": 3,
+          "alignment": 2,
+          "average": 2.5,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 2,
+          "grounding_specificity": 3,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 3,\n  \"verifiability\": 1,\n  \"alignment\": 2,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 1
+        },
+        "ref_text": "2.\tSimple and efficient structure.\nInstead of applying different operations on the same feature maps, the high/low frequency mixer is applied on different channel slices in a parallel manner.\n\n[Strengths]\n- The proposed iFormer is very well-motivated. Deriving from the results of the Fourier spectrum and the relative log Fourier amplitudes, the authors accordingly develop the iFormer backbone to enhance the perception capability of the Transformer in the frequency spectrum.",
+        "test_text": "- Suggested revision for ORIG opinion 6: If a new protocol is not feasible, explicitly frame the contribution as an architectural/insight contribution and avoid implying experimental novelty;\n\n- Suggested revision for ORIG opinion 7: Clarify what specific gap this framing addresses beyond prior frequency-analysis work, and motivate why a new architecture (rather than a training or augmentation change) is the appropriate response."
+      },
+      "POL-IMP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 4.333333333333333,
+          "claim_extraction": "claim",
+          "clarity": 5,
+          "completeness": 4,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 4,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "Yes, limitations have been discussed. I do not find the potential negative societal impact of this work.\nNo",
+        "test_text": "- POL: The paper lacks a broader-impact statement and any mention of the venue's required checklist; the conclusion and limitation sections address only technical matters such as manually defined channel ratios. Evidence anchors: SRC-021.\n\n- Suggested revision for POL opinion 6: Complete the NeurIPS broader-impact/ethics checklist and add a short broader-impact section on societal implications of a more efficient, more accurate general-purpose vision backbone (e.g., easier deployment in edge/surveillance contexts).\n\n- POL: The paper does not involve human subjects or sensitive data, so no IRB/ethics approval is required; the absence of an IRB statement is therefore not a compliance defect. Evidence anchors: SRC-021."
+      },
+      "QUAL-CMP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 3,
+          "average": 3.6666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 5,
+          "completeness": 2,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "👎 The proposed method does not provide any results under LARGE configurations. The authors should justify the position of the proposed iFormer on either a TINY configuration that pursues faster running speed & better efficiency or a LARGE configuration that pursues higher accuracy.\nHowever, the authors fail to show the proposed method is promising in both aspects.\nTherefore, it is necessary to present the comparisons to either [Mobile-Former, CVPR 2022](https://arxiv.org/pdf/2108.05895.pdf)/[MobileViT, ICLR 2022](https://openreview.net/pdf?id=vh-0sUt8HlG) or Swin-L/Focal-L/CSwin-L under the fair settings instead of only on an intermediate setting that the community does not care.\nPlease carefully address the above-listed weaknesses. I will increase the ratings if the proposed method shows advantages under either the TINY or  LARGE configuration.\n\nWeakness:\n1.\tLack of discussion with previous multi-branched network structure. Since the current paper focus on the design of a multi-branched block structure, a detailed comparison and discussion should be included, like ResNeXt[1], GoogleNet Family and Inception Family.\nAlthough they did not include self-attention in their branches, some of the networks do have the mixed kernel size (1x1 Vs 5x5), which is also another form of low/high frequency mixer.\nAlso, the multi-branched network seems to have better generalization and optimization properties [2] compared with the single-branched counter parts. A simple citation is insufficient to highlight your improvement over them.\n\nIn addition, as the paper is largely driven by the low/high pass filter design in signal processing, I would encourage the author incudes some reference on this topic.",
+        "test_text": "- QUAL: Comparisons cover a wide range of recent CNN, ViT, and hybrid baselines (e.g., ConvNeXt, Swin, CSwin, Focal, UniFormer, CoAtNet, ViTAEv2) across three tasks, and the related work discusses serial vs. parallel hybrid designs. Evidence anchors: SRC-006, SRC-012, SRC-013, SRC-016.\n\n- QUAL: The paper does not compare against the most closely related parallel hybrid methods (CoaT, ViTAE, GLiT) under matched training settings, even though it critiques their fusion mechanisms, so the claimed advantage of the proposed fusion is not directly validated. Evidence anchors: SRC-006.\n\n- Suggested revision for QUAL opinion 11: Add controlled comparisons against CoaT/ViTAE/GLiT-style parallel fusion under the same training recipe and model size.\n\n- Suggested revision for ORIG opinion 1: Strengthen the novelty claim by explicitly contrasting the channel-splitting mechanism against prior parallel conv/attention designs (CoaT, ViTAE, GLiT) in a controlled ablation that isolates channel splitting from the mere presence of conv/pooling branches."
+      },
+      "QUAL-EXP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 4,
+          "average": 4.166666666666667,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 3,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "3.\tDown-sample and Up-sample Self-attention. To reduce the computational cost, the author proposes in Equation 7 to (1) down-sample the feature map with average pooling (2) Do self-attention (3) Up-sample to the full size. This operation is not mentioned in previous studies. I am curious about its computational complexity and performance, with the vanilla ViT structure.\n\n2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n2.\tProblems on ablation study. To be scientific, ablation study means quantifying the influence of each modular design by removal/changing of one component from the entire system.\nBut in table 5 row 1-4, the authors are accurately adding one component at each time. I know that a lot of paper take this style of ablation study, but scientifically, this is not a valid ablation study. Better fix this.\n\n- The experiments are comprehensive and convincing. Results across three challenging tasks show that the proposed iFormer outperforms existing Transformer architecture. Extensive ablation studies and visualizations also demonstrate the effectiveness of the devised two key modules of the Inception token mixer and the frequency ramp structure.\n\n- The design of a frequency ramp structure that uses a channel ratio to balance the high- and low-frequency components seems straightforward. I wonder if the authors have tried other designs for frequency information balancing and how they perform.",
+        "test_text": "- QUAL: The paper's central frequency interpretation is supported mainly by qualitative Fourier-spectrum and Grad-CAM visualizations rather than a quantitative frequency-domain metric tied to accuracy, so the claim that iFormer captures more high-frequency signals is not directly measured against task performance. Evidence anchors: SRC-003, SRC-007, SRC-019.\n\n- Suggested revision for QUAL opinion 2: Add a quantitative frequency-analysis metric (e.g., high-frequency energy ratio per layer/branch) and correlate it with accuracy across model variants.\n\n- QUAL: The experimental scope is broad, covering ImageNet-1K classification, COCO detection/instance segmentation with Mask R-CNN, and ADE20K semantic segmentation with Semantic FPN, using standard benchmarks and metrics. Evidence anchors: SRC-011, SRC-015, SRC-017, SRC-018.\n\n- QUAL: The ablation study isolates the Inception mixer components (attention, max-pooling, depthwise convolution) and the frequency ramp direction, showing monotonic gains from adding branches and from the proposed ramp ordering. Evidence anchors: SRC-019, SRC-020.\n\n- QUAL: The ablation is limited to a single small model and a single dataset (100-epoch ImageNet), so it is unclear whether the component contributions and ramp ordering hold for larger models or dense-prediction tasks. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for QUAL opinion 6: Repeat the mixer and ramp ablations for at least one larger model size and one dense task (e.g., COCO or ADE20K).\n\n- QUAL: Efficiency is reported only through parameter counts and FLOPs, with no measured latency, throughput, or memory, despite the paper emphasizing efficiency and computational savings. Evidence anchors: SRC-011, SRC-013, SRC-018.\n\n- Suggested revision for QUAL opinion 7: Report measured inference latency/throughput and peak memory on representative hardware for the main model sizes.\n\n- Suggested revision for SIGN opinion 1: Strengthen the broader claim by testing the frequency-splitting idea on at least one non-classification modality or a second task family beyond the three vision benchmarks, so general-purpose is empirically supported.\n\n- Suggested revision for SIGN opinion 2: Either temper the general-purpose language or add a transfer experiment (e.g., video, medical imaging, or a non-vision sequence task) to substantiate breadth.\n\n- Suggested revision for SIGN opinion 3: Add at least one additional domain-specific benchmark (e.g., fine-grained classification or a dense-prediction dataset beyond ADE20K) to show the benefit is not tied to these three datasets.\n\n- SIGN: The ablation shows only modest component contributions (attention-only 80.8% to +MaxPool 81.0% to +DwConv 81.2%; frequency-ramp variants 80.5/80.7/81.2), so the large headline gains are not clearly isolated from training-recipe, scaling, or baseline-choice confounds. Evidence anchors: SRC-019, SRC-020.\n\n- Suggested revision for SIGN opinion 5: Add an ablation under the full 300-epoch recipe with matched parameter/FLOP budgets isolating the Inception mixer and frequency ramp from baseline and scaling effects, and report per-component deltas with variance.\n\n- SIGN: The paper makes efficiency-oriented claims (fewer parameters/FLOPs) but provides no measured inference latency or energy on real hardware, and no discussion of societal, fairness, or environmental implications of making vision transformers more deployable. Evidence anchors: SRC-001, SRC-021.\n\n- Suggested revision for SIGN opinion 6: Add wall-clock latency/throughput and energy measurements on representative hardware, plus a brief impact statement covering benefits, potential harms, fairness, and environmental cost.\n\n- Suggested revision for SIGN opinion 7: Quantify the sensitivity of results to the channel-ratio choice and discuss how practitioners should set it, to improve practical usability.\n\n- Suggested revision for ORIG opinion 2: Provide a controlled comparison against serial hybrids and against parallel hybrids that process all channels in each branch, to demonstrate that the channel-splitting combination is the source of gains rather than the added conv/pooling capacity.\n\n- Suggested revision for ORIG opinion 3: Complement the qualitative Fourier/Grad-CAM visualizations with a quantitative experiment that correlates measured high-frequency energy with task accuracy across model variants, to move the insight beyond visualization.\n\n- ORIG: The frequency-ramp hypothesis (lower layers need more high-frequency capacity, higher layers more low-frequency capacity) is supported mainly by a single three-row ablation and by reference to prior observations, without a principled derivation or testing across multiple architectures. Evidence anchors: SRC-010, SRC-020.\n\n- Suggested revision for ORIG opinion 4: Add a principled analysis or a broader sweep of channel-ratio schedules across model sizes and tasks, and test whether the monotonic trend holds beyond the single backbone configuration.\n\n- ORIG: The evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K segmentation) with comparisons against CNNs, ViTs, and hybrid ViTs, and includes ablations of the mixer components and the frequency-ramp structure. Evidence anchors: SRC-011, SRC-013, SRC-017, SRC-018.\n\n- Suggested revision for ORIG opinion 5: Report variance across seeds and matched-setting efficiency comparisons (params/FLOPs) for the headline gains, since the experimental setup itself is derivative of existing benchmarks rather than a new protocol.\n\nalternatively, add a diagnostic benchmark that directly measures high- vs. low-frequency modeling capability."
+      },
+      "QUAL-MET": {
+        "judge_scores": {
+          "actionability": 2,
+          "alignment": 1,
+          "average": 3.0,
+          "claim_extraction": "claim",
+          "clarity": 5,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 1,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "1.\tStrong motivation. As the self-attention operation captures the long-range dependency (shown in Figure 1(a)(b)), a local branch with convolution and pooling operations is well-motivated to compensate the frequency preference of attention operation.\n\nAlso, the structure that gradually increases the global operation channel makes sense to me",
+        "test_text": "- QUAL: The frequency ramp structure requires manually defined per-block channel ratios, and the paper itself acknowledges this as a limitation without providing a principled selection rule. Evidence anchors: SRC-010, SRC-021."
+      },
+      "QUAL-REP": {
+        "judge_scores": {
+          "actionability": 4,
+          "alignment": 4,
+          "average": 3.8333333333333335,
+          "claim_extraction": "claim",
+          "clarity": 3,
+          "completeness": 4,
+          "grounding_specificity": 4,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 4,\n  \"clarity\": 3\n}",
+          "success": true,
+          "verifiability": 4
+        },
+        "ref_text": "2.\tFrequency ramp strategy. In the “Frequency ramp structure” section, no description on the how to increase the channel ratio C_l/C. Is it linear scaling according to the depth or exponential increasing? I see the channel number in the appendix, but it seems to be a “magic number” that I am not sure how did you decide on the current number.\nMoreover, an ablation on how to select the channel number should be included in the experimental part.\n\n- Do you plan to make your code publicly available for follow-up research?",
+        "test_text": "- Suggested revision for QUAL opinion 3: Report the exact channel-ratio schedule used for each model size and analyze sensitivity to those ratios, or provide an automated selection procedure.\n\n- QUAL: The paper states that code and models will be released but does not provide them, and key architectural details such as the per-block channel ratios and full model configurations are deferred to an appendix not included in the reviewed text. Evidence anchors: SRC-001, SRC-010, SRC-021.\n\n- Suggested revision for QUAL opinion 8: Release code/models and include the exact channel-ratio schedule and full configuration tables in the main paper or supplementary material.\n\n- QUAL: Training recipes for classification, detection, and segmentation are described with optimizer, learning rate, weight decay, batch size, epochs/iterations, input sizes, and codebases (timm, mmdetection, mmsegmentation), which supports reproduction. Evidence anchors: SRC-011, SRC-015, SRC-017.\n\n- CLAR: The pooling/upsampling configuration is under-specified: the text says kernel size and stride are set to 2 only at the first two stages, but does not state the values used at the remaining stages, nor the pooling type/kernel for the low-frequency branch beyond average pooling. Evidence anchors: SRC-009.\n\n- Suggested revision for CLAR opinion 8: Include the concrete per-stage C_h/C and C_l/C values for at least one model variant in the main text.\n\n- POL: The paper states that code and models will be released without providing an anonymized repository link, so no artifact-based identity leak is present, but also no anonymized artifact is available for verification. Evidence anchors: SRC-001."
+      },
+      "SIGN-BRD": {
+        "judge_scores": {
+          "actionability": 4,
+          "alignment": 3,
+          "average": 3.1666666666666665,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 1,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 2,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 2
+        },
+        "ref_text": "- It will be great if the authors could share some insights on the future work that can be derived from this work.",
+        "test_text": "- SIGN: The paper addresses a broadly relevant problem, equipping vision transformers with high-frequency/local modeling, and frames it via a frequency-spectrum analysis (Fourier spectrum and relative log amplitudes in Fig. 1) that is likely to interest the wider ViT/CNN-hybrid community. Evidence anchors: SRC-001, SRC-003, SRC-007.\n\n- SIGN: The general-purpose backbone framing is supported only by vision tasks (classification, detection, segmentation); no non-vision modality or cross-domain transfer is demonstrated, limiting evidence for broad research impact. Evidence anchors: SRC-005, SRC-021."
+      },
+      "SIGN-IMP": {
+        "judge_scores": {
+          "actionability": 5,
+          "alignment": 5,
+          "average": 4.5,
+          "claim_extraction": "claim",
+          "clarity": 4,
+          "completeness": 5,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 5,\n  \"completeness\": 5,\n  \"clarity\": 4\n}",
+          "success": true,
+          "verifiability": 3
+        },
+        "ref_text": "Please put more discussions on societal impact.\nNo",
+        "test_text": "- SIGN: The paper makes efficiency-oriented claims (fewer parameters/FLOPs) but provides no measured inference latency or energy on real hardware, and no discussion of societal, fairness, or environmental implications of making vision transformers more deployable. Evidence anchors: SRC-001, SRC-021.\n\n- Suggested revision for SIGN opinion 6: Add wall-clock latency/throughput and energy measurements on representative hardware, plus a brief impact statement covering benefits, potential harms, fairness, and environmental cost.\n\n- SIGN: The authors acknowledge a practical limitation, manually defined channel ratios in the frequency ramp requiring experience and suggesting NAS as a fix, which is a useful honesty signal but does not address deployment or societal impact. Evidence anchors: SRC-021."
+      },
+      "SIGN-SOT": {
+        "judge_scores": {
+          "actionability": "X",
+          "alignment": 5,
+          "average": 4.5,
+          "claim_extraction": "normal",
+          "clarity": 5,
+          "completeness": 3,
+          "grounding_specificity": 5,
+          "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 5,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+          "success": true,
+          "verifiability": "X"
+        },
+        "ref_text": "👍 The proposed iFormer shows slightly better performance while enjoying smaller GFLOPs.\n\n3.\tPromising empirical results. On ImageNet, iFormer-S/iFormer-B surpass the current best performed architecture by 0.5 %/0.7% in accuracy on 224 resolution. The iFormer-B achieves 48.3 mAP on COCO2017 val and 48.6 mIOU on ADE20K. All results are surprisingly well.",
+        "test_text": "- SIGN: Reported improvements are consistent and non-trivial across model sizes and tasks, e.g., iFormer-S reaches 83.4% top-1 vs. DeiT-S 79.8% and slightly above Swin-B (83.3%) with about 1/4 parameters and 1/3 FLOPs, and iFormer-B reaches 84.6% top-1. Evidence anchors: SRC-001, SRC-011, SRC-013."
+      }
+    },
+    "only_ref_tag": [],
+    "only_test_tag": [
+      "CLAR-FIG",
+      "ORIG-ANL",
+      "ORIG-EXP",
+      "ORIG-NEG",
+      "ORIG-PROB",
+      "POL-ANO",
+      "POL-DAT",
+      "POL-PLG",
+      "QUAL-STA",
+      "SIGN-DOM"
+    ]
+  },
+  "evaluation_epoch": 0,
+  "metric_counts": {
+    "Average": 1,
+    "BERT.": 1,
+    "BLEU": 1,
+    "Clarity": 1,
+    "Complete.": 1,
+    "Correct.": 1,
+    "Ground.": 1,
+    "Paper.": 1,
+    "ROUGE-L": 1,
+    "Thoro.": 1,
+    "Verify.": 1
+  },
+  "metrics": {
+    "Average": 3.627272727272727,
+    "BERT.": 81.65988326072693,
+    "BLEU": 0.6299423350085004,
+    "Clarity": 4.2727272727272725,
+    "Complete.": 176.9230769230769,
+    "Correct.": 3.272727272727273,
+    "Ground.": 4.636363636363637,
+    "Paper.": 4.0,
+    "ROUGE-L": 7.622971928920938,
+    "Thoro.": 2.5454545454545454,
+    "Verify.": 3.3
+  },
+  "paper_id": "qf12cWVSksq",
+  "paper_judge_scores": {
+    "actionability": 5,
+    "alignment": 4,
+    "average": 4.166666666666667,
+    "claim_extraction": "claim",
+    "clarity": 4,
+    "completeness": 3,
+    "grounding_specificity": 5,
+    "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+    "success": true,
+    "verifiability": 4
+  },
+  "partition": "static",
+  "protocol": "research-v2-development-coco-paper-v1",
+  "raw": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/coco/parts/5faf9fbcf220af8f73e73720fd312a908b0f5467fc90d88d6c91ca331ac62a13/stages/evaluation/result-001.json",
+    "sha256": "5c5a10b620514f7363607ae275817d133a297eae44134c28cd2fc567456c5b1b"
+  },
+  "review": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0001/r0/final_reviews/candidate-0001/qf12cWVSksq.json",
+    "sha256": "31c9c16e066603fd5ae6c057dc0f4d7871c7d174c5d4f7f47985c1290171df68"
+  },
+  "run_id": "0930-smallflow-20261009-v2",
+  "scoring_protocol": {
+    "config_sha256": "fd9391d2af2ebba4fad8b892f83b084f52a6d6efbf0cc11f48cfbbdc685d20be",
+    "protocol": "research-v2-coco-deepseek-judge-v2",
+    "standard_source_sha256": "0ed7a3ed3337c051c574eb65e3addcc2324f4a0a00d6a239a9cd09eae51df970"
+  },
+  "status": "complete"
+}

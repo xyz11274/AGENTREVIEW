@@ -1,0 +1,432 @@
+--- /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/programs/seed-llm_summarizer/program.py
++++ /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/proposals/a3-e0/program.py
+@@ -1,16 +1,27 @@
+-"""Deterministic hit selection followed by one explicit summary call."""
++"""Query-conditioned pattern memory: opinion blocks, rubric coverage, one summary."""
+ 
+ from dataclasses import dataclass
+ from hashlib import sha256
+ 
+ INSTRUCTION_KNOWLEDGE_ITEM = (
+-    "Store complete traceable Review Experience for deterministic retrieval."
++    "Store each parsed review opinion as its own pattern entry tagged with the "
++    "reviewer dimension, subcategory, polarity, and keywords; keep prior-paper "
++    "facts out of the reusable pattern text."
+ )
+ INSTRUCTION_QUERY = (
+-    "Use the deterministic title and abstract query supplied by the host."
++    "Query with the current paper title and abstract plus the reviewer-dimension "
++    "rubric, then select pattern blocks covering every subcategory of that "
++    "dimension and both polarities."
+ )
+-INSTRUCTION_RESPONSE = "Summarize only the already frozen retrieved Review Experience."
+-ALWAYS_ON_KNOWLEDGE = "The summary is guidance, not evidence about the Frozen Paper."
++INSTRUCTION_RESPONSE = (
++    "Rewrite the selected pattern blocks into a dimension-scoped checklist of "
++    "probes, evidence requirements, and calibration rules; keep preserved "
++    "qualifications and never port prior-paper datasets, numbers, or findings."
++)
++ALWAYS_ON_KNOWLEDGE = (
++    "Retrieved experience is guidance only: every current-paper claim and "
++    "evidence anchor must be read off the Frozen Paper."
++)
+ 
+ 
+ @dataclass
+@@ -18,6 +29,10 @@
+     topic: str = ""
+     content: str = ""
+     reviewer_dimension: str = ""
++    subcategory: str = ""
++    polarity: str = ""
++    kind: str = ""
++    keywords: str = ""
+ 
+ 
+ @dataclass
+@@ -53,65 +68,348 @@
+ 
+ 
+ class KnowledgeBase:
++    """Store parsed review opinions as pattern blocks and read them as guidance."""
++
++    RUBRIC = {
++        "QUAL": ("QUAL-MET", "QUAL-EXP", "QUAL-REP", "QUAL-CMP", "QUAL-STA"),
++        "CLAR": ("CLAR-WRT", "CLAR-NOT", "CLAR-FIG"),
++        "SIGN": ("SIGN-BRD", "SIGN-DOM", "SIGN-SOT", "SIGN-IMP"),
++        "ORIG": (
++            "ORIG-PROB", "ORIG-MTH", "ORIG-ANL",
++            "ORIG-EXP", "ORIG-COM", "ORIG-NEG",
++        ),
++        "POL": ("POL-ANO", "POL-PLG", "POL-DAT", "POL-ETH", "POL-IMP"),
++    }
++
++    STOPWORDS = frozenset(
++        "a an the and or of to in for on with by as at from it its this that these those "
++        "is are was were be been being do does did done we our you your they them their "
++        "there which who whom whose how why when what not but if then than more most less "
++        "least such can could should would may might must also both each either neither "
++        "into over under about across per via using used use one two three very same "
++        "other others new".split()
++    )
++
+     def __init__(self, toolkit):
+         self.toolkit = toolkit
+-        self.collection = toolkit.create_vector_collection("research_v2_summarizer")
++        self.collection = toolkit.create_vector_collection("research_v4_pattern_blocks")
+         self.seen = set()
++
++    def _words(self, text):
++        words = []
++        current = []
++        for char in str(text or "").lower():
++            if char.isalnum():
++                current.append(char)
++                continue
++            if current:
++                word = "".join(current)
++                if len(word) > 2 and word not in self.STOPWORDS:
++                    words.append(word)
++                current = []
++        if current:
++            word = "".join(current)
++            if len(word) > 2 and word not in self.STOPWORDS:
++                words.append(word)
++        return words
++
++    def _overlap(self, query_words, text):
++        unique = set(query_words)
++        if not unique:
++            return 0.0
++        haystack = set(self._words(text))
++        hits = 0
++        for word in unique:
++            if word in haystack:
++                hits += 1
++        return hits / float(max(1, min(len(unique), 15)))
++
++    def _blocks(self, raw_text):
++        blocks = []
++        current = None
++        for raw_line in str(raw_text or "").splitlines():
++            line = raw_line.strip()
++            if not line:
++                continue
++            lowered = line.lower()
++            if lowered.startswith("- subcategory:") or lowered.startswith("subcategory:"):
++                if current and current["claim"]:
++                    blocks.append(current)
++                current = {
++                    "subcategory": line.split(":", 1)[1].strip(),
++                    "polarity": "",
++                    "claim": "",
++                    "suggestion": "",
++                }
++                continue
++            if current is None:
++                continue
++            if lowered.startswith("polarity:"):
++                current["polarity"] = line.split(":", 1)[1].strip()
++            elif lowered.startswith("claim:"):
++                current["claim"] = line.split(":", 1)[1].strip()
++            elif (
++                lowered.startswith("actionable_suggestion:")
++                or lowered.startswith("suggestion:")
++                or lowered.startswith("revision:")
++            ):
++                current["suggestion"] = line.split(":", 1)[1].strip()
++            elif lowered.startswith("evidence_anchors:") or lowered.startswith("confidence:"):
++                continue
++            elif current["claim"] and not line.startswith("-") and len(line) > 30:
++                current["claim"] = (current["claim"] + " " + line).strip()
++        if current and current["claim"]:
++            blocks.append(current)
++        return blocks
++
++    def _fallback_blocks(self, text):
++        body = " ".join(str(text or "").split())
++        blocks = []
++        start = 0
++        while start < len(body) and len(blocks) < 12:
++            end = min(len(body), start + 900)
++            if end < len(body):
++                cut = body.rfind(" ", start + 300, end)
++                if cut > start:
++                    end = cut
++            snippet = body[start:end].strip()
++            if len(snippet) > 40:
++                blocks.append(
++                    {"subcategory": "", "polarity": "", "claim": snippet, "suggestion": ""}
++                )
++            start = end
++        return blocks
+ 
+     def write(self, item: KnowledgeItem, raw_text: str) -> None:
+         text = str(raw_text or item.content or "").strip()
+         role = str(item.reviewer_dimension or "").upper()
+         if not text or not role:
+             return
+-        item_id = sha256(f"{role}\n{item.topic}\n{text}".encode("utf-8")).hexdigest()
+-        if item_id in self.seen:
++        blocks = self._blocks(text)
++        if not blocks:
++            blocks = self._fallback_blocks(text)
++        if not blocks:
+             return
+-        self.seen.add(item_id)
++        base_subcategory = str(item.subcategory or "").strip().upper()
++        base_polarity = str(item.polarity or "").strip().lower()
++        payload_texts = []
++        payload_metadata = []
++        payload_ids = []
++        for block in blocks:
++            claim = " ".join(str(block.get("claim") or "").split())
++            if len(claim) < 25:
++                continue
++            suggestion = " ".join(str(block.get("suggestion") or "").split())
++            if suggestion.strip().lower() in ("n/a", "none"):
++                suggestion = ""
++            subcategory = str(block.get("subcategory") or base_subcategory or "").strip().upper()
++            polarity = str(block.get("polarity") or base_polarity or "").strip().lower()
++            entry = "[" + role + (" " + subcategory if subcategory else "") + "]"
++            if polarity:
++                entry += "[" + polarity + "]"
++            entry += " " + claim
++            if suggestion:
++                entry += " | REVISION PROBE: " + suggestion
++            entry_id = sha256(
++                (role + "\n" + subcategory + "\n" + polarity + "\n" + entry).encode("utf-8")
++            ).hexdigest()
++            if entry_id in self.seen:
++                continue
++            self.seen.add(entry_id)
++            payload_texts.append(entry)
++            payload_metadata.append(
++                {
++                    "role": role,
++                    "subcategory": subcategory,
++                    "polarity": polarity,
++                    "kind": "pattern",
++                    "keywords": ",".join(sorted(set(self._words(claim + " " + suggestion)))[:24]),
++                    "source": str(item.topic or "")[:160],
++                }
++            )
++            payload_ids.append(entry_id)
++        if not payload_texts:
++            return
+         self.collection.add(
+-            [text],
+-            self.toolkit.embed([text]),
+-            [{"role": role, "topic": item.topic}],
+-            [item_id],
+-        )
++            payload_texts,
++            self.toolkit.embed(payload_texts),
++            payload_metadata,
++            payload_ids,
++        )
++        self.toolkit.log(
++            "write_patterns",
++            {
++                "role": role,
++                "stored": len(payload_texts),
++                "subcategories": sorted(
++                    {meta["subcategory"] for meta in payload_metadata if meta["subcategory"]}
++                ),
++            },
++        )
++
++    def _records(self, results):
++        if isinstance(results, dict):
++            ids = list(results.get("ids") or [])
++            documents = list(results.get("documents") or [])
++            metadatas = list(results.get("metadatas") or [])
++            distances = list(results.get("distances") or results.get("scores") or [])
++            if ids and isinstance(ids[0], (list, tuple)):
++                ids = list(ids[0])
++            if documents and isinstance(documents[0], (list, tuple)):
++                documents = list(documents[0])
++            if metadatas and isinstance(metadatas[0], (list, tuple)):
++                metadatas = list(metadatas[0])
++            if distances and isinstance(distances[0], (list, tuple)):
++                distances = list(distances[0])
++            rows = []
++            for index, document in enumerate(documents):
++                metadata = metadatas[index] if index < len(metadatas) else {}
++                rows.append(
++                    {
++                        "id": str(ids[index]) if index < len(ids) else "",
++                        "text": str(document),
++                        "metadata": metadata if isinstance(metadata, dict) else {},
++                        "score": distances[index] if index < len(distances) else 0.0,
++                    }
++                )
++            return rows
++        return [row for row in (results or []) if isinstance(row, dict)]
++
++    def _select(self, scored, rubric):
++        chosen = []
++        used = set()
++        per_subcategory = {}
++        per_polarity = {}
++
++        def take(row):
++            if len(chosen) >= 10:
++                return False
++            key = str(row["record"].get("id") or "") + "|" + row["text"][:60]
++            if key in used:
++                return False
++            subcategory = str(row["metadata"].get("subcategory") or "")
++            if per_subcategory.get(subcategory, 0) >= 2:
++                return False
++            used.add(key)
++            chosen.append(row)
++            per_subcategory[subcategory] = per_subcategory.get(subcategory, 0) + 1
++            polarity = str(row["metadata"].get("polarity") or "").lower()
++            per_polarity[polarity] = per_polarity.get(polarity, 0) + 1
++            return True
++
++        for subcategory in rubric:
++            for row in scored:
++                if str(row["metadata"].get("subcategory") or "") != subcategory:
++                    continue
++                if take(row):
++                    break
++        for polarity in ("strength", "weakness"):
++            while per_polarity.get(polarity, 0) < 2:
++                added = False
++                for row in scored:
++                    if str(row["metadata"].get("polarity") or "").lower() != polarity:
++                        continue
++                    if take(row):
++                        added = True
++                        break
++                if not added:
++                    break
++        for row in scored:
++            if len(chosen) >= 8:
++                break
++            take(row)
++        chosen.sort(
++            key=lambda row: (
++                str(row["metadata"].get("subcategory") or ""),
++                str(row["metadata"].get("polarity") or ""),
++            )
++        )
++        return chosen
+ 
+     def read(self, query: Query) -> str:
+-        if not query.query_text:
++        question = str(query.query_text or "").strip()
++        role = str(query.reviewer_dimension or "").upper()
++        rubric = self.RUBRIC.get(role, ())
++        if not question or not role:
+             return ""
+-        role = str(query.reviewer_dimension or "").upper()
+-        embedding = self.toolkit.embed([query.query_text])[0]
+-        results = self.collection.query(embedding, top_k=20)
+-        selected = [
+-            result
+-            for result in results
+-            if str((result.get("metadata") or {}).get("role") or "") == role
+-        ][:5]
+-        frozen_hits = [
+-            {"id": item["id"], "score": item["score"], "role": role}
+-            for item in selected
+-        ]
+-        self.toolkit.log("retrieval_hits", frozen_hits)
++        query_words = self._words(question)
++        embedding = self.toolkit.embed([question])[0]
++        results = self.collection.query(embedding, top_k=32)
++        scored = []
++        for rank, record in enumerate(self._records(results)):
++            metadata = record.get("metadata") or {}
++            if not isinstance(metadata, dict):
++                metadata = {}
++            if str(metadata.get("role") or "").upper() != role:
++                continue
++            text = str(record.get("text") or "").strip()
++            if not text:
++                continue
++            scored.append(
++                {
++                    "record": record,
++                    "metadata": metadata,
++                    "text": text,
++                    "lexical": self._overlap(
++                        query_words, text + " " + str(metadata.get("keywords") or "")
++                    ),
++                    "rank": rank,
++                }
++            )
++        if not scored:
++            self.toolkit.log("retrieval_hits", [])
++            return ""
++        scored.sort(key=lambda row: (-row["lexical"], row["rank"]))
++        selected = self._select(scored, rubric)
+         if not selected:
++            self.toolkit.log("retrieval_hits", [])
+             return ""
+-        entries = [f"[REVIEW EXPERIENCE {item['id']}]\n{item['text']}" for item in selected]
+-        entries = self.toolkit.select_memory_entries(entries, purpose="summary_input")
++        self.toolkit.log(
++            "retrieval_hits",
++            [
++                {
++                    "id": str(row["record"].get("id") or "")[:12],
++                    "subcategory": str(row["metadata"].get("subcategory") or ""),
++                    "polarity": str(row["metadata"].get("polarity") or ""),
++                    "lexical": round(float(row["lexical"]), 3),
++                    "rank": row["rank"],
++                }
++                for row in selected
++            ],
++        )
++        blocks = []
++        for row in selected:
++            subcategory = str(row["metadata"].get("subcategory") or role)
++            polarity = str(row["metadata"].get("polarity") or "note")
++            blocks.append("[" + subcategory + "][" + polarity + "] " + row["text"][:700])
++        entries = self.toolkit.select_memory_entries(blocks, purpose="summary_input")
+         if not entries:
+             return ""
+-        history = "\n\n".join(entries)
+         prompt = (
+-            "Summarize the fixed Review Experience hits below into reusable peer-review "
+-            "guidance for the supplied query. Do not filter, add, or replace hits. Do not "
+-            "claim that prior-paper facts apply to the current paper. Preserve explicit "
+-            "corrections and distinguish them from the original erroneous claims. Cite "
+-            "the source REVIEW EXPERIENCE IDs. Return concise, complete guidance.\n\nRole:\n"
+-            + role
+-            + "\n\nQuery:\n"
+-            + query.query_text
+-            + "\n\nFrozen hit set:\n"
+-            + history
++            "You maintain reusable, dimension-scoped peer-review experience.\n"
++            "Rewrite the fixed PATTERN BLOCKS below into a compact review checklist for "
++            "the requested reviewer dimension. The checklist will be applied to a "
++            "different, current paper, so every item must be a reusable probe rather "
++            "than a fact.\n\n"
++            "Rules:\n"
++            "1. Keep only transferable review patterns: what to probe, what evidence to "
++            "demand, and how to calibrate the resulting claim.\n"
++            "2. Never carry prior-paper datasets, numbers, method names, or findings into "
++            "the current paper; phrase every item as a probe or question.\n"
++            "3. Preserve every block that qualifies or corrects an earlier claim and mark "
++            "it explicitly as a qualification.\n"
++            "4. Organize the checklist by subcategory in the order listed, keep all "
++            "blocks represented, and do not invent blocks.\n"
++            "5. Prefer concrete, checkable probes and required evidence over general "
++            "advice.\n\n"
++            "Reviewer dimension: " + role + "\n"
++            "Dimension subcategories: " + (", ".join(rubric) if rubric else "unspecified") + "\n"
++            "Current paper query: " + question + "\n\n"
++            "Fixed pattern blocks:\n" + "\n".join(entries)
+         )
+         summary = self.toolkit.llm_completion(
+             [{"role": "user", "content": prompt}],
+-            agent_name="Research v2 Memory Summarizer",
++            agent_name="Research v4 Pattern Summarizer",
+         )
+         self.toolkit.log("summarizer_output", str(summary))
+         return str(summary)

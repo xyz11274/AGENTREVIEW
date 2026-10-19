@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:52:34.009425+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e569140651378aba20f3654ef4adcb6bf2590055cfe2fa2e14000f342a4533e7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper proposes iFormer, a vision transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention with pooling/upsampling), plus a \"frequency ramp\" schedule that shifts channel capacity from high- to low-frequency branches across depth. It is evaluated on ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation, with ablations and Grad-CAM/Fourier visualizations.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper targets a broadly relevant problem—designing a general-purpose vision backbone that captures both high- and low-frequency information—and frames the contribution as a general architecture rather than a task-specific trick, which is likely to interest both ViT and CNN/hybrid-backbone communities.\n  evidence_anchors: [SRC-001, SRC-004, SRC-005]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact claim by explicitly stating which design choices are architecture-agnostic (e.g., channel-split frequency mixing) and could be transferred to other modalities or backbones, rather than only reporting ImageNet/COCO/ADE20K numbers.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: Domain relevance is demonstrated across three standard vision benchmarks with consistent gains: iFormer-S reaches 83.4% top-1 on ImageNet-1K, 46.2 AP^b on COCO, and 48.6 mIoU on ADE20K, outperforming strong hybrid baselines such as UniFormer-S.\n  evidence_anchors: [SRC-011, SRC-013, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add at least one additional domain benchmark (e.g., fine-grained classification or another dense-prediction dataset) to substantiate the claim that high-frequency modeling benefits tasks beyond the three reported, since the motivation explicitly cites fine-grained classification.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: Improvements over state of the art are consistent across model scales and tasks, and are often achieved with fewer parameters/FLOPs—e.g., iFormer-S beats CSwin-T by 0.7% and UniFormer-S by 0.5% top-1, while iFormer-B improves over comparable ViT/hybrid models by 1.0%/0.7% and over ConvNeXt-S by 1.5%.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Report multi-seed means and standard deviations (or confidence intervals) for the headline ImageNet/COCO/ADE20K deltas, since several margins (0.5–0.7%) are small enough that run-to-run variance could matter.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline gains are not supported by any statistical testing or variance reporting, and some comparisons are not perfectly matched on compute (e.g., iFormer-S uses 4.8G FLOPs vs. UniFormer-S at 3.6G), which weakens the strength of the SOTA claim for the smallest margins.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Provide seed-level variance and, where possible, FLOPs/params-matched comparisons (or explicitly discuss the compute trade-off) so readers can judge whether the small margins are robust.\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The ablation evidence for the two core novelties is thin: the Inception mixer ablation shows only 80.8 → 81.2 top-1 (100-epoch training), and the frequency-ramp ablation shows 80.5/80.7/81.2, i.e., sub-1% differences without variance, making the domain benefit of each component hard to quantify.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Re-run ablations with multiple seeds and report variance, and include ablations at the full 300-epoch setting to confirm the component contributions hold at the reported operating point.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss real-world or societal impact—there is no consideration of deployment constraints beyond FLOPs/params (e.g., measured latency/energy), nor any discussion of fairness, accessibility, or potential harms of the backbone.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering practical deployment characteristics (measured latency/throughput/energy on real hardware) and any fairness/accessibility considerations, and note the limitation that channel ratios are manually tuned (already acknowledged) as a barrier to broad adoption.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper is transparent about a practical limitation—the frequency-ramp channel ratios must be manually defined per block/task—which is a useful, honest signal for practitioners considering adoption.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Quantify the sensitivity of performance to the channel-ratio schedule (e.g., a sweep or NAS-based alternative) so practitioners can gauge how much tuning effort is required.\n\nKey questions for the authors:\n- Can you provide multi-seed means and standard deviations (or significance tests) for the headline ImageNet, COCO, and ADE20K deltas, especially the sub-1% margins?\n- Are the comparisons against UniFormer-S and CSwin-T matched on FLOPs/params, and if not, how should readers interpret the small accuracy advantages given the differing compute budgets?\n- Can the component ablations (Inception mixer, frequency ramp) be repeated at the full 300-epoch setting with variance to confirm the contributions are not within noise?\n- Since the motivation cites fine-grained classification as a beneficiary of high-frequency modeling, can you add a fine-grained benchmark to substantiate the domain claim?\n- What are the practical deployment characteristics (measured latency/energy) and any fairness/accessibility considerations of iFormer, and how sensitive is performance to the manually defined channel ratios?\n\nRecommendation: Weak Accept",
+  "request_sha256": "011e0dbfa5829d8113d9f7dae52aeb5a63960fdaaf5f4cc9f85c1fcc9f667704",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "7d6bc1d7caa5406812d49442fb609424bbdd430389d6bc278076fa096c9a4a84"
+  },
+  "review_plan_identity_sha256": "143ce641c360d8bb6e5d8bb94312e9883d6defb3e90d558b7712680f5bf954eb",
+  "role": "SIGN",
+  "run_id": "seed-experience_learner"
+}

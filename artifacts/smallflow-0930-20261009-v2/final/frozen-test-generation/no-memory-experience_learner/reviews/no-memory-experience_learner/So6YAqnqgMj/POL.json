@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:34:01.789275+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "816d423798e5205076f78d22433272d491c2812590357587b8f3624b6709fb6a",
+    "request_sha256": "39d198312effab03d60f49de42e71bb34cc4f8562e8c61a7093e245950b69c38",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "35f8dbf47d0f890ddb3f0a8068da990f29d1c31c37cd19e634afc96d911e437e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors, motivated by enabling data parallelism. It provides asymptotic equivalence and zero-bias lemmas, a global convergence theorem, a new game formulation whose unique Nash is the SVD, and experiments on MNIST, a 14-billion-sample Meena embedding dataset (131TB), and spectral clustering of a Facebook social graph. The submission is anonymized and contains no explicit ethics, privacy, licensing, or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, with \"Anonymous authors\" and \"Paper under double-blind review\" and no self-identifying institutional affiliations or author names in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper references a Google Cloud TPUv3 framework and a Meena model dataset, which are strong institutional/industrial fingerprints that could narrow author identification despite the anonymized byline.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 3\n  actionable_suggestion: Consider whether infrastructure-specific details (e.g., exact TPUv3/Google Cloud references) are necessary for reproducibility or could be generalized to reduce de-anonymization risk during review.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses a large proprietary Meena conversational-model embedding dataset (14 billion embeddings, 131TB) without stating consent, licensing, or data-use terms for that data.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a data-usage statement clarifying the provenance, licensing, and any consent/approval conditions for the Meena-derived embeddings, or explain why such details cannot be disclosed.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The Facebook social network graph is a public SNAP dataset cited with references, but the paper does not discuss privacy handling of the underlying social-network data (e.g., whether it contains personally identifiable information).\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Briefly note the public/licensed status of the SNAP Facebook graph and confirm no personally identifiable information is exposed or re-identifiable through the spectral clustering results.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of potential harms, fairness, or dual-use risks, despite applications to large-scale dimensionality reduction and social-network spectral clustering that could have privacy or surveillance implications.\n  evidence_anchors: [SRC-020, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a short ethics/broader-impact paragraph identifying potential misuse (e.g., large-scale user embedding analysis) and any mitigations.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, ethics checklist, or IRB/approval documentation anywhere in the paper, and no explicit software/data license statements for the released code or datasets.\n  evidence_anchors: [SRC-020, SRC-024]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and include explicit licensing statements for any code and datasets used or released.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper clearly attributes prior work (EigenGame, GHA, Oja's algorithm, etc.) with citations and positions its contribution as a distinct extension, with no evident textual or figure duplication or dual-submission signal.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing, consent, and data-use terms for the Meena-derived embedding dataset, and can these be disclosed?\n- Does the Facebook social graph contain or permit inference of personally identifiable information, and how is this handled?\n- Will the required broader-impact/ethics checklist be completed, and are there any dual-use or privacy risks you wish to flag?\n- Are code and any released artifacts accompanied by explicit licenses?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "e5c876ca58a67bb0480e421a3a0dc8a1518415627eb021700a0aa811b28b2b67",
+      "prompt_sha256": "39d198312effab03d60f49de42e71bb34cc4f8562e8c61a7093e245950b69c38"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "EigenGame Unloaded: When playing games is better than optimizing\nWe build on the recently proposed EigenGame that views eigendecomposition as a competitive game. EigenGame's updates are biased if computed using minibatches of data, which hinders convergence and more sophisticated parallelism in the stochastic setting. In this work, we propose an unbiased stochastic update that is asymptotically equivalent to EigenGame, enjoys greater parallelism allowing computation on datasets of larger sample sizes, and outperforms EigenGame in experiments. We present applications to finding the principal components of massive datasets and performing spectral clustering of graphs. We analyze and discuss our proposed update in the context of EigenGame and the shift in perspective from optimization to games.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "35f8dbf47d0f890ddb3f0a8068da990f29d1c31c37cd19e634afc96d911e437e",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "e75765f7a4db6e6ff51ebaf0e884606125f6d5824f107fec4b9daa6036cdab5f",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for computing top-k eigenvectors/singular vectors, motivated by enabling data parallelism. It provides asymptotic equivalence and zero-bias lemmas, a global convergence theorem, a new game formulation whose unique Nash is the SVD, and experiments on MNIST, a 14-billion-sample Meena embedding dataset (131TB), and spectral clustering of a Facebook social graph. The submission is anonymized and contains no explicit ethics, privacy, licensing, or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, with \"Anonymous authors\" and \"Paper under double-blind review\" and no self-identifying institutional affiliations or author names in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: weakness\n  claim: The paper references a Google Cloud TPUv3 framework and a Meena model dataset, which are strong institutional/industrial fingerprints that could narrow author identification despite the anonymized byline.\n  evidence_anchors: [SRC-011, SRC-016]\n  confidence: 3\n  actionable_suggestion: Consider whether infrastructure-specific details (e.g., exact TPUv3/Google Cloud references) are necessary for reproducibility or could be generalized to reduce de-anonymization risk during review.\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper uses a large proprietary Meena conversational-model embedding dataset (14 billion embeddings, 131TB) without stating consent, licensing, or data-use terms for that data.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a data-usage statement clarifying the provenance, licensing, and any consent/approval conditions for the Meena-derived embeddings, or explain why such details cannot be disclosed.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The Facebook social network graph is a public SNAP dataset cited with references, but the paper does not discuss privacy handling of the underlying social-network data (e.g., whether it contains personally identifiable information).\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Briefly note the public/licensed status of the SNAP Facebook graph and confirm no personally identifiable information is exposed or re-identifiable through the spectral clustering results.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of potential harms, fairness, or dual-use risks, despite applications to large-scale dimensionality reduction and social-network spectral clustering that could have privacy or surveillance implications.\n  evidence_anchors: [SRC-020, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a short ethics/broader-impact paragraph identifying potential misuse (e.g., large-scale user embedding analysis) and any mitigations.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, ethics checklist, or IRB/approval documentation anywhere in the paper, and no explicit software/data license statements for the released code or datasets.\n  evidence_anchors: [SRC-020, SRC-024]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and include explicit licensing statements for any code and datasets used or released.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper clearly attributes prior work (EigenGame, GHA, Oja's algorithm, etc.) with citations and positions its contribution as a distinct extension, with no evident textual or figure duplication or dual-submission signal.\n  evidence_anchors: [SRC-002, SRC-004]\n  confidence: 3\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- What are the licensing, consent, and data-use terms for the Meena-derived embedding dataset, and can these be disclosed?\n- Does the Facebook social graph contain or permit inference of personally identifiable information, and how is this handled?\n- Will the required broader-impact/ethics checklist be completed, and are there any dual-use or privacy risks you wish to flag?\n- Are code and any released artifacts accompanied by explicit licenses?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "no-memory-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

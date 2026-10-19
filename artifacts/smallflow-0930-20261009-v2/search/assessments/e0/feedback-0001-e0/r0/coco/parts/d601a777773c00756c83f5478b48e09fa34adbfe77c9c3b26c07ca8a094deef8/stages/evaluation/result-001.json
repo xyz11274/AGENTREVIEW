@@ -1,0 +1,413 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-NOT",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "SIGN-DOM",
+        "SIGN-IMP"
+      ],
+      "paper_id": "0tpZgkAKVjB",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-NOT",
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-CMP",
+        "QUAL-EXP",
+        "QUAL-MET",
+        "SIGN-DOM",
+        "SIGN-IMP"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/feedback-0001-e0/r0/coco/parts/d601a777773c00756c83f5478b48e09fa34adbfe77c9c3b26c07ca8a094deef8/stages/classify/result-001.jsonl",
+    "sha256": "1a2c2f16f397449e54dc57c876c7ef52ed4d9c70e259793a8ada613615c49c28"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/feedback-0001-e0/r0/coco/parts/d601a777773c00756c83f5478b48e09fa34adbfe77c9c3b26c07ca8a094deef8/integrity/evaluation.json",
+    "sha256": "a4d47f96328f01150d6791651a80904d54615f508c66d0aed70e9239b56e6f90"
+  },
+  "paper_ids": [
+    "0tpZgkAKVjB"
+  ],
+  "papers": {
+    "0tpZgkAKVjB": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-NOT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 1,
+              "average": 3.5,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 1,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "The paper is well written. Theorems and proofs are clear and precise.",
+            "test_text": "- QUAL: The central quantity v_t is defined only implicitly through a potential-equality equation (6), and the paper does not provide a closed-form or directly computable expression in the main text, making it hard to assess the tightness claims for v_t independently of the analysis. Evidence anchors: SRC-010, SRC-011.\n\n- Suggested revision for QUAL opinion 3: Provide an explicit closed-form or a clearly stated computable characterization of Δv_t in the main text, and state precisely in what sense it is 'the tightest possible' (e.g., matching lower bound or optimality within the analysis template).\n\n- Suggested revision for QUAL opinion 4: Either provide the example showing the 1/σ_min^2 factor is necessary, or explicitly state the conditions under which the constant-regret bound is tight versus loose.\n\n- Suggested revision for CLAR opinion 4: Add a short 'inputs/outputs and variable glossary' paragraph next to Figure 1 defining a_t^*, Φ, μ_t, v_t, and the role of each update, and state explicitly how a_t^* is obtained.\n\n- CLAR: Core notation is introduced before use, including boldface conventions for vectors and distributions, the simplex P(K), the regret vector R_t, and the asymptotic notation O(·), ∼, ≲. Evidence anchors: SRC-004, SRC-009.\n\n- CLAR: Several symbols are used before or without a clear local definition, e.g., the normalization scalar a_{t-1}^* appears in the weight formula with only a forward reference to Lemma F.7, and the tilted distribution w̃_t is introduced in Theorem 1.2 without restating its definition at first use. Evidence anchors: SRC-007, SRC-010.\n\n- Suggested revision for CLAR opinion 7: Define a_t^* and w̃_t at their first appearance in the main text, and add a small notation table collecting symbols such as σ_k, η_{t,k}, μ_{t,k}, v_t, Δv_t, and H_k.\n\n- CLAR: The derivation of the correction terms is presented informally ('the goal is to obtain μ_{t,k} ≈ σ_k √(v_t ln(1/π_k))' and a Riemann-sum approximation) without fully spelling out the intermediate steps connecting the heuristic to the formal update. Evidence anchors: SRC-010, SRC-014.\n\n- Suggested revision for CLAR opinion 8: Add a short, explicit derivation (or a boxed remark) showing how the Riemann-sum approximation yields Δμ_{t,k} = σ_k^2 η_{t-1,k} Δv_t, and clarify the assumptions under which the approximation is valid.\n\n- CLAR: The two tunings in Figure 2 are given as long closed-form expressions for H_{1,k} and H_{2,k} with limited intuition for why these particular functional forms were chosen beyond the asymptotic behavior. Evidence anchors: SRC-013, SRC-014."
+          },
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 4,
+              "average": 4.0,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "l.232: incurrs -> incurs\nl'281 an refinement -> a refinement\n\nOverall, the paper is very clearly written, provides a well-defined and useful contribution that I think will be valued in the literature, and does so using some new algorithmic and technical tools that can hopefully be reused. I read the proofs at a high level and did not find any issues. I have no major concerns, just a few questions for the authors that may help place this work in the literature slightly more clearly and provide a picture of what the follow-up works might be.\n\nThe paper proposes a simple algorithm based on Follow the Regularized Leader approach and analyses its regret bound. The overall algorithm and its intuition is well explained as are the problem setup. The paper even instantiates the results for a simple example, that of single scale uniform prior, to provide some intuition about the algorithm.",
+            "test_text": "- CLAR: The paper follows a clear, conventional organization (motivation and related work, algorithm, stochastic luckiness, optimism, computation, experiments, discussion), and the introduction explicitly enumerates the main contributions and outlines the rest of the article. Evidence anchors: SRC-001, SRC-003, SRC-006.\n\n- CLAR: The algorithm is presented as a self-contained numbered step list in Figure 1 with explicit parameters, initialization, and per-round update order, and the tunings are given separately in Figure 2. Evidence anchors: SRC-011, SRC-013.\n\n- CLAR: The prose contains several grammatical and typographical errors that impede reading, e.g., 'Chose p concentrated on each expert' (should be 'Choose'), 'Our method is an refinement', and 'they are a refinement over those of AdaHegde'. Evidence anchors: SRC-012, SRC-021.\n\n- Suggested revision for CLAR opinion 3: Perform a careful native-speaker proofread to fix grammar and typos throughout, especially in the algorithm derivation and discussion sections.\n\n- CLAR: The algorithm presentation in Figure 1 relies on quantities (e.g., the normalization scalar a_{t-1}^*, the potential Φ, and the implicit definition of Δv_t) that are only partially explained in the surrounding text, making step-by-step reproduction harder than necessary. Evidence anchors: SRC-010, SRC-011.\n\n- Suggested revision for CLAR opinion 5: Move a compact summary of the experimental protocol (data generation, scales used, number of rounds, tuning parameters) into Section 6 so the claims can be assessed without the appendix.\n\n- Suggested revision for CLAR opinion 9: Add one or two sentences per tuning explaining the design rationale (e.g., interpolation between the initial rate and the asymptotic rate) and, if possible, a small plot of H_{1,k} and H_{2,k} versus v.\n\n- Suggested revision for ORIG opinion 3: Add an explicit 'what is new vs. inherited' paragraph or table in Section 2, listing the regularizer, the potential, the corrections, and the tunings, and marking the novel elements.\n\n- Suggested revision for ORIG opinion 6: Add a design-principle mapping linking each motivation (scale-adaptivity, luckiness, translation invariance) to the specific algorithmic component that delivers it."
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": 2,
+              "alignment": 4,
+              "average": 3.3333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 2,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 3,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "This work follows the line of research of FTRL with multiscale entropy regularization. The main contribution is to refine this method with corrections terms added to the losses and to give an analysis under Massart's condition.\nBut it is not limited to this key result and explore several aspects of the proposed method with an analysis of several tunings, an optimistic version, a discussion with Freund's open problem...\n\nOverall, the paper is very clearly written, provides a well-defined and useful contribution that I think will be valued in the literature, and does so using some new algorithmic and technical tools that can hopefully be reused. I read the proofs at a high level and did not find any issues. I have no major concerns, just a few questions for the authors that may help place this work in the literature slightly more clearly and provide a picture of what the follow-up works might be.\n\nIn terms of techniques, the paper does not bring out the challenge and novelty which prohibit existing techniques from working for this particular setup.\nFor instance, would a simple application of the Chen et al 2021 to Bubeck et al.'s 2019 algorithm work or is something more nuanced required here?",
+            "test_text": "- SIGN: Within the online learning domain, the paper provides a concrete algorithmic contribution (MUSCADA) with two tunings covering both σ_min > 0 and σ_min = 0, and proves both worst-case and stochastic-luckiness guarantees, which is a meaningful domain advance over prior multiscale methods that lacked constant-regret stochastic guarantees. Evidence anchors: SRC-006, SRC-007, SRC-008.\n\n- ORIG: MUSCADA introduces a genuinely new algorithmic ingredient — a second-order variance-like correction Δμ_{t,k} = σ_k² η_{t-1,k} Δv_t with Δv_t implicitly defined via the potential equation (6) — which the paper argues is the tightest correction admitted by the multiscale-entropy FTRL analysis. Evidence anchors: SRC-003, SRC-010, SRC-011.\n\n- ORIG: The core regularization (multiscale entropy) and the FTRL template are inherited from Bubeck et al. [2019] and Chen et al. [2021]; the paper does not fully delineate the boundary between inherited machinery and the new second-order adaptation in the main text. Evidence anchors: SRC-003, SRC-011, SRC-013."
+          },
+          "QUAL-CMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 4,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Would be interesting to compare numerically Muscada against FTRL with multiscale entropy (without your refinement).\n\n1. If you pick an expert to compete against, the $\\sigma_k$’s do not need to be known in advance. Can the authors confirm that there are *no* multi-scale results that similarly do not require $\\sigma_k$ knowledge, and can they comment on whether relaxing the assumption of their prior knowledge seems possible?\n\n2. Can the authors include in their simulations a comparison with multi-scale dependence on quantities that become small in in stochastic settings, such as the adaptive variants of PROD? This would be useful to see that they do not obtain multi-scale constant regret in the stochastic setting, and it is not just the fact that we don’t know how to prove they achieve this because of the limitations of Bernstein’s inequality.\n\n- Is there a lower bound for the algorithm proposed by Bubeck et al. 2019 under the Massart's easiness condition which shows that it cannot obtain the constant regret bound?\n\nAlso, I am really not convinced about the response to the application side of things. It would be useful to provide more details on the particular application the authors have in mind and how their proposed algorithm would solve it better than existing results.\n\nThanks a lot for your rebuttal. The authors comment that the algorithm by Bubeck et al also achieves constant regret under Massart noise but needs their analysis -- what is the advantage of the proposed algorithm in the paper in this case? Why not just analyze the existing algorithm by Bubeck et al.?",
+            "test_text": "- QUAL: The game experiment compares Optimistic MUSCADA against 'other methods' only qualitatively in the figure caption, without naming baselines, specifying their tuning, or reporting matched settings, so the claimed advantage is not verifiable from the main text. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 7: Name all baselines, specify their hyperparameter tuning, and report a table of final gaps/regrets under matched settings.\n\n- QUAL: The paper positions itself clearly against the most relevant prior work (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021, De Rooij et al. 2014), stating their regret guarantees and explaining why their stochastic-luckiness techniques do not extend to the multiscale case. Evidence anchors: SRC-005, SRC-016.\n\n- QUAL: The comparison to prior work is largely analytical rather than empirical: the experiments do not include re-implementations of Bubeck et al. (2019) or Chen et al. (2021) as baselines, so the claimed practical superiority is not directly demonstrated against the closest methods. Evidence anchors: SRC-005, SRC-020.\n\n- Suggested revision for QUAL opinion 11: Add empirical comparisons against the multiscale-entropy FTRL of Bubeck et al. (2019) and the optimistic algorithm of Chen et al. (2021) under identical settings.\n\n- QUAL: The paper's discussion of Freund's 2016 open problem is appropriately hedged: it states that quantile bounds can be added but that relating Δv_t to var_{w_t}(ℓ_t) incurs a √(ln K) factor, so the prior moves outside the square root, and it does not claim a full solution. Evidence anchors: SRC-022.\n\n- SIGN: The paper explicitly positions its contribution against prior multiscale algorithms (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021) and against same-scale luckiness work (AdaHedge, Koolen et al. 2016), making the conceptual delta clear. Evidence anchors: SRC-005, SRC-016.\n\n- SIGN: The empirical SOTA comparison is thin: the experiments compare against 'other methods' in the game setting and against hard/easy stochastic regimes, but do not include a systematic head-to-head against the strongest recent multiscale baselines (e.g., Chen et al. 2021, Bubeck et al. 2019) with statistical support such as error bars or significance tests. Evidence anchors: SRC-020."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 3,
+              "average": 3.6666666666666665,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 1,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "Would be interesting to compare numerically Muscada against FTRL with multiscale entropy (without your refinement).\n\nDo you observe non-constant regret for other algorithms under Massart distribution ?\nTypos:",
+            "test_text": "- QUAL: The experimental section is thin: it consists of synthetic i.i.d. Massart data and a synthetic multiscale zero-sum game, with full details deferred to Appendix A, and no real-world or standard benchmark is reported in the main text. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 5: Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from the multiscale literature) and report the key metrics in the main text.\n\n- QUAL: The synthetic experiments are designed to isolate the central claims: constant regret for easy Massart data versus Ω(√t) for hard data, and a multiscale game where the iterate-average gap scales as σ_real/t rather than σ_max/t. Evidence anchors: SRC-020.\n\n- Suggested revision for QUAL opinion 7: Name all baselines, specify their hyperparameter tuning, and report a table of final gaps/regrets under matched settings.\n\n- SIGN: The empirical domain evidence is confined to synthetic experiments (hard vs. easy Massart i.i.d. data and a synthetic multiscale zero-sum game), with no demonstration on a real application domain such as online auctions, pricing, or model selection, despite the introduction motivating the work through such applications. Evidence anchors: SRC-020.\n\n- Suggested revision for SIGN opinion 4: Add at least one non-synthetic or application-grounded evaluation (e.g., an online auction/pricing or model-selection task) to substantiate the claimed domain relevance, or explicitly scope the paper as a theory contribution with synthetic validation only.\n\n- Suggested revision for SIGN opinion 6: Provide a controlled empirical comparison against the strongest recent multiscale baselines under identical protocols, with seed-level statistics, confidence intervals, and explicit marking of any marginal differences.\n\n- Suggested revision for SIGN opinion 9: Quantify the practical benefit more concretely (e.g., wall-clock or iteration counts to reach a target gap) and discuss the computational cost of the O(K)-per-round binary searches relative to baselines.\n\n- Suggested revision for ORIG opinion 8: Either add a real-world or semi-synthetic multiscale application (e.g., online auctions/pricing as in Bubeck et al. 2019) or explicitly frame the experiments as illustrative and release the synthetic generators as a reusable benchmark."
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 2,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "I checked only a tiny fraction of the proofs and arguments seems to add up.\n\nAs discussed at the end of the paper, the main limitation is that it does not extend to countable may experts but it offers a good opportunity to future work.\nNo\n\nOverall, the paper is very clearly written, provides a well-defined and useful contribution that I think will be valued in the literature, and does so using some new algorithmic and technical tools that can hopefully be reused. I read the proofs at a high level and did not find any issues. I have no major concerns, just a few questions for the authors that may help place this work in the literature slightly more clearly and provide a picture of what the follow-up works might be.\n\n1. If you pick an expert to compete against, the $\\sigma_k$’s do not need to be known in advance. Can the authors confirm that there are *no* multi-scale results that similarly do not require $\\sigma_k$ knowledge, and can they comment on whether relaxing the assumption of their prior knowledge seems possible?\n\n3. The author’s arguments seem to rely rather heavily depend on limiting statements in $t$. It would be good if they can state some finite-time bounds (with additive errors that may be bounded as $t$ gets large) to allow for comparison with other finite time regret bounds for quantile regret, even if the main informal theorem statement is asymptotic in $t$ to highlight the salient terms.",
+            "test_text": "- QUAL: The core method is well-formulated: MUSCADA is a coherent FTRL update with multiscale entropy, and the potential-based argument (Φ_t ≤ 0 via the correction Δμ_{t,k} = σ_k^2 η_{t-1,k} Δv_t) is internally consistent and yields the regret decomposition in Proposition 2.2. Evidence anchors: SRC-010, SRC-011, SRC-012.\n\n- QUAL: The paper is careful about the technical limits of its own machinery, explicitly noting that multiscale analogues of Bernstein/Hoeffding estimates for Δv_t are unavailable and that the multiscale Bernstein-type estimate only holds when learning rates are below 1/(2σ_max). Evidence anchors: SRC-017.\n\n- QUAL: The stochastic luckiness analysis for Tuning 1 is stated to possibly incur a multiplicative factor as large as 1/σ_min^2, and the paper says examples where this constant is necessary are 'not shown,' leaving a gap in justifying the sharpness of the constant-regret claim. Evidence anchors: SRC-018.\n\n- QUAL: The paper gives a concrete computational procedure: both the weight computation and the Δv_t computation reduce to scalar convex root-finding solvable by binary search or Newton's method in O(K) per round, with a jointly convex minimization form provided. Evidence anchors: SRC-020.\n\n- Suggested revision for ORIG opinion 5: Consider formalizing the obstruction as a proposition or a small lower-bound argument, so the negative insight is as rigorous as the positive results.\n\n- Suggested revision for ORIG opinion 7: Justify why optimism is the right mechanism for multiscale games rather than, e.g., a non-optimistic accelerated scheme, and discuss when the optimistic combination may fail (e.g., poor guesses m_t)."
+          },
+          "SIGN-DOM": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 4,
+              "average": 4.25,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 5,\n  \"verifiability\": \"X\",\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "The contribution is significant and the techniques developed are interesting. It is a nice contribution to the multiscale literature.\n\nAlso, I am really not convinced about the response to the application side of things. It would be useful to provide more details on the particular application the authors have in mind and how their proposed algorithm would solve it better than existing results.",
+            "test_text": "- SIGN: Within the online learning domain, the paper provides a concrete algorithmic contribution (MUSCADA) with two tunings covering both σ_min > 0 and σ_min = 0, and proves both worst-case and stochastic-luckiness guarantees, which is a meaningful domain advance over prior multiscale methods that lacked constant-regret stochastic guarantees. Evidence anchors: SRC-006, SRC-007, SRC-008."
+          },
+          "SIGN-IMP": {
+            "judge_scores": {
+              "actionability": 5,
+              "alignment": 1,
+              "average": 3.3333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 1,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 1,\n  \"completeness\": 1,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "The paper is a theoretical work and does not have potential social negative impact. It clearly mentions the assumptions under which the results hold and also provides several directions for future work.\nNo",
+            "test_text": "- SIGN: The paper contains no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by the proposed algorithms, despite the introduction motivating the work through applications such as online auctions and pricing where such considerations are relevant. Evidence anchors: SRC-001, SRC-021.\n\n- Suggested revision for SIGN opinion 8: Add a brief impact statement covering potential deployment risks (e.g., in auction/pricing mechanisms), beneficiaries, and any resource or fairness considerations, even if the contribution is primarily theoretical."
+          }
+        },
+        "only_ref_tag": [],
+        "only_test_tag": [
+          "CLAR-FIG",
+          "ORIG-COM",
+          "ORIG-EXP",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ANO",
+          "POL-DAT",
+          "POL-ETH",
+          "POL-PLG",
+          "QUAL-REP",
+          "QUAL-STA",
+          "SIGN-SOT"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8126221895217896,
+        "bertscore_precision": 0.8048815727233887,
+        "bertscore_recall": 0.8292807340621948,
+        "bleu": 0.005031888501787286,
+        "rougeL": 0.051530612244897966
+      },
+      "paper_judge_scores": {
+        "actionability": 5,
+        "alignment": 4,
+        "average": 4.0,
+        "claim_extraction": "claim",
+        "clarity": 3,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 5,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 3\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.58125,
+          "BERT-F1": 81.26221895217896,
+          "BERT.": null,
+          "BLEU": 0.5031888501787286,
+          "Clarity": 4.625,
+          "Complete.": 209.0909090909091,
+          "Correct.": null,
+          "Correctness": 2.875,
+          "Ground.": null,
+          "Grounding": 4.75,
+          "Paper.": 3.8,
+          "ROUGE-L": 5.153061224489797,
+          "Thoro.": null,
+          "Thoroughness": 1.875,
+          "Verifiability": 3.7142857142857144,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 209.0909090909091
+          }
+        },
+        "input_label": "0tpZgkAKVjB",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.58125,
+          "BERT.": 81.26221895217896,
+          "BLEU": 0.5031888501787286,
+          "Clarity": 4.625,
+          "Complete.": 209.0909090909091,
+          "Correct.": 2.875,
+          "Ground.": 4.75,
+          "Paper.": 3.8,
+          "ROUGE-L": 5.153061224489797,
+          "Thoro.": 1.875,
+          "Verify.": 3.7142857142857144
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 209.0909090909091
+          }
+        },
+        "input_label": "0tpZgkAKVjB",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.58125,
+      "BERT-F1": 81.26221895217896,
+      "BERT.": null,
+      "BLEU": 0.5031888501787286,
+      "Clarity": 4.625,
+      "Complete.": 209.0909090909091,
+      "Correct.": null,
+      "Correctness": 2.875,
+      "Ground.": null,
+      "Grounding": 4.75,
+      "Paper.": 3.8,
+      "ROUGE-L": 5.153061224489797,
+      "Thoro.": null,
+      "Thoroughness": 1.875,
+      "Verifiability": 3.7142857142857144,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 209.0909090909091
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/feedback-0001-e0/r0/coco/parts/d601a777773c00756c83f5478b48e09fa34adbfe77c9c3b26c07ca8a094deef8/request.json",
+    "sha256": "1846c301ce518427ba9bd97ffb7205160fb883ab13c0d37f6d612b64d1a34cb6"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.58125,
+      "BERT.": 81.26221895217896,
+      "BLEU": 0.5031888501787286,
+      "Clarity": 4.625,
+      "Complete.": 209.0909090909091,
+      "Correct.": 2.875,
+      "Ground.": 4.75,
+      "Paper.": 3.8,
+      "ROUGE-L": 5.153061224489797,
+      "Thoro.": 1.875,
+      "Verify.": 3.7142857142857144
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 209.0909090909091
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 9,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

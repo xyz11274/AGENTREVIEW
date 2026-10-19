@@ -1,0 +1,241 @@
+{
+  "created_at": "2026-10-09T09:37:32.043049+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "8657b9f4df525404060281759e8158b07f2d14b633dbdc7eaf6061f24e56bbca",
+    "request_sha256": "78324c0ce5c9ebff07190a969e5d5519acfd9a88ca5a64ec3c4ce9cad21e084b",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "cd59a64dbf98dc284961dfd1cd8cad50e39a7b92a1cf634578a0f8fc342e2478",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: NSNet reframes SAT and #SAT as probabilistic inference over a factor-graph representation of CNF formulas. It introduces a GNN whose edge-level message passing generalizes Belief Propagation in latent space (Proposition 1), estimates variable marginals for SAT (used to initialize a stochastic local search solver) and Bethe-approximated partition functions for #SAT. Experiments on SATLIB (SAT) and BIRD/SATLIB (#SAT) compare against BP, NeuroSAT, PDP, QuerySAT, BPNN, F2, and ApproxMC3.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper targets SAT and #SAT, two foundational problems with broad relevance across verification, hardware design, and planning, and proposes a unified probabilistic-inference framework that subsumes BP, which is likely to interest both the neural-inference and SAT-solving communities.\n  evidence_anchors: [SRC-001, SRC-002, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The conceptual contribution of interpreting neural SAT solving as marginal inference over all satisfying assignments (Question 1) provides a transferable insight that could influence how future neural solvers are designed and trained.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by demonstrating the marginal-inference framing on at least one non-SAT constraint domain (e.g., CSP or MaxSAT) to show the paradigm extends beyond CNF.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: On the SATLIB benchmark, NSNet's unsupervised initial assignments solve 27.9% of instances versus 7.8% for NeuroSAT, and NSNet-Sparrow reaches 71.1% total accuracy versus 63.6% for default Sparrow, indicating a meaningful domain-level improvement over neural and SLS baselines.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For #SAT, NSNet achieves a BIRD RMSE of 0.94 (nearly 3x tighter than F2 and BPNN) and runs all 257 test instances in 4.83 seconds, demonstrating a strong accuracy/efficiency trade-off for approximate model counting.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report per-category variance and failure cases on BIRD to clarify where the Bethe approximation degrades, since aggregate RMSE can mask category-level weaknesses.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: NSNet consistently outperforms BP and neural baselines across SATLIB categories and converges faster (50 iterations vs. BP's 500), supporting the claim that it learns a better inference algorithm than BP.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: On #SAT, NSNet is not state-of-the-art in accuracy: ApproxMC3 achieves RMSE 0.03 on BIRD and 0.05 on SATLIB versus NSNet's 0.94 and 1.71, so the improvement over SOTA is only in runtime, not precision.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 4\n  actionable_suggestion: Frame the #SAT contribution explicitly as a speed/accuracy trade-off and quantify the precision gap more carefully (e.g., tolerance-bounded counting guarantees) rather than claiming competitive precision.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The SAT improvement over the strongest SLS baseline is modest (71.1% vs. 70.5% for BP-Sparrow, 66.8% for NeuroSAT-Sparrow), and the paper does not report statistical significance tests for these small margins.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add significance testing (e.g., paired tests across instances/runs) for NSNet-Sparrow vs. BP-Sparrow and NeuroSAT-Sparrow to establish that the gains are not within noise.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact, fairness, or environmental discussion, despite the compute footprint of GPU-based neural inference and the potential downstream use of SAT/#SAT solvers in verification and security-critical systems.\n  evidence_anchors: [SRC-014, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering energy/compute costs of training and inference, accessibility of the approach relative to CPU-based solvers, and any risks from deploying learned solvers in safety-critical verification pipelines.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper acknowledges practical limitations, including inapplicability to unsatisfiable instances and the need for labeled data for #SAT, which is a useful honesty signal for practitioners assessing deployment.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Extend the limitations discussion to note when the marginal-guided SLS initialization is expected to help versus hurt, so practitioners can judge applicability.\n\nKey questions for the authors:\n- Can you provide statistical significance tests for the SATLIB SAT gains (NSNet-Sparrow vs. BP-Sparrow and NeuroSAT-Sparrow), given the small margins?\n- Since ApproxMC3 is far more accurate on #SAT, can you characterize the regime (instance size, structure) where NSNet's speed advantage outweighs its precision loss?\n- Does the marginal-inference framing transfer to other constraint domains beyond CNF SAT, and can you demonstrate at least one such case?\n- What are the training compute costs and environmental implications of NSNet, and how do they compare to the CPU-based solvers it replaces?\n- How does NSNet behave on unsatisfiable or near-threshold instances, and what are the failure modes of the Bethe approximation?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "27b94401a3c61101d52d7e5f58ed244b17504928e71af8cdbab97a3dd003fefd",
+      "prompt_sha256": "78324c0ce5c9ebff07190a969e5d5519acfd9a88ca5a64ec3c4ce9cad21e084b"
+    },
+    "memory": {
+      "always_on_knowledge": "Memory is guidance, not evidence: every current-paper claim and evidence anchor must be derived from the Frozen Paper itself.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "b00e6f535a818b84163f20405436be5db61100b9cb2fc4f7b4683076a49423e5",
+              "tokens": 57
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "d0386e429eadd0867191b4fbf93361825b8d3087902be35f6958db9e7c1975e7",
+              "tokens": 67
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "a38cc0751c04006a3c20305d57a1ff87e2e0757413243f23ea3de0f65a66fe74",
+              "tokens": 64
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "d3b74a3e9264714abdf5df17bda080ced2c85bcb98ad0f6f4824fd5537ae6845",
+              "tokens": 59
+            },
+            {
+              "index": 4,
+              "selected": true,
+              "sha256": "48efe48149aaa6bfec1647f2317f4c2586aa29f3a90590c3657777c4ed9074c2",
+              "tokens": 60
+            },
+            {
+              "index": 5,
+              "selected": true,
+              "sha256": "e98fe628d92b1c1d6706bd5dcb8f96d871d100dd885d403d7c6d478f3e5e6c68",
+              "tokens": 68
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 375
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE GUIDANCE role=SIGN retrieved=6]\n\nApply the entries below as reusable review practice only. Never assert a prior-paper fact about the current paper; derive every claim and evidence anchor from the Frozen Paper.\n\nCoverage checklist for SIGN: BRD, DOM, SOT, IMP.\n\n[IMP | e4626f574e10]\n[REVIEW EXPERIENCE role=SIGN subcategory=IMP topic=SIGN dimension review of differentiable quantization parametrization paper]\n- Can you add an impact statement addressing societal/environmental effects and potential fairness concerns of aggressive quantization?\n\n[BRD | f419d4635126]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review guidance for SPN/MPN representation learning papers]\n- How do SPN/MPN representations perform on non-MLC domains, and does the encoder/decoder framework transfer as claimed?\n\n[BRD | 17d362d08181]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review guidance for SPN/MPN representation learning papers]\n- Do you foresee any fairness, privacy, or environmental implications of using SPN/MPN representations in downstream applications?\n\n[DOM | 2528c21b900c]\n[REVIEW EXPERIENCE role=SIGN subcategory=DOM topic=SIGN dimension review of differentiable quantization parametrization paper]\n- What are the practical deployment implications (latency, energy, hardware support) beyond the memory constraints analyzed?\n\n[BRD | 537e1fb9894f]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN review of soft-NLL hierarchical classification paper]\n- Can the super-group retrieval benefit be demonstrated on a taxonomy or domain other than ImageNet/WordNet?\n\n[BRD | 7a95aefa161e]\n[REVIEW EXPERIENCE role=SIGN subcategory=BRD topic=SIGN dimension review of differentiable quantization parametrization paper]\n- Does the parametrization insight transfer to non-classification tasks or non-vision modalities, and can you demonstrate at least one such case?",
+      "instruction_response": "Return a short, dimension-keyed guidance block grouped by the dimension's own subcategories, listing concrete review checks and author questions, preserved corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated character budget and assert no prior-paper fact about the current paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "e4626f574e103325b86b068bf60ac27a485a483731d7629f4149b522fbd606e0",
+              "role": "SIGN",
+              "score": 0.5199,
+              "subcategory": "IMP"
+            },
+            {
+              "id": "f419d46351269925c1d61d7a30c4128a9cb0913f34f34eedc04a59e0c1ac420e",
+              "role": "SIGN",
+              "score": 0.5187,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "17d362d081810d396406e0895a48f1d0c0cbab02365d4b4fcaaaea3840c0b9b9",
+              "role": "SIGN",
+              "score": 0.5049,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "2528c21b900cfe9e74f3707ce1edc88b76179d509fd9c409f2ccdceebbe5800c",
+              "role": "SIGN",
+              "score": 0.4939,
+              "subcategory": "DOM"
+            },
+            {
+              "id": "537e1fb9894f0473fa312948cd330fe428cbae179e96156f77b111121be1d0c9",
+              "role": "SIGN",
+              "score": 0.4877,
+              "subcategory": "BRD"
+            },
+            {
+              "id": "7a95aefa161e03897568c4b71e3515b719f7c98fe50a3992daf5217f91ed22cc",
+              "role": "SIGN",
+              "score": 0.4803,
+              "subcategory": "BRD"
+            }
+          ]
+        },
+        {
+          "event": "memory_guidance_chars",
+          "payload": {
+            "chars": 1901,
+            "role": "SIGN"
+          }
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+      "program_version": "candidate-0002",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems — significance, impact, state-of-the-art improvement, practical and societal value of a neural probabilistic framework for SAT and #SAT",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 259,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.2052054023370147,
+        "prompt_chars": 5710,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "evolved",
+      "snapshot_id": "cd59a64dbf98dc284961dfd1cd8cad50e39a7b92a1cf634578a0f8fc342e2478",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "cfcc35c5172b3a872e5b7c8092f29ef5fd071ab5e2502657bf32117a36dac5a4",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: NSNet reframes SAT and #SAT as probabilistic inference over a factor-graph representation of CNF formulas. It introduces a GNN whose edge-level message passing generalizes Belief Propagation in latent space (Proposition 1), estimates variable marginals for SAT (used to initialize a stochastic local search solver) and Bethe-approximated partition functions for #SAT. Experiments on SATLIB (SAT) and BIRD/SATLIB (#SAT) compare against BP, NeuroSAT, PDP, QuerySAT, BPNN, F2, and ApproxMC3.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper targets SAT and #SAT, two foundational problems with broad relevance across verification, hardware design, and planning, and proposes a unified probabilistic-inference framework that subsumes BP, which is likely to interest both the neural-inference and SAT-solving communities.\n  evidence_anchors: [SRC-001, SRC-002, SRC-021]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The conceptual contribution of interpreting neural SAT solving as marginal inference over all satisfying assignments (Question 1) provides a transferable insight that could influence how future neural solvers are designed and trained.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: Strengthen the generality claim by demonstrating the marginal-inference framing on at least one non-SAT constraint domain (e.g., CSP or MaxSAT) to show the paradigm extends beyond CNF.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: On the SATLIB benchmark, NSNet's unsupervised initial assignments solve 27.9% of instances versus 7.8% for NeuroSAT, and NSNet-Sparrow reaches 71.1% total accuracy versus 63.6% for default Sparrow, indicating a meaningful domain-level improvement over neural and SLS baselines.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For #SAT, NSNet achieves a BIRD RMSE of 0.94 (nearly 3x tighter than F2 and BPNN) and runs all 257 test instances in 4.83 seconds, demonstrating a strong accuracy/efficiency trade-off for approximate model counting.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Report per-category variance and failure cases on BIRD to clarify where the Bethe approximation degrades, since aggregate RMSE can mask category-level weaknesses.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: NSNet consistently outperforms BP and neural baselines across SATLIB categories and converges faster (50 iterations vs. BP's 500), supporting the claim that it learns a better inference algorithm than BP.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: On #SAT, NSNet is not state-of-the-art in accuracy: ApproxMC3 achieves RMSE 0.03 on BIRD and 0.05 on SATLIB versus NSNet's 0.94 and 1.71, so the improvement over SOTA is only in runtime, not precision.\n  evidence_anchors: [SRC-019, SRC-022]\n  confidence: 4\n  actionable_suggestion: Frame the #SAT contribution explicitly as a speed/accuracy trade-off and quantify the precision gap more carefully (e.g., tolerance-bounded counting guarantees) rather than claiming competitive precision.\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The SAT improvement over the strongest SLS baseline is modest (71.1% vs. 70.5% for BP-Sparrow, 66.8% for NeuroSAT-Sparrow), and the paper does not report statistical significance tests for these small margins.\n  evidence_anchors: [SRC-016]\n  confidence: 4\n  actionable_suggestion: Add significance testing (e.g., paired tests across instances/runs) for NSNet-Sparrow vs. BP-Sparrow and NeuroSAT-Sparrow to establish that the gains are not within noise.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not include a societal-impact, fairness, or environmental discussion, despite the compute footprint of GPU-based neural inference and the potential downstream use of SAT/#SAT solvers in verification and security-critical systems.\n  evidence_anchors: [SRC-014, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering energy/compute costs of training and inference, accessibility of the approach relative to CPU-based solvers, and any risks from deploying learned solvers in safety-critical verification pipelines.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The paper acknowledges practical limitations, including inapplicability to unsatisfiable instances and the need for labeled data for #SAT, which is a useful honesty signal for practitioners assessing deployment.\n  evidence_anchors: [SRC-022]\n  confidence: 3\n  actionable_suggestion: Extend the limitations discussion to note when the marginal-guided SLS initialization is expected to help versus hurt, so practitioners can judge applicability.\n\nKey questions for the authors:\n- Can you provide statistical significance tests for the SATLIB SAT gains (NSNet-Sparrow vs. BP-Sparrow and NeuroSAT-Sparrow), given the small margins?\n- Since ApproxMC3 is far more accurate on #SAT, can you characterize the regime (instance size, structure) where NSNet's speed advantage outweighs its precision loss?\n- Does the marginal-inference framing transfer to other constraint domains beyond CNF SAT, and can you demonstrate at least one such case?\n- What are the training compute costs and environmental implications of NSNet, and how do they compare to the CPU-based solvers it replaces?\n- How does NSNet behave on unsatisfiable or near-threshold instances, and what are the failure modes of the Bethe approximation?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "candidate-0002",
+  "schema_version": "research-core-v2-artifact-v1"
+}

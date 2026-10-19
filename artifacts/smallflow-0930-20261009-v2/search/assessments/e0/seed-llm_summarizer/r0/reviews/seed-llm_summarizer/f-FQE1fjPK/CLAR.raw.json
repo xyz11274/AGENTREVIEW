@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:21:48.973665+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces NSNet, a GNN framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus SLS initialization) and #SAT (via a learned Bethe approximation of the partition function). The paper is organized as motivation → preliminaries (SAT/#SAT, factor graphs, BP) → methodology (rewritten BP, NSNet message passing, SAT solving, model counting) → experiments (SATLIB, BIRD) → related work → discussion. The core technical content is presented through equations (1)–(11), two propositions, two figures, and three tables.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper has a clear, well-signposted narrative arc: it motivates the problem, states an explicit research question (Question 1), and revisits it in the method and experiments, with a consistent central message that NSNet is a learnable generalization of BP.\n  evidence_anchors: [SRC-001, SRC-002, SRC-010, SRC-022]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The central message-passing procedure is never presented as a self-contained algorithm block with named inputs, outputs, update order, and stopping criterion; the reader must reconstruct it from Equations (6)–(8) and (10) plus prose.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a compact pseudocode box in the main text listing inputs (CNF, d, T), initialization of h_c2a/h_a2c, the per-iteration update order for m_{i→a} and m_{a→i}, the belief readout, and the stopping criterion.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology is occasionally loose: the edge embeddings are named m_{i→a}(x_i) and m_{a→i}(x_i), reusing the exact symbols of BP messages, so it is not always clear whether a given symbol denotes a scalar BP message or a d-dimensional learned embedding.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 4\n  actionable_suggestion: Use distinct notation for latent embeddings (e.g., bold h_{i→a}) versus BP messages, and state once that the latent vectors maintain the probabilistic interpretation of the corresponding BP messages.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The claim in the abstract/introduction that NSNet achieves \"more than three orders of magnitude speedup\" is stated without immediately tying it to the specific comparison (ApproxMC3) and the per-instance vs. batch distinction, which is only clarified later in the experiments.\n  evidence_anchors: [SRC-001, SRC-019]\n  confidence: 3\n  actionable_suggestion: Qualify the speedup claim at first mention by naming the baseline and the measurement basis (per-instance vs. batched GPU runtime).\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The preliminaries define the factor-graph joint distribution, partition function, BP messages, beliefs, and Bethe free energy with consistent notation that is reused in the methodology.\n  evidence_anchors: [SRC-004, SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The LSE operator and its subscript convention (x_a* \\ x_i) are introduced in Equation (5) and reused in Equations (7) and (10), but the enumeration semantics (\"fix x_i and enumerate other satisfying assignments\") are explained only in prose and are easy to misread, especially the role of the \"satisfying edge\" constraint.\n  evidence_anchors: [SRC-007, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a short worked example of the LSE enumeration for a small clause (e.g., a 3-literal clause) showing which assignments are summed over and how the satisfying-edge constraint is enforced.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The normalization constant z_{i→a}^{(k)} in Equation (5) is defined only by the constraint sum_{x_i} exp(m_{i→a}(x_i)) = 1, and the corresponding normalization in the neural version (A_2) is described in prose rather than as an explicit equation, leaving the exact correspondence between the two normalizations under-specified.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 3\n  actionable_suggestion: State the normalization explicitly for both BP and NSNet (e.g., m_{i→a} = m̃_{i→a} − LSE(m̃_{i→a}(0), m̃_{i→a}(1))) so the correspondence is unambiguous.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Proposition 1 is stated and then justified only by a one-sentence special-case argument (d=1, identity A_1/A_3, specific A_2), and Proposition 2's proof is deferred entirely to the appendix, so the main text does not let a reader verify the claimed equivalence or invariance/equivariance properties.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Provide a short proof sketch for Proposition 1 in the main text and a one-line statement of the four operations in Proposition 2 with a pointer to the appendix proof.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 is an informative, well-designed illustration of the graph representation: it shows the CNF formula, the assignment/clause node types, and uses solid/dashed edges to encode satisfying vs. dissatisfying assignments, directly supporting the message-passing explanation.\n  evidence_anchors: [SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is terse (\"RMSE between estimated log countings and ground truth for each solver on the BIRD benchmark\" / \"Cactus plots of runtime for each solver\"), and the figure is referenced as evidence for the three-orders-of-magnitude speedup claim without the caption specifying axes, units, or the color/symbol encoding of solvers.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Expand the Figure 3 caption to define both axes (x = instances solved / time, y = RMSE or cumulative solved), state units, and include a legend mapping colors/markers to solvers.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 packs two learning regimes, two methods, and seven iteration counts into a single grid with a merged \"Learning\" column, and Table 2 mixes neural and SLS solvers under a \"Class\" column; the repeated row labels and lack of visual separators make the comparisons harder to scan.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add horizontal rules or sub-headers to separate the learning regimes in Table 1 and the solver classes in Table 2, and consider splitting Table 2 into neural-solver and SLS-solver panels.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 3 reports RMSE and runtime but the runtime column uses a \"< 0.01\" entry without stating the measurement basis (per-instance vs. total), which is needed to interpret the speedup claim.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Add a footnote to Table 3 clarifying whether runtime is per-instance or total and the hardware/parallelism basis.\n\nKey questions for the authors:\n- Can you provide a self-contained pseudocode block in the main text for the NSNet message-passing and belief-readout procedure, with explicit inputs, outputs, update order, and stopping criterion?\n- Can you disambiguate the notation so that latent edge embeddings are not written with the same symbols as BP messages, and state the normalization explicitly for both BP and NSNet?\n- Can you add a small worked example of the LSE enumeration over a clause, including how the satisfying-edge constraint is enforced?\n- Can you provide a short proof sketch for Proposition 1 in the main text and a one-line enumeration of the four operations in Proposition 2?\n- Can you expand the Figure 3 caption and Table 3 footnote to define axes, units, solver encodings, and the runtime measurement basis?\n- Can you qualify the \"three orders of magnitude\" speedup claim at first mention by naming the baseline and the measurement basis?\n\nRecommendation: Weak Accept",
+  "request_sha256": "53897cd09020891d3a28ed20107284334da60d5a5a1ceb2e1ef57440a35e573e",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "ef5969d508cdf5d55f6f5538b57350bc247ae48e40d668f64a553f850c90214d"
+  },
+  "review_plan_identity_sha256": "c593d38c5c5cf107065215c5a02614d528a2301a4c7db78bb9fb0713ceb4e796",
+  "role": "CLAR",
+  "run_id": "seed-llm_summarizer"
+}

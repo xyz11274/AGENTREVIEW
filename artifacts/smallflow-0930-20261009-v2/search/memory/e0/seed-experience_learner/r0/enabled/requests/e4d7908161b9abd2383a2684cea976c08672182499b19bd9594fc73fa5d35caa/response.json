@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "{\n  \"trigger\": \"Reviewing a differentiable-quantization or mixed-precision paper that claims a new parametrization, constraint formulation, or learned bitwidth scheme, especially when the method builds on STE-based quantization.\",\n  \"review_heuristic\": \"Separate the paper's contributions into (a) novel analysis/insight, (b) novel method/algorithm, (c) novel problem formulation, (d) novel experimental setup, (e) creative combination of existing techniques, and (f) negative/critical results. For each, ask whether the contribution is genuinely new or an incremental extension, and require explicit positioning against the closest prior work. Treat a non-obvious analysis of mathematically equivalent parametrizations as a legitimate originality strength even when the underlying quantization mechanism is standard.\",\n  \"evidence_to_check\": \"Check whether the paper provides formal propositions/lemmas for claimed gradient properties (boundedness, decoupling, diagonal Hessian) rather than only displayed expressions and plots; whether it includes a table or explicit contrast of learned parameters, bitwidth learning, and constraint handling versus prior STE-based methods; whether the penalty formulation is justified against Lagrangian/dual or projection alternatives and sensitivity to penalty weights is reported; whether ablations isolate the parametrization effect from the memory-constraint penalty and report seed variance; and whether the problem formulation is shown to address a new aspect (e.g., joint weight+activation memory constraints with per-tensor quantization) that existing formulations cannot.\",\n  \"failure_mode\": \"Over-crediting a paper for a new parametrization or constraint framework when the algorithmic novelty is concentrated in a small design choice atop existing STE-based differentiable quantization, while the analysis remains informal and the experimental gains are not ablated from the constraint mechanism. Conversely, under-crediting a paper that offers a genuinely non-obvious analysis showing that among equivalent parametrizations only one yields bounded, decoupled gradients, which is a real originality contribution even without a wholly new quantization mechanism.\",\n  \"why_it_matters\": \"Originality in this area often lies in analysis, negative results, or creative combinations rather than entirely new mechanisms. Distinguishing these forms prevents both inflated credit for incremental tweaks and unfair dismissal of valuable insights, and it guides authors to formalize claims, position against prior work, and ablate confounded factors.\",\n  \"reviewer_dimension\": \"ORIG\"\n}",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791531946,
+    "id": "0217915319458852cb8822a4864991e162f30172d7ae7b6a2c8e4",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 487,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 2494,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 2981
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "{\n  \"trigger\": \"Reviewing a differentiable-quantization or mixed-precision paper that claims a new parametrization, constraint formulation, or learned bitwidth scheme, especially when the method builds on STE-based quantization.\",\n  \"review_heuristic\": \"Separate the paper's contributions into (a) novel analysis/insight, (b) novel method/algorithm, (c) novel problem formulation, (d) novel experimental setup, (e) creative combination of existing techniques, and (f) negative/critical results. For each, ask whether the contribution is genuinely new or an incremental extension, and require explicit positioning against the closest prior work. Treat a non-obvious analysis of mathematically equivalent parametrizations as a legitimate originality strength even when the underlying quantization mechanism is standard.\",\n  \"evidence_to_check\": \"Check whether the paper provides formal propositions/lemmas for claimed gradient properties (boundedness, decoupling, diagonal Hessian) rather than only displayed expressions and plots; whether it includes a table or explicit contrast of learned parameters, bitwidth learning, and constraint handling versus prior STE-based methods; whether the penalty formulation is justified against Lagrangian/dual or projection alternatives and sensitivity to penalty weights is reported; whether ablations isolate the parametrization effect from the memory-constraint penalty and report seed variance; and whether the problem formulation is shown to address a new aspect (e.g., joint weight+activation memory constraints with per-tensor quantization) that existing formulations cannot.\",\n  \"failure_mode\": \"Over-crediting a paper for a new parametrization or constraint framework when the algorithmic novelty is concentrated in a small design choice atop existing STE-based differentiable quantization, while the analysis remains informal and the experimental gains are not ablated from the constraint mechanism. Conversely, under-crediting a paper that offers a genuinely non-obvious analysis showing that among equivalent parametrizations only one yields bounded, decoupled gradients, which is a real originality contribution even without a wholly new quantization mechanism.\",\n  \"why_it_matters\": \"Originality in this area often lies in analysis, negative results, or creative combinations rather than entirely new mechanisms. Distinguishing these forms prevents both inflated credit for incremental tweaks and unfair dismissal of valuable insights, and it guides authors to formalize claims, position against prior work, and ablate confounded factors.\",\n  \"reviewer_dimension\": \"ORIG\"\n}",
+  "request_id": "e4d7908161b9abd2383a2684cea976c08672182499b19bd9594fc73fa5d35caa",
+  "response_sha256": "a04dba9a3124eff6ba06bbe303c803408e533c6779219d878c678991e69d0b88",
+  "tokens": {
+    "input_tokens": 2493,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

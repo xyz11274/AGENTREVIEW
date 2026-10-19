@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:20:02.849036+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "fd78f2ead625891c5d0a5da57386ad2d3a6bb2dd65a43f214ac3510ca689a9db",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper studies linear label ranking (LR) with bounded (Massart-style) noise under Gaussian marginals. The ground-truth ranking is induced by sorting the coordinates of $W^\\star x$, and the observed ranking flips each pair with probability at most $\\eta < 1/2$. The authors give (i) an improper learner that decomposes the problem into $\\binom{k}{2}$ binary Massart halfspace problems and aggregates via a 3-approximation MFAS routine, (ii) a proper learner that \"compresses\" the pairwise classifiers into a $k\\times d$ matrix $W$ via a second-order conic program solved with the ellipsoid method, and (iii) a top-$r$ disagreement guarantee derived from a new geometric bound relating top-$r$ disagreement to the angle metric $d_{\\text{angle}}$.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper follows a clean, conventional structure (Abstract, Introduction with Background/Results/Techniques/Related Work, Notation, KT section, top-$r$ section, Conclusion) and the narrative from problem definition to improper learner, proper learner, and top-$r$ analysis is easy to follow.\n  evidence_anchors: [SRC-001, SRC-005, SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The two algorithms are presented as self-contained boxes with explicit Input/Output lines and step-by-step operations, and the ranking phase (graph construction, MFAS call) is described in prose that matches the pseudocode.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1's ranking phase is ambiguous: step (a) says to add edge $e_{i\\to j}$ \"only if $v_{ij}\\cdot x > 0\\ \\forall i\\neq j$\", which reads as a global condition over all pairs rather than a per-pair condition, and the MFAS subroutine is deferred to Supp. Material A without any description of its inputs/outputs in the main text.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Rewrite step (a) as \"for each ordered pair $(i,j)$ with $i\\neq j$, add edge $e_{i\\to j}$ if $v_{ij}\\cdot x > 0$\", and add a one-line description of MFAS (input: directed graph; output: acyclic subgraph/permutation) in the main text.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2 is under-specified: it calls \"ImproperLSF(T, ε, δ, η)\" but Algorithm 1's declared output is a sorting function $h$, not the vectors $(v_{ij})$, and the step \"Setup the CP 1 and compute $W = \\text{Ellipsoid(CP)}$\" gives no initialization, tolerance, or stopping criterion for the ellipsoid method.\n  evidence_anchors: [SRC-016, SRC-017]\n  confidence: 4\n  actionable_suggestion: Change Algorithm 1's output to the collection $(v_{ij})_{i<j}$ (or state that Algorithm 2 extracts them), and specify the ellipsoid initialization, accuracy parameter, and termination condition.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The convex program is labeled inconsistently: it is introduced as \"convex program 1\" with the constraint tagged \"(1)\", but the same tag \"(1)\" is also used for the angle-metric definition $d_{\\text{angle}}(W,W^\\star)$ in Section 1.3, and the text later refers to it as \"CP 1\" and \"the convex program $l$\".\n  evidence_anchors: [SRC-009, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Give the angle metric and the convex program distinct equation numbers (e.g., Eq. (1) for $d_{\\text{angle}}$, Eq. (2) for the CP) and use a single consistent name (\"CP (2)\") throughout.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The matrix dimension convention is inconsistent: Definition 2 states $W^\\star \\in \\mathbb{R}^{d\\times k}$ while the abstract, Theorem 1, and the rest of the paper use $W^\\star \\in \\mathbb{R}^{k\\times d}$; the same slip appears in the phrase \"some ground truth parameter matrix $W^\\star\\in\\mathbb{R}^{d\\times k}$\".\n  evidence_anchors: [SRC-004, SRC-007]\n  confidence: 5\n  actionable_suggestion: Fix Definition 2 to $W^\\star \\in \\mathbb{R}^{k\\times d}$ and audit all occurrences of the dimension order.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The KT distance is defined twice with different (and partly garbled) notation: the introduction writes $\\Delta_{\\mathrm{KT}}(\\pi,\\tau) = \\sum_{i \\prec_{\\pi} j} \\mathbf{1}\\{i \\succ_{\\tau} j\\}/\\binom{k}{2}$, while Section 2 writes $\\Delta_{\\mathrm{KT}}(\\pi, \\tau) = \\sum_{i < \\pi j} \\mathbf{1}\\{i > \\tau, j\\} / \\binom{k}{2}$, the latter with a malformed indicator.\n  evidence_anchors: [SRC-005, SRC-012]\n  confidence: 4\n  actionable_suggestion: State the KT definition once, in Section 2, with a single unambiguous indicator $\\mathbf{1}\\{i \\succ_\\tau j\\}$, and refer back to it in the introduction.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The noise model's notation is not fully reconciled: Definition 1 uses $\\mathbf{Pr}_{\\pi\\sim\\mathcal{M}(\\sigma^\\star)}[i \\prec_\\pi j \\mid i \\succ_{\\sigma^\\star} j] \\le \\eta$, but the binary decomposition in Section 3.1 writes the flip probability as $\\Pr[\\pi(i) < \\pi(j) \\mid W_i^\\star\\cdot x < W_j^\\star\\cdot x]$, mixing the position notation $\\pi(i)$ with the order notation $\\prec_\\pi$ without stating their equivalence.\n  evidence_anchors: [SRC-004, SRC-014]\n  confidence: 3\n  actionable_suggestion: Add a sentence in Section 2 stating that $\\pi(i) < \\pi(j)$ is equivalent to $i \\prec_\\pi j$ (i.e., $i$ ranked above $j$), and use one notation consistently.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The top-$r$ metric is defined as $\\Delta_{\\mathrm{top}-r}(\\pi,\\tau) = 1\\{\\pi_{1..r} \\neq \\tau_{1..r}\\}$ with $\\pi_{1..r}$ described as \"the ordering on the first $r$ elements\", but the paper does not clarify whether $\\pi_{1..r}$ is an ordered tuple or a set, which matters for the equality test and for Lemma 1's statement.\n  evidence_anchors: [SRC-006, SRC-010]\n  confidence: 3\n  actionable_suggestion: Explicitly define $\\pi_{1..r}$ as the ordered tuple of the top-$r$ alternatives and note that equality is tuple equality.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The proof sketch of Claim 3 introduces the Dirac delta $\\delta(|\\pmb{v}_1\\cdot\\pmb{x}|)$ and the surface measure $d\\mu(\\pmb{x})$ without defining them in the main text, and the step from the derivative expression to $2\\Gamma(F_1)$ is asserted rather than shown.\n  evidence_anchors: [SRC-022, SRC-023, SRC-024]\n  confidence: 3\n  actionable_suggestion: Define $\\delta(\\cdot)$ and $d\\mu(\\cdot)$ at first use (or point to Section 2), and add one sentence explaining why the integral without the $|q\\cdot x|$ factor equals $2\\Gamma(F_1)$.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures or tables in the main text; all visual aids (e.g., the MFAS description, the proof details) are deferred to supplementary material, so the main text offers no diagram of the two-stage pipeline (binary decomposition → aggregation → compression) that would aid understanding.\n  evidence_anchors: [SRC-009, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: Add a schematic figure showing the improper learner (pairwise classifiers + MFAS) feeding into the convex program that outputs $W$, and a small table summarizing the sample complexities of Theorems 1 and 2.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The geometric objects central to Section 4 (the homogeneous polyhedral cones $C_U^{(i)}$, the faces $F_i$, and the Gaussian surface area $\\Gamma$) are described only in prose and equations, with no illustration of the cone-perturbation argument that would make the $O(\\sqrt{\\log k})$ bound intuitive.\n  evidence_anchors: [SRC-019, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: Include a 2D/3D sketch of a cone with a perturbed face, marking the disagreement region and the face $F_1$, to visualize Claim 3.\n\nKey questions for the authors:\n- Can you fix the dimension convention in Definition 2 ($W^\\star \\in \\mathbb{R}^{d\\times k}$ vs. $\\mathbb{R}^{k\\times d}$) and audit all occurrences?\n- Can you clarify Algorithm 1's edge-construction condition (per-pair vs. global) and describe MFAS's inputs/outputs in the main text?\n- Can you specify the ellipsoid method's initialization, accuracy, and stopping criterion in Algorithm 2, and reconcile Algorithm 1's output with Algorithm 2's call?\n- Can you disambiguate the equation numbering for the angle metric and the convex program, and use one consistent name for the CP?\n- Can you define $\\pi_{1..r}$ (tuple vs. set), the Dirac delta, and the surface measure at first use?\n- Can you add a pipeline schematic and a summary table of sample complexities to the main text?\n\nRecommendation: Weak Accept",
+  "request_sha256": "dfa9904a2c4b37efcc79cfcba6fefb950dd78ee6b06d79f706ea88076ecad8ff",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "73c13724364929381e335cac257d80028a5837051f20973a7f7a534ed256534f"
+  },
+  "review_plan_identity_sha256": "5398fc5f27230b65f914dc0ac50d4d2ddb4d901eb004774d0f161af44b21e817",
+  "role": "CLAR",
+  "run_id": "seed-vector_search"
+}

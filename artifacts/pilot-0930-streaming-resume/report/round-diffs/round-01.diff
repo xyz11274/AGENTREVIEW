@@ -1,0 +1,559 @@
+--- /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/programs/seed-llm_summarizer/program.py
++++ /data/xyj/shengao/AgentReview_0930/artifacts/pilot-0930-local/search/proposals/a1-e0/program.py
+@@ -1,16 +1,30 @@
+-"""Deterministic hit selection followed by one explicit summary call."""
++"""Topic-agnostic Review-Experience memory with relevance-gated review planning."""
+ 
+ from dataclasses import dataclass
++from dataclasses import field
+ from hashlib import sha256
++import json
++import re
++from typing import List
+ 
+ INSTRUCTION_KNOWLEDGE_ITEM = (
+-    "Store complete traceable Review Experience for deterministic retrieval."
++    "Store Review Experience as topic-agnostic review technique: split each build review into records "
++    "tagged by reviewer-dimension subcategory, each carrying a detection move, a verification action and a "
++    "credit/check polarity; keep the source topic only as a retrieval key and never store another paper's "
++    "findings as reusable fact."
+ )
+ INSTRUCTION_QUERY = (
+-    "Use the deterministic title and abstract query supplied by the host."
++    "Query with the Frozen Paper's title and abstract together with the assigned reviewer dimension and its "
++    "subcategory taxonomy, so retrieval matches review structure and not only topic."
+ )
+-INSTRUCTION_RESPONSE = "Summarize only the already frozen retrieved Review Experience."
+-ALWAYS_ON_KNOWLEDGE = "The summary is guidance, not evidence about the Frozen Paper."
++INSTRUCTION_RESPONSE = (
++    "Treat retrieved Review Experience as technique, not evidence: plan coverage of every subcategory of the "
++    "assigned dimension, verify each pattern inside the Frozen Paper, anchor every opinion in current-paper "
++    "evidence, and keep prior-paper findings out of the review."
++)
++ALWAYS_ON_KNOWLEDGE = (
++    "Review Experience is guidance only; every claim, number and verdict must be grounded in the Frozen Paper."
++)
+ 
+ 
+ @dataclass
+@@ -18,12 +32,14 @@
+     topic: str = ""
+     content: str = ""
+     reviewer_dimension: str = ""
++    subcategories: List[str] = field(default_factory=list)
+ 
+ 
+ @dataclass
+ class Query:
+     query_text: str = ""
+     reviewer_dimension: str = ""
++    focus: str = ""
+ 
+ 
+ def plan_review(toolkit, query, memory_context):
+@@ -53,65 +69,449 @@
+ 
+ 
+ class KnowledgeBase:
++    """Stores transferable review patterns and returns a gated review plan."""
++
++    ROLE_TAXONOMY = {
++        "QUAL": (
++            ("MET", "core formulation is self-contained and sound; approximations and guarantees invoked from prior work are justified for this setting"),
++            ("EXP", "experiments, ablations and controls isolate the claimed mechanism and match the claim's scope"),
++            ("REP", "hyperparameters, initialization, splits and code/data release allow reproduction from the main text"),
++            ("CMP", "baselines are current, fairly tuned and matched in budget; comparative claims stay inside what was measured"),
++            ("STA", "seed variance, confidence intervals and significance support headline and ablation deltas"),
++        ),
++        "CLAR": (
++            ("WRT", "roadmap, section logic and self-contained prose for every claim"),
++            ("NOT", "symbols, indices and distance functions are defined once, consistently, with domains"),
++            ("FIG", "figures and tables carry self-contained captions, axes, legends and separated settings"),
++        ),
++        "SIGN": (
++            ("BRD", "broader relevance and the generalizable principle are demonstrated, not only argued"),
++            ("DOM", "domain evidence covers realistic scale and deployment-relevant quantities"),
++            ("SOT", "state-of-the-art claims mark ties and rest on statistical support"),
++            ("IMP", "societal impact covers benefit, harm, fairness, dual use and compute or energy cost"),
++        ),
++        "ORIG": (
++            ("ANL", "analysis depth: mechanism, validity conditions, approximation error and bounds"),
++            ("MTH", "genuinely new components are separated from adapted ones, with their marginal benefit"),
++            ("PROB", "problem formulation is delimited: new task versus weakened variant"),
++            ("EXP", "experimental contribution: new protocol or benchmark versus reused setup"),
++            ("COM", "creative combination has an articulated rationale and component-interaction evidence"),
++            ("NEG", "negative results and failure modes are characterized"),
++        ),
++        "POL": (
++            ("ANO", "double-blind compliance across title block, acknowledgements and self-references"),
++            ("DAT", "data and code licensing, consent and redistribution terms are stated"),
++            ("ETH", "harms, fairness, bias and dual use are discussed"),
++            ("IMP", "broader-impact statement and venue checklist are complete and verifiable"),
++            ("PLG", "attribution, plagiarism and self-plagiarism are addressed"),
++        ),
++    }
++
+     def __init__(self, toolkit):
+         self.toolkit = toolkit
+-        self.collection = toolkit.create_vector_collection("research_v2_summarizer")
++        self.collection = toolkit.create_vector_collection("review_experience_patterns_v4")
+         self.seen = set()
+-
+-    def write(self, item: KnowledgeItem, raw_text: str) -> None:
+-        text = str(raw_text or item.content or "").strip()
+-        role = str(item.reviewer_dimension or "").upper()
+-        if not text or not role:
++        self.write_calls = 0
++        self.max_write_calls = 1
++        self.read_calls = 0
++        self.max_read_calls = 2
++        self._table_ready = False
++
++    # ------------------------------------------------------------------ helpers
++    @classmethod
++    def _taxonomy(cls, role):
++        return cls.ROLE_TAXONOMY.get(str(role or "").upper(), ())
++
++    @staticmethod
++    def _json(raw):
++        text = str(raw or "").strip()
++        if not text:
++            return None
++        text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.MULTILINE).strip()
++        starts = [pos for pos in (text.find("["), text.find("{")) if pos != -1]
++        if not starts:
++            return None
++        start = min(starts)
++        end = max(text.rfind("]"), text.rfind("}"))
++        if end < start:
++            return None
++        try:
++            return json.loads(text[start:end + 1])
++        except (ValueError, TypeError):
++            return None
++
++    @staticmethod
++    def _as_list(value):
++        if value is None:
++            return []
++        if isinstance(value, (list, tuple, set)):
++            return [str(item).strip() for item in value if str(item).strip()]
++        return [str(value).strip()] if str(value).strip() else []
++
++    @staticmethod
++    def _normalize_query_result(result):
++        """Coerce a collection query result into a list of ranked entry dicts."""
++        entries = []
++        if result is None:
++            return entries
++        if isinstance(result, dict):
++            docs = result.get("documents")
++            if docs is None:
++                docs = result.get("texts") or []
++            ids = result.get("ids") or []
++            metas = result.get("metadatas")
++            if metas is None:
++                metas = result.get("metadata") or []
++            scores = result.get("distances")
++            if scores is None:
++                scores = result.get("scores") or []
++            if docs and isinstance(docs[0], (list, tuple)):
++                docs = docs[0]
++            if ids and isinstance(ids[0], (list, tuple)):
++                ids = ids[0]
++            if metas and isinstance(metas[0], (list, tuple)):
++                metas = metas[0]
++            if scores and isinstance(scores[0], (list, tuple)):
++                scores = scores[0]
++            for index, doc in enumerate(docs):
++                meta = metas[index] if index < len(metas) else {}
++                entries.append({
++                    "text": str(doc or ""),
++                    "id": str(ids[index]) if index < len(ids) else "",
++                    "metadata": meta if isinstance(meta, dict) else {},
++                    "score": scores[index] if index < len(scores) else None,
++                })
++            return entries
++        if isinstance(result, (list, tuple)):
++            for row in result:
++                if isinstance(row, dict):
++                    meta = row.get("metadata")
++                    entries.append({
++                        "text": str(
++                            row.get("text") or row.get("document") or row.get("content") or ""
++                        ),
++                        "id": str(row.get("id") or ""),
++                        "metadata": meta if isinstance(meta, dict) else {},
++                        "score": row.get("score", row.get("distance")),
++                    })
++                elif isinstance(row, (list, tuple)):
++                    meta = row[2] if len(row) > 2 else {}
++                    entries.append({
++                        "text": str(row[0]) if len(row) > 0 else "",
++                        "id": str(row[1]) if len(row) > 1 else "",
++                        "metadata": meta if isinstance(meta, dict) else {},
++                        "score": row[3] if len(row) > 3 else None,
++                    })
++                elif isinstance(row, str):
++                    entries.append({"text": row, "id": "", "metadata": {}, "score": None})
++        return entries
++
++    @staticmethod
++    def _matches(entry, dimension, wanted_subs):
++        """Relevance gate: same reviewer dimension, overlapping subcategory when known."""
++        meta = entry.get("metadata") or {}
++        entry_dim = str(meta.get("reviewer_dimension", "") or "").strip().upper()
++        if dimension and entry_dim and entry_dim != dimension.strip().upper():
++            return False
++        tags = {
++            tag.strip().upper()
++            for tag in str(meta.get("subcategories", "") or "").split(",")
++            if tag.strip()
++        }
++        wanted = {str(code).strip().upper() for code in (wanted_subs or []) if str(code).strip()}
++        if tags and wanted and not (tags & wanted):
++            return False
++        return True
++
++    def _ensure_table(self):
++        if self._table_ready:
+             return
+-        item_id = sha256(f"{role}\n{item.topic}\n{text}".encode("utf-8")).hexdigest()
+-        if item_id in self.seen:
++        self.toolkit.db.execute(
++            "CREATE TABLE IF NOT EXISTS review_experience ("
++            "id TEXT PRIMARY KEY, topic TEXT, reviewer_dimension TEXT, "
++            "subcategories TEXT, content TEXT)"
++        )
++        self.toolkit.db.commit()
++        self._table_ready = True
++
++    def _fit(self, entries):
++        """Keep whole memory entries that fit inside the model context."""
++        if not entries:
++            return []
++        selected = None
++        try:
++            selected = self.toolkit.select_memory_entries(entries, purpose="context")
++        except TypeError:
++            try:
++                selected = self.toolkit.select_memory_entries(entries)
++            except Exception as exc:
++                self.toolkit.log("select_memory_error", {"error": str(exc)})
++                selected = None
++        except Exception as exc:
++            self.toolkit.log("select_memory_error", {"error": str(exc)})
++            selected = None
++        if isinstance(selected, (list, tuple)):
++            if selected and all(isinstance(item, int) for item in selected):
++                return [entries[i] for i in selected if 0 <= i < len(entries)]
++            chosen = [str(item) for item in selected if str(item).strip()]
++            if chosen:
++                return chosen
++        try:
++            limit = int(self.toolkit.memory_token_limit(purpose="context"))
++        except Exception:
++            limit = 0
++        if limit <= 0:
++            return entries
++        chosen = []
++        used = 0
++        for text in entries:
++            try:
++                size = int(self.toolkit.count_tokens(text))
++            except Exception:
++                size = len(text.split())
++            if chosen and used + size > limit:
++                break
++            chosen.append(text)
++            used += size
++        return chosen
++
++    def _fallback_context(self, dimension, entries):
++        lines = []
++        if dimension:
++            lines.append("Reviewer dimension: " + dimension)
++        for text in entries:
++            lines.append("- " + text)
++        lines.append(
++            "Verify every technique inside the Frozen Paper before relying on it, and do "
++            "not import prior-paper findings."
++        )
++        return "\n".join(lines)
++
++    def _plan(self, query_text, dimension, focus, taxonomy_block):
++        """Ask what this review needs from memory (LLM call 1 of read)."""
++        prompt = (
++            INSTRUCTION_QUERY
++            + "\n\nReviewer dimension: "
++            + (dimension or "UNSPECIFIED")
++            + "\nSubcategory taxonomy: "
++            + (taxonomy_block or "(none supplied)")
++            + "\nFrozen Paper title and abstract:\n"
++            + query_text
++            + "\nReviewer focus: "
++            + (focus or "(none supplied)")
++            + "\n\nReturn JSON with keys keywords (retrieval terms for the review technique "
++            "that is needed), subcategories (taxonomy codes that should structure this "
++            "review) and needs_experience (true unless no stored review technique could "
++            "apply to this dimension)."
++        )
++        messages = [
++            {"role": "system", "content": ALWAYS_ON_KNOWLEDGE},
++            {"role": "user", "content": prompt},
++        ]
++        self.read_calls += 1
++        if self.read_calls > self.max_read_calls:
++            return {}
++        parsed = self._json(self.toolkit.llm_completion(messages))
++        if not isinstance(parsed, dict):
++            return {}
++        codes = {code.upper() for code, _ in self._taxonomy(dimension)}
++        subcategories = [
++            code for code in self._as_list(parsed.get("subcategories"))
++            if not codes or code.upper() in codes
++        ]
++        needs = parsed.get("needs_experience", True)
++        if isinstance(needs, str):
++            needs = needs.strip().lower() not in ("false", "no", "0", "none", "")
++        return {
++            "keywords": self._as_list(parsed.get("keywords")),
++            "subcategories": subcategories,
++            "needs_experience": bool(needs),
++        }
++
++    def _retrieve(self, search_text, dimension, wanted_subs):
++        """Embed the query and keep the ranked entries that pass the relevance gate."""
++        vectors = self.toolkit.embed([search_text])
++        if not vectors:
++            return []
++        try:
++            result = self.collection.query(embedding=vectors[0], top_k=8)
++        except TypeError:
++            result = self.collection.query(vectors[0], top_k=8)
++        kept = []
++        for entry in self._normalize_query_result(result):
++            text = str(entry.get("text") or "").strip()
++            if text and self._matches(entry, dimension, wanted_subs):
++                kept.append(text)
++        return kept
++
++    def _compose(self, query_text, dimension, entries):
++        """Turn selected experience into the returned context (LLM call 2 of read)."""
++        numbered = "\n".join(
++            "[{0}] {1}".format(index + 1, text) for index, text in enumerate(entries)
++        )
++        prompt = (
++            INSTRUCTION_RESPONSE
++            + "\n\nReviewer dimension: "
++            + (dimension or "UNSPECIFIED")
++            + "\nFrozen Paper title and abstract:\n"
++            + query_text
++            + "\n\nRetrieved Review Experience (technique only):\n"
++            + numbered
++            + "\n\nWrite the memory context for this review: state which subcategories must "
++            "be covered, give the detection move and the verification action for each "
++            "retrieved technique, and remind the reviewer that every claim and number must "
++            "be grounded in the Frozen Paper."
++        )
++        messages = [
++            {"role": "system", "content": ALWAYS_ON_KNOWLEDGE},
++            {"role": "user", "content": prompt},
++        ]
++        self.read_calls += 1
++        if self.read_calls > self.max_read_calls:
++            return self._fallback_context(dimension, entries)
++        response = str(self.toolkit.llm_completion(messages) or "").strip()
++        if not response:
++            return self._fallback_context(dimension, entries)
++        return response
++
++    def write(self, item, raw_text):
++        """Induce transferable review technique from one build review (1 LLM call)."""
++        self.write_calls = 0
++        dimension = str(item.reviewer_dimension or "").strip().upper()
++        topic = str(item.topic or "").strip()
++        review_text = str(raw_text or "").strip()
++        if not review_text:
+             return
+-        self.seen.add(item_id)
++        taxonomy = self._taxonomy(dimension)
++        taxonomy_block = "\n".join(
++            "- {0}: {1}".format(code, description) for code, description in taxonomy
++        ) or "(none supplied)"
++        prompt = (
++            INSTRUCTION_KNOWLEDGE_ITEM
++            + "\n\nReviewer dimension: "
++            + (dimension or "UNSPECIFIED")
++            + "\nSubcategory taxonomy:\n"
++            + taxonomy_block
++            + "\nSource topic (retrieval key only): "
++            + (topic or "unspecified")
++            + "\n\nBuild review:\n"
++            + review_text
++            + "\n\nReturn a JSON array of records. Each record has keys topic, content, "
++            "reviewer_dimension and subcategories. content must name a detection move, a "
++            "verification action and a credit/check polarity, must stay topic-agnostic and "
++            "must not restate this paper's findings. subcategories must be taxonomy codes. "
++            "Return [] when the review yields no transferable technique."
++        )
++        messages = [
++            {"role": "system", "content": ALWAYS_ON_KNOWLEDGE},
++            {"role": "user", "content": prompt},
++        ]
++        self.write_calls += 1
++        if self.write_calls > self.max_write_calls:
++            raise RuntimeError("write exceeded its 1 LLM-call allowance")
++        parsed = self._json(self.toolkit.llm_completion(messages))
++        if isinstance(parsed, dict):
++            for key in ("items", "records", "knowledge_items", "experience"):
++                if isinstance(parsed.get(key), list):
++                    parsed = parsed[key]
++                    break
++            else:
++                parsed = [parsed]
++        if not isinstance(parsed, list):
++            parsed = []
++        texts = []
++        metadatas = []
++        ids = []
++        for record in parsed:
++            if not isinstance(record, dict):
++                continue
++            content = str(record.get("content") or "").strip()
++            if not content:
++                continue
++            record_dimension = str(
++                record.get("reviewer_dimension") or dimension
++            ).strip().upper()
++            record_topic = str(record.get("topic") or topic).strip()
++            subcategories = self._as_list(record.get("subcategories"))
++            if taxonomy:
++                codes = {code.upper() for code, _ in taxonomy}
++                filtered = [code for code in subcategories if code.upper() in codes]
++                subcategories = filtered or subcategories
++            entry_id = sha256(
++                "{0}|{1}|{2}".format(
++                    record_dimension, record_topic, content
++                ).encode("utf-8")
++            ).hexdigest()
++            if entry_id in self.seen:
++                continue
++            self.seen.add(entry_id)
++            ids.append(entry_id)
++            texts.append(content)
++            metadatas.append({
++                "topic": record_topic,
++                "reviewer_dimension": record_dimension,
++                "subcategories": ",".join(subcategories),
++                "kind": "review_experience",
++            })
++        if not texts:
++            self.toolkit.log("write", {"stored": 0, "dimension": dimension, "topic": topic})
++            return
++        embeddings = self.toolkit.embed(texts)
+         self.collection.add(
+-            [text],
+-            self.toolkit.embed([text]),
+-            [{"role": role, "topic": item.topic}],
+-            [item_id],
+-        )
+-
+-    def read(self, query: Query) -> str:
+-        if not query.query_text:
+-            return ""
+-        role = str(query.reviewer_dimension or "").upper()
+-        embedding = self.toolkit.embed([query.query_text])[0]
+-        results = self.collection.query(embedding, top_k=20)
+-        selected = [
+-            result
+-            for result in results
+-            if str((result.get("metadata") or {}).get("role") or "") == role
+-        ][:5]
+-        frozen_hits = [
+-            {"id": item["id"], "score": item["score"], "role": role}
+-            for item in selected
+-        ]
+-        self.toolkit.log("retrieval_hits", frozen_hits)
+-        if not selected:
+-            return ""
+-        entries = [f"[REVIEW EXPERIENCE {item['id']}]\n{item['text']}" for item in selected]
+-        entries = self.toolkit.select_memory_entries(entries, purpose="summary_input")
+-        if not entries:
+-            return ""
+-        history = "\n\n".join(entries)
+-        prompt = (
+-            "Summarize the fixed Review Experience hits below into reusable peer-review "
+-            "guidance for the supplied query. Do not filter, add, or replace hits. Do not "
+-            "claim that prior-paper facts apply to the current paper. Preserve explicit "
+-            "corrections and distinguish them from the original erroneous claims. Cite "
+-            "the source REVIEW EXPERIENCE IDs. Return concise, complete guidance.\n\nRole:\n"
+-            + role
+-            + "\n\nQuery:\n"
+-            + query.query_text
+-            + "\n\nFrozen hit set:\n"
+-            + history
+-        )
+-        summary = self.toolkit.llm_completion(
+-            [{"role": "user", "content": prompt}],
+-            agent_name="Research v2 Memory Summarizer",
+-        )
+-        self.toolkit.log("summarizer_output", str(summary))
+-        return str(summary)
++            texts=texts, embeddings=embeddings, metadatas=metadatas, ids=ids
++        )
++        self._ensure_table()
++        for entry_id, metadata, text in zip(ids, metadatas, texts):
++            self.toolkit.db.execute(
++                "INSERT OR REPLACE INTO review_experience "
++                "(id, topic, reviewer_dimension, subcategories, content) "
++                "VALUES (?, ?, ?, ?, ?)",
++                (
++                    entry_id,
++                    metadata["topic"],
++                    metadata["reviewer_dimension"],
++                    metadata["subcategories"],
++                    text,
++                ),
++            )
++        self.toolkit.db.commit()
++        self.toolkit.log(
++            "write",
++            {"stored": len(texts), "dimension": dimension, "topic": topic},
++        )
++
++    def read(self, query):
++        """Return memory context for the reviewer dimension (at most 2 LLM calls)."""
++        self.read_calls = 0
++        dimension = str(query.reviewer_dimension or "").strip().upper()
++        query_text = str(query.query_text or "").strip()
++        focus = str(query.focus or "").strip()
++        if not self.seen:
++            return ALWAYS_ON_KNOWLEDGE
++        taxonomy_block = "; ".join(
++            "{0}: {1}".format(code, description)
++            for code, description in self._taxonomy(dimension)
++        )
++        plan = self._plan(query_text, dimension, focus, taxonomy_block)
++        search_text = " ".join(
++            part for part in (
++                query_text,
++                dimension,
++                focus,
++                " ".join(plan.get("keywords") or []),
++                " ".join(plan.get("subcategories") or []),
++            ) if part
++        ).strip()
++        entries = self._retrieve(
++            search_text or query_text or dimension,
++            dimension,
++            plan.get("subcategories") or [],
++        )
++        if not entries or not plan.get("needs_experience", True):
++            return ALWAYS_ON_KNOWLEDGE
++        fitted = self._fit(entries)
++        if not fitted:
++            return ALWAYS_ON_KNOWLEDGE
++        return ALWAYS_ON_KNOWLEDGE + "\n\n" + self._compose(
++            query_text, dimension, fitted
++        )

@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:46:34.024072+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "3f69284c54ee10d21e1c668ae2401983455750e5c9641058e9081349bcd1ff23",
+    "request_sha256": "bb5b510d59c4d3585a42848cc92c28d834d2781de1b5febdee7743704f76a5fb",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial label corruption and, separately, under joint label+covariate corruption. It analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter) and proves near-minimax parameter recovery rates for Gaussian, Poisson, and Binomial regression, then extends the estimator to the sample-corruption setting via an SDP-based weighted variant. The paper is organized into Introduction, Related Work, Preliminaries, Label Corruption (algorithm, proof sketch, Poisson worked proof), Sample Corruption (algorithm, results, proof sketch), and Conclusion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear high-level roadmap: the Introduction states the two main informal theorems and an explicit \"Outline of the paper,\" and the body follows that structure (Sections 3–5) with proof sketches separated from full proofs deferred to the appendix.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1's pseudocode is not self-contained: the loop header reads \"for $t = 1$ to $\\infty$ do do\" (duplicated \"do\"), the termination condition in line 6 is written as a strict \">\" test that returns $\\beta^{(t)}$ rather than the just-computed $\\hat{\\beta}^{(t+1)}$, and the roles of the two different trimming fractions ($(1-\\varepsilon)n$ in line 1 vs. $(1-2\\varepsilon)n$ in line 4) are never explained in the surrounding text.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Fix the duplicated \"do,\" clarify whether the returned iterate is $\\hat{\\beta}^{(t)}$ or $\\hat{\\beta}^{(t+1)}$, and add one sentence explaining why the inner trimming uses $(1-2\\varepsilon)n$ while the initialization uses $(1-\\varepsilon)n$.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2's pseudocode is incomplete and hard to follow: the SDP block is presented as an unformatted run-on of constraints, the final \"if ... then\" line has no body/return statement, and the loop header again contains the duplicated \"do do,\" so a reader cannot reconstruct the exact stopping/output behavior.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Reformat the SDP as a properly indented objective plus a bulleted constraint list, and complete the termination branch with an explicit return statement.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology and parameter naming are inconsistent across the paper: the corruption fraction is variously written as $\\epsilon$, $\\varepsilon$, and $\\varepsilon_c$ (e.g., Theorem 4.2 uses \"$\\varepsilon_c$-fraction\" but the bound is stated in $\\varepsilon$), and the algorithm is called both \"trimmed maximum likelihood estimator\" and \"iterative trimmed MLE estimator\" without a stated equivalence.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Standardize on a single symbol for the true corruption level (e.g., $\\varepsilon_c$) and the algorithm's input trimming parameter (e.g., $\\varepsilon$), and state once that the \"iterative trimmed MLE\" is the alternating-minimization approximation of the trimmed MLE.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The proof sketch in Section 4.2 is dense and relies on undefined or under-explained objects, e.g., \"resilience property\" is invoked with a single illustrative sample-mean example but no formal statement or pointer to where it is defined, and the \"proxy function\" for Poisson/Binomial is mentioned without definition.\n  evidence_anchors: [SRC-011, SRC-013, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a boxed definition or a forward reference for the resilience property and the proxy function, and state the key inequality each is used to establish.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Mathematical notation is inconsistent and sometimes ambiguous: the same quantity is written with different symbols (e.g., $\\beta$ vs. $\\boldsymbol{\\beta}$ vs. $\\beta^*$; $\\hat{\\beta}$ vs. $\\hat{\\boldsymbol{\\beta}}$), and in the LHS decomposition the term $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ appears where $\\beta^*$ is intended, which is a notational error that obscures the argument.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Normalize boldface usage for vectors, and correct the $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ term to $b'(\\beta^{*\\top}\\mathbf{x}_i)$ so the decomposition is dimensionally and semantically consistent.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Several displayed equations are missing or inconsistent in their definitions: the $\\gamma$-approximate stationary point definition is given as a projected-gradient inequality but the projection direction and the role of $\\hat{S}$ (largest log-likelihood under $\\hat{\\beta}$) are stated only in prose, and the stationary-point condition is later restated with an extra $\\|\\beta^*-\\hat{\\beta}\\|$ factor without explanation.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Present the stationary-point definition as a single numbered display with all symbols defined, and explicitly note when the normalized and unnormalized forms are used.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The informal Theorem 1.1 mixes error-rate expressions with unexplained constants and model-specific notation (e.g., $O(\\frac{1}{\\sqrt[m]{m}}\\epsilon\\sqrt{\\log(m/\\varepsilon)\\log(1/\\varepsilon)})$ for Binomial with $m$ trials) without defining $m$ or $\\sigma$ at first use, and the claim that all studied GLMs achieve $O(\\varepsilon^{1-\\delta})$ is not reconciled with the stated per-model rates.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: Define $m$ and $\\sigma$ at first use in the theorem, and add a sentence explaining how the per-model rates imply the stated $O(\\varepsilon^{1-\\delta})$ unified bound.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or visual aids at all; the architecture of the alternating-minimization/SDP workflow and the comparison of error rates across GLMs are conveyed only in prose and inline math, which makes the algorithmic and empirical story harder to absorb.\n  evidence_anchors: [SRC-008, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a workflow diagram for Algorithms 1 and 2 and a summary table comparing the per-model error rates and their minimax lower bounds.\n- subcategory: CLAR-FIG\n  polarity: neutral\n  claim: The only visual-style elements are the two algorithm blocks, which function as the paper's primary \"figures\"; their legibility is undermined by the formatting issues noted above rather than by any plot/label problem.\n  evidence_anchors: [SRC-008, SRC-017]\n  confidence: 3\n  actionable_suggestion: Treat the algorithm blocks as figures: use consistent indentation, numbered lines, and clearly separated input/output/return sections.\n\nKey questions for the authors:\n- In Algorithm 1, is the returned iterate $\\beta^{(t)}$ or $\\hat{\\beta}^{(t+1)}$, and why does the inner trimming use $(1-2\\varepsilon)n$ while initialization uses $(1-\\varepsilon)n$?\n- Can you standardize the corruption-fraction notation ($\\epsilon$ vs. $\\varepsilon$ vs. $\\varepsilon_c$) and state the relationship between the \"trimmed MLE\" and the \"iterative trimmed MLE\"?\n- Where is the resilience property formally defined, and what exactly is the \"proxy function\" used for Poisson/Binomial?\n- How do the per-model rates in Theorem 1.1 imply the unified $O(\\varepsilon^{1-\\delta})$ claim?\n- Would you consider adding a workflow diagram and a rate-comparison table to aid comprehension?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "051a5acf813b5932e59c02bb221c2bf2f2f2c5a7e94a067e9222a44407619a6a",
+      "prompt_sha256": "bb5b510d59c4d3585a42848cc92c28d834d2781de1b5febdee7743704f76a5fb"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model\nWe study the problem of learning generalized linear models under adversarial corruptions.\nWe analyze a classical heuristic called the \\textit{iterative trimmed maximum likelihood estimator} which is known to be effective against \\textit{label corruptions} in practice. Under label corruptions, we prove that this simple estimator achieves minimax near-optimal risk on a wide range of generalized linear models, including Gaussian regression, Poisson regression and Binomial regression. Finally, we extend the estimator to the much more challenging setting of \\textit{label and covariate corruptions} and demonstrate its robustness and optimality in that setting as well.",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "f72bd05c9d72488d3767ccdbd694b5cae6b8dbbf46a99a4083ab7067f4760d4b",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "cb52b7a905a509e60585233c8798ae0697ebf0f6c93bab3bc048e760c0a54a2f",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial label corruption and, separately, under joint label+covariate corruption. It analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter) and proves near-minimax parameter recovery rates for Gaussian, Poisson, and Binomial regression, then extends the estimator to the sample-corruption setting via an SDP-based weighted variant. The paper is organized into Introduction, Related Work, Preliminaries, Label Corruption (algorithm, proof sketch, Poisson worked proof), Sample Corruption (algorithm, results, proof sketch), and Conclusion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear high-level roadmap: the Introduction states the two main informal theorems and an explicit \"Outline of the paper,\" and the body follows that structure (Sections 3–5) with proof sketches separated from full proofs deferred to the appendix.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1's pseudocode is not self-contained: the loop header reads \"for $t = 1$ to $\\infty$ do do\" (duplicated \"do\"), the termination condition in line 6 is written as a strict \">\" test that returns $\\beta^{(t)}$ rather than the just-computed $\\hat{\\beta}^{(t+1)}$, and the roles of the two different trimming fractions ($(1-\\varepsilon)n$ in line 1 vs. $(1-2\\varepsilon)n$ in line 4) are never explained in the surrounding text.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Fix the duplicated \"do,\" clarify whether the returned iterate is $\\hat{\\beta}^{(t)}$ or $\\hat{\\beta}^{(t+1)}$, and add one sentence explaining why the inner trimming uses $(1-2\\varepsilon)n$ while the initialization uses $(1-\\varepsilon)n$.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2's pseudocode is incomplete and hard to follow: the SDP block is presented as an unformatted run-on of constraints, the final \"if ... then\" line has no body/return statement, and the loop header again contains the duplicated \"do do,\" so a reader cannot reconstruct the exact stopping/output behavior.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Reformat the SDP as a properly indented objective plus a bulleted constraint list, and complete the termination branch with an explicit return statement.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Terminology and parameter naming are inconsistent across the paper: the corruption fraction is variously written as $\\epsilon$, $\\varepsilon$, and $\\varepsilon_c$ (e.g., Theorem 4.2 uses \"$\\varepsilon_c$-fraction\" but the bound is stated in $\\varepsilon$), and the algorithm is called both \"trimmed maximum likelihood estimator\" and \"iterative trimmed MLE estimator\" without a stated equivalence.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: Standardize on a single symbol for the true corruption level (e.g., $\\varepsilon_c$) and the algorithm's input trimming parameter (e.g., $\\varepsilon$), and state once that the \"iterative trimmed MLE\" is the alternating-minimization approximation of the trimmed MLE.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The proof sketch in Section 4.2 is dense and relies on undefined or under-explained objects, e.g., \"resilience property\" is invoked with a single illustrative sample-mean example but no formal statement or pointer to where it is defined, and the \"proxy function\" for Poisson/Binomial is mentioned without definition.\n  evidence_anchors: [SRC-011, SRC-013, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a boxed definition or a forward reference for the resilience property and the proxy function, and state the key inequality each is used to establish.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Mathematical notation is inconsistent and sometimes ambiguous: the same quantity is written with different symbols (e.g., $\\beta$ vs. $\\boldsymbol{\\beta}$ vs. $\\beta^*$; $\\hat{\\beta}$ vs. $\\hat{\\boldsymbol{\\beta}}$), and in the LHS decomposition the term $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ appears where $\\beta^*$ is intended, which is a notational error that obscures the argument.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Normalize boldface usage for vectors, and correct the $b'(\\boldsymbol{\\beta}^{\\top}\\mathbf{x}_i)$ term to $b'(\\beta^{*\\top}\\mathbf{x}_i)$ so the decomposition is dimensionally and semantically consistent.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Several displayed equations are missing or inconsistent in their definitions: the $\\gamma$-approximate stationary point definition is given as a projected-gradient inequality but the projection direction and the role of $\\hat{S}$ (largest log-likelihood under $\\hat{\\beta}$) are stated only in prose, and the stationary-point condition is later restated with an extra $\\|\\beta^*-\\hat{\\beta}\\|$ factor without explanation.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Present the stationary-point definition as a single numbered display with all symbols defined, and explicitly note when the normalized and unnormalized forms are used.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The informal Theorem 1.1 mixes error-rate expressions with unexplained constants and model-specific notation (e.g., $O(\\frac{1}{\\sqrt[m]{m}}\\epsilon\\sqrt{\\log(m/\\varepsilon)\\log(1/\\varepsilon)})$ for Binomial with $m$ trials) without defining $m$ or $\\sigma$ at first use, and the claim that all studied GLMs achieve $O(\\varepsilon^{1-\\delta})$ is not reconciled with the stated per-model rates.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: Define $m$ and $\\sigma$ at first use in the theorem, and add a sentence explaining how the per-model rates imply the stated $O(\\varepsilon^{1-\\delta})$ unified bound.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or visual aids at all; the architecture of the alternating-minimization/SDP workflow and the comparison of error rates across GLMs are conveyed only in prose and inline math, which makes the algorithmic and empirical story harder to absorb.\n  evidence_anchors: [SRC-008, SRC-017]\n  confidence: 4\n  actionable_suggestion: Add a workflow diagram for Algorithms 1 and 2 and a summary table comparing the per-model error rates and their minimax lower bounds.\n- subcategory: CLAR-FIG\n  polarity: neutral\n  claim: The only visual-style elements are the two algorithm blocks, which function as the paper's primary \"figures\"; their legibility is undermined by the formatting issues noted above rather than by any plot/label problem.\n  evidence_anchors: [SRC-008, SRC-017]\n  confidence: 3\n  actionable_suggestion: Treat the algorithm blocks as figures: use consistent indentation, numbered lines, and clearly separated input/output/return sections.\n\nKey questions for the authors:\n- In Algorithm 1, is the returned iterate $\\beta^{(t)}$ or $\\hat{\\beta}^{(t+1)}$, and why does the inner trimming use $(1-2\\varepsilon)n$ while initialization uses $(1-\\varepsilon)n$?\n- Can you standardize the corruption-fraction notation ($\\epsilon$ vs. $\\varepsilon$ vs. $\\varepsilon_c$) and state the relationship between the \"trimmed MLE\" and the \"iterative trimmed MLE\"?\n- Where is the resilience property formally defined, and what exactly is the \"proxy function\" used for Poisson/Binomial?\n- How do the per-model rates in Theorem 1.1 imply the unified $O(\\varepsilon^{1-\\delta})$ claim?\n- Would you consider adding a workflow diagram and a rate-comparison table to aid comprehension?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

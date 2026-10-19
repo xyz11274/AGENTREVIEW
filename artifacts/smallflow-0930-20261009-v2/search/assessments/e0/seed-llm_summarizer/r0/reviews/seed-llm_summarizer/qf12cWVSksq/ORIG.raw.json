@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:30:49.057372+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "806ac66121a5b8b01ac37c649d48883de8155bd62b627ba08033a634dc5bc05e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper proposes iFormer, a vision transformer backbone whose central idea is to explicitly separate high- and low-frequency processing. An \"Inception token mixer\" splits channels into a high-frequency branch (max-pooling + depthwise convolution) and a low-frequency branch (self-attention with pooling/upsampling), then fuses them; a \"frequency ramp structure\" gradually shifts channel capacity from the high-frequency to the low-frequency mixer across depth. The paper reports ImageNet classification, COCO detection/segmentation, and ADE20K segmentation results, plus ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The Inception token mixer is a genuinely new architectural component: it splits channels into parallel high-frequency (max-pooling + depthwise convolution) and low-frequency (self-attention) paths and fuses them, which is a concrete design advance over serial or fully parallel conv/attention hybrids.\n  evidence_anchors: [SRC-004, SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper articulates a clear rationale for combining convolution/max-pooling with self-attention: prior work [27] shows some channels process local and others global information, so splitting channels by frequency avoids the redundancy of processing all channels in every branch.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-COM\n  polarity: weakness\n  claim: The novelty of the combination is weakened by the fact that the individual ingredients (channel splitting, parallel conv/attention, max-pooling, depthwise convolution, pooling-before-attention) are all well-known; the paper does not isolate how much the specific frequency-based channel assignment contributes beyond generic channel splitting.\n  evidence_anchors: [SRC-006, SRC-008]\n  confidence: 4\n  actionable_suggestion: Add an ablation comparing frequency-based channel assignment against random or non-frequency channel splits under identical budgets to show the frequency framing is doing real work.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides a novel analytical insight by using Fourier spectrum and relative log amplitude visualizations to show that ViT behaves as a low-pass filter and that iFormer's branches capture more high-frequency content, directly motivating the architecture.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: ORIG-ANL\n  polarity: weakness\n  claim: The frequency analysis is largely qualitative/visual (Fourier spectra, Grad-CAM) and lacks quantitative metrics or formal analysis linking measured frequency content to the reported accuracy gains.\n  evidence_anchors: [SRC-007, SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Provide quantitative frequency-band energy metrics per branch and correlate them with accuracy to substantiate the mechanistic claim.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—improving ViT's high-frequency modeling—is a meaningful reframing of the conv/attention hybrid problem, but it is an incremental variation of existing hybrid ViT tasks rather than a wholly new problem or dataset.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Sharpen the problem framing by formalizing the frequency-decomposition objective and stating what new constraints or settings it introduces beyond prior hybrids.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup reuses standard benchmarks (ImageNet-1K, COCO, ADE20K) without introducing a new dataset, benchmark, or evaluation protocol tailored to the frequency claim.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Introduce a diagnostic benchmark or protocol that directly measures high- vs low-frequency modeling capability to validate the central claim beyond standard accuracy.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper includes an honest limitation statement acknowledging that the frequency ramp channel ratios are manually defined and task-dependent, which is a useful critical self-assessment.\n  evidence_anchors: [SRC-021]\n  confidence: 4\n  actionable_suggestion: Turn this limitation into a systematic sensitivity study over channel ratios to quantify robustness.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The frequency ramp structure is a straightforward monotonic schedule of channel ratios across depth, and the ablation only compares three coarse settings, so its methodological novelty is limited.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Compare against learned/adaptive channel allocation (e.g., NAS) and finer-grained schedules to establish the necessity of the specific ramp design.\n\nKey questions for the authors:\n- What is genuinely new relative to the closest parallel conv/attention hybrids (e.g., CoaT, ViTAE), and can you demonstrate it with a direct controlled comparison?\n- Which component drives the reported gains—the frequency-based channel split, the max-pooling branch, the depthwise convolution, or the fusion module—and can each be isolated under identical budgets?\n- What quantitative evidence (beyond Fourier/Grad-CAM visualizations) supports the claim that iFormer captures more high-frequency information, and how does it correlate with accuracy?\n- Is the specific frequency ramp schedule necessary, or do simpler/learned channel allocations perform comparably?\n- When does iFormer fail or underperform relative to baselines, and why?\n\nRecommendation: Weak Accept",
+  "request_sha256": "3eed0e0f2911139a60cead875f963386fc09d4462a5ba2af40965e14c5fcf3c9",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "e6d6c22d6deccb74fe2f54dd2037bc34ff3d2d6f774f0dd9814c5253e2591dd3"
+  },
+  "review_plan_identity_sha256": "509fdfe13e1bec74a06c658112acdd14335906d9e8e0be3732f193e3efc77c50",
+  "role": "ORIG",
+  "run_id": "seed-llm_summarizer"
+}

@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "3505b76ba5e0c422e969e9c1ebc0f296d97f4226ee37801a645a3c99c294aa69",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a1-e0/program.py",
+    "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829",
+    "program_version": "candidate-0001",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "b8d632487f067c1311344192e2505482059e17443d6f1af9f41a96d0425100c2",
+      "review_sha256": "0eb7aacd669516eef5c80069d55c8401e2a7e956d68133682a08b55f61f9efcc"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0001",
+    "experience_sha256": "24a120255bd789f6a0a6175ad6370e7eedecfac3b73850208dbca3aea6c021a8",
+    "item_id": "febca74b6973e28b1967191fb15289cb2f189518bb2ab560fdb148a7c1dba1a3",
+    "payload": {
+      "content": "Paper studies differentiable quantization (DQ) for DNNs, arguing quantizer parametrization (step size + dynamic range vs. bitwidth) is decisive for stable training and accuracy; analyzes three equivalent parametrizations for uniform and power-of-two quantization showing bounded, decoupled gradients and diagonal Hessian; formulates training under weight/activation memory constraints via penalty terms; reports CIFAR-10 and ImageNet results including heterogeneously quantized MobileNetV2 at 1.65MB weights / 0.57MB largest activation with 30.26% error vs. 29.82% float baseline. Dimension score 7, confidence 4.\n\nOpinions:\n- SIGN-DOM strength: Addresses practically important domain problem of efficient quantized inference on mobile/embedded devices with strong domain-specific results on CIFAR-10 and ImageNet (ResNet-20, ResNet-18, MobileNetV2). Suggestion: discuss deployment constraints beyond memory (latency, energy, hardware support for power-of-two step sizes).\n- SIGN-SOT strength: Substantial gains over fixed quantization and TQT-style learned dynamic range, e.g., MobileNetV2 4bit/4bit error improves from 36.27% (fixed) and 32.21% (TQT) to 30.26% (Ours), close to 29.82% float baseline. Suggestion: report variance/seed statistics and significance tests, especially where differences are small (29.92% vs. 29.91% for ResNet-18).\n- SIGN-SOT weakness: Some claimed SOTA comparisons are marginal or not fully apples-to-apples, e.g., ResNet-18 29.92% vs. Esser et al. 29.91%, with the paper itself noting the competitor did not quantize first/last layers and used non-power-of-two step sizes. Suggestion: provide controlled comparison under identical quantization scope and step-size constraints, and separate 'better under our constraints' from 'better overall.'\n- SIGN-BRD strength: Core insight that quantizer parametrization controls gradient conditioning and thus trainability is a broadly transferable optimization observation likely to influence other differentiable-discretization and compression work. Suggestion: generalize the gradient-conditioning argument beyond uniform/power-of-two quantizers.\n- SIGN-BRD weakness: Broader-impact framing is somewhat narrow; analysis and experiments confined to image classification with standard architectures, so wide-influence claim not yet demonstrated across tasks or modalities. Suggestion: add at least one non-classification task or explicitly scope the broad-impact claim.\n- SIGN-IMP weakness: No discussion of societal, fairness, environmental, or accessibility implications of aggressive quantization, nor who benefits or may be harmed; only efficiency framing is memory/compute. Suggestion: add brief impact statement covering energy savings, potential accuracy disparities across deployment settings, and risks of over-compression.\n- SIGN-IMP strength: Efficiency claim that training cost is comparable to float32 training, unlike reinforcement-learning bitwidth search, has clear practical value for practitioners with limited compute. Suggestion: quantify training-cost comparison (wall-clock or GPU-hours vs. RL-based baselines).\n\nKey questions: seed-level variance and significance tests for headline ImageNet comparisons (ResNet-18 29.92% vs. 29.91%); results under strictly identical comparison protocol (quantizing first/last layers, power-of-two step sizes) against Esser et al. and Wang et al.; does parametrization insight transfer to non-classification tasks or non-vision modalities; practical deployment implications (latency, energy, hardware support) beyond memory; impact statement addressing societal/environmental effects and fairness concerns.\n\nRecommendation: Weak Accept",
+      "reviewer_dimension": "SIGN",
+      "topic": "SIGN review of differentiable quantization parametrization paper"
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "b8d632487f067c1311344192e2505482059e17443d6f1af9f41a96d0425100c2"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T08:01:52.062011+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "0d3ee09026f706480160071535e09ba3699a63c2fedecdc842975bf5b698f307",
+    "request_sha256": "9d0bbf33bc2b6fd200ec3c8b5f5656c2385f040aad4c642b1f154e6a7ac6b5bb",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper proposes iFormer, a hybrid vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention with pooling/upsampling), plus a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, with ablations on the mixer components and the channel-ratio schedule, and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The Inception mixer is clearly specified as a channel-split parallel design with explicit equations for the max-pooling, depthwise-convolution, attention, concatenation, and fusion steps, and the block formulation follows the standard pre-LN transformer pattern.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The paper's central frequency claim is asserted rather than rigorously established: the high-frequency mixer is defined as max-pooling plus depthwise convolution and the low-frequency mixer as self-attention, but no quantitative frequency analysis (e.g., spectral energy ratios, band-wise measurements) is provided to justify that these operations actually separate high- and low-frequency content.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a quantitative spectral analysis (e.g., radial frequency energy distributions per branch and per stage) to substantiate the high/low-frequency attribution of each mixer, rather than relying only on qualitative Fourier visualizations.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The frequency ramp structure is motivated by an analogy to the human visual system and prior observations, but the paper does not provide a principled derivation or analysis of why the specific monotonic channel-ratio schedule is optimal beyond a three-way ablation.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide a more systematic study of the channel-ratio schedule (e.g., multiple schedules, per-stage ratios) and, if possible, an analysis linking the schedule to measured frequency content per layer.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K semantic segmentation) with comparisons across CNN, ViT, and hybrid baselines at multiple model scales.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013, SRC-015, SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The ablation study is limited: the mixer ablation varies only three binary component combinations and the structure ablation only three channel-ratio directions, all at 100 epochs, which is insufficient to isolate the contribution of individual design choices (e.g., the fusion module, the pooling/upsampling in the attention branch).\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Expand ablations to separately test the fusion module, the attention-branch pooling/upsampling, and the max-pooling vs. depthwise-convolution branches, and report results at the full 300-epoch schedule.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: Detection and segmentation experiments use only the 1x (12-epoch) Mask R-CNN schedule and Semantic FPN, which is a relatively weak protocol; stronger schedules (e.g., 3x) and additional frameworks would better test generality.\n  evidence_anchors: [SRC-015, SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add 3x training schedule results for detection and evaluate additional segmentation frameworks (e.g., UPerNet) to strengthen the generality claim.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: The paper provides reasonably detailed training setups for classification, detection, and segmentation, including optimizers, learning rates, weight decay, epochs, input sizes, and codebases (timm, mmdetection, mmsegmentation).\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key architectural details needed for exact reproduction are deferred to an appendix that is not included in the reviewed text, specifically the per-stage channel ratios and model configurations for iFormer-S/B/L, and the paper states only that \"Code and models will be released.\"\n  evidence_anchors: [SRC-001, SRC-010]\n  confidence: 4\n  actionable_suggestion: Include the full per-stage channel-ratio configuration and model hyperparameters in the main text or supplementary material, and release code/models to enable reproduction.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper compares against a broad set of recent and relevant baselines, including CNNs (ConvNeXt, RSB-ResNet), ViTs (DeiT, Swin, Focal, CSwin, PVT), and hybrid models (CvT, CoAtNet, ViTAE, UniFormer), and discusses serial vs. parallel hybrid designs in related work.\n  evidence_anchors: [SRC-006, SRC-012, SRC-013, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most closely related parallel hybrid methods (CoaT, ViTAE, GLiT) is qualitative only; the paper does not provide a controlled head-to-head comparison under identical training settings to isolate the benefit of channel splitting and the fusion module.\n  evidence_anchors: [SRC-006]\n  confidence: 3\n  actionable_suggestion: Add a controlled comparison against CoaT/ViTAE/GLiT-style parallel mixers under the same training recipe to directly demonstrate the advantage of the proposed channel-splitting and fusion design.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Reported improvements are based on single runs without any statistical significance testing, confidence intervals, or variance reporting, so the statistical meaningfulness of small margins (e.g., 0.5-0.7% top-1) is unclear.\n  evidence_anchors: [SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds and, where feasible, apply significance tests for the key comparisons, especially for small accuracy gaps.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: The paper reports Top-1 and Top-5 accuracy, AP/AP50/AP75 for detection, and mIoU for segmentation, which are standard and appropriate metrics for the respective tasks.\n  evidence_anchors: [SRC-013, SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you provide quantitative spectral evidence (e.g., per-branch and per-stage frequency energy) that the max-pooling/depthwise-convolution branch captures high frequencies and the attention branch captures low frequencies, beyond the qualitative Fourier visualizations?\n- What are the exact per-stage channel ratios and model configurations for iFormer-S/B/L, and will code/models be released to enable reproduction?\n- How do the reported gains change under multiple random seeds, and are the small margins (e.g., 0.5-0.7% top-1) statistically significant?\n- How does iFormer compare to CoaT/ViTAE/GLiT under an identical training recipe, to isolate the contribution of channel splitting and the fusion module?\n- Do the detection/segmentation conclusions hold under stronger training schedules (e.g., 3x) and additional frameworks?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "e88c1f417b2fb7f48ff6b46c1a8b8f25573316c71b632d56fb9c15a51c1bf2a0",
+      "prompt_sha256": "9d0bbf33bc2b6fd200ec3c8b5f5656c2385f040aad4c642b1f154e6a7ac6b5bb"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Inception Transformer\nRecent studies show that transformer has strong capability of building long-range dependencies, yet is incompetent in capturing high frequencies that predominantly convey local information. To tackle this issue, we present a novel and general-purpose $\\textit{Inception Transformer}$, or $\\textit{iFormer}$ for short, that effectively learns comprehensive features with both high- and low-frequency information in visual data. Specifically,  we design an Inception mixer to explicitly graft the advantages of convolution and max-pooling for capturing the high-frequency information to transformers. Different from recent hybrid frameworks, the Inception mixer brings greater efficiency through a channel splitting mechanism to adopt parallel convolution/max-pooling path and self-attention path as high- and low-frequency mixers, while having the flexibility to model discriminative information scattered within a wide frequency range. Considering that bottom layers play more roles in capturing high-frequency details while top layers more in modeling low-frequency global information, we further introduce a frequency ramp structure, i.e., gradually decreasing the dimensions fed to the high-frequency mixer and increasing those to the low-frequency mixer, which can effectively trade-off high- and low-frequency components across different layers. We benchmark the iFormer on a series of vision tasks, and showcase that it achieves impressive performance on  image classification, COCO detection and ADE20K segmentation. For example, our iFormer-S hits the top-1 accuracy of 83.4% on ImageNet-1K, much higher than DeiT-S by 3.6%, and even slightly better than much bigger model Swin-B (83.3%) with only 1/4 parameters and 1/3 FLOPs. Code and models are released at https://github.com/sail-sg/iFormer.",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "3855ed5b63ce6a98c9e373c0a074957b0eced787fed6a9510b412ebbb8522a80",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "f325dc0f6465615c0caa053e45d69b1431cf9bd0cfbc36902b0626db5a5db887",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper proposes iFormer, a hybrid vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention with pooling/upsampling), plus a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K semantic segmentation results, with ablations on the mixer components and the channel-ratio schedule, and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The Inception mixer is clearly specified as a channel-split parallel design with explicit equations for the max-pooling, depthwise-convolution, attention, concatenation, and fusion steps, and the block formulation follows the standard pre-LN transformer pattern.\n  evidence_anchors: [SRC-008, SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The paper's central frequency claim is asserted rather than rigorously established: the high-frequency mixer is defined as max-pooling plus depthwise convolution and the low-frequency mixer as self-attention, but no quantitative frequency analysis (e.g., spectral energy ratios, band-wise measurements) is provided to justify that these operations actually separate high- and low-frequency content.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 4\n  actionable_suggestion: Add a quantitative spectral analysis (e.g., radial frequency energy distributions per branch and per stage) to substantiate the high/low-frequency attribution of each mixer, rather than relying only on qualitative Fourier visualizations.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The frequency ramp structure is motivated by an analogy to the human visual system and prior observations, but the paper does not provide a principled derivation or analysis of why the specific monotonic channel-ratio schedule is optimal beyond a three-way ablation.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 3\n  actionable_suggestion: Provide a more systematic study of the channel-ratio schedule (e.g., multiple schedules, per-stage ratios) and, if possible, an analysis linking the schedule to measured frequency content per layer.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental evaluation spans three standard vision benchmarks (ImageNet-1K classification, COCO detection/instance segmentation, ADE20K semantic segmentation) with comparisons across CNN, ViT, and hybrid baselines at multiple model scales.\n  evidence_anchors: [SRC-011, SRC-012, SRC-013, SRC-015, SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The ablation study is limited: the mixer ablation varies only three binary component combinations and the structure ablation only three channel-ratio directions, all at 100 epochs, which is insufficient to isolate the contribution of individual design choices (e.g., the fusion module, the pooling/upsampling in the attention branch).\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Expand ablations to separately test the fusion module, the attention-branch pooling/upsampling, and the max-pooling vs. depthwise-convolution branches, and report results at the full 300-epoch schedule.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: Detection and segmentation experiments use only the 1x (12-epoch) Mask R-CNN schedule and Semantic FPN, which is a relatively weak protocol; stronger schedules (e.g., 3x) and additional frameworks would better test generality.\n  evidence_anchors: [SRC-015, SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add 3x training schedule results for detection and evaluate additional segmentation frameworks (e.g., UPerNet) to strengthen the generality claim.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: The paper provides reasonably detailed training setups for classification, detection, and segmentation, including optimizers, learning rates, weight decay, epochs, input sizes, and codebases (timm, mmdetection, mmsegmentation).\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key architectural details needed for exact reproduction are deferred to an appendix that is not included in the reviewed text, specifically the per-stage channel ratios and model configurations for iFormer-S/B/L, and the paper states only that \"Code and models will be released.\"\n  evidence_anchors: [SRC-001, SRC-010]\n  confidence: 4\n  actionable_suggestion: Include the full per-stage channel-ratio configuration and model hyperparameters in the main text or supplementary material, and release code/models to enable reproduction.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper compares against a broad set of recent and relevant baselines, including CNNs (ConvNeXt, RSB-ResNet), ViTs (DeiT, Swin, Focal, CSwin, PVT), and hybrid models (CvT, CoAtNet, ViTAE, UniFormer), and discusses serial vs. parallel hybrid designs in related work.\n  evidence_anchors: [SRC-006, SRC-012, SRC-013, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most closely related parallel hybrid methods (CoaT, ViTAE, GLiT) is qualitative only; the paper does not provide a controlled head-to-head comparison under identical training settings to isolate the benefit of channel splitting and the fusion module.\n  evidence_anchors: [SRC-006]\n  confidence: 3\n  actionable_suggestion: Add a controlled comparison against CoaT/ViTAE/GLiT-style parallel mixers under the same training recipe to directly demonstrate the advantage of the proposed channel-splitting and fusion design.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: Reported improvements are based on single runs without any statistical significance testing, confidence intervals, or variance reporting, so the statistical meaningfulness of small margins (e.g., 0.5-0.7% top-1) is unclear.\n  evidence_anchors: [SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: Report mean and standard deviation over multiple seeds and, where feasible, apply significance tests for the key comparisons, especially for small accuracy gaps.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: The paper reports Top-1 and Top-5 accuracy, AP/AP50/AP75 for detection, and mIoU for segmentation, which are standard and appropriate metrics for the respective tasks.\n  evidence_anchors: [SRC-013, SRC-016, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you provide quantitative spectral evidence (e.g., per-branch and per-stage frequency energy) that the max-pooling/depthwise-convolution branch captures high frequencies and the attention branch captures low frequencies, beyond the qualitative Fourier visualizations?\n- What are the exact per-stage channel ratios and model configurations for iFormer-S/B/L, and will code/models be released to enable reproduction?\n- How do the reported gains change under multiple random seeds, and are the small margins (e.g., 0.5-0.7% top-1) statistically significant?\n- How does iFormer compare to CoaT/ViTAE/GLiT under an identical training recipe, to isolate the contribution of channel splitting and the fusion module?\n- Do the detection/segmentation conclusions hold under stronger training schedules (e.g., 3x) and additional frameworks?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "no-memory-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

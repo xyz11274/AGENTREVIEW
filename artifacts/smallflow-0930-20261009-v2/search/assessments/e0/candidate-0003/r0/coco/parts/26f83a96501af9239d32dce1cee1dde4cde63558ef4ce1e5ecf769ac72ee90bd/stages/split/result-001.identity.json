@@ -1,0 +1,583 @@
+{
+  "CUDA_VISIBLE_DEVICES": "",
+  "NO_PROXY": "127.0.0.1,localhost,::1",
+  "agentreview_file": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/__init__.py",
+  "candidate": {
+    "candidate": {
+      "candidate_id": "candidate-0003",
+      "change": "Title: Make review memory dimension-scoped, segment-granular, and bounded so guidance becomes usable\n- **Evidence-based diagnosis (from the two required cases and the provenance traces):**\n- `retrieval_hits` show similarity 0.35–0.56 and `budget_trace` shows 4 whole prior reviews injected per query (~6.9k tokens for QUAL/CLAR/SIGN/ORIG, ~4.4k for POL). The QUAL case for the GNN paper explicitly reports \"The frozen hit set contains no review of a paper on GNNs-as-gradient-flows… hits concern SPN/MPN, ViT-PTQ, differentiable quantization\" — i.e. off-domain blobs.\n- The summarizer inflated the hits to 7k–23k characters of generic cross-paper checklist, so the reviewer had to re-filter; the paper judge froze **alignment = 3** and **completeness = 3** on both `VAmkgdMztWs` and `0IywQ8uxJx` while actionability/grounding already hit 5. The memory was long but not *targeted*, so it did not raise the dimensions that were failing.\n- For QUAL/CLAR/SIGN/ORIG the probe collapses to the bare paper title (\"Graph Neural Networks as Gradient Flows\"), so retrieval is near-arbitrary and no subcategory (MET/EXP/STA/REP vs. WRT/NOT/FIG…) is conditioned — nothing tells the reader *which* dimension gap the weak score came from.\n- `write()` stores one whole-review blob with metadata `{role, topic}` only: no segment boundaries, no subcategory tag, no content dedup, no coverage signal.\n- **Memory design changes:** `write()` now splits a review into subcategory-tagged segments (taxonomy over the five frozen dimensions), dedups by content hash, embeds in a batch, and stores `{role, subcategory, topic, tags, chars}`; `read()` builds a role+subcategory-conditioned probe (not just the title), filters strictly by role, dedups by content head, prefers on-dimension MORPH tags, caps hits, and returns a bounded composed guidance block with a dimension checklist plus a static per-dimension fallback when no in-domain hit survives.\n- **Instruction changes:** the four interaction strings now require structured, correction-preserving entries; dimension-consistent retrieval; a short dimension-keyed guidance block with concrete checks/questions, preserved corrections, and source ids under a character budget; and an always-on rule that memory is guidance, never evidence about the Frozen Paper.\n- **Why it generalizes:** the schema, taxonomy, and fallbacks are keyed only to the frozen reviewer responsibilities/dimensions; no paper-specific tuning is needed, so the same write/read path transfers to any new paper, dimension, or domain.\n\n```python\n\"\"\"Dimension-scoped Review Experience memory: tagged segment writes, focused retrieval, bounded guidance.\"\"\"\n\nimport re\nfrom dataclasses import dataclass\nfrom hashlib import sha256\n\nINSTRUCTION_KNOWLEDGE_ITEM = (\n\"Store compact, self-contained Review Experience entries. Each entry keeps the \"\n\"reviewer dimension, one subcategory tag from that dimension's taxonomy, the \"\n\"polarity (strength/weakness/neutral), the reusable review claim, and any \"\n\"explicit correction separating an original erroneous claim from its fix. \"\n\"Never store a prior-paper fact as if it applied to the current paper.\"\n)\nINSTRUCTION_QUERY = (\n\"The query carries the current paper's title, abstract and reviewer dimension. \"\n\"Retrieve only dimension-consistent experience and treat it as reusable review \"\n\"practice, never as evidence about the current paper.\"\n)\nINSTRUCTION_RESPONSE = (\n\"Return a short dimension-keyed guidance block grouped by the dimension's own \"\n\"subcategories, listing concrete review checks and author questions, preserved \"\n\"corrections, and the originating REVIEW EXPERIENCE ids. Stay within the stated \"\n\"character budget and assert no prior-paper fact about the current paper.\"\n)\nALWAYS_ON_KNOWLEDGE = (\n\"Memory is guidance, not evidence: every current-paper claim and evidence anchor \"\n\"must be derived from the Frozen Paper itself.\"\n)\n\n\n@dataclass\nclass KnowledgeItem:\ntopic: str = \"\"\ncontent: str = \"\"\nreviewer_dimension: str = \"\"\n\n\n@dataclass\nclass Query:\nquery_text: str = \"\"\nreviewer_dimension: str = \"\"\n\n\ndef plan_review(toolkit, query, memory_context):\nevidence = toolkit.retrieve_current_s2(limit=5)\nselected_ids = []\nfor item in evidence:\nresult_id = str(\nitem.get(\"paperId\") or item.get(\"paper_id\") or item.get(\"id\") or \"\"\n)\nif result_id and result_id not in selected_ids:\nselected_ids.append(result_id)\nreturn {\n\"protocol\": \"evolvable-review-plan-v1\",\n\"s2_disposition\": \"use\" if selected_ids else \"consulted_no_use\",\n\"selected_s2_ids\": selected_ids,\n\"decision_label\": \"seed_always_consult_top5\",\n\"usage_instruction\": (\n\"Use selected frozen S2 evidence only for related-work context; cite its \"\n\"IDs and do not treat it as evidence for claims about the current paper.\"\n),\n\"context_order\": [\"memory\", \"s2\", \"strategy\"],\n\"review_strategy\": (\n\"Review the Frozen Paper for the assigned specialist dimension. Apply \"\n\"Memory conditionally and keep current-paper claims grounded in the paper.\"\n),\n}\n\n\nclass KnowledgeBase:\nTOP_K = 48\nMAX_HITS = 6\nMAX_SUMMARY_CHARS = 4200\nEXCERPT_CHARS = 700\nMIN_SEGMENT_CHARS = 40\nMAX_SEGMENT_CHARS = 900\n\nSUBPATTERNS = (\n(\"MET\", (\"theor\", \"proof\", \"lemma\", \"proposition\", \"theorem\", \"deriv\", \"formulat\",\n\"guarantee\", \"assumption\", \"bound\", \"identifiab\", \"condition\")),\n(\"EXP\", (\"experiment\", \"dataset\", \"ablation\", \"benchmark\", \"baseline\", \"evaluat\",\n\"hyperparam\", \"architect\", \"protocol\", \"empirical\", \"setup\")),\n(\"STA\", (\"significan\", \"confidence\", \"variance\", \"standard deviation\", \"error bar\",\n\"statistical\", \"repeated run\", \"seeds\", \"seed\")),\n(\"REP\", (\"reproduc\", \"code release\", \"released\", \"implementa\", \"data split\",\n\"license\", \"supplement\", \"configur\", \"checkpoint\", \"pseudocode\")),\n(\"CMP\", (\"compar\", \"prior work\", \"state of the art\", \"competit\", \"outperform\",\n\"baseline\")),\n(\"WRT\", (\"organiz\", \"flow\", \"readab\", \"prose\", \"grammar\", \"typograph\", \"narrati\",\n\"roadmap\", \"structure\", \"terminolog\")),\n(\"NOT\", (\"notat\", \"symbol\", \"defin\", \"index\", \"convent\", \"first use\", \"ambiguous\",\n\"equation\")),\n(\"FIG\", (\"figure\", \"caption\", \"table\", \"axis\", \"legend\", \"plot\", \"header\", \"row\",\n\"column\")),\n(\"BRD\", (\"broader\", \"generality\", \"transfer\", \"domain\", \"applica\", \"reusab\")),\n(\"DOM\", (\"real-world\", \"regime\", \"benefit\", \"condition\", \"practitioner\", \"deploy\")),\n(\"SOT\", (\"state of the art\", \"margin\", \"gain\", \"superior\", \"leading\", \"sota\",\n\"beats\")),\n(\"IMP\", (\"impact\", \"ethic\", \"fair\", \"dual-use\", \"societal\", \"risk\", \"harm\",\n\"privacy\", \"environment\", \"checklist\")),\n(\"PROB\", (\"problem\", \"task\", \"novel problem\", \"problem formulation\", \"setting\")),\n(\"MTH\", (\"method\", \"algorithm\", \"architect\", \"model\", \"design\", \"mechanism\")),\n(\"COM\", (\"combin\", \"compon\", \"integr\", \"pipeline\", \"building block\", \"rationale\")),\n(\"ANL\", (\"insight\", \"analys\", \"propert\", \"behav\", \"diagnos\", \"characteriz\",\n\"interpret\")),\n(\"NEG\", (\"negative result\", \"failure\", \"fail\", \"limitation\", \"underperform\",\n\"worse\", \"counterexample\")),\n(\"ANO\", (\"anonym\", \"double-blind\", \"identif\", \"leak\", \"author block\")),\n(\"DAT\", (\"data provenance\", \"dataset\", \"license\", \"pii\", \"consent\", \"terms of use\")),\n(\"ETH\", (\"ethic\", \"responsib\", \"misuse\", \"harm\", \"dual-use\")),\n(\"PLG\", (\"plagiar\", \"dual submission\", \"duplicat\", \"attribut\", \"prior art\")),\n)\n\nMORPH = {\n\"QUAL\": (\"MET\", \"EXP\", \"STA\", \"REP\", \"CMP\"),\n\"CLAR\": (\"WRT\", \"NOT\", \"FIG\"),\n\"SIGN\": (\"BRD\", \"DOM\", \"SOT\", \"IMP\"),\n\"ORIG\": (\"PROB\", \"MTH\", \"COM\", \"ANL\", \"EXP\", \"NEG\"),\n\"POL\": (\"ANO\", \"DAT\", \"ETH\", \"IMP\", \"PLG\"),\n}\n\nFALLBACK = {\n\"QUAL\": (\n\"check theory assumptions and necessity, experimental coverage and ablation \"\n\"isolation, statistical variance, reproducibility and release, and comparison \"\n\"breadth under matched settings\"\n),\n\"CLAR\": (\n\"check organization and roadmap, notation defined at first use, and \"\n\"self-contained figures and tables\"\n),\n\"SIGN\": (\n\"check broad relevance and transferability, domain benefit across settings, \"\n\"state-of-the-art standing with variance, and impact and dual-use\"\n),\n\"ORIG\": (\n\"check problem and method novelty beyond re-parameterization, combination \"\n\"rationale, analysis insight, new experimental resources, and negative results\"\n),\n\"POL\": (\n\"check anonymity across text and references, data provenance and licensing, \"\n\"ethics and dual-use, broader-impact checklists, and plagiarism or dual submission\"\n),\n}\n\ndef __init__(self, toolkit):\nself.toolkit = toolkit\nself.collection = toolkit.create_vector_collection(\"review_experience_v4\")\nself.seen = set()\nself.role_counts = {}\n\n@staticmethod\ndef role_of(value):\ntext = str(value or \"\").upper()\nfor name in (\"QUAL\", \"CLAR\", \"SIGN\", \"ORIG\", \"POL\"):\nif name in text:\nreturn name\nreturn text\n\ndef tags_of(self, text):\nlow = str(text or \"\").lower()\nfound = []\nfor tag, keys in self.SUBPATTERNS:\nfor key in keys:\nif key in low:\nfound.append(tag)\nbreak\nreturn found\n\ndef segments_of(self, raw_text):\ntext = str(raw_text or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\nif not text.strip():\nreturn []\njoined = []\nfor line in text.split(\"\\n\"):\nstripped = line.strip()\nif not stripped:\njoined.append(\"\\n\\n\")\nelif stripped.startswith((\"- \", \"* \", \"• \")) or re.match(r\"^\\d+[\\.\\)]\\s\", stripped) is not None:\njoined.append(\"\\n\\n\" + stripped)\nelse:\njoined.append(stripped + \" \")\nblocks = [b.strip() for b in \"\".join(joined).split(\"\\n\\n\") if b.strip()]\nsegments = []\nfor block in blocks:\nif len(block) <= self.MAX_SEGMENT_CHARS:\nsegments.append(block)\ncontinue\nchunk = \"\"\nfor sentence in re.split(r\"(?<=[.;:!?])\\s+\", block):\nif chunk and len(chunk) + len(sentence) + 1 > self.MAX_SEGMENT_CHARS:\nsegments.append(chunk.strip())\nchunk = sentence\nelse:\nchunk = (chunk + \" \" + sentence).strip()\nif chunk.strip():\nsegments.append(chunk.strip())\nreturn [s for s in segments if len(s) >= self.MIN_SEGMENT_CHARS]\n\ndef write(self, item, raw_text):\nrole = self.role_of(item.reviewer_dimension)\ntopic = str(item.topic or \"\").strip()\nsource = str(raw_text or item.content or \"\").strip()\nif not role or not source:\nreturn\nsegments = self.segments_of(source)\nif not segments:\nsegments = [source[: self.MAX_SEGMENT_CHARS]]\nentries = []\nids = []\nmetas = []\nfor segment in segments:\nbody = segment.strip()\nif not body:\ncontinue\ntags = self.tags_of(body)\ntag = tags[0] if tags else \"GEN\"\nentry = \"[REVIEW EXPERIENCE role={} subcategory={} topic={}]\\n{}\".format(\nrole, tag, topic, body\n)\nitem_id = sha256(entry.encode(\"utf-8\")).hexdigest()\nif item_id in self.seen:\ncontinue\nself.seen.add(item_id)\nentries.append(entry)\nids.append(item_id)\nmetas.append({\n\"role\": role,\n\"subcategory\": tag,\n\"topic\": topic,\n\"tags\": \",\".join(tags[:6]),\n\"chars\": len(entry),\n})\nif not entries:\nreturn\nself.collection.add(entries, self.toolkit.embed(entries), metas, ids)\nself.role_counts[role] = int(self.role_counts.get(role, 0)) + len(entries)\nself.toolkit.log(\"write_segments\", {\n\"role\": role,\n\"topic\": topic,\n\"stored\": len(entries),\n\"role_total\": self.role_counts.get(role, 0),\n})\n\ndef fallback(self, role):\nchecks = self.FALLBACK.get(\nrole, \"check general rigor and grounding in the current paper\"\n)\nreturn (\n\"[NO IN-DOMAIN REVIEW EXPERIENCE RETRIEVED]\\n\"\n\"Apply these {} dimension checks directly to the Frozen Paper and ground \"\n\"every claim in the paper itself: {}.\"\n).format(role, checks)\n\ndef compose(self, role, wants, chosen):\nheader = \"[REVIEW EXPERIENCE GUIDANCE role={} retrieved={}]\".format(\nrole, len(chosen)\n)\nrules = (\n\"Apply the entries below as reusable review practice only. Never assert a \"\n\"prior-paper fact about the current paper; derive every claim and evidence \"\n\"anchor from the Frozen Paper.\"\n)\nchecklist = \"\"\nif wants:\nchecklist = \"Coverage checklist for {} subcategories: {}.\".format(\nrole, \", \".join(wants)\n)\nentries = []\nfor row in chosen:\ntag = row[3] or \"GEN\"\nbody = row[4]\nif len(body) > self.EXCERPT_CHARS:\nbody = body[: self.EXCERPT_CHARS]\nentries.append(\"[{} | {}]\\n{}\".format(tag, row[2][:12], body))\nif not entries:\nentries = [self.fallback(role)]\nselected = self.toolkit.select_memory_entries(entries, purpose=\"context\")\nif not selected:\nselected = entries[:3]\nparts = [header, rules]\nif checklist:\nparts.append(checklist)\nparts.extend([s for s in selected if s])\nblock = \"\\n\\n\".join(parts)\nif len(block) > self.MAX_SUMMARY_CHARS:\nblock = block[: self.MAX_SUMMARY_CHARS]\nreturn block\n\ndef read(self, query):\ntext = str(query.query_text or \"\").strip()\nrole = self.role_of(query.reviewer_dimension)\nif not text and not role:\nreturn \"\"\nwants = list(self.MORPH.get(role, ()))\nprobe_bits = []\nif role:\nprobe_bits.append(\"{} reviewer dimension for the current paper.\".format(role))\nif text:\nprobe_bits.append(text[:1200])\nif wants:\nprobe_bits.append(\"Focus subcategories: {}.\".format(\", \".join(wants)))\nprobe = \" \".join(probe_bits)\nvectors = self.toolkit.embed([probe])\nif not vectors:\nreturn self.fallback(role)\nresults = self.collection.query(vectors[0], top_k=self.TOP_K)\ncandidates = []\nseen_keys = set()\nfor result in results:\nmeta = result.get(\"metadata\") or {}\nhit_role = self.role_of(meta.get(\"role\"))\nif role and hit_role and hit_role != role:\ncontinue\nbody = str(result.get(\"text\") or \"\").strip()\nif not body:\ncontinue\nkey = body[:160]\nif key in seen_keys:\ncontinue\nseen_keys.add(key)\ntag = str(meta.get(\"subcategory\") or \"\")\npreferred = 1 if (not wants or tag in wants) else 0\nscore = float(result.get(\"score\") or 0.0)\ncandidates.append((preferred, score, str(result.get(\"id\") or \"\"), tag, body))\ncandidates.sort(key=lambda row: (-row[0], -row[1]))\nchosen = candidates[: self.MAX_HITS]\nself.toolkit.log(\"retrieval_hits\", [\n{\"id\": row[2], \"score\": round(row[1], 4), \"subcategory\": row[3], \"role\": role}\nfor row in chosen\n])\nblock = self.compose(role, wants, chosen)\nself.toolkit.log(\"memory_guidance_chars\", {\"role\": role, \"chars\": len(block)})\nreturn block\n```",
+      "lineage": [
+        "seed-llm_summarizer"
+      ],
+      "parent_id": "seed-llm_summarizer",
+      "program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+        "sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+      },
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+      "reflection": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/mstar-trace.json",
+        "sha256": "50c366f18994464542de5c7614c3c2a90c5310773197d3e5e714a56ff1196edd"
+      },
+      "revision": 0,
+      "round": 3,
+      "seed": "llm_summarizer",
+      "seed_kind": "evolved"
+    },
+    "experiment_protocol_sha256": "efc09a417b0a6a3a80332a4002e9b09717387ab49b2cac7fd415d6fe704fc823",
+    "generation_identity": {
+      "host_generation_ast_sha256": "f5c96f99de153e22dadb3c863458438d369f21e4ed792100288edbe82fa8ab73",
+      "meta": {
+        "identity_version": "meta-synthesis-identity-v2",
+        "name": "Final Meta Synthesizer",
+        "output_protocol_version": "meta-synthesis-output-v2",
+        "rendering_protocol_version": "meta-opinion-markdown-v3",
+        "request_protocol_version": "meta-synthesis-request-v2",
+        "request_template_sha256": "36cb43f63ad3a9aa719135640bcf91e32a8f7ccdad75ac6a685a9c75891f8b9e",
+        "source_path": "META_SYNTHESIS_Request_v2.md",
+        "source_sha256": "21a013957565addad6c93bb5c1b9a8bf3660705f6864c1414b7ce9379835f3c0",
+        "system_prompt_sha256": "aec56065c9c9f284b6d49d1118b11784e9ea3d6ac4f60caea6ba1dca29d8710a"
+      },
+      "roles": {
+        "CLAR": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer CLAR",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+          "task_id": "CLAR"
+        },
+        "ORIG": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer ORIG",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "733a1336772475ccf90ca3ecedfc1f427d16726772c7580043af6eaddeae3ff7",
+          "task_id": "ORIG"
+        },
+        "POL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer POL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+          "task_id": "POL"
+        },
+        "QUAL": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer QUAL",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+          "task_id": "QUAL"
+        },
+        "SIGN": {
+          "identity_version": "frozen-specialist-identity-v3",
+          "name": "Reviewer SIGN",
+          "request_protocol_version": "specialist-review-request-v2",
+          "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+          "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+          "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+          "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+          "task_id": "SIGN"
+        }
+      },
+      "sources": [
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+          "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+          "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+          "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+          "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+          "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+          "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+          "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+          "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+          "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+          "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+          "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+          "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+          "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+          "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+          "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+          "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+          "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+          "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+          "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+          "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+          "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+          "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+          "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+          "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+          "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+          "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+          "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+          "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+          "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+          "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+          "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+          "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+          "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+          "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+          "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+          "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+        },
+        {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      ]
+    },
+    "memory_enabled": true,
+    "non_memory_conditions": {
+      "final_mode": "meta",
+      "frozen_s2": {},
+      "review_policy_program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/seeds/vector_search.py",
+        "sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "s2_mode": "off"
+    },
+    "role_reviews": {
+      "CLAR": [
+        {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/reviews/candidate-0003/f-FQE1fjPK/CLAR.json",
+          "sha256": "f724b6a77e724927e30576ec40862a06b42555ebe92a5fc3ac796d024ac1e78f"
+        }
+      ],
+      "ORIG": [
+        {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/reviews/candidate-0003/f-FQE1fjPK/ORIG.json",
+          "sha256": "9ab9e4bd1504e838f21b144c6e40dc60f78c1804b36d1f941980c8c081b103a0"
+        }
+      ],
+      "POL": [
+        {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/reviews/candidate-0003/f-FQE1fjPK/POL.json",
+          "sha256": "75770973a70f4115af991b55b1b501719377674bc1021a4ebaa76de1d35781c3"
+        }
+      ],
+      "QUAL": [
+        {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/reviews/candidate-0003/f-FQE1fjPK/QUAL.json",
+          "sha256": "6dc2bf8f54ce7d88c591914467f6d8e33f159d7eeeb1c0080852bb588af53800"
+        }
+      ],
+      "SIGN": [
+        {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/reviews/candidate-0003/f-FQE1fjPK/SIGN.json",
+          "sha256": "2f38aab4ed8249a8d8fed9ab2bf940901d73fd058702ae54c61c94db26227ed0"
+        }
+      ]
+    },
+    "runtime": [
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/__init__.py",
+        "sha256": "f9cec16c509ecb2f0c957c0fc90e4dba2ec84a420aafb65537085e0c8e5bcf53"
+      },
+      {
+        "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/codex_apply_patch.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "c01a5d946083872f33cf75e661b56f2f2097a43e95cbb9a93e1a16dc60b2a1e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+        "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__init__.py",
+        "sha256": "6d4c11a99ccbed2644c706446dea5f81874d7a8590fb1f9c83160e104557f5d9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__main__.py",
+        "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cli.py",
+        "sha256": "ef6e7dd3d38727d3dbb2011d6e0bde87b74e5a07dcd8a69c109e40504a5914ce"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_integrity.py",
+        "sha256": "9deef6ea8dd17eba4a011ba3868eecbd411ee84bb29fa79988e79c053b36d8f6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+        "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cohort_receipt.py",
+        "sha256": "e64d47e2ca8a6649522c6568229ab875dbffa1382df308483f3da2976f383192"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+        "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+        "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+        "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco.py",
+        "sha256": "415729f1eaf1201edceb4fa1e384b2b7db59dbaa1f8e62cffa9ed94fe593d5b0"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py",
+        "sha256": "cfffcd1097e201c78359629d1b0149fd90aa2501a9d023e210874248d9be6283"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+        "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+        "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_protocol.py",
+        "sha256": "e058a93a534a6b18607dcb3783c77c17a2bdb80409807e93156e49967bc0e42d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_report.py",
+        "sha256": "131609d6c307c4bd210264babfe61b4f15dd871ad99ee2d3203de5c8b90e4302"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+        "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/failure_policy.py",
+        "sha256": "554c6a6edd16c4b3afd66e21618e0cc3bd1089683b82a4d2cd7ef4d4709b17a6"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+        "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+        "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+        "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+        "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+        "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/model_watch.py",
+        "sha256": "adcf80a987d2650b235b2bb02a3d7bf8f60e9d191185ed7cc1401f0162d0a6c5"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+        "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_adapter.py",
+        "sha256": "b134a6c2f67d7324b382c789e2b070cd26bed2c99416616d73e35e91ab27aa04"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_prompts.py",
+        "sha256": "f0c7152b7788c700bedd22d566b9cde9c60978930f927bebf871557e0472797f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+        "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_patch.py",
+        "sha256": "4440c021877583b7097bbdac9fb37ee605918b359be9ce0c4e7892e21a5c3d23"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+        "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/reflection_budget.py",
+        "sha256": "9ebfdc530a07e1113f49fd10778e7dc606e41aaa42dc04cbe29430d5df48be2a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+        "sha256": "6859b8714088cb603d96372e63ccad13c632bcef97374f7b1e93d5ec6925ccbc"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+        "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+        "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+        "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/runtime_limits.py",
+        "sha256": "8a7de045cccf3e7cf3a9f14dde9319b48c00c0cff53b4a922e096e0bc2b1d402"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+        "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_evolution.py",
+        "sha256": "11e87c411d005128467f0bfd3bf4a95e349aec8a53ad600aff189d85b7b15275"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_experiment.py",
+        "sha256": "42f59a49e07165035420a17c1b5def88c2212fb22c3db97643f593e7eca21d2e"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_model_guard.py",
+        "sha256": "8fa575d63e2c5cf25591c14bbdd0a25c3e41d1dc4370d31a6ea5d81499c977a1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_service.py",
+        "sha256": "e715cb056f33aec20a9c9b7e577b43102b8808e04a64d8e09abde0aa0be430cd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+        "sha256": "bf701913e4b0377a8847cd5ac4239298240b4da1c44f70bafac84557825fb475"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+        "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/transport_observer.py",
+        "sha256": "d3adb0a9abd1f9be7802bf2cb2d0a352dd6f667cd05c203d3914d9dc5956fe1a"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+        "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+        "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/LICENSE",
+        "sha256": "9426c8f750a9609f9e6fb11cc4e2422e050d64fd88e2970134a265cb9939a668"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/manifest.json",
+        "sha256": "1e5c98215d5864dde937c5be96c5c7b28019eb2eb5cba2e5b093583c675f4ce9"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+        "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+        "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+        "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+        "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+        "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+        "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+        "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+        "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+        "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+      },
+      {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+        "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+      }
+    ],
+    "snapshots": {
+      "CLAR": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0003/r0/enabled/CLAR.json",
+        "sha256": "7f4397aa99e2810d79459d738181ee43cd639b600f7dbeb5bb0b231f98286e79"
+      },
+      "ORIG": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0003/r0/enabled/ORIG.json",
+        "sha256": "4210e3beafc767e4657c9be33026bb3aa4867f6a871e55b5a56c9733e7302e3f"
+      },
+      "POL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0003/r0/enabled/POL.json",
+        "sha256": "afdf10a4be13bc4ee75e9ab41682f0de28e29f1e03e85195d0d25dd0d310c347"
+      },
+      "QUAL": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0003/r0/enabled/QUAL.json",
+        "sha256": "d2042385d7e30745e9a8b3b274be69a37aef4a00b98e610c2fd95c792c99d55e"
+      },
+      "SIGN": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/memory/e0/candidate-0003/r0/enabled/SIGN.json",
+        "sha256": "a790567191907167a0e0d4d44ea9aa0cdd44704119bdd72ecf614aa6716bbcca"
+      }
+    }
+  },
+  "coco_root": "/data/xyj/shengao/CoCoReviewBench_official_2580687",
+  "credential_present": false,
+  "cwd": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/stages/split",
+  "executable": "/data/xyj/envs/coco-original/bin/python",
+  "no_proxy": "127.0.0.1,localhost,::1",
+  "observer_file": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/transport_observer.py",
+  "pid": 554903,
+  "proxies": {},
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/request.json",
+    "sha256": "92c3f3a046bca39dabfbbe6845fd97b87c41c67ddb8d6ca2713376078425d6e0"
+  },
+  "stage": "split",
+  "sys_path": [
+    "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/assessments/e0/candidate-0003/r0/coco/parts/26f83a96501af9239d32dce1cee1dde4cde63558ef4ce1e5ecf769ac72ee90bd/stages/split",
+    "/data/xyj/shengao/AgentReview_0930/AgentReview",
+    "/data/xyj/envs/env_shengao/lib/python312.zip",
+    "/data/xyj/envs/env_shengao/lib/python3.12",
+    "/data/xyj/envs/env_shengao/lib/python3.12/lib-dynload",
+    "/data/xyj/envs/coco-original/lib/python3.12/site-packages",
+    "/data/xyj/envs/env_shengao/lib/python3.12/site-packages"
+  ],
+  "worker_file": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py"
+}

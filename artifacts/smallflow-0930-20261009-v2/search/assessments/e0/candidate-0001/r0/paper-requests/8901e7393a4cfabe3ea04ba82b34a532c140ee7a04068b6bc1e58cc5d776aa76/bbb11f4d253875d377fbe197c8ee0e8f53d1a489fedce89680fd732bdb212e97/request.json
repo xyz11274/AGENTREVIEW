@@ -1,0 +1,33 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_summarizer",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "Convert the retrieved Review Experience below into reusable peer-review guidance for the CLAR dimension. The hits may come from papers on unrelated topics; extract only transferable review practice and never assert a prior-paper fact about the current paper.\nRules:\n- Group guidance under these subcategories when present: WRT, NOT, FIG.\n- Give 1-3 concrete review checks or author questions per subcategory.\n- Preserve every explicit correction, stating the original erroneous claim and the correction separately.\n- Cite the originating REVIEW EXPERIENCE ids in square brackets.\n- Keep the entire answer under 4200 characters.\n\nCurrent paper query:\nReview the clarity of the paper 'Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)'. Assess writing quality and organization, precision of terminology and key concepts (e.g., 'dichotomous data difficulty', 'trivial'/'impossible' images, decision boundary), clarity of algorithm/workflow presentations, consistency and definition of mathematical notation, and legibility/labelling of figures and tables. Provide constructive suggestions for improving exposition, notation, and visual aids.\n\nRetrieved Review Experience:\n[FIG | 8c5c1984dac9]\n[REVIEW EXPERIENCE role=CLAR subcategory=FIG topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\n- Can you improve the captions and labels of Fig. 5 and Table 2 so they are self-contained?\n\n[NOT | 086268db47e7]\n[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- Can you clarify the index convention and normalization for Π, and provide a worked example for the 'tabby' row in Table 1?\n\n[NOT | 14523889c57f]\n[REVIEW EXPERIENCE role=CLAR subcategory=NOT topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\n- Can you provide explicit pseudocode for the super-group retrieval algorithm with all inputs, outputs, and variable definitions?\n\n[FIG | b3f46f0cf454]\n[REVIEW EXPERIENCE role=CLAR subcategory=FIG topic=CLAR review of PTQ for vision transformers: writing, notation, and figure clarity]\n- Can Figure 1 be expanded to quantitatively show the attention-order change and the per-layer nuclear norms?\n\n[GEN | 2ef27096cc47]\n[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of differentiable quantization paper: writing, notation, and figure clarity]\nSOURCE REVIEW ID: 72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd ROLE: CLAR\n\n[GEN | f6f74094cd35]\n[REVIEW EXPERIENCE role=CLAR subcategory=GEN topic=CLAR review of soft-NLL hierarchical classification paper: writing, notation, and figure clarity]\nSOURCE REVIEW ID: 952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692 ROLE: CLAR",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": null
+}

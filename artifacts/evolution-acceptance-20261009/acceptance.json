@@ -1,0 +1,1396 @@
+{
+  "call_budget": {
+    "deadline_at": 1791519520.2892506,
+    "limits": {
+      "cloud": 250,
+      "local": 1500
+    },
+    "previous_deadline_at": 1791460574.8296118,
+    "resume_authorization": "Explicit user request on 2026-10-09 to restart CoCo and continue; cumulative attempt limits unchanged",
+    "source_budget": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261008/call-budget.json",
+      "sha256": "6cce8b21f135d0ef1b32cb66f3981623ed2f7d74c9f17d7e538c4dc0994428cd"
+    },
+    "used": {
+      "cloud": 189,
+      "local": 752
+    }
+  },
+  "checkpoint": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/search.json",
+    "sha256": "36ab3106604ec0fce87936774dfab002229ccc8b97c403707bdeed144cf86876"
+  },
+  "evidence": {
+    "Paper.": 3.8,
+    "assessment": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/coco/assessment.json",
+      "sha256": "551662ba1eab6b7243f3315fc824206091663ec301c464b37395ea575d7f24aa"
+    },
+    "candidate": {
+      "candidate_id": "candidate-0001",
+      "change": "Title: Replace whole-review summarization with atomized criterion cards and coverage-aware hybrid retrieval\n- Evidence: single build review per role + top-k role filter yielded one weak hit (sim 0.35–0.45) from an unrelated paper, unconditionally injected (~1.5k tokens of disclaimers); no coverage guarantee over dimension aspects → Thoroughness 1.6, judge completeness 3; empty reads returned \"\".\n- Change: atomized, tagged, weighted criterion cards written deterministically to vector+SQLite; hybrid lexical/vector retrieval with subcategory round-robin coverage; canonical dimension checklist fallback; instructions rewritten for checks-not-claims and mandatory current-paper anchoring.",
+      "lineage": [
+        "seed-llm_summarizer"
+      ],
+      "parent_id": "seed-llm_summarizer",
+      "program": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/proposals/a1-e1/program.py",
+        "sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+      },
+      "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+      "reflection": {
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/proposals/a1-e1/mstar-trace.json",
+        "sha256": "bdcfacc87de2cc04417fc46826fed22eb73b639329b30af8d31bd328b32e4f89"
+      },
+      "revision": 0,
+      "round": 1,
+      "seed": "llm_summarizer",
+      "seed_kind": "evolved"
+    },
+    "chain": [
+      {
+        "request": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/QUAL.request.json",
+          "sha256": "ae1805c38ded696e7ba56909bd3631f76d7426a74ac258c69ed4974807374ebb"
+        },
+        "retrieval": {
+          "assembly": {
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "paper_context_sha256": "08eb3e37619bd7a0d5f700cf3a73e3e488b877a9e8561c3a948bd73a3339720d",
+            "prompt_sha256": "d16f503a6f2bf5935c9b93b0c9a0fa382f083aa314a97df842006063ef85301e"
+          },
+          "memory": {
+            "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+            "budget_trace": [
+              {
+                "entries": [
+                  {
+                    "index": 0,
+                    "selected": true,
+                    "sha256": "6c0ff25605b0daaf834949367725ea6efb64775f335eb439e604b92dcc55c77a",
+                    "tokens": 122
+                  },
+                  {
+                    "index": 1,
+                    "selected": true,
+                    "sha256": "11b5f54f7ce1e66b32812d51dc4cf0777715078f57b6e2525b6401cb4ed38726",
+                    "tokens": 107
+                  },
+                  {
+                    "index": 2,
+                    "selected": true,
+                    "sha256": "3997994fed281bebf676300080666202dcdb0f57e9a995e81e30e269357886f6",
+                    "tokens": 98
+                  },
+                  {
+                    "index": 3,
+                    "selected": true,
+                    "sha256": "38d2789ca69571690c3b1d4f8f5065cba14b56c461720d7262818ae9578ed464",
+                    "tokens": 133
+                  },
+                  {
+                    "index": 4,
+                    "selected": true,
+                    "sha256": "79118b66f042ddd9ff9026993982e40f3d7ebe31fc940323767d727ab283188f",
+                    "tokens": 127
+                  },
+                  {
+                    "index": 5,
+                    "selected": true,
+                    "sha256": "0084189b9fee45151384c9a62634a393edd8a69f7302b3342b0e46ecf2b964dd",
+                    "tokens": 133
+                  },
+                  {
+                    "index": 6,
+                    "selected": true,
+                    "sha256": "712c613db39a46e57076b1550af3be43fe353f8a2def417f903725ae53d5fe4d",
+                    "tokens": 127
+                  },
+                  {
+                    "index": 7,
+                    "selected": true,
+                    "sha256": "f09b4bf794496a416cd645f9d814ba77a2677ff77933b91c2081f844bb3f59a6",
+                    "tokens": 126
+                  },
+                  {
+                    "index": 8,
+                    "selected": true,
+                    "sha256": "8314e832e266dc68c529e2abcd798e1c848861b78b890bbcd9b019e799ff3251",
+                    "tokens": 131
+                  },
+                  {
+                    "index": 9,
+                    "selected": true,
+                    "sha256": "3867507087d9ef490acc03f2bf3ee07a49166a510c8f6f342ed384b55a544a90",
+                    "tokens": 144
+                  }
+                ],
+                "limit_tokens": 1048575,
+                "purpose": "summary_input",
+                "selected_tokens": 1253
+              }
+            ],
+            "context": "**QUAL-METH**\n- Verify that the method is described completely enough for an expert to reproduce it. (canonical check, no memory)\n\n**QUAL-EVID**\n- Verify that the evidence supports each stated claim without overreach. (canonical check, no memory)\n\n**QUAL-ANAL**\n- Verify that the analysis and ablations actually justify the conclusions drawn. (canonical check, no memory)\n\n**QUAL-REPR**\n- Verify that reported results are reproducible from the stated setup, seeds and hyperparameters. (canonical check, no memory)\n\n**QUAL-GEN**\n- Verify whether the paper reports mean and standard deviation over multiple seeds and runs significance tests (e.g., paired bootstrap) for the hp@k and SG metric comparisons, since results appear to come from single training runs with no confidence intervals or significance tests and the headline \"45%/63% relative improvement\" claims lack variance estimates. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the experimental design covers two architectures (ResNet50, AlexNet), two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors, and two downstream scenarios (selective classification and zero-shot), as a reasonably broad validation of the central claim. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the core soft-NLL formulation is mathematically simple and internally consistent, replacing the one-hot target in NLL with a row-wise taxonomy-derived distribution Π, with the shrink-factor construction in Eq. 2 as a coherent way to instantiate Π. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the paper reports the full training configuration (optimizer, LR schedule, batch size, epochs, augmentation) and the exact hyperparameter grids, since it currently defers to \"the data preprocessing, training procedures, and hyperparameters as described in these papers\" without restating them and gives no code, no random seeds, no number of runs, and no exact p_thresh or l/k grid values. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the paper adds a short analysis of the loss (e.g., its gradient/calibration behavior), since it does not analyze whether soft-NLL is a proper scoring rule or what it optimizes relative to the true conditional distribution, the claim that it yields \"semantically reasonable errors\" is asserted rather than derived, and no theoretical link is given between the soft target and the hierarchical precision metric. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the related-work section is expanded and includes quantitative comparisons to recent hierarchical classification and soft-label methods, since the current discussion is thin and dated, citing Frome et al. (2013), Norouzi et al. (2013), and Rippel et al. (2015) while omitting a large body of hierarchical classification and soft-target literature, with DeViSe as the only external baseline. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether baselines such as label smoothing, hierarchical cross-entropy, and other hierarchical or soft-label losses are added, since the main comparison is only against a hard-NLL baseline trained by the authors and DeViSe, leaving the claimed advantage of soft-NLL over alternatives unestablished. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the zero-shot section is either reframed as hierarchical novelty/coarse retrieval or backed by a standard zero-shot protocol, since the model is used only to retrieve a super-group for unseen classes rather than to classify unseen classes, and no conventional zero-shot accuracy or standard ZSL baseline comparison is reported, so the \"zero shot learning\" framing overstates what is measured. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the risk-coverage guarantee is empirically validated under the modified (super-group) decision rule or explicitly stated as not holding, since the selective-classification risk control is borrowed from Geifman & El-Yaniv (2017) but the paper does not verify that the coverage/risk guarantee holds for its modified procedure that returns a super-group instead of abstaining. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether a precise pseudocode listing for the SG algorithm is provided, with all sets and tie-breaking rules defined and the exact p_thresh reported, since the super-group retrieval algorithm is under-specified: the definition of S_i(l,k) is garbled, the choice of the \"highest matching set\" and the LCA minimization are not fully formalized, and the adaptive k rule (k ≥ 5 with p_θ > p_thresh) leaves p_thresh unspecified. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]",
+            "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+            "logs": [
+              {
+                "event": "retrieval_cards",
+                "payload": {
+                  "candidates": 10,
+                  "coverage": {
+                    "QUAL-ANAL": [],
+                    "QUAL-EVID": [],
+                    "QUAL-METH": [],
+                    "QUAL-REPR": []
+                  },
+                  "max_lexical": 0.1071,
+                  "role": "QUAL",
+                  "selected": [
+                    "75aec31b198a6a97d3e50bc5472afb6f5ef82b3cd3c3b475aed85b9dfc52a92a",
+                    "2500da42b60b43f8efe5ca006906777bcf55a9d9a287a1747337dc6671b36e3a",
+                    "a98bc12ce536f66c7ff74ae448349300bcb47c4b2f81e6a7c5499eb1d02c73ca",
+                    "5aaffa31cbbba6bc0141b31fa5379ffda645d58b845386afd370076a6dcd645c",
+                    "687c99dcd7d0ea82eb5be909a00e220733493c326e521f32ee3a174271788c73",
+                    "aef950aab39332a2fd290712490514dbd0b407ddcea5b86d94c6cb97f905765f",
+                    "017c7877107a35e5ca7488672f437cde1282c99cdc95e74694a3f96df9f7ffad",
+                    "809de03e41606a2f669d50e1e2cacbcb9cf311a859d13407f1910873102173d2",
+                    "27d0c9a5a8f1c01c2f080b972b7c402f42cdcd2663d08f4ab4dd9337f42d50a6",
+                    "1a991041db46daedb3cfa4ba3d0d98328a89b66f868d42fbf26c6e83a7f5db78"
+                  ],
+                  "subcategories": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "top_similarity": 0.5391,
+                  "weak_match": false
+                }
+              },
+              {
+                "event": "checklist_output",
+                "payload": "**QUAL-METH**\n- Verify that the method is described completely enough for an expert to reproduce it. (canonical check, no memory)\n\n**QUAL-EVID**\n- Verify that the evidence supports each stated claim without overreach. (canonical check, no memory)\n\n**QUAL-ANAL**\n- Verify that the analysis and ablations actually justify the conclusions drawn. (canonical check, no memory)\n\n**QUAL-REPR**\n- Verify that reported results are reproducible from the stated setup, seeds and hyperparameters. (canonical check, no memory)\n\n**QUAL-GEN**\n- Verify whether the paper reports mean and standard deviation over multiple seeds and runs significance tests (e.g., paired bootstrap) for the hp@k and SG metric comparisons, since results appear to come from single training runs with no confidence intervals or significance tests and the headline \"45%/63% relative improvement\" claims lack variance estimates. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the experimental design covers two architectures (ResNet50, AlexNet), two evaluation families (flat hit@k and hierarchical precision@k), a hyperparameter sweep over shrink factors, and two downstream scenarios (selective classification and zero-shot), as a reasonably broad validation of the central claim. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the core soft-NLL formulation is mathematically simple and internally consistent, replacing the one-hot target in NLL with a row-wise taxonomy-derived distribution Π, with the shrink-factor construction in Eq. 2 as a coherent way to instantiate Π. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the paper reports the full training configuration (optimizer, LR schedule, batch size, epochs, augmentation) and the exact hyperparameter grids, since it currently defers to \"the data preprocessing, training procedures, and hyperparameters as described in these papers\" without restating them and gives no code, no random seeds, no number of runs, and no exact p_thresh or l/k grid values. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the paper adds a short analysis of the loss (e.g., its gradient/calibration behavior), since it does not analyze whether soft-NLL is a proper scoring rule or what it optimizes relative to the true conditional distribution, the claim that it yields \"semantically reasonable errors\" is asserted rather than derived, and no theoretical link is given between the soft target and the hierarchical precision metric. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the related-work section is expanded and includes quantitative comparisons to recent hierarchical classification and soft-label methods, since the current discussion is thin and dated, citing Frome et al. (2013), Norouzi et al. (2013), and Rippel et al. (2015) while omitting a large body of hierarchical classification and soft-target literature, with DeViSe as the only external baseline. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether baselines such as label smoothing, hierarchical cross-entropy, and other hierarchical or soft-label losses are added, since the main comparison is only against a hard-NLL baseline trained by the authors and DeViSe, leaving the claimed advantage of soft-NLL over alternatives unestablished. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the zero-shot section is either reframed as hierarchical novelty/coarse retrieval or backed by a standard zero-shot protocol, since the model is used only to retrieve a super-group for unseen classes rather than to classify unseen classes, and no conventional zero-shot accuracy or standard ZSL baseline comparison is reported, so the \"zero shot learning\" framing overstates what is measured. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether the risk-coverage guarantee is empirically validated under the modified (super-group) decision rule or explicitly stated as not holding, since the selective-classification risk control is borrowed from Geifman & El-Yaniv (2017) but the paper does not verify that the coverage/risk guarantee holds for its modified procedure that returns a super-group instead of abstaining. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]\n- Verify whether a precise pseudocode listing for the SG algorithm is provided, with all sets and tie-breaking rules defined and the exact p_thresh reported, since the super-group retrieval algorithm is under-specified: the definition of S_i(l,k) is garbled, the choice of the \"highest matching set\" and the LCA minimization are not fully formalized, and the adaptive k rule (k ≥ 5 with p_θ > p_thresh) leaves p_thresh unspecified. [e31d696fe58942308f8b9679e1b9cb8fa4420f9cc660c5a1f7c5dbc0ba436061]"
+              }
+            ],
+            "memory_contract": "complete-experience-model-capacity-v3",
+            "memory_enabled": true,
+            "memory_runtime": {
+              "build_llm_calls": 2,
+              "context_max_tokens": 1048575,
+              "max_tokens": 393216,
+              "query_mode": "instruction",
+              "read_llm_calls": 2,
+              "summary_input_max_tokens": 1048575,
+              "tokenizer": {
+                "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+                "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+              }
+            },
+            "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+            "program_version": "candidate-0001",
+            "query": {
+              "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems — evaluate technical quality: methodological soundness of the BP-inspired GNN and marginal-inference objective, experimental design and baselines for SAT and #SAT, reproducibility details, comparisons to prior neural SAT/#SAT solvers, and statistical rigor.",
+              "reviewer_dimension": "QUAL"
+            },
+            "resources": {
+              "completion_chars": 5311,
+              "completion_tokens": 0,
+              "llm_call_count": 2,
+              "llm_latency_seconds": 8.597743919119239,
+              "prompt_chars": 12175,
+              "prompt_tokens": 0,
+              "s2_call_count": 1,
+              "s2_result_count": 0
+            },
+            "seed_kind": "evolved",
+            "snapshot_id": "bb798f457da4f0fc0ade161c110b904a35a52becac7f2465053bb1f71fbee92d",
+            "tokenizer": {
+              "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+              "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            }
+          },
+          "protocol": "retrieval-provenance-v2",
+          "s2": {
+            "candidate_evidence": [],
+            "candidate_ids": [],
+            "capability_available": false,
+            "capability_manifest": {
+              "interface_version": "evolvable-review-plan-v1",
+              "memory_ast_sha256": "475407aeda6725f94e7c545ad21c883c453ec04e112dd25b1c882d449856a70f",
+              "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+              "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+            },
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "decision_label": "seed_always_consult_top5",
+            "dropped_ids": [],
+            "evidence": [],
+            "injected_ids": [],
+            "intervention": {
+              "label": "shared-frozen-off-v1",
+              "mode": "forced_off",
+              "protocol": "s2-intervention-v1"
+            },
+            "lookup_count": 1,
+            "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+            "pool_path": null,
+            "pool_sha256": null,
+            "pool_version": null,
+            "requested_limits": [
+              5
+            ],
+            "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+            "s2_disposition": "consulted_no_use",
+            "selected_ids": [],
+            "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+          }
+        },
+        "review": {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/QUAL.json",
+          "sha256": "a5cf601ab24219cb7b16e488f1ac5a1422dbd5f70d6cfe7a07a9f4b31612977a"
+        },
+        "role": "QUAL",
+        "snapshot": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/memory/e1/candidate-0001/r0/enabled/QUAL.json",
+          "sha256": "9419b4605b961d140cf16a69642416c0f5e1bb23a5696db7205a3f4347fb55d9"
+        }
+      },
+      {
+        "request": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/CLAR.request.json",
+          "sha256": "be7f21261b75846bfd9723e79efb2be76440fd1221eff41465acbeb8b1a735aa"
+        },
+        "retrieval": {
+          "assembly": {
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "paper_context_sha256": "16dec739e606d065871aaffd6ed498cfa606097094d8612e22f671a629e14ea5",
+            "prompt_sha256": "4935e064e1548ed5d04e6f585b38869bf24ea99e0529ea1b1cb529ba543778f8"
+          },
+          "memory": {
+            "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+            "budget_trace": [
+              {
+                "entries": [
+                  {
+                    "index": 0,
+                    "selected": true,
+                    "sha256": "bf66bc5e211f99c7323677b068567b9f5515427d4da58bb7d07deb7b29bed144",
+                    "tokens": 81
+                  },
+                  {
+                    "index": 1,
+                    "selected": true,
+                    "sha256": "244d9a91fee2623392faf05d42abdb9e0aa51de4108de1b5b459a3ec7b91c6a5",
+                    "tokens": 138
+                  },
+                  {
+                    "index": 2,
+                    "selected": true,
+                    "sha256": "58cd91d95795dffba89551e0c69376e770bb0b0fadf02a2d1d62c8d3e5b8149c",
+                    "tokens": 133
+                  },
+                  {
+                    "index": 3,
+                    "selected": true,
+                    "sha256": "970bda1e0eb6a84f1f4771585a45aff530c765ddb749177c916169455153744b",
+                    "tokens": 144
+                  },
+                  {
+                    "index": 4,
+                    "selected": true,
+                    "sha256": "2b398eadf7378c85be4385daf5eaf8f29d0f029136018578ec56353caa6539d8",
+                    "tokens": 159
+                  },
+                  {
+                    "index": 5,
+                    "selected": true,
+                    "sha256": "c262e60af64ff80949b4a954abfc9139c374449624ea367ec58751ebbbb8cf2e",
+                    "tokens": 138
+                  },
+                  {
+                    "index": 6,
+                    "selected": true,
+                    "sha256": "9a50cc895dd646af90ac3ca6af1c12124534e0c8e9dedd8de1fec439a6946e46",
+                    "tokens": 142
+                  },
+                  {
+                    "index": 7,
+                    "selected": true,
+                    "sha256": "343b1e3ab81f284eeebd3ec8be86f45fb6df349c5abe241c57a23b04a682f4d1",
+                    "tokens": 138
+                  }
+                ],
+                "limit_tokens": 1048575,
+                "purpose": "summary_input",
+                "selected_tokens": 1077
+              }
+            ],
+            "context": "## CLAR-ORG\n- Verify that the sections follow a coherent order that carries the reader through the argument. (canonical check, no memory)\n\n## CLAR-WRIT\n- Verify that sentences are unambiguous and terminology is used consistently throughout. (canonical check, no memory)\n\n## CLAR-FIG\n- Verify whether Figure 1 provides a concrete, easy-to-follow illustration of the super-class generation example with a small taxonomy that aids understanding of the otherwise prose-heavy algorithm. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n- Verify whether Table 2 and Table 3 use consistent column headers and model naming (e.g., fixing the \"Shirk factor\" typo and avoiding \"Model name\" rows that mix f-value notation with model indices) so cross-referencing between tables and text is easy. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n- Verify whether figures are adequately explained and legible, including Figure 2's caption and symbol-to-curve mapping, Figure 4's histogram axis labels, and Figure 5's subfigure labels (a)-(c) and \"inverted x-axis\" note. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n\n## CLAR-MOTIV\n- Verify that the motivation for each design choice is stated where the choice is made. (canonical check, no memory)",
+            "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+            "logs": [
+              {
+                "event": "retrieval_cards",
+                "payload": {
+                  "candidates": 8,
+                  "coverage": {
+                    "CLAR-FIG": [
+                      "b762f5bd128d7897f806b3decda404dbe6634812f8b1b05d49c581c49a77b396",
+                      "d9edeb335f47c1d3694c3b80bddc8f96715d5d1e2f57cfa6bece45283736654a",
+                      "175938d80c76104851214341789b5e11d7204260b76841af0ec684538e91630a"
+                    ],
+                    "CLAR-MOTIV": [],
+                    "CLAR-ORG": [],
+                    "CLAR-WRIT": []
+                  },
+                  "max_lexical": 0.0,
+                  "role": "CLAR",
+                  "selected": [
+                    "b762f5bd128d7897f806b3decda404dbe6634812f8b1b05d49c581c49a77b396",
+                    "ce0070bd0d810a4af5998700ece14f60946693be936874d854d088022f4609ac",
+                    "ae0f3e3457ebc71b791bc25d60388786eee4d1b51108e18d01b0135df982001a",
+                    "4616284dc260ef7b5fd0e294a87a3b40acb59b2bbb5b2ba7b85c85fae6c7674b",
+                    "5dcaad0a7cb8be04fe3ad40f45a8c341ca1da5604d09c4788f7e7120c4a3d02c",
+                    "ed03d0d597c83954a77a4c85898c7eb2d7d5d23a93e38e00372bdbfce50a40d6",
+                    "d9edeb335f47c1d3694c3b80bddc8f96715d5d1e2f57cfa6bece45283736654a",
+                    "175938d80c76104851214341789b5e11d7204260b76841af0ec684538e91630a"
+                  ],
+                  "subcategories": [
+                    "CLAR-FIG",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "CLAR-FIG",
+                    "CLAR-FIG"
+                  ],
+                  "top_similarity": 0.547,
+                  "weak_match": false
+                }
+              },
+              {
+                "event": "checklist_output",
+                "payload": "## CLAR-ORG\n- Verify that the sections follow a coherent order that carries the reader through the argument. (canonical check, no memory)\n\n## CLAR-WRIT\n- Verify that sentences are unambiguous and terminology is used consistently throughout. (canonical check, no memory)\n\n## CLAR-FIG\n- Verify whether Figure 1 provides a concrete, easy-to-follow illustration of the super-class generation example with a small taxonomy that aids understanding of the otherwise prose-heavy algorithm. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n- Verify whether Table 2 and Table 3 use consistent column headers and model naming (e.g., fixing the \"Shirk factor\" typo and avoiding \"Model name\" rows that mix f-value notation with model indices) so cross-referencing between tables and text is easy. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n- Verify whether figures are adequately explained and legible, including Figure 2's caption and symbol-to-curve mapping, Figure 4's histogram axis labels, and Figure 5's subfigure labels (a)-(c) and \"inverted x-axis\" note. (src dda3017fb2041188ae81fbf194a1c865ff74aae60a5cb0be64be7e8f7c237eb9)\n\n## CLAR-MOTIV\n- Verify that the motivation for each design choice is stated where the choice is made. (canonical check, no memory)"
+              }
+            ],
+            "memory_contract": "complete-experience-model-capacity-v3",
+            "memory_enabled": true,
+            "memory_runtime": {
+              "build_llm_calls": 2,
+              "context_max_tokens": 1048575,
+              "max_tokens": 393216,
+              "query_mode": "instruction",
+              "read_llm_calls": 2,
+              "summary_input_max_tokens": 1048575,
+              "tokenizer": {
+                "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+                "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+              }
+            },
+            "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+            "program_version": "candidate-0001",
+            "query": {
+              "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems",
+              "reviewer_dimension": "CLAR"
+            },
+            "resources": {
+              "completion_chars": 1425,
+              "completion_tokens": 0,
+              "llm_call_count": 2,
+              "llm_latency_seconds": 4.512323927134275,
+              "prompt_chars": 10366,
+              "prompt_tokens": 0,
+              "s2_call_count": 1,
+              "s2_result_count": 0
+            },
+            "seed_kind": "evolved",
+            "snapshot_id": "2a4f4a1bb9526df98a416a87fa8a4e47a7fee5095c2679306994e7de1994f9ef",
+            "tokenizer": {
+              "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+              "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            }
+          },
+          "protocol": "retrieval-provenance-v2",
+          "s2": {
+            "candidate_evidence": [],
+            "candidate_ids": [],
+            "capability_available": false,
+            "capability_manifest": {
+              "interface_version": "evolvable-review-plan-v1",
+              "memory_ast_sha256": "475407aeda6725f94e7c545ad21c883c453ec04e112dd25b1c882d449856a70f",
+              "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+              "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+            },
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "decision_label": "seed_always_consult_top5",
+            "dropped_ids": [],
+            "evidence": [],
+            "injected_ids": [],
+            "intervention": {
+              "label": "shared-frozen-off-v1",
+              "mode": "forced_off",
+              "protocol": "s2-intervention-v1"
+            },
+            "lookup_count": 1,
+            "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+            "pool_path": null,
+            "pool_sha256": null,
+            "pool_version": null,
+            "requested_limits": [
+              5
+            ],
+            "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+            "s2_disposition": "consulted_no_use",
+            "selected_ids": [],
+            "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+          }
+        },
+        "review": {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/CLAR.json",
+          "sha256": "a7514dd90d7ae86397425c32f22e9aa2421c1ddb667a0fbaf5ab2a4125a70ce0"
+        },
+        "role": "CLAR",
+        "snapshot": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/memory/e1/candidate-0001/r0/enabled/CLAR.json",
+          "sha256": "f5c6c3434478e039c6826c4ff34c9c516e8d5237b775c38d1a9a355e0e95e00b"
+        }
+      },
+      {
+        "request": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/SIGN.request.json",
+          "sha256": "96ec22eab2933df784700b161a840ef85e97745f405b97e21b625724f49e45ab"
+        },
+        "retrieval": {
+          "assembly": {
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "paper_context_sha256": "27b94401a3c61101d52d7e5f58ed244b17504928e71af8cdbab97a3dd003fefd",
+            "prompt_sha256": "a00973cefdba0ad4042581d05e7445d56d4db9197d70494f03446c78174d7c03"
+          },
+          "memory": {
+            "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+            "budget_trace": [
+              {
+                "entries": [
+                  {
+                    "index": 0,
+                    "selected": true,
+                    "sha256": "6f34aecdb16a5d5cd4787e7d0fb1e33c173b1d354aed9dbcdd9959b6f1d805a7",
+                    "tokens": 143
+                  },
+                  {
+                    "index": 1,
+                    "selected": true,
+                    "sha256": "6a0dbe1841cc4903467fe7ab94cbf4f248a473f0ec62b534f71322dcf59bd327",
+                    "tokens": 120
+                  },
+                  {
+                    "index": 2,
+                    "selected": true,
+                    "sha256": "a38bc3ffc503d88284938078731febaaba1a6d431c385f50564ee48291bee79a",
+                    "tokens": 91
+                  },
+                  {
+                    "index": 3,
+                    "selected": true,
+                    "sha256": "9d92cbb95488f4ff6993d3bf2e525053569f10f891371dd9065d528c0672dddb",
+                    "tokens": 132
+                  },
+                  {
+                    "index": 4,
+                    "selected": true,
+                    "sha256": "b78d1a1f0315b511c37eb69b08c7f43e5b8d2590c63e4b5daeff4661efa39cb5",
+                    "tokens": 137
+                  },
+                  {
+                    "index": 5,
+                    "selected": true,
+                    "sha256": "edaa5649074f542edecfb5aea312db01634399e976d25831af8ed6373d89f55b",
+                    "tokens": 120
+                  },
+                  {
+                    "index": 6,
+                    "selected": true,
+                    "sha256": "e72c13384bb4a1d9a2453ee464f5371e2466fad19ae409c63b97688011c84df9",
+                    "tokens": 97
+                  },
+                  {
+                    "index": 7,
+                    "selected": true,
+                    "sha256": "88c7484f6e39cd9a373e256ccc3f781fc71cd8de3e1ad7e659c1ff1aefc86275",
+                    "tokens": 126
+                  },
+                  {
+                    "index": 8,
+                    "selected": true,
+                    "sha256": "0af894527303a0f7d6ac40d479f86637ea49fe32d5de2d484b2fe5ad0c6dfb90",
+                    "tokens": 121
+                  }
+                ],
+                "limit_tokens": 1048575,
+                "purpose": "summary_input",
+                "selected_tokens": 1090
+              }
+            ],
+            "context": "**SIGN-IMPACT**\n- Verify whether the claimed impact is proportionate to the demonstrated results. (canonical check, no memory)\n\n**SIGN-SCOPE**\n- Verify whether the breadth of the contribution is bounded by the evidence shown. (canonical check, no memory)\n\n**SIGN-RELEV**\n- Verify whether the contribution addresses the problem the paper itself poses. (canonical check, no memory)\n\n**SIGN-GEN**\n- Verify whether the flat-accuracy comparison shows a small but consistent drop for soft-NLL versus hard-NLL (e.g., ResNet50 hit@1 75.7 vs 75.9, hit@5 92.0 vs 92.8), and whether statistical significance testing or variance across runs is reported for any of the headline improvements. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the selective-classification framing has clear practical value: by returning a super-class on low-confidence inputs, the method offers a risk-controlled way to provide a single, semantically meaningful answer instead of k noisy predictions, which is directly useful for real deployment. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether, for the image-classification domain, the paper demonstrates a concrete and useful capability: a single trained model that yields both competitive flat accuracy and markedly better hierarchical precision, plus a super-group retrieval procedure for hard and unseen cases. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the reported hierarchical-precision gains over hard-NLL are large and consistent across k and across two backbones (e.g., ResNet50 hp@5 0.615 vs 0.423, hp@10 0.614 vs 0.377), and whether the paper frames these as roughly 45–63% relative improvements, far exceeding the ~2–5% relative gains attributed to DeViSE. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the domain evaluation is confined to ILSVRC12 1K (plus a 2-hop ImageNet11 subset for zero-shot), so that the generality of the claimed domain benefit across other taxonomies, datasets, or modalities is not established. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the paper contains no discussion of practical or societal ramifications—such as who benefits or may be harmed by returning coarse super-classes, fairness across categories, or the environmental cost of training large backbones—despite the loss changing the nature of the errors a deployed system makes. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the paper addresses a broadly relevant problem—making large-scale visual classifiers produce semantically meaningful errors rather than treating classes as disjoint—which is of interest beyond a single application area, since the loss is model-agnostic and could be combined with any backbone. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the core idea of using a taxonomy-derived soft target is closely related to prior label-embedding and hierarchy-aware work (e.g., DeViSE, which the paper itself compares against), so that the conceptual novelty and thus the breadth of the paradigm shift is limited. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the super-group retrieval and zero-shot comparisons are presented only as curves (SG-hit vs SG-specificity) without tabulated numbers or a comparison against a broader set of strong hierarchy-aware baselines beyond hard-NLL/softmax. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]",
+            "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+            "logs": [
+              {
+                "event": "retrieval_cards",
+                "payload": {
+                  "candidates": 9,
+                  "coverage": {
+                    "SIGN-IMPACT": [],
+                    "SIGN-RELEV": [],
+                    "SIGN-SCOPE": []
+                  },
+                  "max_lexical": 0.1071,
+                  "role": "SIGN",
+                  "selected": [
+                    "14e79178179c247b8970409d0f37d67f5642e27ab0796c894ca57e1354d52deb",
+                    "ed78a10e2dccbe3bfb50e186c6ee5f366c2e542ec684862abe72583ee06b4e0d",
+                    "dadecd7ec6084d6c24d332035745f3872f42ffd15107ba96ba5170fd3504ffac",
+                    "68f7b5b5fdb8f46a1c13d1aafdf750b54548128573dadc0ded9fe11413611528",
+                    "5da3d351a229b98c853232e0128b3f403176bcdff5459c962d21aeb95ee092bd",
+                    "84e0593e856396027eb88c73ac2c3cafba0f1c2bb5a9e9c84c8bedbf78ff40f9",
+                    "67de0f8b2c5913f62cc224f31a8d1377680e367b9e356dc14dd9d8c1afd2478f",
+                    "61f593a094ac999fd0aa5ca5a90f026859304198b69e67e4c41a5ce3540ed533",
+                    "a4eb3d288bec9428e1558f6c180aa3277a79165c8fd74685a2d5a47134f6ff85"
+                  ],
+                  "subcategories": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "top_similarity": 0.4979,
+                  "weak_match": false
+                }
+              },
+              {
+                "event": "checklist_output",
+                "payload": "**SIGN-IMPACT**\n- Verify whether the claimed impact is proportionate to the demonstrated results. (canonical check, no memory)\n\n**SIGN-SCOPE**\n- Verify whether the breadth of the contribution is bounded by the evidence shown. (canonical check, no memory)\n\n**SIGN-RELEV**\n- Verify whether the contribution addresses the problem the paper itself poses. (canonical check, no memory)\n\n**SIGN-GEN**\n- Verify whether the flat-accuracy comparison shows a small but consistent drop for soft-NLL versus hard-NLL (e.g., ResNet50 hit@1 75.7 vs 75.9, hit@5 92.0 vs 92.8), and whether statistical significance testing or variance across runs is reported for any of the headline improvements. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the selective-classification framing has clear practical value: by returning a super-class on low-confidence inputs, the method offers a risk-controlled way to provide a single, semantically meaningful answer instead of k noisy predictions, which is directly useful for real deployment. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether, for the image-classification domain, the paper demonstrates a concrete and useful capability: a single trained model that yields both competitive flat accuracy and markedly better hierarchical precision, plus a super-group retrieval procedure for hard and unseen cases. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the reported hierarchical-precision gains over hard-NLL are large and consistent across k and across two backbones (e.g., ResNet50 hp@5 0.615 vs 0.423, hp@10 0.614 vs 0.377), and whether the paper frames these as roughly 45–63% relative improvements, far exceeding the ~2–5% relative gains attributed to DeViSE. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the domain evaluation is confined to ILSVRC12 1K (plus a 2-hop ImageNet11 subset for zero-shot), so that the generality of the claimed domain benefit across other taxonomies, datasets, or modalities is not established. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the paper contains no discussion of practical or societal ramifications—such as who benefits or may be harmed by returning coarse super-classes, fairness across categories, or the environmental cost of training large backbones—despite the loss changing the nature of the errors a deployed system makes. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the paper addresses a broadly relevant problem—making large-scale visual classifiers produce semantically meaningful errors rather than treating classes as disjoint—which is of interest beyond a single application area, since the loss is model-agnostic and could be combined with any backbone. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the core idea of using a taxonomy-derived soft target is closely related to prior label-embedding and hierarchy-aware work (e.g., DeViSE, which the paper itself compares against), so that the conceptual novelty and thus the breadth of the paradigm shift is limited. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]\n- Verify whether the super-group retrieval and zero-shot comparisons are presented only as curves (SG-hit vs SG-specificity) without tabulated numbers or a comparison against a broader set of strong hierarchy-aware baselines beyond hard-NLL/softmax. [src be480e842e1d1fae9751e5337a12aebe6eaeba96190a04077e8a6b01d6664f10]"
+              }
+            ],
+            "memory_contract": "complete-experience-model-capacity-v3",
+            "memory_enabled": true,
+            "memory_runtime": {
+              "build_llm_calls": 2,
+              "context_max_tokens": 1048575,
+              "max_tokens": 393216,
+              "query_mode": "instruction",
+              "read_llm_calls": 2,
+              "summary_input_max_tokens": 1048575,
+              "tokenizer": {
+                "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+                "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+              }
+            },
+            "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+            "program_version": "candidate-0001",
+            "query": {
+              "query_text": "Review the significance of NSNet: A General Neural Probabilistic Framework for Satisfiability Problems, which models SAT and #SAT as probabilistic inference using a GNN-parameterized belief propagation, performing marginal inference for SAT and Bethe approximation for #SAT, and reports competitive inference accuracy and time efficiency on multiple SAT and #SAT datasets.",
+              "reviewer_dimension": "SIGN"
+            },
+            "resources": {
+              "completion_chars": 4058,
+              "completion_tokens": 0,
+              "llm_call_count": 2,
+              "llm_latency_seconds": 6.071897123940289,
+              "prompt_chars": 10949,
+              "prompt_tokens": 0,
+              "s2_call_count": 1,
+              "s2_result_count": 0
+            },
+            "seed_kind": "evolved",
+            "snapshot_id": "20c0592beb6c64d0711f9cf455302be9bd91d9951fe774543972e061d88fabf8",
+            "tokenizer": {
+              "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+              "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            }
+          },
+          "protocol": "retrieval-provenance-v2",
+          "s2": {
+            "candidate_evidence": [],
+            "candidate_ids": [],
+            "capability_available": false,
+            "capability_manifest": {
+              "interface_version": "evolvable-review-plan-v1",
+              "memory_ast_sha256": "475407aeda6725f94e7c545ad21c883c453ec04e112dd25b1c882d449856a70f",
+              "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+              "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+            },
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "decision_label": "seed_always_consult_top5",
+            "dropped_ids": [],
+            "evidence": [],
+            "injected_ids": [],
+            "intervention": {
+              "label": "shared-frozen-off-v1",
+              "mode": "forced_off",
+              "protocol": "s2-intervention-v1"
+            },
+            "lookup_count": 1,
+            "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+            "pool_path": null,
+            "pool_sha256": null,
+            "pool_version": null,
+            "requested_limits": [
+              5
+            ],
+            "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+            "s2_disposition": "consulted_no_use",
+            "selected_ids": [],
+            "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+          }
+        },
+        "review": {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/SIGN.json",
+          "sha256": "ff9aeda85d339653cb4745e06fec3445239b3d2f9828e018b84c6962b1da5cbc"
+        },
+        "role": "SIGN",
+        "snapshot": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/memory/e1/candidate-0001/r0/enabled/SIGN.json",
+          "sha256": "cf1a4af19c60cce69df3846f431180b9bf7800be85bbc272385f1d7d8de89b0c"
+        }
+      },
+      {
+        "request": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/ORIG.request.json",
+          "sha256": "f94b6906c3a3f9c0273dcd392f8dc2047bbb626558498734afc5075f8faa32e0"
+        },
+        "retrieval": {
+          "assembly": {
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "paper_context_sha256": "8bcc12ab2fa5692d286108d69ee255e0330a11faf43da267ec0e420e52a48905",
+            "prompt_sha256": "b9ad329f6e44eee17700916b615b72ea3fddd4b53bdf6dd10cf5971a8cd57f0c"
+          },
+          "memory": {
+            "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+            "budget_trace": [
+              {
+                "entries": [
+                  {
+                    "index": 0,
+                    "selected": true,
+                    "sha256": "e19a50eb2d2cf5b29622142c8a71edc43495f866e2f1c8e71ab666491171c4de",
+                    "tokens": 128
+                  },
+                  {
+                    "index": 1,
+                    "selected": true,
+                    "sha256": "facdd5d14bee7096c67c303538aace5a4be77fbc588859a12516372580b4fe6d",
+                    "tokens": 114
+                  },
+                  {
+                    "index": 2,
+                    "selected": true,
+                    "sha256": "9fb5c0564a2dea2dfc81c18ccaa243c3d27a69756f991491edf54ebb1ddb9bfe",
+                    "tokens": 120
+                  },
+                  {
+                    "index": 3,
+                    "selected": true,
+                    "sha256": "e403a0b812b8a6c193e17b7f1cd54a5c681d738231a033053230ef51bd558e33",
+                    "tokens": 115
+                  },
+                  {
+                    "index": 4,
+                    "selected": true,
+                    "sha256": "0679bdf3665e20b926d18180f29f4f516db68abbb5ddcf3e0c7388a34b5fcd32",
+                    "tokens": 123
+                  },
+                  {
+                    "index": 5,
+                    "selected": true,
+                    "sha256": "0a083971d6f9557ad2fd024d02df08230e38083217b4ab98762bb2932b27ef77",
+                    "tokens": 120
+                  },
+                  {
+                    "index": 6,
+                    "selected": true,
+                    "sha256": "a4b4688b1ec08a262412c1b8ec6cfa9b4ed20f490cb49209a722aa06384ab22b",
+                    "tokens": 112
+                  },
+                  {
+                    "index": 7,
+                    "selected": true,
+                    "sha256": "7278cc36c57e1ad5a457c09644251609722ecad674ac05a46b9cf9e64aba9eda",
+                    "tokens": 128
+                  },
+                  {
+                    "index": 8,
+                    "selected": true,
+                    "sha256": "9e97f5ec49610ab71ab4586a470fcb3ca6ca9b34a0f46841ddffe8adf3745aec",
+                    "tokens": 132
+                  },
+                  {
+                    "index": 9,
+                    "selected": true,
+                    "sha256": "cfe7540c85b57481e6baa13b36e2748075076dff2ce23f8f9c909594f2f5ade5",
+                    "tokens": 141
+                  }
+                ],
+                "limit_tokens": 1048575,
+                "purpose": "summary_input",
+                "selected_tokens": 1240
+              }
+            ],
+            "context": "# ORIG Review Checklist\n\n## ORIG-NOVEL\nVerify that the novelty claim is explicitly distinguished from prior work. (canonical check, no memory)\n\n## ORIG-POSIT\nVerify that the paper is positioned correctly against the related literature. (canonical check, no memory)\n\n## ORIG-DIFF\nVerify that the specific technical differences from prior methods are stated. (canonical check, no memory)\n\n## ORIG-GEN\n- Verify whether the paper clarifies explicitly how soft-NLL differs from prior label-smoothing / soft-target / hierarchy-aware losses (e.g., label smoothing, hierarchical softmax, distance-based objectives). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper positions soft-NLL against existing soft-label and hierarchy-aware objectives and articulates what new capability or theoretical property the substitution yields. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper justifies why the particular combination (soft-NLL + LCA retrieval + selective wrapper) is necessary and what each component contributes. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper provides a theoretical or at least a more formal analysis connecting the soft target distribution to the expected hierarchical precision, and characterizes the accuracy/hp@k trade-off. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper includes failure cases or a critical discussion of when soft-NLL underperforms (e.g., shallow or noisy taxonomies) to strengthen the contribution. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether SG-hit and SG-specificity are reported with confidence intervals or variance across runs, and compared against additional hierarchy-aware baselines beyond hard-NLL and DeViSE. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the problem definition is sharpened by specifying what makes hierarchical selective classification a distinct task (e.g., formal objective). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper adds a clear statement of what is newly contributed by the combination of reused components. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the hyper-parameter study on the shrink factors f_d is extended into a more principled analysis (e.g., sensitivity to taxonomy depth/degree, theoretical link between f_d and the objective). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper either introduces a new benchmark/split that isolates hierarchical generalization, or clearly states that the contribution is limited. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)",
+            "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+            "logs": [
+              {
+                "event": "retrieval_cards",
+                "payload": {
+                  "candidates": 10,
+                  "coverage": {
+                    "ORIG-DIFF": [],
+                    "ORIG-NOVEL": [],
+                    "ORIG-POSIT": []
+                  },
+                  "max_lexical": 0.038,
+                  "role": "ORIG",
+                  "selected": [
+                    "58016b343a0bc89f231a46d48a27a69853dbea95ac232c8f36489b78db321592",
+                    "6734ea70cd3dde862dd21c213e2ac4c348b48ab1b1c74fa91bd4f680e8c49f97",
+                    "58fe393c2ffec53c791bf1c36558306de436fa2ab7cd7cee8a7be3134e5b6eb5",
+                    "c239bf48edc514d3b9220afd5e20b713ce14c18c2f42d50bb19f08abb259f858",
+                    "d854c0bff8a0751f7a8fa6f886267c35edf9ad2a0c609e1fd74bb3628799daa2",
+                    "c3f2cfe134fecd4917b724074a33bc123ee79cd74720d2691ee6d9adfcba03c3",
+                    "f9d67cf4bc048af2655fb8425644285643c0e349bf514976ae07be151ec5e554",
+                    "09a11af5f3c24a4558198ca3fa0dcbd64ae8aec0af874777f5c9b77f70d2e589",
+                    "cecd0fa3806404a02bef46caa5f3dd7c6029eba99bbbdf9976c307d554c0bde2",
+                    "91fb7d653d64820645de19020424e3187dbc88d2b3028c045683682a62b151c4"
+                  ],
+                  "subcategories": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "top_similarity": 0.4704,
+                  "weak_match": false
+                }
+              },
+              {
+                "event": "checklist_output",
+                "payload": "# ORIG Review Checklist\n\n## ORIG-NOVEL\nVerify that the novelty claim is explicitly distinguished from prior work. (canonical check, no memory)\n\n## ORIG-POSIT\nVerify that the paper is positioned correctly against the related literature. (canonical check, no memory)\n\n## ORIG-DIFF\nVerify that the specific technical differences from prior methods are stated. (canonical check, no memory)\n\n## ORIG-GEN\n- Verify whether the paper clarifies explicitly how soft-NLL differs from prior label-smoothing / soft-target / hierarchy-aware losses (e.g., label smoothing, hierarchical softmax, distance-based objectives). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper positions soft-NLL against existing soft-label and hierarchy-aware objectives and articulates what new capability or theoretical property the substitution yields. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper justifies why the particular combination (soft-NLL + LCA retrieval + selective wrapper) is necessary and what each component contributes. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper provides a theoretical or at least a more formal analysis connecting the soft target distribution to the expected hierarchical precision, and characterizes the accuracy/hp@k trade-off. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper includes failure cases or a critical discussion of when soft-NLL underperforms (e.g., shallow or noisy taxonomies) to strengthen the contribution. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether SG-hit and SG-specificity are reported with confidence intervals or variance across runs, and compared against additional hierarchy-aware baselines beyond hard-NLL and DeViSE. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the problem definition is sharpened by specifying what makes hierarchical selective classification a distinct task (e.g., formal objective). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper adds a clear statement of what is newly contributed by the combination of reused components. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the hyper-parameter study on the shrink factors f_d is extended into a more principled analysis (e.g., sensitivity to taxonomy depth/degree, theoretical link between f_d and the objective). (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)\n- Verify whether the paper either introduces a new benchmark/split that isolates hierarchical generalization, or clearly states that the contribution is limited. (8dadac4c584e458cd4905843b2ce01c47f6e4423ca556e0ee165cfba8c24abc6)"
+              }
+            ],
+            "memory_contract": "complete-experience-model-capacity-v3",
+            "memory_enabled": true,
+            "memory_runtime": {
+              "build_llm_calls": 2,
+              "context_max_tokens": 1048575,
+              "max_tokens": 393216,
+              "query_mode": "instruction",
+              "read_llm_calls": 2,
+              "summary_input_max_tokens": 1048575,
+              "tokenizer": {
+                "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+                "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+              }
+            },
+            "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+            "program_version": "candidate-0001",
+            "query": {
+              "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems. We present the Neural Satisfiability Network (NSNet), a general neural framework that models satisfiability problems as probabilistic inference and meanwhile exhibits proper explainability. Inspired by the Belief Propagation (BP), NSNet uses a novel graph neural network (GNN) to parameterize BP in the latent space, where its hidden representations maintain the same probabilistic interpretation as BP. NSNet can be flexibly configured to solve both SAT and #SAT problems by applying different learning objectives. For SAT, instead of directly predicting a satisfying assignment, NSNet performs marginal inference among all satisfying solutions, which we empirically find is more feasible for neural networks to learn. With the estimated marginals, a satisfying assignment can be efficiently generated by rounding and executing a stochastic local search. For #SAT, NSNet performs approximate model counting by learning the Bethe approximation of the partition function. Our evaluations show that NSNet achieves competitive results in terms of inference accuracy and time efficiency on multiple SAT and #SAT datasets.",
+              "reviewer_dimension": "ORIG"
+            },
+            "resources": {
+              "completion_chars": 4100,
+              "completion_tokens": 0,
+              "llm_call_count": 2,
+              "llm_latency_seconds": 6.300473228096962,
+              "prompt_chars": 12745,
+              "prompt_tokens": 0,
+              "s2_call_count": 1,
+              "s2_result_count": 0
+            },
+            "seed_kind": "evolved",
+            "snapshot_id": "740647650d18b1a3a5ca1be8123971f418d7b01ec93c0c91a13d383d2be8b10e",
+            "tokenizer": {
+              "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+              "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            }
+          },
+          "protocol": "retrieval-provenance-v2",
+          "s2": {
+            "candidate_evidence": [],
+            "candidate_ids": [],
+            "capability_available": false,
+            "capability_manifest": {
+              "interface_version": "evolvable-review-plan-v1",
+              "memory_ast_sha256": "475407aeda6725f94e7c545ad21c883c453ec04e112dd25b1c882d449856a70f",
+              "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+              "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+            },
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "decision_label": "seed_always_consult_top5",
+            "dropped_ids": [],
+            "evidence": [],
+            "injected_ids": [],
+            "intervention": {
+              "label": "shared-frozen-off-v1",
+              "mode": "forced_off",
+              "protocol": "s2-intervention-v1"
+            },
+            "lookup_count": 1,
+            "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+            "pool_path": null,
+            "pool_sha256": null,
+            "pool_version": null,
+            "requested_limits": [
+              5
+            ],
+            "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+            "s2_disposition": "consulted_no_use",
+            "selected_ids": [],
+            "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+          }
+        },
+        "review": {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/ORIG.json",
+          "sha256": "9b7f2d4fc254a5c541259c0998159980e1265b7141bafca83dacb2ecc8c04b8b"
+        },
+        "role": "ORIG",
+        "snapshot": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/memory/e1/candidate-0001/r0/enabled/ORIG.json",
+          "sha256": "b062c1fee88221156eb85ed48465e0a4493d573fcd3b0e9fdff71a782251d442"
+        }
+      },
+      {
+        "request": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/POL.request.json",
+          "sha256": "9e4b1087035575b6de246615f18d9a719a1bc1de62ba200d0f498265eb9b0122"
+        },
+        "retrieval": {
+          "assembly": {
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "paper_context_sha256": "9316f1fdef6fb2b4dca289c3d92ae850a032ad493fb9f0ca3674d0423b763281",
+            "prompt_sha256": "8ba3bdfb9e67c9a93e81c199e2882ffa2244c345c42bb10dd8653681c8ba5134"
+          },
+          "memory": {
+            "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+            "budget_trace": [
+              {
+                "entries": [
+                  {
+                    "index": 0,
+                    "selected": true,
+                    "sha256": "fd03b388864a4ee7616b89a252c9adc1ecbe60b05f9812df6f66cff1523ac1cb",
+                    "tokens": 118
+                  },
+                  {
+                    "index": 1,
+                    "selected": true,
+                    "sha256": "f89fbe904732890d20f59c357e940e50483c1a352ed293558a6a373514f07457",
+                    "tokens": 150
+                  },
+                  {
+                    "index": 2,
+                    "selected": true,
+                    "sha256": "3c72caf851a962093acfcbb947bdf70e5d41faeddef16855c9eb854ac1f41290",
+                    "tokens": 84
+                  },
+                  {
+                    "index": 3,
+                    "selected": true,
+                    "sha256": "774316c3853670d536d7847ba54bf72cb9975cf311c682e459b6b39c86a78a0b",
+                    "tokens": 130
+                  },
+                  {
+                    "index": 4,
+                    "selected": true,
+                    "sha256": "a038558aa5583defbd553dd57a615847dc054b1695cd5aa62c1451017b9aee33",
+                    "tokens": 124
+                  },
+                  {
+                    "index": 5,
+                    "selected": true,
+                    "sha256": "0711f467a5f6e17f0a5176d8343bbd70ba0b9bbc5390112153410686259bb70b",
+                    "tokens": 130
+                  },
+                  {
+                    "index": 6,
+                    "selected": true,
+                    "sha256": "041cb92d79a0404037cefa6a76c233934084ace088fa2098f105d913d6804a2f",
+                    "tokens": 87
+                  },
+                  {
+                    "index": 7,
+                    "selected": true,
+                    "sha256": "79d13f43b9175bf52897f2ff20facd4d66e9129e2872b97456494a504aa1c280",
+                    "tokens": 110
+                  },
+                  {
+                    "index": 8,
+                    "selected": true,
+                    "sha256": "dd1e5dfc8c37f53bf1c454bf4b071db4c1e0276a77e758c5c6a8d752c671d6ea",
+                    "tokens": 77
+                  }
+                ],
+                "limit_tokens": 1048575,
+                "purpose": "summary_input",
+                "selected_tokens": 1012
+              }
+            ],
+            "context": "## POL-ETHIC\n- Verify whether ethical considerations, risks and potential harms are addressed. (canonical check, no memory)\n\n## POL-REPRO\n- Verify whether the artifacts, code or data needed for reproduction are described and released. (canonical check, no memory)\n\n## POL-LIMIT\n- Verify whether limitations and negative findings are reported honestly rather than buried. (canonical check, no memory)\n\n## POL-DATA\n- Verify whether data handling, licensing, consent and privacy are described. (canonical check, no memory)",
+            "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+            "logs": [
+              {
+                "event": "retrieval_cards",
+                "payload": {
+                  "candidates": 9,
+                  "coverage": {
+                    "POL-DATA": [],
+                    "POL-ETHIC": [],
+                    "POL-LIMIT": [],
+                    "POL-REPRO": []
+                  },
+                  "max_lexical": 0.0,
+                  "role": "POL",
+                  "selected": [
+                    "1dd35f74ac3c1661055a07027dafcc43d49be502de0f0cf863e86bb8c3d71a7e",
+                    "e01713a7b60101e5a1767e56b4aeda821ca90f9c7c0dabfaef92e894b8affac5",
+                    "a807d5fae446dc0955ca18dbcb5e08928bd9799a3a5762c0124312d2b3d860b1",
+                    "0b08b0071d9d8269fb9dbe7c3c46b8d702cf7e363b06b14e971fd764963fa3a6",
+                    "db12313e57aa291e03a7c405e3e652eb5e92ec59f1c030bd63a1430a49e56b8e",
+                    "e84284e6c3a64f885c8d3a9fe597afae504c7e5d0f87c883b2dcb8fafa7e2886",
+                    "748c4ad5681db15d72119a0ac400a2c337a4a13465d809f0e76dc012161cbcec",
+                    "e377ca3cc0c5a07d91214984966b47f4407ff0b1677d5761cf787cff5a586609",
+                    "d09be683d18d51ca4fffa23e8b35afd904730dab6b376be49b6f92de757b2810"
+                  ],
+                  "subcategories": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "top_similarity": 0.5484,
+                  "weak_match": false
+                }
+              },
+              {
+                "event": "checklist_output",
+                "payload": "## POL-ETHIC\n- Verify whether ethical considerations, risks and potential harms are addressed. (canonical check, no memory)\n\n## POL-REPRO\n- Verify whether the artifacts, code or data needed for reproduction are described and released. (canonical check, no memory)\n\n## POL-LIMIT\n- Verify whether limitations and negative findings are reported honestly rather than buried. (canonical check, no memory)\n\n## POL-DATA\n- Verify whether data handling, licensing, consent and privacy are described. (canonical check, no memory)"
+              }
+            ],
+            "memory_contract": "complete-experience-model-capacity-v3",
+            "memory_enabled": true,
+            "memory_runtime": {
+              "build_llm_calls": 2,
+              "context_max_tokens": 1048575,
+              "max_tokens": 393216,
+              "query_mode": "instruction",
+              "read_llm_calls": 2,
+              "summary_input_max_tokens": 1048575,
+              "tokenizer": {
+                "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+                "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+              }
+            },
+            "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117",
+            "program_version": "candidate-0001",
+            "query": {
+              "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems",
+              "reviewer_dimension": "POL"
+            },
+            "resources": {
+              "completion_chars": 641,
+              "completion_tokens": 0,
+              "llm_call_count": 2,
+              "llm_latency_seconds": 2.5289576053619385,
+              "prompt_chars": 10852,
+              "prompt_tokens": 0,
+              "s2_call_count": 1,
+              "s2_result_count": 0
+            },
+            "seed_kind": "evolved",
+            "snapshot_id": "df9eda2e594f1e5118f2a1d19d7ec247fcd3e50c2884889f0e2d04763b371992",
+            "tokenizer": {
+              "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+              "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            }
+          },
+          "protocol": "retrieval-provenance-v2",
+          "s2": {
+            "candidate_evidence": [],
+            "candidate_ids": [],
+            "capability_available": false,
+            "capability_manifest": {
+              "interface_version": "evolvable-review-plan-v1",
+              "memory_ast_sha256": "475407aeda6725f94e7c545ad21c883c453ec04e112dd25b1c882d449856a70f",
+              "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+              "program_sha256": "8053379d3543eed5f5ab28ca76228e2752746ae7333086386c7be45b75370117"
+            },
+            "context_order": [
+              "memory",
+              "s2",
+              "strategy"
+            ],
+            "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "decision_label": "seed_always_consult_top5",
+            "dropped_ids": [],
+            "evidence": [],
+            "injected_ids": [],
+            "intervention": {
+              "label": "shared-frozen-off-v1",
+              "mode": "forced_off",
+              "protocol": "s2-intervention-v1"
+            },
+            "lookup_count": 1,
+            "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+            "pool_path": null,
+            "pool_sha256": null,
+            "pool_version": null,
+            "requested_limits": [
+              5
+            ],
+            "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+            "s2_disposition": "consulted_no_use",
+            "selected_ids": [],
+            "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+          }
+        },
+        "review": {
+          "paper_id": "f-FQE1fjPK",
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/reviews/candidate-0001/f-FQE1fjPK/POL.json",
+          "sha256": "764a945db0c8cbecfdab659f7ab452e11246a77278bf7bb92407258ed79cc1ba"
+        },
+        "role": "POL",
+        "snapshot": {
+          "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/memory/e1/candidate-0001/r0/enabled/POL.json",
+          "sha256": "6283d9c0e179299feb4f2fb14a4250936175401e6789924bdcf0a59d084a1f27"
+        }
+      }
+    ],
+    "final_reviews": [
+      {
+        "paper_id": "f-FQE1fjPK",
+        "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/assessments/e1/candidate-0001/r0/final_reviews/candidate-0001/f-FQE1fjPK.json",
+        "sha256": "248054267e0f48647fc4e32be9588c4096c5bd4de69346361738e3699fe56f73"
+      }
+    ],
+    "winner": {
+      "path": "/data/xyj/shengao/AgentReview_0930/artifacts/evolution-acceptance-20261009/search/winner.json",
+      "sha256": "0a910a0463e4b9d8d56a783fa3f53ade3470dde93254d0d17d75258c8d5d13bd"
+    }
+  },
+  "finished_at": 1791516020.5688016,
+  "interruption_recovered": true,
+  "protocol": {
+    "path": "/data/xyj/shengao/AgentReview_0930/config/0930-runtime-20261008/acceptance.recovery-20261009.frozen.json",
+    "sha256": "fe781f6a2259d62edfe5d9b33742efddfafbf0bb770e43595ac013eac2e0df46"
+  },
+  "replay_zero_http_calls": true,
+  "runtime": [
+    {
+      "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/__init__.py",
+      "sha256": "f9cec16c509ecb2f0c957c0fc90e4dba2ec84a420aafb65537085e0c8e5bcf53"
+    },
+    {
+      "path": "/data/xyj/envs/coco-original/lib/python3.12/site-packages/codex_apply_patch/codex_apply_patch.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "c01a5d946083872f33cf75e661b56f2f2097a43e95cbb9a93e1a16dc60b2a1e7"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/paper_context.py",
+      "sha256": "5d1e26b9046b305aa455ac0adb89d4cfa1ff67a3aa4829702adb5c3da82dbe90"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__init__.py",
+      "sha256": "6d4c11a99ccbed2644c706446dea5f81874d7a8590fb1f9c83160e104557f5d9"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cli.py",
+      "sha256": "ef6e7dd3d38727d3dbb2011d6e0bde87b74e5a07dcd8a69c109e40504a5914ce"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_integrity.py",
+      "sha256": "b51836c3dcb3c8fcf4a99ed35a2ad7155daed9b2953c7e4ee40ce2a9d837e034"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/coco_native.py",
+      "sha256": "577b2154d175df39dae6b98df3cecc3425a3a5edb8889fb270ed4c561dc60166"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/cohort_receipt.py",
+      "sha256": "e64d47e2ca8a6649522c6568229ab875dbffa1382df308483f3da2976f383192"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/config.py",
+      "sha256": "4674e565fa4e2a37d6e48841b0d7cb5cb1cd47538993c74ce2394869f02a35e9"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/constants.py",
+      "sha256": "04e02341ef4e03ec49d7c94fc8132436d901d6b8dac181c35f6b278d6eeb9491"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/data.py",
+      "sha256": "8b37268f17ed4804de7b63937032f898e94cbd9eb267011591d8b01d95446b99"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco.py",
+      "sha256": "6849bf81a4dc83b9accade0a165e85e861fc9255614e434ef15e6903c53f83a5"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/development_coco_worker.py",
+      "sha256": "108dfc860b3e906d7b15accc31bbc404852a0c4a3fb86250c7e09706d9a03357"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/embedding.py",
+      "sha256": "9af763bc8b8e1b9637519a0cfbec4fbac03ac9399325db2c9cd260a3031b44e3"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/execution_telemetry.py",
+      "sha256": "9f3eb714c5ca1bc5f9db1be0847f81abb452e2c5d44cde4ccf4fca790653c393"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_protocol.py",
+      "sha256": "e058a93a534a6b18607dcb3783c77c17a2bdb80409807e93156e49967bc0e42d"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_report.py",
+      "sha256": "131609d6c307c4bd210264babfe61b4f15dd871ad99ee2d3203de5c8b90e4302"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/experiment_requests.py",
+      "sha256": "afd785da22957e4c675ec0cb46fba49604fe71377d432d487137ddd63e994338"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/failure_policy.py",
+      "sha256": "554c6a6edd16c4b3afd66e21618e0cc3bd1089683b82a4d2cd7ef4d4709b17a6"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/io.py",
+      "sha256": "2b4417cc43acb9a528f5c643fbb41d4660ce7ecbe8ff3f398c41c46cd0449b28"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/llm.py",
+      "sha256": "91a564e380ab0623a9311f68985083cc641c0ffe8dafd84d9a778a6530ea024d"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/local_service.py",
+      "sha256": "32820f7554dd7fba58fd65e919a28a5bc18312c653ffbf1bde6469ed8edcf444"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/memory.py",
+      "sha256": "21b7f1a6fde5c84160d9ea0f540c99c1db1af0f807649d52007ed74f7c3dbbbc"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/meta.py",
+      "sha256": "b692acc5320c1234d3f1d811dd091745198c87ac93ef09715d2424eda52ca9e7"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/model_watch.py",
+      "sha256": "adcf80a987d2650b235b2bb02a3d7bf8f60e9d191185ed7cc1401f0162d0a6c5"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/models.py",
+      "sha256": "5ee33b4feb3105a60582f8d148771c7ffb439186f875aebaa489e99f3c4a19a7"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_adapter.py",
+      "sha256": "2ba01f6f0fec11241e834c61a111937ca0c874ecd1fd1c28c74039aea72d03b0"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/mstar_prompts.py",
+      "sha256": "28628cb44edd79f694d63cb04db8ad70d688961fb38a4bef5c4b1295b5e67e70"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_checks.py",
+      "sha256": "734ac69565b4deb199671fe6c101f1edbbe49d2915bfe1f9aa9f45ab3242f3e7"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_patch.py",
+      "sha256": "4440c021877583b7097bbdac9fb37ee605918b359be9ce0c4e7892e21a5c3d23"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/program_validation.py",
+      "sha256": "dfe3c834f3c8f02d009f396e91a258bb913ac70b8fff486c6d5d6e173a976d2f"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/reflection_budget.py",
+      "sha256": "9ebfdc530a07e1113f49fd10778e7dc606e41aaa42dc04cbe29430d5df48be2a"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/request_admission.py",
+      "sha256": "8bcc1c1afa1ddb09974435bdb7c6bad24611d2bf5a3f8382e350615eb68eba3b"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/retry.py",
+      "sha256": "c05c92be5810bc4437f0a3476dfed2b690186efd845fa59a29c6fddda3b7ba61"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review.py",
+      "sha256": "cf83e669e5c42bb7381d1f3e34d43740c040754bec13f7887477c46caddc66fd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/review_preparation.py",
+      "sha256": "da14d4d4fa97f5d060749d97f53dc86f6c606b2dfdf6d9e1da43d66a318cdb03"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/s2.py",
+      "sha256": "649937f9593a83697a0db94bf4f9446140eb69bdf5a65142c2930b2ae4d2607d"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_evolution.py",
+      "sha256": "11e87c411d005128467f0bfd3bf4a95e349aec8a53ad600aff189d85b7b15275"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/shared_experiment.py",
+      "sha256": "0b918a5b92a9b05a67cc88cefc703eeefda3ba806c6d4035a261b0cb95b4e491"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_model_guard.py",
+      "sha256": "8fa575d63e2c5cf25591c14bbdd0a25c3e41d1dc4370d31a6ea5d81499c977a1"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/ssh_service.py",
+      "sha256": "e715cb056f33aec20a9c9b7e577b43102b8808e04a64d8e09abde0aa0be430cd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/streaming.py",
+      "sha256": "f17770ac5592b3d66ceca98416ced9cc6fb060f48c387171c288c2e08eb34636"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/token_accounting.py",
+      "sha256": "bc6b75f41c9ec8c09720794d243775940be770b8a61a7169f1e85843cfc16c81"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/transport_observer.py",
+      "sha256": "10e0f38fec99d3b62f524295c054e769e79780b5b47d953d6ccdff49a6dab3f4"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/README.md",
+      "sha256": "9690ad04ec2b58079d1461217cb124e3398e65d78af3da5e78fe0e040cbfd465"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/encoding.py",
+      "sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/LICENSE",
+      "sha256": "9426c8f750a9609f9e6fb11cc4e2422e050d64fd88e2970134a265cb9939a668"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/mstar/manifest.json",
+      "sha256": "1e5c98215d5864dde937c5be96c5c7b28019eb2eb5cba2e5b093583c675f4ce9"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_identity.py",
+      "sha256": "bab51f6bd7cac8a8bf63c8e19d75446091730e8c61ce4730be3a76aed1d0e478"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/__init__.py",
+      "sha256": "e8be309af3f0cc8dbaaad46506b2942d11a1997fea5a99d87895a491a0c017c8"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/memory_budget.py",
+      "sha256": "f512fdc7f8bfac0f09570e64e070d81cbd4b19a15f975610dae11ec0bb764e06"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox.py",
+      "sha256": "7faed9ecefd7107f9982ca0e25ef85976e262d514dee3b0a409e6b6b84b677bd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/sandbox_worker.py",
+      "sha256": "ee80311d9c3702434c06705d5638fb988e6d2f4dcf447f3bf8fb183a1ec21277"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/task_agent.py",
+      "sha256": "60585e95f240cb6878bc76c12e5c359b4aae3ecdb48d38a025cb7600a4cd0667"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/tasks.py",
+      "sha256": "2f1fa7b58c64bdd1c5165af32c534d6b81af6146f33074ec187074930553a30c"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/reviewer_runtime/toolkit.py",
+      "sha256": "6e6c89b2f2d3020c7fcbffec18c16d6c53bb72d8d861fd2f112d97fabe9590dd"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/source_map.py",
+      "sha256": "ce9e9dba468289f198d63895aaaaa4192c0a24b1618f031ee3700f8434fc74ba"
+    },
+    {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/memory_evolution/embedding_adapter.py",
+      "sha256": "617f9ba2fd7e87e391b7154e18706d003b046075e02456da676cc07661949773"
+    }
+  ],
+  "sealed_test_opened": false,
+  "started_at": 1791512330.879258,
+  "status": "complete"
+}

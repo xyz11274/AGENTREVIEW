@@ -1,0 +1,206 @@
+{
+  "created_at": "2026-10-09T07:46:46.615874+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "a4a81a653e9287be1f8ba23cec40f65f5aa1f4da80301fe04095e31d64c00b77",
+    "request_sha256": "0e279b8e9ddc1d80d7cc9000c6971eabeceb8c53ace4a47417215479c14b02e0",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "e6c7358a26b66c13a4dc4b50998d67dce669a4f3a0a80712b23b5314f4025e41",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-experience_learner",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper argues that ImageNet (and other datasets) exhibit \"dichotomous data difficulty\" (DDD): most validation images are either classified correctly by all models (\"trivial\") or incorrectly by all models (\"impossible\"), which masks genuine differences between models. The authors train many ResNet-18 variants and compare SOTA models, analyze per-epoch/per-image decisions, subsample trivial/impossible images to reveal model differences, and run a human psychophysical experiment showing humans can predict which images are hard for CNNs. The core contributions are empirical and conceptual rather than algorithmic.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear narrative arc (motivating game in Figure 1 → controlled study → SOTA generalization → subsampling intervention → human experiment → discussion), and the central concept DDD is defined and reused consistently.\n  evidence_anchors: [SRC-001, SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The title contains a typo (\"TIVIAL\" instead of \"TRIVIAL\"), which is a visible surface error in the most prominent element of the paper.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: Correct the title spelling to \"TRIVIAL OR IMPOSSIBLE\".\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The \"trivial\"/\"impossible\" definitions are not stated with a single precise, consistent threshold: the abstract and Section 3.2 use \"all except one model\" for the SOTA analysis, while Section 3.1 uses \"all models\" for the ResNet-18 variants, and the abstract's 46.0%/11.5% figures are tied to the looser criterion without flagging the change.\n  evidence_anchors: [SRC-012, SRC-010]\n  confidence: 4\n  actionable_suggestion: State the exact criterion for \"trivial\"/\"impossible\" once (e.g., \"correct for all N models\" vs. \"all but one\") and use it consistently, or explicitly note where the criterion differs and why.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Methods section is thin on reproducible protocol details: the ResNet-18 variant conditions are deferred to Appendix A.1, and the exact set of varied parameters, learning-rate schedule, and per-condition model counts are not fully specified in the main text.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a compact table in the main text enumerating each condition (architecture, optimizer, LR, batch size, seed, data order, etc.) with the number of models trained per condition.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The key behavioral metric is clearly defined at first use: error consistency (κ) is explained with the sign conventions (κ>0 systematic agreement, κ=0 chance, κ<0 systematic disagreement) and attributed to Cohen (1960).\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The Gaussian-noise dataset description mixes notation and prose ambiguously: \"The i-th class has a mean of 128 and a standard deviation of σ = i,\" which makes the class-identifying statistic depend on the class index in a way that is easy to misread and is not tied to a formal definition.\n  evidence_anchors: [SRC-007]\n  confidence: 3\n  actionable_suggestion: Rewrite as an explicit generative equation, e.g., x ~ N(128, i²) for class i, and state the number of classes and samples in a small table.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The binomial reference distribution in Figure 2 is invoked to contextualize DDD but its parameters (number of models, assumed per-image difficulty) are not given in the main text, so the reader cannot reconstruct the green curve.\n  evidence_anchors: [SRC-003, SRC-011]\n  confidence: 3\n  actionable_suggestion: State the binomial parameters (n = number of models, p = mean accuracy) in the Figure 2 caption or the surrounding text.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 4 and Figure 5 are effective visual aids: the epoch-by-image decision matrices with a clear blue/white and light-to-dark-red encoding, plus ordering by mean accuracy, make the DDD phenomenon immediately legible.\n  evidence_anchors: [SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 6's caption is confusing and appears to invert the panel description: it labels the \"right panel\" as the original ImageNet test-set and the \"left panel\" as the trivial/impossible images, while the embedded sub-caption reads \"Subsampling: Only in-between images,\" creating ambiguity about which panel shows which condition.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Rewrite the Figure 6 caption so each panel (a/b, left/right) is unambiguously mapped to its condition, and align the sub-caption text with the described panels.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is incomplete: it states the mean over models is plotted in black but does not define the individual points, the x-axis condition ordering, or the error bars/uncertainty, limiting standalone interpretability.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define each plotted element (points, black mean, any error bars) and the condition labels on the axis.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Several figures referenced for key claims (Figures 7, 9–14) are appendix-only, and the main text cites them for substantive results (RSA, VGG/DenseNet, swapped-label percentages, CIFAR-100 DDD) without summarizing the quantitative outcome in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add one-sentence quantitative summaries in the main text for each appendix figure that carries a main claim, so the argument is self-contained.\n\nKey questions for the authors:\n- What is the exact, single criterion used to label an image \"trivial\" or \"impossible,\" and why does it differ between the ResNet-18 analysis (\"all models\") and the SOTA analysis (\"all except one model\")?\n- What are the parameters of the binomial reference distribution shown in Figure 2, and can the green curve be reproduced from the main text alone?\n- Can the full set of ResNet-18 variant conditions and their per-condition model counts be provided in the main text rather than only in Appendix A.1?\n- In Figure 6, which panel corresponds to the original test set and which to the trivial/impossible subsample, and how should the \"Only in-between images\" sub-caption be reconciled with the caption text?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "04eddbfb1debc3074ffdb8817198d0a4b1cdfc0b15c3972848103f1c48cf3716",
+      "prompt_sha256": "0e279b8e9ddc1d80d7cc9000c6971eabeceb8c53ace4a47417215479c14b02e0"
+    },
+    "memory": {
+      "always_on_knowledge": "Historical Review Experience is guidance, never current-paper evidence.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "79b2c06f0d5e753945ee96a771b5267601800c46847dd10e3b3a9a2ad6684c6b",
+              "tokens": 543
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "a0c2cdc51d047d5b7fe57a25d25d5295bb711e26b8778b58e5c444c2f1e58c33",
+              "tokens": 337
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "7439fc66c21122c5c18b522be046981591f2885db84d06d5e78220014dd30d56",
+              "tokens": 425
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "e975a087c4c18dd20df62a9d6f1c6b3e7faa45b39c8f104f2423db6b98b88145",
+              "tokens": 366
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "context",
+          "selected_tokens": 1671
+        }
+      ],
+      "context": "[REVIEW EXPERIENCE CLAR:1 SOURCE 1561a536dca37e4349ae2e8924a78542311be2974b59c23a5ca507e274b88823]\nTrigger: Reviewing a paper that introduces a new loss or algorithm built on a taxonomy/graph, where the method is described in prose and evaluated with hit@k / precision@k tables and multiple figures.\nHeuristic: For CLAR, check three things systematically: (1) Writing/terminology — scan for recurring typos, inconsistent naming of the proposed method (e.g., soft-NLL vs softmax-NLL vs hard-NLL), and quantitative claims in the abstract/intro that do not match the numbers reported in the results; (2) Algorithm/notation — verify that every algorithm is given as self-contained pseudocode with explicit inputs, outputs, and named variables, that every symbol used in the loss and selection rules is defined at first use, and that index conventions and normalization steps are stated; (3) Figures/tables — confirm every curve/symbol is labelled, captions describe all panels, and table columns/rows (including cryptic model-name encodings) are self-explanatory or footnoted.\nEvidence to check: Look for: undefined symbols appearing before definition (e.g., a selection function g(x), threshold theta, SR_top-1(x), or a set like 1-hCorrectSet); ambiguous glyphs (lowercase ell vs digit one); a target distribution written with different symbols in different places (e.g., pi(y|x) vs Pi_{y0,y}); a hyper-parameter defined by an equation but whose normalization is never worked out; figure captions that admit only partial symbol mapping or omit panel descriptions; table rows encoding hyper-parameter vectors without a legend; and abstract/intro claims of 'order of magnitude' improvement versus results showing only tens-of-percent relative gains.\nFailure mode: The reviewer praises the high-level organization and a clear illustrative figure, but misses that the core algorithm is not reproducible from the prose, that notation is inconsistent and under-specified, and that figures/tables are partially unlabelled — or conversely, the reviewer flags only surface typos without checking whether the algorithm, notation, and visual aids actually let an expert reproduce the method.\nWhy it matters: Clarity determines whether an expert reader can reproduce the method and correctly interpret the reported results. Undefined symbols, inconsistent notation, and cryptic tables/figures block reproduction and can hide unsupported claims, so a CLAR review must separate cosmetic language issues from substantive exposition gaps and verify that quantitative claims match the evidence.\n\n[REVIEW EXPERIENCE CLAR:2 SOURCE d1bdf13a9af4813839616f3dfe72c12c961e1d90f0af58cab3b58be58dd29088]\nTrigger: Reviewing a methods paper whose core algorithm is presented only in prose, with equations and figures that carry key claims but are not fully self-contained.\nHeuristic: Check whether the algorithm can be reproduced from the text alone: require a self-contained algorithm box with inputs, update order, stopping criterion, and outputs; verify every symbol in each equation is defined at first use and used consistently; confirm all hyperparameters (e.g., search-space constants) have stated values; and check that figures/tables are described and labeled enough to verify the claims they support.\nEvidence to check: Presence/absence of pseudocode or step-by-step algorithm blocks; definitions and consistent use of symbols across equations and prose; stated values for all introduced hyperparameters and initialization rules; explicit definitions of variables in loss and sensitivity equations; figure captions, axes, color scales, and quantitative plots backing visual claims; consistency between model names in text and tables.\nFailure mode: The paper reads as organized and logical at the section level, but exact reproduction is blocked by missing pseudocode, undefined or inconsistent symbols, unstated hyperparameter values, vague initialization descriptions, and figures that are referenced for claims they do not quantitatively show.\nWhy it matters: Clarity of algorithm presentation, notation, and visual aids determines whether an expert reader can reproduce the method and trust the reported results; prose-only descriptions and ambiguous equations force guesswork and undermine the paper's empirical claims.\n\n[REVIEW EXPERIENCE CLAR:3 SOURCE d73bfb6787fa5f67c335831e82fce3ad1de92c3ac578be8d9738a3c5b7ace469]\nTrigger: Reviewing a paper on differentiable quantization or similar optimization/parametrization analysis where multiple equivalent parametrizations are compared and gradient/Hessian properties are derived.\nHeuristic: Check that all parametrization families are named and enumerated in parallel (e.g., U1-U3 for uniform and P1-P3 for power-of-two) in both text and figure captions; verify that gradient expressions and Hessian claims are accompanied by enough intermediate steps or a derivation appendix; ensure experimental setup paragraphs are broken into extractable protocol items; and confirm that figures/tables are self-contained with axis labels, legends, and defined symbols.\nEvidence to check: Look for: (1) consistent labeling of parametrization variants across text and captions; (2) step-by-step derivations or appendix for gradient expressions and bitwidth inference formulas; (3) justification for outer-product approximations and diagonal-Hessian claims; (4) dense experimental setup paragraphs that mix initialization, schedules, and constraints; (5) figure captions lacking axis meanings or color encoding; (6) tables using compact notation defined only in captions or body text.\nFailure mode: Readers cannot map the uniform parametrization discussion onto the power-of-two case due to inconsistent naming; gradient and Hessian derivations are under-explained, forcing reconstruction; experimental protocols are hard to extract for reproducibility; and figures/tables are not standalone interpretable because of missing labels, legends, or symbol definitions.\nWhy it matters: Clarity of notation, derivations, and visual aids is essential for an expert reader to reproduce results and follow the central theoretical argument. Inconsistent naming and under-explained math can obscure the paper's key claim that step size plus dynamic range is the preferred parametrization, while dense tables and unlabeled figures hinder quick comprehension of the memory-constraint analysis.\n\n[REVIEW EXPERIENCE CLAR:4 SOURCE 8f66672920f10d67275b1fbb6838fac8aaf5a964c5dd157c5a44c0ee27453dfc]\nTrigger: Reviewing a paper whose core algorithm, experimental setup, or key results are deferred to appendices, or whose tables/terminology are dense or inconsistent.\nHeuristic: Check whether the main text is self-contained: the central algorithm should have main-text pseudocode or a numbered step list with named inputs/outputs; essential dataset statistics, embedding sizes, and hyperparameters should appear in the main text; and tables should separate distinct experimental settings with sub-headers or rules and disambiguate repeated model names. Verify that terminology and embedding provenance (e.g., SPN- vs MPN-derived) are used consistently, and that all notation (including distance/divergence operators) is defined before use.\nEvidence to check: Presence/absence of main-text pseudocode for the core procedure; whether dataset statistics, embedding sizes, and hyperparameters are in the main text vs. appendices; table structure (sub-headers, separators, repeated row labels); consistency of terminology and embedding provenance; definition of all mathematical operators and reconciliation of notational systems (e.g., query/observation vs. restriction notation).\nFailure mode: A reader cannot follow or reproduce the central algorithm or experimental setup from the main text alone because critical details are appendix-only, tables conflate settings, or notation/terminology is undefined or inconsistent.\nWhy it matters: Clarity of algorithm presentation, notation, and figures/tables determines whether an expert reader can understand and reproduce the work; deferring core content to appendices or leaving notation ambiguous undermines the paper's informativeness and reproducibility.",
+      "instruction_response": "Apply retrieved experience conditionally and verify against the Frozen Paper.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "CLAR:0",
+              "role": "CLAR",
+              "score": null
+            },
+            {
+              "id": "CLAR:1",
+              "role": "CLAR",
+              "score": null
+            },
+            {
+              "id": "CLAR:2",
+              "role": "CLAR",
+              "score": null
+            },
+            {
+              "id": "CLAR:3",
+              "role": "CLAR",
+              "score": null
+            }
+          ]
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+      "program_version": "seed-experience_learner",
+      "query": {
+        "query_text": "Trivial or Impossible --- dichotomous data difficulty masks model differences (on ImageNet and beyond)",
+        "reviewer_dimension": "CLAR"
+      },
+      "resources": {
+        "completion_chars": 150,
+        "completion_tokens": 0,
+        "llm_call_count": 1,
+        "llm_latency_seconds": 1.9459800589829683,
+        "prompt_chars": 5651,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "experience_learner",
+      "snapshot_id": "e6c7358a26b66c13a4dc4b50998d67dce669a4f3a0a80712b23b5314f4025e41",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "7c5af5d5dea8f61110995307c2b43eea3b4b2afee551a7804f4a2918fc04660e",
+  "review_text": "Reviewer dimension: CLAR\nPaper summary: The paper argues that ImageNet (and other datasets) exhibit \"dichotomous data difficulty\" (DDD): most validation images are either classified correctly by all models (\"trivial\") or incorrectly by all models (\"impossible\"), which masks genuine differences between models. The authors train many ResNet-18 variants and compare SOTA models, analyze per-epoch/per-image decisions, subsample trivial/impossible images to reveal model differences, and run a human psychophysical experiment showing humans can predict which images are hard for CNNs. The core contributions are empirical and conceptual rather than algorithmic.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized with a clear narrative arc (motivating game in Figure 1 → controlled study → SOTA generalization → subsampling intervention → human experiment → discussion), and the central concept DDD is defined and reused consistently.\n  evidence_anchors: [SRC-001, SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The title contains a typo (\"TIVIAL\" instead of \"TRIVIAL\"), which is a visible surface error in the most prominent element of the paper.\n  evidence_anchors: [SRC-001]\n  confidence: 5\n  actionable_suggestion: Correct the title spelling to \"TRIVIAL OR IMPOSSIBLE\".\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The \"trivial\"/\"impossible\" definitions are not stated with a single precise, consistent threshold: the abstract and Section 3.2 use \"all except one model\" for the SOTA analysis, while Section 3.1 uses \"all models\" for the ResNet-18 variants, and the abstract's 46.0%/11.5% figures are tied to the looser criterion without flagging the change.\n  evidence_anchors: [SRC-012, SRC-010]\n  confidence: 4\n  actionable_suggestion: State the exact criterion for \"trivial\"/\"impossible\" once (e.g., \"correct for all N models\" vs. \"all but one\") and use it consistently, or explicitly note where the criterion differs and why.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Methods section is thin on reproducible protocol details: the ResNet-18 variant conditions are deferred to Appendix A.1, and the exact set of varied parameters, learning-rate schedule, and per-condition model counts are not fully specified in the main text.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 3\n  actionable_suggestion: Add a compact table in the main text enumerating each condition (architecture, optimizer, LR, batch size, seed, data order, etc.) with the number of models trained per condition.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: The key behavioral metric is clearly defined at first use: error consistency (κ) is explained with the sign conventions (κ>0 systematic agreement, κ=0 chance, κ<0 systematic disagreement) and attributed to Cohen (1960).\n  evidence_anchors: [SRC-006]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The Gaussian-noise dataset description mixes notation and prose ambiguously: \"The i-th class has a mean of 128 and a standard deviation of σ = i,\" which makes the class-identifying statistic depend on the class index in a way that is easy to misread and is not tied to a formal definition.\n  evidence_anchors: [SRC-007]\n  confidence: 3\n  actionable_suggestion: Rewrite as an explicit generative equation, e.g., x ~ N(128, i²) for class i, and state the number of classes and samples in a small table.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The binomial reference distribution in Figure 2 is invoked to contextualize DDD but its parameters (number of models, assumed per-image difficulty) are not given in the main text, so the reader cannot reconstruct the green curve.\n  evidence_anchors: [SRC-003, SRC-011]\n  confidence: 3\n  actionable_suggestion: State the binomial parameters (n = number of models, p = mean accuracy) in the Figure 2 caption or the surrounding text.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 4 and Figure 5 are effective visual aids: the epoch-by-image decision matrices with a clear blue/white and light-to-dark-red encoding, plus ordering by mean accuracy, make the DDD phenomenon immediately legible.\n  evidence_anchors: [SRC-009, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 6's caption is confusing and appears to invert the panel description: it labels the \"right panel\" as the original ImageNet test-set and the \"left panel\" as the trivial/impossible images, while the embedded sub-caption reads \"Subsampling: Only in-between images,\" creating ambiguity about which panel shows which condition.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Rewrite the Figure 6 caption so each panel (a/b, left/right) is unambiguously mapped to its condition, and align the sub-caption text with the described panels.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3's caption is incomplete: it states the mean over models is plotted in black but does not define the individual points, the x-axis condition ordering, or the error bars/uncertainty, limiting standalone interpretability.\n  evidence_anchors: [SRC-008]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define each plotted element (points, black mean, any error bars) and the condition labels on the axis.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Several figures referenced for key claims (Figures 7, 9–14) are appendix-only, and the main text cites them for substantive results (RSA, VGG/DenseNet, swapped-label percentages, CIFAR-100 DDD) without summarizing the quantitative outcome in the main text.\n  evidence_anchors: [SRC-008, SRC-009, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add one-sentence quantitative summaries in the main text for each appendix figure that carries a main claim, so the argument is self-contained.\n\nKey questions for the authors:\n- What is the exact, single criterion used to label an image \"trivial\" or \"impossible,\" and why does it differ between the ResNet-18 analysis (\"all models\") and the SOTA analysis (\"all except one model\")?\n- What are the parameters of the binomial reference distribution shown in Figure 2, and can the green curve be reproduced from the main text alone?\n- Can the full set of ResNet-18 variant conditions and their per-condition model counts be provided in the main text rather than only in Appendix A.1?\n- In Figure 6, which panel corresponds to the original test set and which to the trivial/impossible subsample, and how should the \"Only in-between images\" sub-caption be reconciled with the caption text?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer CLAR",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "4cb71fbb0d85ba878c46cd6549ddf1815990ac5a527b6c47692cfbe0a7ee1ee8",
+    "task_id": "CLAR"
+  },
+  "role": "CLAR",
+  "run_id": "seed-experience_learner",
+  "schema_version": "research-core-v2-artifact-v1"
+}

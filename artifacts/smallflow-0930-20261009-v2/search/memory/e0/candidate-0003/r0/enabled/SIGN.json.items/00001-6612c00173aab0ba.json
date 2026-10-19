@@ -1,0 +1,83 @@
+{
+  "checkpoint_id": "6cb1adb2c53a4d4640539925a9193ad5fc220e5894b0bff921f5d562f3728193",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a3-e0/program.py",
+    "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0",
+    "program_version": "candidate-0003",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "SIGN",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee",
+      "review_sha256": "356167f13fe408ba12db2ddd18085f8cb6fc64bb9c7d096ba48dd221a7b5fdb7"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0003",
+    "experience_sha256": "5d91659d3e5c59674b8f9586d32d463e44ba0f268c61129f7af5c9f1d9bae942",
+    "item_id": "53ae84784bbff1d084f6d8285b3a29ed65adcc519574cfc065e85b532dc1696e",
+    "payload": {
+      "content": "Reusable SIGN review guidance: For PTQ-for-ViT papers, credit broad relevance (first PTQ study for ViTs) and domain breadth (ViT-B/L, DeiT-S/B on CIFAR/ImageNet, DETR on COCO). Praise consistent non-trivial gains over strong baselines (e.g., DeiT-B 8-bit 79.42->80.48/81.29; DETR 8-bit mixed 41.7 vs 40.6 Bit-Split, 42.0 FP). Flag marginal deltas lacking statistical support (DETR 6-bit 40.5 vs 40.1; ViT-B 8-bit 76.98 vs 76.49) and demand multi-seed variance/significance tests plus matched model sizes when claiming SOTA. Recognize practical deployment value (6-bit ~25% memory, ~44% compute savings, no fine-tuning) but request measured latency/energy on hardware. Note absence of societal/ethical/fairness/environmental discussion and recommend an impact statement. Correction: do not treat any prior-paper fact as applying to the current paper; anchor all claims to the current paper's evidence.",
+      "reviewer_dimension": "SIGN",
+      "topic": "SIGN review of PTQ for vision transformers"
+    },
+    "role": "SIGN",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "2aed71148eb94fb947305dd813fe21b56e0177d57d27e4ad479864cf74b36bee"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

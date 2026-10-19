@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T10:54:50.737604+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "605c3cb14e1f75fa185d4adb161e9c32efe2bd0168159d1e37c2e0dd090967fc",
+    "request_sha256": "c85faacf690efd477b8b2d7015a47b290c467f4062ac5c7aa23982a952b2a9c4",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "76c1a7fab728c569b885e50e2623afe478132906ff1b9db18d93f2e6c0afc3ec",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "seed-vector_search",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (MLE) for robust learning in generalized linear models (GLMs) under adversarial label corruption, proving minimax near-optimal risk for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. It then extends the estimator to simultaneous label and covariate corruption via a semi-definite programming (SDP) based alternating minimization algorithm, achieving comparable recovery bounds under identity/known covariance. The core contribution is a general theoretical analysis showing a simple, practical heuristic attains near-minimax rates across a broad family of GLMs, plus a polynomial-time SDP variant for the harder sample-corruption setting.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work addresses a broadly important and widely studied problem—robust estimation in GLMs under adversarial corruption—and its central result that a simple iterative trimmed MLE achieves near-minimax rates across a broad family of GLMs is likely to influence both robust statistics and learning-theory communities.\n  evidence_anchors: [SRC-001, SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broader-impact framing is somewhat narrow: the paper positions itself mainly against a specific line of robust-GLM work and does not articulate how the general analysis technique (resilience-based) might transfer beyond GLMs, leaving the paradigm-shift claim implicit rather than demonstrated.\n  evidence_anchors: [SRC-005, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a short discussion explicitly stating which elements of the analysis (e.g., resilience for weighted subsets, proxy-function construction) generalize to other exponential families or M-estimators, to substantiate broader reach.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the domain of robust statistical learning, the paper provides a unified analysis covering Gaussian, Poisson, and Binomial regression with explicit, model-specific error rates, which is a meaningful advance over prior trimmed-MLE analyses restricted to Gaussian/least-squares settings.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The sample-corruption (label + covariate) extension requires identity or known covariance, and the paper itself notes the resulting error rate is \"incomparable\" to general-covariance results, limiting domain applicability to settings where the covariance structure is known.\n  evidence_anchors: [SRC-004, SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: Clarify the practical scenarios where identity/known covariance is realistic, or discuss how the SDP constraint could be adapted to estimated covariance with quantified degradation.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The label-corruption results substantially improve on prior trimmed-MLE bounds: the Gaussian case improves from O(σ) to O(σ ε log(1/ε)), nearly matching the minimax lower bound of σ ε, and all studied GLMs achieve O(ε^{1−δ}) matching Ω(ε) up to sub-polynomial factors.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement claims rest on asymptotic order notation without reported constants, finite-sample experiments, or statistical significance testing, so the practical magnitude of the gains over baselines like [26] and [4] is not empirically demonstrated.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: Provide a small synthetic experiment comparing the trimmed MLE against prior methods across corruption levels ε to empirically corroborate the theoretical order improvements.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper contains no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by robust GLM estimation, despite the method's relevance to potentially sensitive applications (e.g., healthcare or economic modeling where GLMs are common).\n  evidence_anchors: [SRC-001, SRC-006]\n  confidence: 4\n  actionable_suggestion: Add a brief broader-impact paragraph noting application domains, potential misuse (e.g., adversarial robustness giving false confidence), and any fairness considerations.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has clear practical value because it validates a simple, already-used heuristic (iterative trimmed MLE) with minimax guarantees, which lowers the barrier for practitioners to adopt it with theoretical backing.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you provide empirical results (even small-scale synthetic) demonstrating the practical magnitude of the O(ε log(1/ε)) improvement over prior trimmed-MLE and hard-thresholding baselines?\n- How sensitive are the sample-corruption guarantees to misspecification of the covariance matrix, and can the SDP approach be extended to estimated covariance?\n- Which specific components of your resilience-based analysis do you expect to transfer to exponential families beyond GLMs, and can you make that transfer explicit?\n- Do you foresee any fairness or misuse risks in deploying robust GLM estimators in high-stakes domains, and how might these be mitigated?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "abd35c101d65a86a79e9ec1d8b0fe5596c7a8259f0f2793ad9942161bf1132ae",
+      "prompt_sha256": "c85faacf690efd477b8b2d7015a47b290c467f4062ac5c7aa23982a952b2a9c4"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+      "program_version": "seed-vector_search",
+      "query": {
+        "query_text": "Trimmed Maximum Likelihood Estimation for Robust Generalized Linear Model\nWe study the problem of learning generalized linear models under adversarial corruptions.\nWe analyze a classical heuristic called the \\textit{iterative trimmed maximum likelihood estimator} which is known to be effective against \\textit{label corruptions} in practice. Under label corruptions, we prove that this simple estimator achieves minimax near-optimal risk on a wide range of generalized linear models, including Gaussian regression, Poisson regression and Binomial regression. Finally, we extend the estimator to the much more challenging setting of \\textit{label and covariate corruptions} and demonstrate its robustness and optimality in that setting as well.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "vector_search",
+      "snapshot_id": "76c1a7fab728c569b885e50e2623afe478132906ff1b9db18d93f2e6c0afc3ec",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "6b6297f56a1610e4422521893afbbc34c10cddd4957e8fc2c72bd3bcc7c3f5fd",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (MLE) for robust learning in generalized linear models (GLMs) under adversarial label corruption, proving minimax near-optimal risk for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. It then extends the estimator to simultaneous label and covariate corruption via a semi-definite programming (SDP) based alternating minimization algorithm, achieving comparable recovery bounds under identity/known covariance. The core contribution is a general theoretical analysis showing a simple, practical heuristic attains near-minimax rates across a broad family of GLMs, plus a polynomial-time SDP variant for the harder sample-corruption setting.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The work addresses a broadly important and widely studied problem—robust estimation in GLMs under adversarial corruption—and its central result that a simple iterative trimmed MLE achieves near-minimax rates across a broad family of GLMs is likely to influence both robust statistics and learning-theory communities.\n  evidence_anchors: [SRC-001, SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: weakness\n  claim: The broader-impact framing is somewhat narrow: the paper positions itself mainly against a specific line of robust-GLM work and does not articulate how the general analysis technique (resilience-based) might transfer beyond GLMs, leaving the paradigm-shift claim implicit rather than demonstrated.\n  evidence_anchors: [SRC-005, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add a short discussion explicitly stating which elements of the analysis (e.g., resilience for weighted subsets, proxy-function construction) generalize to other exponential families or M-estimators, to substantiate broader reach.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: For the domain of robust statistical learning, the paper provides a unified analysis covering Gaussian, Poisson, and Binomial regression with explicit, model-specific error rates, which is a meaningful advance over prior trimmed-MLE analyses restricted to Gaussian/least-squares settings.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The sample-corruption (label + covariate) extension requires identity or known covariance, and the paper itself notes the resulting error rate is \"incomparable\" to general-covariance results, limiting domain applicability to settings where the covariance structure is known.\n  evidence_anchors: [SRC-004, SRC-017, SRC-019]\n  confidence: 4\n  actionable_suggestion: Clarify the practical scenarios where identity/known covariance is realistic, or discuss how the SDP constraint could be adapted to estimated covariance with quantified degradation.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The label-corruption results substantially improve on prior trimmed-MLE bounds: the Gaussian case improves from O(σ) to O(σ ε log(1/ε)), nearly matching the minimax lower bound of σ ε, and all studied GLMs achieve O(ε^{1−δ}) matching Ω(ε) up to sub-polynomial factors.\n  evidence_anchors: [SRC-003, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement claims rest on asymptotic order notation without reported constants, finite-sample experiments, or statistical significance testing, so the practical magnitude of the gains over baselines like [26] and [4] is not empirically demonstrated.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: Provide a small synthetic experiment comparing the trimmed MLE against prior methods across corruption levels ε to empirically corroborate the theoretical order improvements.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper contains no discussion of societal impact, fairness, environmental cost, or who benefits or may be harmed by robust GLM estimation, despite the method's relevance to potentially sensitive applications (e.g., healthcare or economic modeling where GLMs are common).\n  evidence_anchors: [SRC-001, SRC-006]\n  confidence: 4\n  actionable_suggestion: Add a brief broader-impact paragraph noting application domains, potential misuse (e.g., adversarial robustness giving false confidence), and any fairness considerations.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has clear practical value because it validates a simple, already-used heuristic (iterative trimmed MLE) with minimax guarantees, which lowers the barrier for practitioners to adopt it with theoretical backing.\n  evidence_anchors: [SRC-005, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n\nKey questions for the authors:\n- Can you provide empirical results (even small-scale synthetic) demonstrating the practical magnitude of the O(ε log(1/ε)) improvement over prior trimmed-MLE and hard-thresholding baselines?\n- How sensitive are the sample-corruption guarantees to misspecification of the covariance matrix, and can the SDP approach be extended to estimated covariance?\n- Which specific components of your resilience-based analysis do you expect to transfer to exponential families beyond GLMs, and can you make that transfer explicit?\n- Do you foresee any fairness or misuse risks in deploying robust GLM estimators in high-stakes domains, and how might these be mitigated?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "no-memory-vector_search",
+  "schema_version": "research-core-v2-artifact-v1"
+}

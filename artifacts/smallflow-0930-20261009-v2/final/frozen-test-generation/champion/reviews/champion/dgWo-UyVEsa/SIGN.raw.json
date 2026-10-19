@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:30:18.749097+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "cd59a64dbf98dc284961dfd1cd8cad50e39a7b92a1cf634578a0f8fc342e2478",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper studies supervised Label Ranking (LR) for Linear Sorting Functions (LSFs) under Gaussian marginals and bounded (Massart-style) ranking noise, where each pairwise order is flipped with probability at most η<1/2. It gives the first efficient algorithms with provable guarantees for this setting: a proper learner achieving ε expected normalized Kendall's Tau distance with Õ(d log(k)/ε) samples, and a proper learner achieving ε top-r disagreement with Õ(dkr/ε) samples, both with poly(N,k) runtime. The technical core is a reduction to O(k²) Massart halfspace problems, a voting/MFAS aggregation, a second-order conic \"compression\" program to recover a k×d matrix W, and a new geometric lemma bounding top-r disagreement by the angle metric d_angle(W,W*) via Gaussian surface area arguments.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly relevant theoretical gap—provable, noise-tolerant learning for label ranking—by giving the first efficient algorithms for LSFs with bounded noise, which is likely to influence both the ranking-learning and robust-supervised-learning communities.\n  evidence_anchors: [SRC-001, SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The top-r disagreement bound via the angle metric (Lemma 1) is presented as a general geometric tool of independent interest for distribution-specific multiclass learning, extending beyond the specific LR application.\n  evidence_anchors: [SRC-010, SRC-019, SRC-021]\n  confidence: 4\n  actionable_suggestion: To strengthen the broad-impact claim, the authors could explicitly state which other multiclass/ranking settings the cone-disagreement lemma (Lemma 4) directly applies to, and whether it extends to isotropic log-concave marginals as they conjecture.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: Within the LR domain, the work provides the first provable guarantees for noisy linear ranking and demonstrates concrete domain benefits: a compact proper representation (O(kd) memory, O(kd + k log k) evaluation) versus O(k²) classifiers for the improper learner.\n  evidence_anchors: [SRC-006, SRC-009, SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: The domain relevance is argued largely through motivation (e.g., ad targeting) rather than demonstrated on any domain-specific benchmark or real ranking dataset, so the practical domain benefit remains theoretical.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Add at least a small synthetic or real LR experiment (e.g., a Mallows/Bradley-Terry-Mallows noise simulation) to empirically corroborate the sample-complexity and runtime claims, even if the main contribution is theoretical.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: The sample complexities are argued to be qualitatively optimal: for k=2 the problem subsumes Massart halfspace learning, for which Ω(d/ε) samples are information-theoretically necessary, and for r=O(1) the top-r bound is essentially tight against the Θ(kd) lower bound for top-1 classification.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The improvement over prior work is established only against the absence of provable noisy-LR algorithms rather than against a quantitative state-of-the-art baseline; the paper itself notes the r=k case (O(k²d) vs. a possible O(dk)) is not resolved, leaving the SOTA gap partially open.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 3\n  actionable_suggestion: Clarify explicitly, in a comparison table, how the bounds compare to the best known noiseless LR and to the binary Massart baselines, and state the open r=k gap as a concrete target.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper's only societal-impact statement is a single sentence asserting no negative social impact, with no discussion of fairness, who benefits or may be harmed, or environmental cost of the algorithms.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering potential fairness concerns of ranking/ad-targeting applications, the assumption of bounded noise (η<1/2) as a limitation, and the computational/environmental footprint of the ellipsoid-based convex program.\n- subcategory: SIGN-IMP\n  polarity: neutral\n  claim: The work is theoretical with no direct deployment, so real-world and societal ramifications are indirect and depend on downstream ranking applications such as ad targeting.\n  evidence_anchors: [SRC-002, SRC-011]\n  confidence: 3\n  actionable_suggestion: Discuss how the bounded-noise assumption maps to realistic ranking noise and what happens when it is violated, to help practitioners judge applicability.\n\nKey questions for the authors:\n- Beyond the k=2 Massart reduction, can you give a concrete quantitative comparison of your sample complexity against the best prior noiseless or heuristic LR methods to substantiate the SOTA claim?\n- Can the top-r/angle-metric geometric lemma (Lemma 1 / Lemma 4) be instantiated in another multiclass or ranking setting to support the claimed broad impact?\n- What is the practical runtime of the ellipsoid-based convex program (CP 1) as a function of d, k, and ε, and does it remain feasible for realistic problem sizes?\n- How sensitive are the guarantees to the bounded-noise assumption, and what happens if the pairwise flip probability exceeds η or is instance-dependent?\n- Can you provide any empirical validation (even synthetic) of the predicted sample-complexity and top-r behavior?\n\nRecommendation: Weak Accept",
+  "request_sha256": "d9cbcb341b5e360a66ddc203c704514d18015fdea7238a63134b2e2017f0d114",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "be9517c26156bd40e5a99e0f04eec328cc8d5fdc11db45e4d4cfcfcb044e263a"
+  },
+  "review_plan_identity_sha256": "f7d47d60f768eace1d8698fac5c7162c5ad6bb5e1a18ab5c9cc98db4bfd35f29",
+  "role": "SIGN",
+  "run_id": "champion"
+}

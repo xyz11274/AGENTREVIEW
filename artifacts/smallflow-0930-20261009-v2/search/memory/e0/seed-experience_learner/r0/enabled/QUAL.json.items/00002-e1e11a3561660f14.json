@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "7dfb0684c8a16beab3e269ca930fa695efe5ecb39ee68a7e90605bb758206f5e",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "QUAL",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "2b93ee0904a7da2ccf78401562e8d47b2ed3b2d02326899e96ba57b129bde74b",
+      "review_sha256": "0ea1304856e7624a2ba8781bb356a9cbcc7f589f4f337e0e3552cc573c540d24"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "4a475840312aaa9bdd59514807f0fa5b1ec55f7d3f1dbbeace245faea8da98b9",
+    "item_id": "ef1e3bc71321b943eb52569fa14a360d711f82ea4a586e1a7c8b999e054b3354",
+    "payload": {
+      "evidence_to_check": "Achieved memory/bitwidth versus target constraints; penalty weighting (lambda) sensitivity or schedule; controlled baselines under identical quantization scope and step-size constraints; quantitative accuracy/memory tables for mixed-precision methods (e.g., HAQ, ReLeQ); number of seeds, confidence intervals, or significance tests for headline comparisons; code release and exact STE/rounding and dataset-split details.",
+      "failure_mode": "The paper converts a constrained problem to a penalty formulation without showing constraint satisfaction, compares to prior work under different quantization scope or step-size rules, reports single-run numbers without variance, and leaves reproducibility details (code, STE handling, splits) unspecified, making the state-of-the-art claim hard to verify.",
+      "review_heuristic": "Check whether the constrained optimization is actually validated: verify that learned bitwidths/memory sizes are reported against the target budgets, that penalty-weight sensitivity is discussed, and that comparisons to prior mixed-precision methods are quantitative under matched settings rather than qualitative. Also check whether the paper's central parametrization claim is isolated from confounds such as differing layer-quantization scope or step-size restrictions, and whether single-run improvements are backed by multi-seed variance or significance tests.",
+      "reviewer_dimension": "QUAL",
+      "trigger": "Reviewing a differentiable quantization or constrained-optimization paper that claims state-of-the-art results under memory or bitwidth budgets.",
+      "why_it_matters": "Without evidence that constraints are met, that gains are attributable to the proposed method rather than confounds, and that improvements are statistically meaningful, the central claims of a quantization paper cannot be trusted or reproduced."
+    },
+    "role": "QUAL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "2b93ee0904a7da2ccf78401562e8d47b2ed3b2d02326899e96ba57b129bde74b"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

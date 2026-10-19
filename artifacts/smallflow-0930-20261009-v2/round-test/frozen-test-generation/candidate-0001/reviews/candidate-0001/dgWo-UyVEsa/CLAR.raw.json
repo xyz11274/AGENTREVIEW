@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:40:04.262931+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "bbb4a58485ba110634ea516944be7c6863b1a1bfcfc1a02cd7a0ab781eff1176",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise. It gives a non-proper algorithm that decomposes ranking into O(k²) binary Massart halfspace problems and aggregates via MFAS, a proper algorithm that \"compresses\" the pairwise classifiers into a k×d matrix W via a second-order conic program, and a top-r disagreement analysis via a new geometric bound relating top-r disagreement to an angle metric d_angle. The theoretical contributions are the main content; the paper is a theory paper with two algorithms (Algorithms 1 and 2) and a geometric proof sketch in Section 4.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized into a clear narrative arc: background/motivation, results (Theorems 1 and 2), techniques, related work, notation, then the two technical sections (KT distance and top-r), which makes the high-level argument easy to follow.\n  evidence_anchors: [SRC-001, SRC-005, SRC-008, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 1 (ImproperLSF) is not self-contained: it invokes MassartLTF and MFAS without defining their inputs/outputs or behavior in the algorithm block, and the MFAS call is only pointed to \"Supp. Material A,\" so a reader cannot follow the procedure step-by-step from the main text.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Add a one-line description of MassartLTF (inputs, output guarantee) and MFAS (input graph, output permutation, approximation factor) directly in or under Algorithm 1, and state the exact parameters passed.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: Algorithm 2 (ProperLSF) is underspecified: it says \"Setup the CP 1 and compute W = Ellipsoid(CP)\" without stating the ellipsoid's initialization, separation oracle, or stopping criterion, and the CP itself is labeled inconsistently as \"CP 1\" and \"convex program 1\" with the same number used for the angle-metric equation (1).\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Give the ellipsoid's inputs (initial ball, oracle, tolerance) explicitly, and renumber the convex program separately from Eq. (1) to avoid the \"1\" collision.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: There are several typographical/formatting defects that impede reading, e.g., \"the convex program $l$\" (letter l instead of 1) in Claim 1, \"ground truth $LSF$\" and \"ground truth $LSF\\sigma_{W^\\star}(\\cdot)$\" in Theorems 1 and 2, and \"$\\mathrm{[DKK^{+}21]}$\" rendered oddly.\n  evidence_anchors: [SRC-017, SRC-007, SRC-011]\n  confidence: 4\n  actionable_suggestion: Proofread for symbol/formatting errors; replace \"$l$\" with \"1\", fix the \"$LSF$\" artifacts in the theorem statements, and normalize citation formatting.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Notation is introduced inconsistently: the ground-truth matrix is written as W* ∈ R^{k×d} in the abstract and Definition 2 but as W* ∈ R^{d×k} in Definition 2's own statement, and the paper alternates between bold and non-bold W, v, x across sections.\n  evidence_anchors: [SRC-001, SRC-004, SRC-012]\n  confidence: 4\n  actionable_suggestion: Fix the dimension convention for W* (k×d vs d×k) in Definition 2 and apply a single boldface convention for vectors/matrices throughout.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The KT distance is defined twice with slightly different notation: in Section 1.2 as Δ_KT(π,τ)=Σ_{i≺_π j} 1{i≻_τ j}/C(k,2), and in Section 2 as Δ_KT(π,τ)=Σ_{i<π j} 1{i>τ,j}/C(k,2), where the second uses ambiguous \"i>τ,j\" notation.\n  evidence_anchors: [SRC-005, SRC-012]\n  confidence: 4\n  actionable_suggestion: Use one canonical definition of Δ_KT and replace the ambiguous \"1{i>τ,j}\" with the explicit indicator 1{i ≻_τ j}.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The angle metric d_angle is defined in Eq. (1) as a max over i,j of θ(W_i−W_j, W_i*−W_j*), but the paper does not state whether the max is over ordered or unordered pairs, nor does it clarify the normalization of W (the CP imposes ‖W‖_F ≤ 1 \"without loss of generality\" without explaining why).\n  evidence_anchors: [SRC-016, SRC-018]\n  confidence: 3\n  actionable_suggestion: State the index range of the max explicitly and add a sentence justifying the ‖W‖_F ≤ 1 normalization.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The paper contains no figures, tables, or visual aids at all, despite describing a two-step pipeline (binary decomposition → MFAS aggregation → convex compression) and a geometric cone-perturbation argument that would benefit greatly from a schematic.\n  evidence_anchors: [SRC-008, SRC-009, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a pipeline diagram for Algorithms 1–2 and a schematic of the cone-perturbation argument in Lemma 4/Claim 3 (rotating one face by angle θ and the resulting disagreement region).\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: The proof sketch of Lemma 4 relies on a geometric picture (perturbing a face of a polyhedral cone, Gaussian surface area of the face) that is described only in prose, with no accompanying figure to make the \"disagreement region ⊆ {|v_1·x| ≤ 2θ|q·x|}\" step visually interpretable.\n  evidence_anchors: [SRC-020, SRC-022, SRC-023]\n  confidence: 3\n  actionable_suggestion: Include a 2D/3D illustration of the cone, the perturbed face, and the slab region, with labels matching the notation (v_1, r, q, F_1).\n\nKey questions for the authors:\n- Can you make Algorithms 1 and 2 fully self-contained by specifying MassartLTF, MFAS, and the ellipsoid setup (initialization, oracle, stopping rule) in the main text?\n- Is the ground-truth matrix W* of shape k×d or d×k? Definition 2 appears to contradict the abstract and Section 2.\n- Can you unify the two definitions of Δ_KT and remove the ambiguous \"1{i>τ,j}\" notation?\n- Would you add a pipeline figure and a cone-perturbation schematic to support the algorithmic and geometric arguments?\n- Can you clarify the index range of the max in d_angle and justify the ‖W‖_F ≤ 1 normalization?\n\nRecommendation: Weak Accept",
+  "request_sha256": "2c46291497bde9348b18fab5b0ad3cc2b7eaa3737cbed0a10bfedce20aff5359",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "ca3235ae8aedc5bf6a25673e18535cc9b5d26a12fa6ab0df004bbe3f74c2902c"
+  },
+  "review_plan_identity_sha256": "713c4160a1cf33a4e9b88a2a9401a6e5a47a23d97c68a09c5a1dd034a097b966",
+  "role": "CLAR",
+  "run_id": "candidate-0001"
+}

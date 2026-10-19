@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "fd54a96104be6de101e4b84888a23dcd2cae3e0dac1a2be3467fbfbf0c9db005",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 0,
+      "review_id": "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692",
+      "review_sha256": "b1aa352b50e5f21b24219886cc2aa2cd88b296d2a949f2ec46ee8cf0c2da59f1"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0002",
+    "experience_sha256": "1561a536dca37e4349ae2e8924a78542311be2974b59c23a5ca507e274b88823",
+    "item_id": "c7903623efe2a3adb3727ff3985a9b12c345ba48e53b5149d57598e1016278f5",
+    "payload": {
+      "content": "Reusable CLAR reviewing heuristics for papers proposing taxonomy/WordNet-based soft-label losses (e.g., soft-NLL) applied to selective classification and zero-shot learning:\n\n1. CLAR-WRT (prose quality): Check for pervasive grammar/typo errors that impede comprehension (e.g., 'may poses', 'we presents', 'coconvolutional', 'sotmax-NLL', 'Shirk factor', 'predicated label', 'the hit meter'). If present, flag as weakness and recommend native-speaker proofreading plus terminology standardization (consistently 'soft-NLL' vs 'softmax-NLL' vs 'hard-NLL').\n\n2. CLAR-WRT (algorithm presentation): Super-group / super-class retrieval procedures are often given as prose steps rather than self-contained pseudocode. Flag when key quantities (e.g., '1-hCorrectSet') are used before definition, and when ambiguous glyphs (lowercase ell 'l' vs digit '1') appear. Recommend numbered pseudocode with explicit inputs (top-k predictions, taxonomy G, hyper-parameters k and l), outputs, and clearly named variables.\n\n3. CLAR-WRT (selective classification mechanism): Watch for undefined symbols in the selection function and threshold (e.g., g(x), theta, 'SR_top-1(x)', 'theta_o'). Recommend defining SR_top-1(x) (top-1 softmax response) and theta explicitly and stating how theta is set from a target risk level.\n\n4. CLAR-NOT (notation consistency): Check whether the target distribution symbol is used consistently (e.g., pi(y|x) vs Pi_{y0,y} in the loss) and whether the taxonomy probability map (Pi_{i,j} = pi(i|j)) is used with a clear index convention. Recommend a dedicated notation table and stating the index convention (row = true class).\n\n5. CLAR-NOT (hyper-parameter / normalization clarity): Shrink-factor descriptions are often confusing: an equation may define Pi_{i,i}/Pi_{i,j} = f_d while a table mixes 'distance level', 'shrink factor', and 'probability weights' without showing how a normalization percentage is derived, and grouped-index vector notation like [f_2, f_{3,4}, f_{5,6}] may be unexplained. Recommend a worked example for a specific row and explicit explanation of grouped-index notation.\n\n6. CLAR-FIG (strength): A clear, well-labelled taxonomy figure that concretely illustrates super-group retrieval steps (top-k predictions, candidate set, LCA) is a genuine strength worth praising.\n\n7. CLAR-FIG (weakness): Flag figures whose captions admit partial symbol-to-set mappings, histograms referenced in text but undescribed in captions, and caption typos (e.g., 'super-group hr' for 'hit'). Recommend labelling all curves/symbols, descriptive captions, and typo fixes.\n\n8. CLAR-FIG (tables): Flag result tables reporting hit@k and hierarchical precision@k that lack inline units/definitions and use cryptic model-name rows encoding shrink-vector notation. Recommend a legend/footnote defining the notation and stating that hp@k is a fraction in [0,1].\n\n9. CLAR-WRT (claim-evidence alignment): Check whether abstract/intro quantitative claims match reported results (e.g., claiming 'order of magnitude' improvement when results show 45-63% relative improvements). Recommend aligning claims with actual numbers or clarifying the referent.\n\nCorrection note: Do not assume any specific typo, symbol, or figure defect applies to a new paper; these are candidate checks to verify against the current paper's actual text and anchors.",
+      "reviewer_dimension": "CLAR",
+      "reviewer_name": "CLAR Specialist",
+      "topic": "CLAR review guidance for hierarchical soft-NLL / taxonomy-based classification papers"
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

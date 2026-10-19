@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:21:06.005867+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "C_vsGwEIjAr",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies whether model differences (architecture, optimizer, learning rate, initialization, training objective) meaningfully change decision boundaries on ImageNet. Using error consistency (κ) across 13 controlled ResNet-18 variants and 11 radically different SOTA models, the authors report that models agree strongly on which images are easy/hard, and attribute this to \"dichotomous data difficulty\" (DDD): ~46.0% \"trivial\" and ~11.5% \"impossible\" images dominate the validation set, leaving only ~42.5% \"in-between\" images that could differentiate models. They show that removing trivial/impossible images reveals much lower error consistency, and that humans can predict which images are trivial/impossible for CNNs at 81.4% accuracy.\n\nDimension score (1-10): 6\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core behavioral measure is well-formulated: error consistency (κ) is clearly defined as agreement beyond chance, with κ>0, κ=0, and κ<0 interpreted explicitly, and the controlled variation protocol (changing one factor at a time) is methodologically appropriate for isolating inductive-bias effects.\n  evidence_anchors: [SRC-006, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central construct \"dichotomous data difficulty\" is operationalized via thresholds (\"all models correct\" / \"all models wrong\", or \"all except one\"), but the paper does not provide a principled definition or sensitivity analysis for these cutoffs, so the reported 46.0%/11.5%/42.5% split is threshold-dependent and not shown to be robust.\n  evidence_anchors: [SRC-012, SRC-003]\n  confidence: 4\n  actionable_suggestion: Define DDD formally and report how the trivial/impossible/in-between proportions vary with the \"all except k\" criterion (e.g., k=0,1,2) and with model-set composition.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The causal claim that DDD (a dataset property) rather than inductive bias causes model agreement is supported by a subsampling experiment, but the paper does not fully rule out confounds of that intervention (e.g., reduced test-set size, changed class balance, and the fact that error consistency is computed on a much smaller and differently distributed image set), which weakens the strength of the causal inference.\n  evidence_anchors: [SRC-013, SRC-010]\n  confidence: 3\n  actionable_suggestion: Add controls for the subsampling experiment (matched-size random subsets, class-balanced subsets) to show the consistency drop is attributable to removing trivial/impossible images rather than to reduced sample size or distribution shift.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The experimental scope is broad and well-motivated: 30 networks per dataset across three datasets (ImageNet, CIFAR-100, synthetic Gaussian), plus 60 control networks, and a separate set of 11 deliberately diverse SOTA models (self-supervised, semi-supervised, ViT, recurrent, adversarially trained, CLIP, etc.), which convincingly tests generality across model classes.\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper reports that all networks achieved similar top-1 accuracies (mean 69.05%, range 65.87%–71.47%, SD 1.60%), but it does not report statistical tests (e.g., paired tests or confidence intervals) for the key comparisons such as error-consistency differences between conditions or the consistency drop after subsampling, so the significance of the central effects is not established.\n  evidence_anchors: [SRC-008, SRC-013]\n  confidence: 4\n  actionable_suggestion: Report confidence intervals or bootstrap/paired significance tests for error-consistency values across conditions and for the before/after subsampling comparison.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The human psychophysics experiment uses only nine observers and 149 self-paced trials, and while the paper reports per-subject accuracy range and inter-subject error consistency, it does not report significance testing against chance or confidence intervals for the 81.36% accuracy, limiting the statistical strength of the human-prediction claim.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Add a formal test of the 81.36% accuracy against the 50% chance level (e.g., binomial/mixed-effects model) and report confidence intervals; justify the small-n design explicitly.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Reproducibility is addressed with a dedicated statement: code is provided in the supplementary material and will be released publicly, with exemplary Jupyter notebooks, and hardware/software details (RTX 2080 Ti, CUDA 11.1, PyTorch, Python 3) are specified.\n  evidence_anchors: [SRC-001, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Key implementation details needed to reproduce the controlled study are deferred to the appendix (e.g., \"Details can be found in section A.1 in the Appendix\"), and the main text does not specify the exact hyperparameter grid, data splits, or the precise composition of the 13-network and 11-model sets, hindering independent replication from the main text alone.\n  evidence_anchors: [SRC-007, SRC-012]\n  confidence: 3\n  actionable_suggestion: Summarize the hyperparameter grid, dataset splits, and exact model/condition list in the main text or a clearly referenced table.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions itself well against prior work on consistent model errors and dataset issues, citing Tramèr et al. (2017), Mania et al. (2019), Geirhos et al. (2020a), and label-error work (Northcutt et al., 2021b; Beyer et al., 2020; Tsipras et al., 2020), and it explicitly distinguishes DDD from label errors.\n  evidence_anchors: [SRC-005, SRC-011]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to the most directly related prior work on model similarity (e.g., Mehrer et al. 2020; Akbarinia and Gegenfurtner 2019; Kornblith et al. 2019) is largely qualitative in the main text, and the paper does not quantitatively reconcile its DDD explanation with these representational-similarity findings, leaving the relationship between representational and behavioral agreement under-explored.\n  evidence_anchors: [SRC-005, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add a quantitative comparison or discussion linking DDD-based behavioral agreement to prior representational-similarity results.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The paper reports means and standard deviations for some quantities (e.g., top-1 accuracy SD 1.60%, human accuracy SD 6.29%, inter-subject error consistency SD 0.08783) but relies on single-run point estimates for the central error-consistency comparisons and provides no significance testing, so the statistical meaningfulness of the reported effects is not fully validated.\n  evidence_anchors: [SRC-008, SRC-016]\n  confidence: 4\n  actionable_suggestion: Provide multi-seed variance and significance tests for the main error-consistency results and the subsampling effect.\n\nKey questions for the authors:\n- How exactly is \"dichotomous data difficulty\" defined, and how sensitive are the 46.0%/11.5%/42.5% proportions to the \"all except one\" threshold and to the specific set of models used?\n- In the subsampling experiment, how do you rule out that the reduced error consistency is caused by the smaller/differently distributed evaluation set rather than by the removal of trivial and impossible images?\n- Are the central error-consistency differences (across conditions and before/after subsampling) statistically significant, and can you report confidence intervals or paired tests?\n- Is the human 81.36% accuracy significantly above chance, and how do you justify the small-n (nine observers, 149 trials) design?\n- Can you specify the full hyperparameter grid, dataset splits, and exact model/condition composition in the main text to enable replication without the appendix?\n\nRecommendation: Weak Accept",
+  "request_sha256": "300887e243ac1514653042d8fc5e067f974505a7e2948eb2c4353bd714e510e7",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "b509d028f5c9eaa45ceaa328cf428388dcf5092c256171f8b6e7bec6d44dfe74"
+  },
+  "review_plan_identity_sha256": "1ab4afa2a471df37e7762fc1fa2cbbe47bb6a6903d5db1af3fc434b8c9f39e87",
+  "role": "QUAL",
+  "run_id": "seed-llm_summarizer"
+}

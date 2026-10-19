@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T09:55:03.999436+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "0857cc2d89c8e1ddad73c339c18d72a6035f1444810647007cb9a353d35a6b24",
+    "request_sha256": "00ac961e3405de87f6617f606dfa8a26bc7a888d15190dc830a2143dc1f03595",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "0tpZgkAKVjB",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies multiscale online learning with expert advice, where each expert k has its own loss range σ_k, and the goal is regret scaling with the best expert's scale rather than the maximum scale. It introduces MUSCADA, a Follow-the-Regularized-Leader algorithm using multiscale entropy plus a second-order variance-like correction Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t, with two tunings (Tuning 1 for σ_min>0, Tuning 2 allowing σ_min=0). It proves worst-case multiscale regret bounds in terms of an implicit variance process v_t (Theorem 1.1, Proposition 2.3), bounds v_t by a tilted-distribution variance (Theorem 1.2), proves constant expected pseudoregret under Massart's margin condition (Theorems 3.1, 3.2), gives an optimistic variant (Proposition 4.1), and reports synthetic experiments including a multiscale zero-sum game.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The algorithm is internally coherent: the potential Φ_t is defined by convex conjugacy with the multiscale entropy (Eq. 4), the corrections Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t are chosen so that ΔΦ_t=0 via Eq. 6, and Lemma 2.1 plus Eq. 7 yield the regret decomposition in Proposition 2.2, so the core derivation is mathematically consistent.\n  evidence_anchors: [SRC-010, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central quantity v_t is defined only implicitly as the Δv≥0 satisfying Eq. 6, and the paper itself notes that multiscale analogues of Bernstein/Hoeffding bounds on Δv_t are unavailable except when all learning rates are below 1/(2σ_max), so the tightness claim for v_t is not established in the general multiscale regime.\n  evidence_anchors: [SRC-011, SRC-017]\n  confidence: 4\n  actionable_suggestion: State explicitly the regime in which the variance bound on Δv_t holds, and provide either a counterexample or a quantitative gap showing how loose v_t can be when learning rates exceed 1/(2σ_max).\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The regret bounds are asymptotic (t→∞) with unspecified constants in several places (e.g., c in Eq. 1, the o(1) in Eq. 2, and the O(1) remainder), and the paper does not give finite-time non-asymptotic versions of the main theorems.\n  evidence_anchors: [SRC-006, SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide finite-t versions of Theorems 1.1 and 1.4 with explicit constants, or clearly delimit which claims are asymptotic-only.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The experimental section is thin: it consists of synthetic i.i.d. Massart data and a synthetic multiscale zero-sum game, with no real-world or standard benchmark, and the main text defers all details to Appendix A.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. 2019) and report the key setup in the main text.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The experiments do not include an ablation isolating the contribution of the second-order correction Δμ_t versus the multiscale entropy regularizer alone, so the claimed benefit of the \"tightest possible\" variance adaptation is not experimentally separated from the base regularizer.\n  evidence_anchors: [SRC-020, SRC-003]\n  confidence: 4\n  actionable_suggestion: Add an ablation comparing MUSCADA against the same algorithm with the correction term removed (or against Bubeck et al. 2019's FTRL) on the same instances.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: No code or data release is mentioned, and the main text does not specify the exact experimental hyperparameters (e.g., number of experts, scales σ_k, prior π, number of rounds, seeds) needed to reproduce Figure 4.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Release code and specify all experimental parameters (K, σ_k, π, T, seeds) in the main text or a clearly referenced appendix.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions itself against the relevant multiscale prior work (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021) and same-scale luckiness work (De Rooij et al. 2014, Koolen et al. 2016, Mourtada and Gaiffas 2019), and explicitly explains why Chen et al.'s stochastic-luckiness technique does not extend to the multiscale case.\n  evidence_anchors: [SRC-005, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The experimental comparison in Figure 4 is against \"other methods\" generically, without naming or quantitatively tabulating the specific baselines (e.g., Bubeck et al. 2019 FTRL, Chen et al. 2021) under matched settings.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Name each baseline, report its regret/gap numbers in a table under identical settings, and include the same-scale Hedge/AdaHedge as a reference.\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The synthetic experiment reports empirical mean and quartiles over 2000 realizations of the regret, which provides distributional evidence rather than a single-run point estimate.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The game experiment's claim of a σ_real/t rate is supported by a single plotted trajectory, and the paper itself states the general rate is only conjectured with a weaker σ_real/√t result proven, so the empirical rate claim is not statistically validated.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Report the game experiment over multiple seeds with confidence bands, and clearly separate the conjectured σ_real/t rate from the proven σ_real/√t rate in the figure caption.\n\nKey questions for the authors:\n- In what regime does the variance bound Δv_t ≤ 4 var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ hold, and how loose is v_t when learning rates exceed 1/(2σ_max)?\n- Can the main regret and luckiness theorems be stated non-asymptotically with explicit constants?\n- Which specific baselines are plotted in Figure 4, and how do they perform under identical settings?\n- What ablation isolates the benefit of the second-order correction Δμ_t from the multiscale entropy regularizer alone?\n- Will code and full experimental hyperparameters (K, σ_k, π, T, seeds) be released?\n- Is the σ_real/t game rate empirically validated across multiple seeds, or only conjectured?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "cf39084d9ddb62151215cda8c4595c94b3a0ffc6526f181dc524d3645fdbfeab",
+      "prompt_sha256": "00ac961e3405de87f6617f606dfa8a26bc7a888d15190dc830a2143dc1f03595"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "51b9960d3e1bf339815943ff1a82b0ed8d0e41a4e9a9d4e5a42415efc51efcbb",
+              "tokens": 1826
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "b0fa12a4221dc8b92cedd27d13d0fb0b7290017a521c0ea6fd0124c6f22605d3",
+              "tokens": 1601
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "50b2f045672dcedb589e43a9475fe7a5f80e65fb5ab420313999ecac44fe0cee",
+              "tokens": 1785
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "e9191e55af3b7e5ec40a5b55d3ece7868269baf3734107d15dc5d1170d82708a",
+              "tokens": 1641
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 6856
+        }
+      ],
+      "context": "## Reusable Peer-Review Guidance for QUAL — \"Luckiness in Multiscale Online Learning\"\n\nScope note: The frozen hits are prior reviews of unrelated papers (PTQ for vision transformers; SPN/MPN representation learning; soft-NLL hierarchical classification; differentiable quantization). The guidance below abstracts only the *review-quality practices* they demonstrate. No prior-paper factual claim is asserted to hold for the current paper.\n\n### 1. Method specification (QUAL-MET)\n- Check that the core formulation is internally coherent and grounded in stated equations/semantics; credit this explicitly when present. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag under-specified components that block verification, e.g.:\n  - How a key quantity is computed per candidate configuration, how a selection frontier is built, and how constraints are enforced. [730b4335]\n  - Which exact object a loss acts on (e.g., pre- vs post-softmax), and how hyperparameters interact with the main objective. [730b4335]\n  - Whether theoretical characterizations are only sufficient/trivial, and whether necessity or a quantitative bound is missing. [1daa6f71]\n  - Whether a decoder/leaf function is well-defined for the general case or only for special cases. [1daa6f71]\n  - Whether normalization of a key distribution is stated, and its effect on loss scale/optimization. [34f6844e]\n  - Whether borrowed algorithmic steps are self-contained (definitions, tie-breaking, candidate-set construction). [34f6844e]\n  - Whether a penalty/constraint conversion is analyzed for actual constraint satisfaction. [8c7e9b66]\n- Actionable suggestions should request the exact algorithm, pseudocode, sensitivity analysis, or a necessity/quantitative result. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 2. Experimental design and claims (QUAL-EXP)\n- Credit broad scope: multiple architectures, datasets, settings, metrics, and downstream scenarios. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag:\n  - Ablations limited to a single model/dataset, or missing isolation of a key component vs. a random/uniform baseline. [730b4335]\n  - Metrics reported only in the main text vs. deferred to appendix; degenerate datasets not discussed. [1daa6f71]\n  - Claims of deployment/computational savings unsupported by measured latency/throughput/energy. [730b4335]\n  - Evaluation framed as a standard protocol (e.g., zero-shot) when it only performs a weaker task; missing standard baselines. [34f6844e]\n  - Reused mechanisms (e.g., risk-coverage) without comparison to their originating baseline, and numbers without variance. [34f6844e]\n  - External baselines not compared under identical scope/constraints. [8c7e9b66]\n- Suggestions: add ablations across ≥1 additional model/dataset; compare against random/uniform allocation; report all metrics in main text; measure hardware metrics or scope claims to memory; reframe or add standard baselines; provide controlled comparisons under matched scope. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 3. Reproducibility (QUAL-REP)\n- Credit provision of key hyperparameters, calibration settings, and training details. [730b4335; 8c7e9b66]\n- Flag missing code/model-release statements and missing implementation details (e.g., candidate counts, search grids, per-module bit-width mapping; LearnSPN-b hyperparameters, embedding sizes, structural statistics; leaf distributions, distance function, imputation; exact f_d values, thresholds, splits; STE handling). [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: release code; specify all missing quantities; move essential details into the main text or a clearly referenced supplement. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 4. Comparisons (QUAL-CMP)\n- Credit broad/recent comparison sets and concrete quantitative positioning against prior work. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag uneven baseline coverage across model families, missing directly relevant prior work (e.g., same-family methods), thin external baselines, and qualitative-only comparisons to mixed-precision/bitwidth methods. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: add missing baselines to all relevant tables; include same-family baselines; provide matched-setting tables with reported accuracies and budgets. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 5. Statistical rigor (QUAL-STA)\n- Consistently flag: no significance tests, confidence intervals, or variance across runs; single-run point estimates; gains often small (<1%); counterintuitive claims (e.g., quantized > full-precision) unsupported beyond speculation. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: report mean and standard deviation over multiple seeds/runs; apply paired significance tests; provide repeated-run evidence and analysis (e.g., calibration-set sensitivity) to substantiate or temper counterintuitive claims. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 6. Review-output conventions observed\n- Use subcategory tags (QUAL-MET, QUAL-EXP, QUAL-REP, QUAL-CMP, QUAL-STA) with polarity strength/weakness, evidence anchors, confidence, and actionable suggestions. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Include a \"Key questions for the authors\" list mirroring the weaknesses. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Recommendations ranged from Weak Reject to Weak Accept for borderline-quality papers; dimension scores 4–7 with confidence 3–4. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 7. Explicit corrections to preserve\n- In 8c7e9b66, the reviewer's own strength claim about the Hessian argument is immediately qualified: the argument \"relies on the outer-product approximation and ignores the second term; a short discussion of when this approximation is valid would strengthen the theoretical claim.\" Treat the strength as conditional, not unconditional. [8c7e9b66]\n- In 730b4335, the strength claim that \"no prior PTQ work exists for vision transformers\" is the paper's own noted position, not an independent verification by the reviewer; do not restate it as established fact. [730b4335]\n- In 34f6844e, the \"zero-shot learning\" framing is explicitly corrected by the reviewer: the evaluation \"is not a standard zero-shot learning protocol\" and \"overstates what is evaluated.\" Preserve this as a correction of the paper's framing, not as a neutral description. [34f6844e]\n- In 1daa6f71, the \"perfect encoder-decoder\" characterization is explicitly corrected as \"only a sufficient condition and essentially trivial for deterministic/selective MPNs\"; do not present it as a full characterization. [1daa6f71]",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "730b4335a55c1c80dbbf39d6b934928570959ad6e422bb6ab04af2bb4942e7be",
+              "role": "QUAL",
+              "score": 0.5107786881360187
+            },
+            {
+              "id": "1daa6f712add3dfff436603328394c8a0ff75411247c27e6f9b8f3f54292175e",
+              "role": "QUAL",
+              "score": 0.5107723092068102
+            },
+            {
+              "id": "34f6844ebd1ffdbb2d6ea6c42e603a8b1d6a976569723d129542b4834c229625",
+              "role": "QUAL",
+              "score": 0.4624130548162313
+            },
+            {
+              "id": "8c7e9b66821bc6a8e08bd8e9df19f22b2cde87b44ea06daa0269484a05526680",
+              "role": "QUAL",
+              "score": 0.43663775777488806
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## Reusable Peer-Review Guidance for QUAL — \"Luckiness in Multiscale Online Learning\"\n\nScope note: The frozen hits are prior reviews of unrelated papers (PTQ for vision transformers; SPN/MPN representation learning; soft-NLL hierarchical classification; differentiable quantization). The guidance below abstracts only the *review-quality practices* they demonstrate. No prior-paper factual claim is asserted to hold for the current paper.\n\n### 1. Method specification (QUAL-MET)\n- Check that the core formulation is internally coherent and grounded in stated equations/semantics; credit this explicitly when present. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag under-specified components that block verification, e.g.:\n  - How a key quantity is computed per candidate configuration, how a selection frontier is built, and how constraints are enforced. [730b4335]\n  - Which exact object a loss acts on (e.g., pre- vs post-softmax), and how hyperparameters interact with the main objective. [730b4335]\n  - Whether theoretical characterizations are only sufficient/trivial, and whether necessity or a quantitative bound is missing. [1daa6f71]\n  - Whether a decoder/leaf function is well-defined for the general case or only for special cases. [1daa6f71]\n  - Whether normalization of a key distribution is stated, and its effect on loss scale/optimization. [34f6844e]\n  - Whether borrowed algorithmic steps are self-contained (definitions, tie-breaking, candidate-set construction). [34f6844e]\n  - Whether a penalty/constraint conversion is analyzed for actual constraint satisfaction. [8c7e9b66]\n- Actionable suggestions should request the exact algorithm, pseudocode, sensitivity analysis, or a necessity/quantitative result. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 2. Experimental design and claims (QUAL-EXP)\n- Credit broad scope: multiple architectures, datasets, settings, metrics, and downstream scenarios. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag:\n  - Ablations limited to a single model/dataset, or missing isolation of a key component vs. a random/uniform baseline. [730b4335]\n  - Metrics reported only in the main text vs. deferred to appendix; degenerate datasets not discussed. [1daa6f71]\n  - Claims of deployment/computational savings unsupported by measured latency/throughput/energy. [730b4335]\n  - Evaluation framed as a standard protocol (e.g., zero-shot) when it only performs a weaker task; missing standard baselines. [34f6844e]\n  - Reused mechanisms (e.g., risk-coverage) without comparison to their originating baseline, and numbers without variance. [34f6844e]\n  - External baselines not compared under identical scope/constraints. [8c7e9b66]\n- Suggestions: add ablations across ≥1 additional model/dataset; compare against random/uniform allocation; report all metrics in main text; measure hardware metrics or scope claims to memory; reframe or add standard baselines; provide controlled comparisons under matched scope. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 3. Reproducibility (QUAL-REP)\n- Credit provision of key hyperparameters, calibration settings, and training details. [730b4335; 8c7e9b66]\n- Flag missing code/model-release statements and missing implementation details (e.g., candidate counts, search grids, per-module bit-width mapping; LearnSPN-b hyperparameters, embedding sizes, structural statistics; leaf distributions, distance function, imputation; exact f_d values, thresholds, splits; STE handling). [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: release code; specify all missing quantities; move essential details into the main text or a clearly referenced supplement. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 4. Comparisons (QUAL-CMP)\n- Credit broad/recent comparison sets and concrete quantitative positioning against prior work. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Flag uneven baseline coverage across model families, missing directly relevant prior work (e.g., same-family methods), thin external baselines, and qualitative-only comparisons to mixed-precision/bitwidth methods. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: add missing baselines to all relevant tables; include same-family baselines; provide matched-setting tables with reported accuracies and budgets. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 5. Statistical rigor (QUAL-STA)\n- Consistently flag: no significance tests, confidence intervals, or variance across runs; single-run point estimates; gains often small (<1%); counterintuitive claims (e.g., quantized > full-precision) unsupported beyond speculation. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Suggestions: report mean and standard deviation over multiple seeds/runs; apply paired significance tests; provide repeated-run evidence and analysis (e.g., calibration-set sensitivity) to substantiate or temper counterintuitive claims. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 6. Review-output conventions observed\n- Use subcategory tags (QUAL-MET, QUAL-EXP, QUAL-REP, QUAL-CMP, QUAL-STA) with polarity strength/weakness, evidence anchors, confidence, and actionable suggestions. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Include a \"Key questions for the authors\" list mirroring the weaknesses. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n- Recommendations ranged from Weak Reject to Weak Accept for borderline-quality papers; dimension scores 4–7 with confidence 3–4. [730b4335; 1daa6f71; 34f6844e; 8c7e9b66]\n\n### 7. Explicit corrections to preserve\n- In 8c7e9b66, the reviewer's own strength claim about the Hessian argument is immediately qualified: the argument \"relies on the outer-product approximation and ignores the second term; a short discussion of when this approximation is valid would strengthen the theoretical claim.\" Treat the strength as conditional, not unconditional. [8c7e9b66]\n- In 730b4335, the strength claim that \"no prior PTQ work exists for vision transformers\" is the paper's own noted position, not an independent verification by the reviewer; do not restate it as established fact. [730b4335]\n- In 34f6844e, the \"zero-shot learning\" framing is explicitly corrected by the reviewer: the evaluation \"is not a standard zero-shot learning protocol\" and \"overstates what is evaluated.\" Preserve this as a correction of the paper's framing, not as a neutral description. [34f6844e]\n- In 1daa6f71, the \"perfect encoder-decoder\" characterization is explicitly corrected as \"only a sufficient condition and essentially trivial for deterministic/selective MPNs\"; do not present it as a full characterization. [1daa6f71]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Luckiness in Multiscale Online Learning",
+        "reviewer_dimension": "QUAL"
+      },
+      "resources": {
+        "completion_chars": 6658,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 22.6801839414984,
+        "prompt_chars": 34518,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "d4b8ca6859dfbea3435bdeef89f96f64b7b35df939561c6c28e568f81f583926",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "e59e0ea9820916ba43090ac2d143c089060529711a52b194d5fb6cae8d4348ce",
+  "review_text": "Reviewer dimension: QUAL\nPaper summary: The paper studies multiscale online learning with expert advice, where each expert k has its own loss range σ_k, and the goal is regret scaling with the best expert's scale rather than the maximum scale. It introduces MUSCADA, a Follow-the-Regularized-Leader algorithm using multiscale entropy plus a second-order variance-like correction Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t, with two tunings (Tuning 1 for σ_min>0, Tuning 2 allowing σ_min=0). It proves worst-case multiscale regret bounds in terms of an implicit variance process v_t (Theorem 1.1, Proposition 2.3), bounds v_t by a tilted-distribution variance (Theorem 1.2), proves constant expected pseudoregret under Massart's margin condition (Theorems 3.1, 3.2), gives an optimistic variant (Proposition 4.1), and reports synthetic experiments including a multiscale zero-sum game.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The algorithm is internally coherent: the potential Φ_t is defined by convex conjugacy with the multiscale entropy (Eq. 4), the corrections Δμ_{t,k}=σ_k^2 η_{t-1,k} Δv_t are chosen so that ΔΦ_t=0 via Eq. 6, and Lemma 2.1 plus Eq. 7 yield the regret decomposition in Proposition 2.2, so the core derivation is mathematically consistent.\n  evidence_anchors: [SRC-010, SRC-011, SRC-012]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The central quantity v_t is defined only implicitly as the Δv≥0 satisfying Eq. 6, and the paper itself notes that multiscale analogues of Bernstein/Hoeffding bounds on Δv_t are unavailable except when all learning rates are below 1/(2σ_max), so the tightness claim for v_t is not established in the general multiscale regime.\n  evidence_anchors: [SRC-011, SRC-017]\n  confidence: 4\n  actionable_suggestion: State explicitly the regime in which the variance bound on Δv_t holds, and provide either a counterexample or a quantitative gap showing how loose v_t can be when learning rates exceed 1/(2σ_max).\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The regret bounds are asymptotic (t→∞) with unspecified constants in several places (e.g., c in Eq. 1, the o(1) in Eq. 2, and the O(1) remainder), and the paper does not give finite-time non-asymptotic versions of the main theorems.\n  evidence_anchors: [SRC-006, SRC-015]\n  confidence: 3\n  actionable_suggestion: Provide finite-t versions of Theorems 1.1 and 1.4 with explicit constants, or clearly delimit which claims are asymptotic-only.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The experimental section is thin: it consists of synthetic i.i.d. Massart data and a synthetic multiscale zero-sum game, with no real-world or standard benchmark, and the main text defers all details to Appendix A.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Add at least one non-synthetic or standard benchmark (e.g., online model selection or auction/pricing tasks from Bubeck et al. 2019) and report the key setup in the main text.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The experiments do not include an ablation isolating the contribution of the second-order correction Δμ_t versus the multiscale entropy regularizer alone, so the claimed benefit of the \"tightest possible\" variance adaptation is not experimentally separated from the base regularizer.\n  evidence_anchors: [SRC-020, SRC-003]\n  confidence: 4\n  actionable_suggestion: Add an ablation comparing MUSCADA against the same algorithm with the correction term removed (or against Bubeck et al. 2019's FTRL) on the same instances.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: No code or data release is mentioned, and the main text does not specify the exact experimental hyperparameters (e.g., number of experts, scales σ_k, prior π, number of rounds, seeds) needed to reproduce Figure 4.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Release code and specify all experimental parameters (K, σ_k, π, T, seeds) in the main text or a clearly referenced appendix.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions itself against the relevant multiscale prior work (Foster et al. 2017, Bubeck et al. 2019, Chen et al. 2021) and same-scale luckiness work (De Rooij et al. 2014, Koolen et al. 2016, Mourtada and Gaiffas 2019), and explicitly explains why Chen et al.'s stochastic-luckiness technique does not extend to the multiscale case.\n  evidence_anchors: [SRC-005, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The experimental comparison in Figure 4 is against \"other methods\" generically, without naming or quantitatively tabulating the specific baselines (e.g., Bubeck et al. 2019 FTRL, Chen et al. 2021) under matched settings.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Name each baseline, report its regret/gap numbers in a table under identical settings, and include the same-scale Hedge/AdaHedge as a reference.\n- subcategory: QUAL-STA\n  polarity: strength\n  claim: The synthetic experiment reports empirical mean and quartiles over 2000 realizations of the regret, which provides distributional evidence rather than a single-run point estimate.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The game experiment's claim of a σ_real/t rate is supported by a single plotted trajectory, and the paper itself states the general rate is only conjectured with a weaker σ_real/√t result proven, so the empirical rate claim is not statistically validated.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Report the game experiment over multiple seeds with confidence bands, and clearly separate the conjectured σ_real/t rate from the proven σ_real/√t rate in the figure caption.\n\nKey questions for the authors:\n- In what regime does the variance bound Δv_t ≤ 4 var_{w̃_t}(ℓ_t)/⟨w̃_t,σ²⟩ hold, and how loose is v_t when learning rates exceed 1/(2σ_max)?\n- Can the main regret and luckiness theorems be stated non-asymptotically with explicit constants?\n- Which specific baselines are plotted in Figure 4, and how do they perform under identical settings?\n- What ablation isolates the benefit of the second-order correction Δμ_t from the multiscale entropy regularizer alone?\n- Will code and full experimental hyperparameters (K, σ_k, π, T, seeds) be released?\n- Is the σ_real/t game rate empirically validated across multiple seeds, or only conjectured?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer QUAL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "52422ff9ffcc618c42a1f0cb20a39352969e5083ed2e1e23c2cee809b19325bc",
+    "task_id": "QUAL"
+  },
+  "role": "QUAL",
+  "run_id": "feedback-0003-e0",
+  "schema_version": "research-core-v2-artifact-v1"
+}

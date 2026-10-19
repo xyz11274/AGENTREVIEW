@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## SIGN Guidance (transferable review practice)\n\n### BRD\n- **Check cross-domain transfer of the core representation/parametrization claim.** Ask authors to demonstrate the framework on at least one non-target domain or modality, rather than asserting generality from a single setting. *Author question:* \"Does the parametrization/representation insight transfer to non-classification tasks or non-vision modalities, and can you demonstrate at least one such case?\" [a0d61eb1aaf4]\n- **Probe whether the encoder/decoder or general framework transfers beyond the domains evaluated.** *Author question:* \"How do these representations perform on non-MLC domains, and does the encoder/decoder framework transfer as claimed?\" [b88857f0b167]\n- **Request a broader-impact discussion covering fairness, privacy, and environmental effects of the proposed representations in downstream use.** *Author question:* \"Do you foresee any fairness, privacy, or environmental implications of using these representations in downstream applications?\" [ae709dc3957a]\n\n### IMP\n- **Require measured deployment evidence, not just theoretical or memory-based analysis.** *Author question:* \"Can you provide measured inference latency/energy on real hardware to support the practical deployment claims?\" [e552227cb455]\n- **Ask for practical deployment implications beyond the constraint already analyzed.** *Author question:* \"What are the practical deployment implications (latency, energy, hardware support) beyond the memory constraints analyzed?\" [5276eeb65f87]\n- **Request an explicit impact statement on societal/environmental effects and fairness concerns of the aggressive optimization choice.** *Author question:* \"Can you add an impact statement addressing societal/environmental effects and potential fairness concerns of aggressive quantization?\" [4316720b4aa7]\n\n### DOM\nNo subcategory-specific review experience was retrieved. Transferable practice from BRD/IMP still applies: verify that domain-generality claims are backed by at least one out-of-domain demonstration [a0d61eb1aaf4][b88857f0b167], and that deployment claims are supported by hardware measurements [e552227cb455][5276eeb65f87].\n\n### SOT\nNo subcategory-specific review experience was retrieved. Where SOTA or efficiency comparisons are claimed, the IMP checks above remain the relevant transferable practice: demand measured latency/energy on real hardware [e552227cb455] and implications beyond the analyzed constraint [5276eeb65f87].\n\n### Corrections Preserved\nNo explicit erroneous claims with corrections were present in the retrieved review experiences; therefore none are restated here.\n\n### Notes on Scope\nThese checks are extracted as reusable SIGN review practice only. They do not assert any prior-paper fact about the current NSNet submission; they are questions/checks a reviewer may adapt.",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791536021,
+    "id": "02179153602101897147f4f1a42e833cb78104cc60692b0998d3b",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 580,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 585,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1165
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## SIGN Guidance (transferable review practice)\n\n### BRD\n- **Check cross-domain transfer of the core representation/parametrization claim.** Ask authors to demonstrate the framework on at least one non-target domain or modality, rather than asserting generality from a single setting. *Author question:* \"Does the parametrization/representation insight transfer to non-classification tasks or non-vision modalities, and can you demonstrate at least one such case?\" [a0d61eb1aaf4]\n- **Probe whether the encoder/decoder or general framework transfers beyond the domains evaluated.** *Author question:* \"How do these representations perform on non-MLC domains, and does the encoder/decoder framework transfer as claimed?\" [b88857f0b167]\n- **Request a broader-impact discussion covering fairness, privacy, and environmental effects of the proposed representations in downstream use.** *Author question:* \"Do you foresee any fairness, privacy, or environmental implications of using these representations in downstream applications?\" [ae709dc3957a]\n\n### IMP\n- **Require measured deployment evidence, not just theoretical or memory-based analysis.** *Author question:* \"Can you provide measured inference latency/energy on real hardware to support the practical deployment claims?\" [e552227cb455]\n- **Ask for practical deployment implications beyond the constraint already analyzed.** *Author question:* \"What are the practical deployment implications (latency, energy, hardware support) beyond the memory constraints analyzed?\" [5276eeb65f87]\n- **Request an explicit impact statement on societal/environmental effects and fairness concerns of the aggressive optimization choice.** *Author question:* \"Can you add an impact statement addressing societal/environmental effects and potential fairness concerns of aggressive quantization?\" [4316720b4aa7]\n\n### DOM\nNo subcategory-specific review experience was retrieved. Transferable practice from BRD/IMP still applies: verify that domain-generality claims are backed by at least one out-of-domain demonstration [a0d61eb1aaf4][b88857f0b167], and that deployment claims are supported by hardware measurements [e552227cb455][5276eeb65f87].\n\n### SOT\nNo subcategory-specific review experience was retrieved. Where SOTA or efficiency comparisons are claimed, the IMP checks above remain the relevant transferable practice: demand measured latency/energy on real hardware [e552227cb455] and implications beyond the analyzed constraint [5276eeb65f87].\n\n### Corrections Preserved\nNo explicit erroneous claims with corrections were present in the retrieved review experiences; therefore none are restated here.\n\n### Notes on Scope\nThese checks are extracted as reusable SIGN review practice only. They do not assert any prior-paper fact about the current NSNet submission; they are questions/checks a reviewer may adapt.",
+  "request_id": "8ae870e99fef88b5b38c7d6f8156f5e51254560191b0d6a5de4c43c402dd442e",
+  "response_sha256": "ca45c819dfd6a5263315c9e129da22115b4b116b3c9e10354db73ac50082c222",
+  "tokens": {
+    "input_tokens": 585,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

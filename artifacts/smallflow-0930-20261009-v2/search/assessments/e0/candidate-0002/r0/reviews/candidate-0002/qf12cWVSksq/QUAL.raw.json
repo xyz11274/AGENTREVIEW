@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T09:42:50.163957+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "eb3ed728b7fef2daef8e655b16b087226ae3dca82ea34e5e33c526d7ea0f48a0",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "candidate-0002",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper proposes iFormer, a hybrid vision backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention with pooling/upsampling), combined with a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet-1K classification, COCO detection/instance segmentation, and ADE20K segmentation results, plus ablations and Fourier/Grad-CAM visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The Inception mixer is clearly specified: channel split into X_h/X_l, high-frequency branch split into max-pooling+FC and FC+DwConv paths, concatenation, and a depthwise-conv fusion before the final FC, with the block defined as Y = X + ITM(LN(X)), H = Y + FFN(LN(Y)).\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The low-frequency mixer applies average pooling before MSA and upsampling after, but the paper only states the kernel/stride are 2 \"at the first two stages,\" leaving the pooling/upsampling behavior at later stages and the resulting spatial-resolution bookkeeping for attention ambiguous.\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: Specify the pooling/upsampling configuration for every stage and clarify how attention operates on reduced-resolution tokens and how outputs are re-aligned.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The frequency-ramp claim is supported only by a coarse three-way ablation (C_l/C↓,C_h/C↑ vs equal vs C_l/C↑,C_h/C↓) with a 0.7-point spread, and the exact per-stage channel ratios are deferred to the appendix rather than given in the main text.\n  evidence_anchors: [SRC-010, SRC-020]\n  confidence: 4\n  actionable_suggestion: Report the exact C_h/C and C_l/C per stage for each model size in the main paper and ablate the ramp schedule more finely.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The evaluation spans three standard benchmarks (ImageNet-1K classification, COCO detection/instance segmentation with Mask R-CNN, ADE20K segmentation with Semantic FPN) and includes ablations of the mixer branches and the ramp structure.\n  evidence_anchors: [SRC-011, SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The ablation in Table 5 is run at only 100 epochs and shows very small deltas (e.g., 80.8 → 81.0 → 81.2 for adding MaxPool then DwConv; 80.5/80.7/81.2 for ramp variants), so the component contributions are not clearly separated from run-to-run noise.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Repeat ablations over multiple seeds and report mean±std or confidence intervals to establish that the small gains are meaningful.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: Detection and segmentation are evaluated only under a single 1× Mask R-CNN schedule and a single Semantic FPN setting, without the longer schedules or additional frameworks commonly used to validate backbone generality.\n  evidence_anchors: [SRC-015, SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add 3×/multi-scale detection results and at least one additional segmentation framework (e.g., UPerNet) to test generality.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: the paper says \"Code and models will be released\" but provides no link, and key architecture details (per-stage channel ratios, full model configs) are deferred to an appendix not included in the submission.\n  evidence_anchors: [SRC-001, SRC-010]\n  confidence: 4\n  actionable_suggestion: Release code/models and include the full per-stage configuration tables in the main paper or a linked appendix.\n- subcategory: QUAL-REP\n  polarity: strength\n  claim: Training recipes are reasonably detailed for classification (AdamW, lr 1e-3, cosine decay, momentum 0.9, weight decay 0.05, 300 epochs, 224×224, DeiT augmentations, LayerScale, Timm), detection (AdamW, lr 1e-4, batch 16, 1× schedule, mmdetection), and segmentation (AdamW, lr 2e-4, 80k iters, mmsegmentation).\n  evidence_anchors: [SRC-011, SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: Comparisons cover a broad set of recent CNN, ViT, and hybrid baselines (RSB-ResNet, ConvNeXt, DeiT, PVT, Swin, Focal, CSwin, CvT, CoAtNet, ViTAE/ViTAEv2, UniFormer, Twins, etc.) across model sizes and tasks.\n  evidence_anchors: [SRC-012, SRC-013, SRC-014, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The paper contrasts its parallel channel-splitting design with CoaT/ViTAE/GLiT but does not provide a direct controlled comparison (e.g., same backbone with elementwise-sum or concatenation fusion) to isolate the benefit of its fusion module and channel-split scheme.\n  evidence_anchors: [SRC-006]\n  confidence: 3\n  actionable_suggestion: Add an ablation replacing the proposed fusion with elementwise sum and with concatenation to directly quantify the claimed advantage over prior parallel hybrids.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: No statistical significance testing, variance reporting, or multi-seed results are provided for any of the headline gains (e.g., iFormer-S 83.4% vs CSwin-T 82.7%), so the reported margins cannot be assessed for statistical meaningfulness.\n  evidence_anchors: [SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: Report results over multiple seeds with standard deviations and, where feasible, significance tests against the strongest baselines.\n- subcategory: QUAL-STA\n  polarity: neutral\n  claim: The Fourier-spectrum and Grad-CAM visualizations (Figs. 1, 4, 5) are qualitative and support the frequency-motivation narrative, but they are not accompanied by quantitative frequency-domain metrics.\n  evidence_anchors: [SRC-003, SRC-007, SRC-019]\n  confidence: 3\n  actionable_suggestion: Add quantitative frequency-domain measures (e.g., high/low-frequency energy ratios) correlated with accuracy to substantiate the frequency claims.\n\nKey questions for the authors:\n- What are the exact per-stage C_h/C and C_l/C ratios for iFormer-S/B/L, and how sensitive are results to these choices?\n- How does the low-frequency mixer's pooling/upsampling behave beyond the first two stages, and how are token resolutions reconciled with the attention branch?\n- Can you provide multi-seed results or confidence intervals for the Table 5 ablations and the main accuracy margins?\n- How does the proposed fusion module compare against elementwise-sum and concatenation fusion under an otherwise identical backbone?\n- Will code and models be released, and can the full configuration appendix be made available?\n\nRecommendation: Weak Accept",
+  "request_sha256": "72fede46d4d78f22d77f4dab846e5d7e8361dcdb9f27a738b223c00579ea1ebc",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "0c46ac3eaf205f1e7014ac8b329bb737997ca1a9160e6bf92ab5f82bda48b13d"
+  },
+  "review_plan_identity_sha256": "48be73d0086bd2379b0245d56a029b8780e3c2c278685d7fde0934bc8031f246",
+  "role": "QUAL",
+  "run_id": "candidate-0002"
+}

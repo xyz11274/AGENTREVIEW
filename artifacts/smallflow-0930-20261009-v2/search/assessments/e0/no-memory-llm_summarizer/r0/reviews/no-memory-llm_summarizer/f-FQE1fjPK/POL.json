@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-10-09T07:36:08.701291+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "7c5dcbc21fbe8ecd1ed133c14482c65858125671fd4ac033b51900f6b57c5571",
+    "request_sha256": "e396e1e14bfa82f32c3506e4d141f35efdedf20e1509e666b111a5bd78f71b64",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "19717f80ec936cbb89b74750dd02f2297cdfe67a2d191e2e0da22b2c2e18e4ca",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper proposes NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus stochastic local search) and #SAT (via Bethe free-energy partition-function estimation). It is evaluated on SATLIB and BIRD benchmarks against BP, NeuroSAT, BPNN, PDP, QuerySAT, Sparrow, ApproxMC3, and F2. The paper is a methodology/algorithm contribution with no human-subjects data, no personal data, and no apparent licensing or anonymity issues.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying URLs, acknowledgements, or institutional markers appear in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper relies on public, non-personal benchmarks (SATLIB and BIRD) and does not involve human-subjects data, PII, or consent requirements, so no privacy-compliance concerns arise.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add an explicit statement in the paper (or appendix) naming the datasets, their public sources, and their licenses/terms of use to make data-compliance provenance auditable.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The work is clearly positioned against prior art with extensive citations (e.g., NeuroSAT, QuerySAT, BPNN, NLocalSAT), and the authors explicitly distinguish their unsupervised loss from QuerySAT's query mechanism, indicating no evident plagiarism or uncredited reuse.\n  evidence_anchors: [SRC-012, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/dual-use discussion, and no mention of required NeurIPS checklists, despite presenting a general-purpose solver for SAT/#SAT that has clear dual-use potential in verification, security, and hardware contexts.\n  evidence_anchors: [SRC-022, SRC-001]\n  confidence: 4\n  actionable_suggestion: Add a broader-impact/limitations section covering potential dual-use (e.g., use in security or verification tooling), the environmental cost of GPU training, and complete the required NeurIPS checklist.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The authors provide an honest limitations discussion, explicitly noting that NSNet does not apply to unsatisfiable instances and that #SAT training requires labeled data whose generation is costly for hard instances.\n  evidence_anchors: [SRC-022]\n  confidence: 4\n  actionable_suggestion: Extend the limitations discussion to include societal/dual-use and compute-cost considerations, not only technical scope.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: No fairness, bias, or harm-to-marginalized-populations issues are directly implicated by this technical solver work, and the paper neither claims nor requires such analysis; however, it also does not acknowledge the dual-use dimension of improved SAT/#SAT solvers.\n  evidence_anchors: [SRC-002, SRC-022]\n  confidence: 3\n  actionable_suggestion: Briefly acknowledge that faster SAT/#SAT solving can be repurposed for both beneficial (verification, planning) and adversarial (e.g., circumventing security checks) ends, and state any mitigations or scope limits.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper does not state the software licenses of the baselines it builds upon (e.g., Sparrow, ApproxMC3, F2) or of its own released code, leaving licensing compatibility unverified.\n  evidence_anchors: [SRC-016, SRC-019]\n  confidence: 3\n  actionable_suggestion: State the licenses of reused solvers/baselines and the intended license for any released NSNet code, and confirm usage complies with those terms.\n\nKey questions for the authors:\n- Will you include a broader-impact statement and complete the required NeurIPS checklist, given the dual-use potential of improved SAT/#SAT solvers?\n- What are the licenses/terms of use for SATLIB, BIRD, and the baseline solvers (Sparrow, ApproxMC3, F2) you build upon, and does your use comply with them?\n- Do you plan to release code/data, and if so, under what license?\n- Can you clarify whether any part of the pipeline (e.g., training labels from a #SAT solver) involves data or artifacts with usage restrictions?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "9316f1fdef6fb2b4dca289c3d92ae850a032ad493fb9f0ca3674d0423b763281",
+      "prompt_sha256": "e396e1e14bfa82f32c3506e4d141f35efdedf20e1509e666b111a5bd78f71b64"
+    },
+    "memory": {
+      "always_on_knowledge": "",
+      "budget_trace": [],
+      "context": "",
+      "instruction_response": "",
+      "logs": [],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": false,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems\nWe present the Neural Satisfiability Network (NSNet), a general neural framework that models satisfiability problems as probabilistic inference and meanwhile exhibits proper explainability. Inspired by the Belief Propagation (BP), NSNet uses a novel graph neural network (GNN) to parameterize BP in the latent space, where its hidden representations maintain the same probabilistic interpretation as BP.  NSNet can be flexibly configured to solve both SAT and #SAT problems by applying different learning objectives. For SAT, instead of directly predicting a satisfying assignment, NSNet performs marginal inference among all satisfying solutions, which we empirically find is more feasible for neural networks to learn. With the estimated marginals, a satisfying assignment can be efficiently generated by rounding and executing a stochastic local search. For #SAT, NSNet performs approximate model counting by learning the Bethe approximation of the partition function. Our evaluations show that NSNet achieves competitive results in terms of inference accuracy and time efficiency on multiple SAT and #SAT datasets.",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 0,
+        "completion_tokens": 0,
+        "llm_call_count": 0,
+        "llm_latency_seconds": 0.0,
+        "prompt_chars": 0,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "19717f80ec936cbb89b74750dd02f2297cdfe67a2d191e2e0da22b2c2e18e4ca",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "904d834016f3d22c80cf2630b08cde0633c5a68ae5f5ae42d8a122850da88a65",
+  "review_text": "Reviewer dimension: POL\nPaper summary: The paper proposes NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus stochastic local search) and #SAT (via Bethe free-energy partition-function estimation). It is evaluated on SATLIB and BIRD benchmarks against BP, NeuroSAT, BPNN, PDP, QuerySAT, Sparrow, ApproxMC3, and F2. The paper is a methodology/algorithm contribution with no human-subjects data, no personal data, and no apparent licensing or anonymity issues.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying URLs, acknowledgements, or institutional markers appear in the body.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The paper relies on public, non-personal benchmarks (SATLIB and BIRD) and does not involve human-subjects data, PII, or consent requirements, so no privacy-compliance concerns arise.\n  evidence_anchors: [SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add an explicit statement in the paper (or appendix) naming the datasets, their public sources, and their licenses/terms of use to make data-compliance provenance auditable.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The work is clearly positioned against prior art with extensive citations (e.g., NeuroSAT, QuerySAT, BPNN, NLocalSAT), and the authors explicitly distinguish their unsupervised loss from QuerySAT's query mechanism, indicating no evident plagiarism or uncredited reuse.\n  evidence_anchors: [SRC-012, SRC-020, SRC-021]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/dual-use discussion, and no mention of required NeurIPS checklists, despite presenting a general-purpose solver for SAT/#SAT that has clear dual-use potential in verification, security, and hardware contexts.\n  evidence_anchors: [SRC-022, SRC-001]\n  confidence: 4\n  actionable_suggestion: Add a broader-impact/limitations section covering potential dual-use (e.g., use in security or verification tooling), the environmental cost of GPU training, and complete the required NeurIPS checklist.\n- subcategory: POL-IMP\n  polarity: strength\n  claim: The authors provide an honest limitations discussion, explicitly noting that NSNet does not apply to unsatisfiable instances and that #SAT training requires labeled data whose generation is costly for hard instances.\n  evidence_anchors: [SRC-022]\n  confidence: 4\n  actionable_suggestion: Extend the limitations discussion to include societal/dual-use and compute-cost considerations, not only technical scope.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: No fairness, bias, or harm-to-marginalized-populations issues are directly implicated by this technical solver work, and the paper neither claims nor requires such analysis; however, it also does not acknowledge the dual-use dimension of improved SAT/#SAT solvers.\n  evidence_anchors: [SRC-002, SRC-022]\n  confidence: 3\n  actionable_suggestion: Briefly acknowledge that faster SAT/#SAT solving can be repurposed for both beneficial (verification, planning) and adversarial (e.g., circumventing security checks) ends, and state any mitigations or scope limits.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper does not state the software licenses of the baselines it builds upon (e.g., Sparrow, ApproxMC3, F2) or of its own released code, leaving licensing compatibility unverified.\n  evidence_anchors: [SRC-016, SRC-019]\n  confidence: 3\n  actionable_suggestion: State the licenses of reused solvers/baselines and the intended license for any released NSNet code, and confirm usage complies with those terms.\n\nKey questions for the authors:\n- Will you include a broader-impact statement and complete the required NeurIPS checklist, given the dual-use potential of improved SAT/#SAT solvers?\n- What are the licenses/terms of use for SATLIB, BIRD, and the baseline solvers (Sparrow, ApproxMC3, F2) you build upon, and does your use comply with them?\n- Do you plan to release code/data, and if so, under what license?\n- Can you clarify whether any part of the pipeline (e.g., training labels from a #SAT solver) involves data or artifacts with usage restrictions?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "no-memory-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

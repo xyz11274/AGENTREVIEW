@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "a96d08438e05fc197cd4571852165e479016277227da0d0a547941868d2749b3",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898",
+      "review_sha256": "b9efcc5eb674a47390d545b8219d2706ecb4afd7cdb493ca15791b462a467c58"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "e4db65691c3c3f94e970f2ec672811df8eb3d7b4c5d854cf43ac2f512a950dd1",
+    "item_id": "8fb7e06e40a3bfb7871e3c12bca9ab16156bc8a24d4396be1aeb0a6720cf6a80",
+    "payload": {
+      "evidence_to_check": "Anonymity placeholders and absence of self-identifying text/URLs in the body and references; motivation text naming deployment targets such as mobile phones and intelligent cars; dataset and pretrained-model names (CIFAR-10/100, ImageNet, COCO2017, ViT/DeiT/DETR checkpoints) and any license/terms statements; calibration procedure description; citation apparatus and any overlap with prior work; presence or absence of broader-impact, ethics/IRB, and checklist sections; code/data release and licensing statements.",
+      "failure_mode": "Reviewers may either over-penalize a harmless technical compression paper for lacking an ethics section, or under-penalize it by ignoring missing licensing, checklist, and broader-impact disclosures. A common error is treating the absence of ethical discussion as a severe violation when the method is a general compression technique with no fairness-specific or dual-use harms beyond those of the underlying vision models; the correct treatment is a minor gap. Conversely, reviewers may miss that the paper never states dataset/checkpoint licenses or calibration-sampling compliance, and never provides code release/license information, which are genuine compliance-transparency weaknesses.",
+      "review_heuristic": "Check the POL sub-dimensions systematically: (1) POL-ANO — confirm the submission uses anonymous author placeholders and contains no self-identifying text, acknowledgements, or author URLs; (2) POL-ETH — assess whether the paper discusses ethical/responsible-AI implications of making the model more deployable, especially when it motivates edge or safety-critical use; (3) POL-DAT — verify that datasets and pretrained checkpoints are public and that their licenses/terms and calibration-sampling compliance are stated; (4) POL-PLG — look for original methodology, consistent citations, and no textual/figure duplication or dual submission; (5) POL-IMP — check for a broader-impact statement, required conference checklists, ethics/IRB statements where applicable, and explicit software/data licensing or release plans. Calibrate severity: for a general compression method with no fairness-specific or dual-use harms beyond those of the underlying vision models, missing ethics discussion is a minor gap, not a severe violation.",
+      "reviewer_dimension": "POL",
+      "trigger": "Reviewing a purely technical model-compression or efficiency paper (e.g., post-training quantization for vision transformers) that uses only public benchmark datasets and pretrained checkpoints, with no human-subjects data.",
+      "why_it_matters": "POL review ensures the submission complies with anonymity, data-use, licensing, plagiarism, and broader-impact policies. For technical efficiency papers, the key risks are implicit data-use compliance, missing required checklists/impact statements, and absent licensing/release information, while ethics discussion is often a minor gap. Correctly calibrating severity avoids both unfair rejection and overlooked compliance failures."
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

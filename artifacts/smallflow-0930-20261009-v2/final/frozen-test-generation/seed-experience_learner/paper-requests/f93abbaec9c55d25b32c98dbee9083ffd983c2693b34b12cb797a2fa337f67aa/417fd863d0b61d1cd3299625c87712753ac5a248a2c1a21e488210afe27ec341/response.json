@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "Reviewer dimension: POL\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial label corruption and, additionally, under joint label+covariate corruption. It analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter), proving near-minimax parameter recovery rates for Gaussian, Poisson, Binomial, and a general smooth GLM class, and extends the approach to sample corruption via an SDP-based weighted variant. The work is purely theoretical/algorithmic, uses no human-subjects data, and is submitted anonymously to NeurIPS 2022.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the title page uses \"Anonymous Author(s)\" with placeholder \"Affiliation\"/\"Address\"/\"email\", and no author names, institutions, or self-identifying URLs appear in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The reference list contains only standard academic citations (e.g., arXiv preprints and conference papers) with no project-specific or self-identifying repository links that would narrow the author pool.\n  evidence_anchors: [SRC-020, SRC-021, SRC-022]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper is a general-purpose robust-estimation theory contribution with no human-subjects involvement, no fairness-specific claims, and no explicit deployment or dual-use motivation, so the absence of an ethics/responsible-AI discussion is a minor gap rather than a violation.\n  evidence_anchors: [SRC-002, SRC-003]\n  confidence: 4\n  actionable_suggestion: Add a brief note acknowledging that robust GLM estimation could be misused on sensitive data and that the method inherits any biases present in the underlying data-generating process.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses no real-world, personal, or licensed datasets; all data are synthetically generated from the stated GLM/corruption models, so there are no privacy, consent, or licensing concerns.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper positions itself clearly against prior work (e.g., iterative trimmed estimators, robust gradient descent, SDP-based robust regression) with consistent citations, and there is no evidence of textual/figure duplication or dual submission.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/IRB statement, and no mention of the NeurIPS-required checklist or code/data release and licensing information.\n  evidence_anchors: [SRC-001, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/checklist section and, if code is released, state an explicit software license; otherwise state that no artifacts are released.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The conclusion discusses future directions (practical covariate-corruption variants, extensions beyond GLMs) but does not address societal or broader-impact considerations of the proposed methods.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Briefly discuss potential societal implications of deploying robust GLM estimators in downstream applications.\n\nKey questions for the authors:\n- Does the submission include the NeurIPS-required broader-impact statement and paper checklist? If so, where?\n- Are any code or data artifacts released, and if so, under what license?\n- Can you add a short responsible-AI note on potential misuse or inherited bias of robust GLM estimation on sensitive data?\n\nRecommendation: Weak Accept",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791543836,
+    "id": "0217915438355222d2adc5f67699b5065fc2ee83bfd4d90cfaf9a",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 908,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 15662,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 12288
+      },
+      "total_tokens": 16570
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: The paper studies robust learning of generalized linear models (GLMs) under adversarial label corruption and, additionally, under joint label+covariate corruption. It analyzes an iterative trimmed maximum likelihood estimator (alternating minimization over a trimmed subset and the parameter), proving near-minimax parameter recovery rates for Gaussian, Poisson, Binomial, and a general smooth GLM class, and extends the approach to sample corruption via an SDP-based weighted variant. The work is purely theoretical/algorithmic, uses no human-subjects data, and is submitted anonymously to NeurIPS 2022.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the title page uses \"Anonymous Author(s)\" with placeholder \"Affiliation\"/\"Address\"/\"email\", and no author names, institutions, or self-identifying URLs appear in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The reference list contains only standard academic citations (e.g., arXiv preprints and conference papers) with no project-specific or self-identifying repository links that would narrow the author pool.\n  evidence_anchors: [SRC-020, SRC-021, SRC-022]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The paper is a general-purpose robust-estimation theory contribution with no human-subjects involvement, no fairness-specific claims, and no explicit deployment or dual-use motivation, so the absence of an ethics/responsible-AI discussion is a minor gap rather than a violation.\n  evidence_anchors: [SRC-002, SRC-003]\n  confidence: 4\n  actionable_suggestion: Add a brief note acknowledging that robust GLM estimation could be misused on sensitive data and that the method inherits any biases present in the underlying data-generating process.\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses no real-world, personal, or licensed datasets; all data are synthetically generated from the stated GLM/corruption models, so there are no privacy, consent, or licensing concerns.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper positions itself clearly against prior work (e.g., iterative trimmed estimators, robust gradient descent, SDP-based robust regression) with consistent citations, and there is no evidence of textual/figure duplication or dual submission.\n  evidence_anchors: [SRC-005, SRC-017]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper contains no broader-impact statement, no ethics/IRB statement, and no mention of the NeurIPS-required checklist or code/data release and licensing information.\n  evidence_anchors: [SRC-001, SRC-022]\n  confidence: 4\n  actionable_suggestion: Add the venue-required broader-impact/checklist section and, if code is released, state an explicit software license; otherwise state that no artifacts are released.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The conclusion discusses future directions (practical covariate-corruption variants, extensions beyond GLMs) but does not address societal or broader-impact considerations of the proposed methods.\n  evidence_anchors: [SRC-019]\n  confidence: 3\n  actionable_suggestion: Briefly discuss potential societal implications of deploying robust GLM estimators in downstream applications.\n\nKey questions for the authors:\n- Does the submission include the NeurIPS-required broader-impact statement and paper checklist? If so, where?\n- Are any code or data artifacts released, and if so, under what license?\n- Can you add a short responsible-AI note on potential misuse or inherited bias of robust GLM estimation on sensitive data?\n\nRecommendation: Weak Accept",
+  "request_id": "417fd863d0b61d1cd3299625c87712753ac5a248a2c1a21e488210afe27ec341",
+  "response_sha256": "eaf67150e8a439a5013f07b34724cf2e9fb8525ee2728a536fdd0f9a1f65b9e4",
+  "tokens": {
+    "input_tokens": 15661,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

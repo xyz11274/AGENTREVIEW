@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "d5e6c95b7ce59342dc3cf571c2f4c60463608489dcb749f3ee2df0ccfb7076fa",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd",
+      "review_sha256": "e11bb39c7e071c08a5b05c67cd7d64e91313aec3eeba32935b046f76cdf351ea"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "d73bfb6787fa5f67c335831e82fce3ad1de92c3ac578be8d9738a3c5b7ace469",
+    "item_id": "a8ce8d42fb036344a5e84d9af863eba0b4319bb1d3a65b93c3813aa987a3597b",
+    "payload": {
+      "evidence_to_check": "Look for: (1) consistent labeling of parametrization variants across text and captions; (2) step-by-step derivations or appendix for gradient expressions and bitwidth inference formulas; (3) justification for outer-product approximations and diagonal-Hessian claims; (4) dense experimental setup paragraphs that mix initialization, schedules, and constraints; (5) figure captions lacking axis meanings or color encoding; (6) tables using compact notation defined only in captions or body text.",
+      "failure_mode": "Readers cannot map the uniform parametrization discussion onto the power-of-two case due to inconsistent naming; gradient and Hessian derivations are under-explained, forcing reconstruction; experimental protocols are hard to extract for reproducibility; and figures/tables are not standalone interpretable because of missing labels, legends, or symbol definitions.",
+      "review_heuristic": "Check that all parametrization families are named and enumerated in parallel (e.g., U1-U3 for uniform and P1-P3 for power-of-two) in both text and figure captions; verify that gradient expressions and Hessian claims are accompanied by enough intermediate steps or a derivation appendix; ensure experimental setup paragraphs are broken into extractable protocol items; and confirm that figures/tables are self-contained with axis labels, legends, and defined symbols.",
+      "reviewer_dimension": "CLAR",
+      "trigger": "Reviewing a paper on differentiable quantization or similar optimization/parametrization analysis where multiple equivalent parametrizations are compared and gradient/Hessian properties are derived.",
+      "why_it_matters": "Clarity of notation, derivations, and visual aids is essential for an expert reader to reproduce results and follow the central theoretical argument. Inconsistent naming and under-explained math can obscure the paper's key claim that step size plus dynamic range is the preferred parametrization, while dense tables and unlabeled figures hinder quick comprehension of the memory-constraint analysis."
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "72f31108e340a3a0c3fb41b5877bbc1917569f346000f0bf258f65bb3799b7bd"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

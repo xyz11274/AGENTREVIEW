@@ -1,0 +1,46 @@
+{
+  "checked_at": 1791597749.2679856,
+  "distinct_precision_backend_fingerprints": {
+    "cpu-fp32": "107d3bd0b78afac21a3f98223d3281ca91e2e229743e534b3306ba40797ac402",
+    "gpu-fp32": "9420e1009957ec7188f1c9c2a83399ddb30d378799dc293e9eb7919f244a5788",
+    "gpu-bf16": "c6ef0a588049985b19100278e53542360313ffe25dea9dc32efa4ed6de4cf128"
+  },
+  "script_matches_frozen_inputs": true,
+  "shared_environment_modified": false,
+  "accelerate_installation": "benchmark-local vendor, version 1.10.1",
+  "production_services_allocation": {
+    "classify": {
+      "base_url": "http://127.0.0.1:13098/v1",
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "gpu_memory_utilization": 0.8,
+      "gpus": [
+        6,
+        7
+      ],
+      "max_model_len": 32768,
+      "max_num_batched_tokens": 2048,
+      "max_num_seqs": 8,
+      "model": "Qwen3-8B-Classify",
+      "model_root": "/data/xyj/shengao/CoCoReviewBench/model/classify_model",
+      "port": 13098
+    },
+    "split": {
+      "base_url": "http://127.0.0.1:13099/v1",
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "gpu_memory_utilization": 0.8,
+      "gpus": [
+        4,
+        5
+      ],
+      "max_model_len": 65536,
+      "max_num_batched_tokens": 2048,
+      "max_num_seqs": 8,
+      "model": "Qwen3-8B-Split",
+      "model_root": "/data/xyj/shengao/CoCoReviewBench/model/split_model",
+      "port": 13099
+    }
+  },
+  "current_gpu_csv": "index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%]\n0, NVIDIA GeForce RTX 4090, 24564 MiB, 24017 MiB, 95 %\n1, NVIDIA GeForce RTX 4090, 24564 MiB, 24017 MiB, 95 %\n2, NVIDIA GeForce RTX 4090, 24564 MiB, 24017 MiB, 0 %\n3, NVIDIA GeForce RTX 4090, 24564 MiB, 24017 MiB, 96 %\n4, NVIDIA GeForce RTX 4090, 24564 MiB, 17901 MiB, 1 %\n5, NVIDIA GeForce RTX 4090, 24564 MiB, 18587 MiB, 62 %\n6, NVIDIA GeForce RTX 4090, 24564 MiB, 15 MiB, 0 %\n7, NVIDIA GeForce RTX 4090, 24564 MiB, 15 MiB, 0 %\n"
+}

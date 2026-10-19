@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T11:09:51.905576+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "56154a77bc045434ea35be61803bd8f5889fd55ea5c2fdb7597c5a2365a32d57",
+    "request_sha256": "8ca80fdf72a3b0a9f0c51233fd4ab18a6c4e54ae16d6c763ae14ea90c049c389",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "a3764ddd9d1a367a9bcdc6bfffa2769fe97e379dfc7e5f8ad3afe7cdf6b8cfe7",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: POL\nPaper summary: This is a purely theoretical NeurIPS 2022 submission on learning Linear Sorting Functions (LSFs) under bounded (Massart-style) noise with Gaussian marginals. It provides efficient non-proper and proper algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The paper contains no human-subjects experiments, no datasets, and no code; it is a mathematical/algorithmic contribution. The only policy-relevant content is the anonymity block, the absence of any ethics/broader-impact discussion, and a single closing sentence asserting no negative social impact.\n\nDimension score (1-10): 8\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the author block uses \"Anonymous Author(s) / Affiliation / Address / email\" placeholders and no author names, affiliations, or self-identifying URLs appear in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A — maintain the current anonymization through the review cycle and only de-anonymize at camera-ready.\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The reference list contains only third-party citations with no self-identifying phrasing (e.g., no \"our prior work\" or \"following the initial work of [Author] et al.\"), so no indirect anonymity leakage is evident from the references.\n  evidence_anchors: [SRC-026, SRC-032]\n  confidence: 3\n  actionable_suggestion: N/A — no change needed; authors should continue to avoid self-referential phrasing in any supplementary material.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper provides no discussion of ethical considerations, fairness, bias, or potential harms, despite motivating the work with ad targeting, a deployment context with known fairness and manipulation concerns.\n  evidence_anchors: [SRC-002, SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a short ethics paragraph acknowledging that ranking/ad-targeting applications can raise fairness, filter-bubble, and manipulation concerns, and clarify that the theoretical guarantees are distribution-specific and not a deployment endorsement.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact statement is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of foreseeable misuse, dual-use, or mitigations, and no evidence of a completed venue-required checklist.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Replace the one-line claim with a concise societal-considerations paragraph and complete the NeurIPS broader-impact/ethics checklist, even if the assessed risk is low.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses no datasets, no human-subject data, and no pretrained checkpoints; all inputs are synthetic Gaussian samples, so there is no privacy, consent, or licensing exposure to evaluate.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A — no data-usage statement is required for a purely theoretical paper, though a one-line note that no data were collected would preempt reviewer questions.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism, self-plagiarism, or dual submission is present; the paper positions itself against prior work with citations and does not reuse figures or text from other sources.\n  evidence_anchors: [SRC-011, SRC-026]\n  confidence: 3\n  actionable_suggestion: N/A — no action needed; the absence of an explicit originality assertion is a neutral observation, not a defect.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not state whether code or models will be released, but for a purely theoretical contribution with no experiments this is a minor transparency gap rather than a compliance failure.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Optionally state in the conclusion whether reference implementations of the algorithms will be released and under what license.\n\nKey questions for the authors:\n- Will you add an ethics/societal-considerations paragraph that addresses the ad-targeting motivation and any fairness or manipulation risks of ranking systems?\n- Have you completed the NeurIPS broader-impact/ethics checklist, and can you confirm the one-line \"no negative social impact\" claim is supported by a fuller discussion?\n- Do you plan to release reference code for the algorithms, and if so under what license?\n- Can you confirm that no author-identifying information appears in the supplementary material (which is not visible in this review copy)?\n\nRecommendation: Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "aa397bcd0ed84f86e581ca56c9d46995ced8f12cb9f03755d26ac9474a9e6c38",
+      "prompt_sha256": "8ca80fdf72a3b0a9f0c51233fd4ab18a6c4e54ae16d6c763ae14ea90c049c389"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "ac02d2bcc4169b4357900e3c66d57a600bb04bbd50f5034caec341bbd9623a2b",
+              "tokens": 984
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "983100f55717cb80e795ed6750bf82a8dfc99127526d99a15eb25078a53220a0",
+              "tokens": 1070
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "44aedc6c6cf3431a9d41da98b532f8fb31088327bbb0d56dffcb16abf64fe21f",
+              "tokens": 1229
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "bae0d29ee17abc3106349292805e8e9eccadcaa6d47122d471add6dee8c35d0c",
+              "tokens": 1118
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 4404
+        }
+      ],
+      "context": "## POL Review Guidance — Query: \"Linear Label Ranking with Bounded Noise\"\n\n**Scope note:** The frozen hit set contains no POL review of a paper on linear label ranking with bounded noise. The four hits below concern unrelated papers (soft-NLL/hierarchical classification; SPN/MPN autoencoders; differentiable mixed-precision quantization; PTQ for vision transformers). The guidance below is therefore *reusable policy-review practice* distilled from those hits, not findings about the query paper. No prior-paper fact is asserted to hold for the current paper.\n\n### 1. Anonymity / double-blind (POL-ANO)\n- Check the title page, headers, acknowledgments, references, and any URLs for author-identifying content. Prior hits show both failure modes: an Acknowledgments section naming individuals and an institution (REVIEW EXPERIENCE 0152ce8d…), and a fully non-anonymized author block with names, departments, institutions, and emails (REVIEW EXPERIENCE af6e5e54…). Both were flagged as policy violations with high confidence.\n- Also flag weaker leakage vectors: project-specific repository links or framework-specific implementation details that narrow the author pool (REVIEW EXPERIENCE 6896d79b…, confidence 2), and self-identifying phrasing such as \"following the initial work of [Author] et al.\" (REVIEW EXPERIENCE af6e5e54…).\n- Correctly anonymized submissions were recorded as strengths when the placeholder and \"under double-blind review\" markers were used and no names/affiliations/self-URLs appeared in body or references (REVIEW EXPERIENCE 6896d79b…, 65c284ff…).\n- Actionable: remove/fully anonymize acknowledgments and self-identifying references for review; defer to camera-ready.\n\n### 2. Data provenance and licensing (POL-DAT)\n- Recurring neutral finding: papers used only public benchmarks with citations but gave no explicit licensing, usage-permission, or consent statement (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- One hit recorded a strength where public datasets were used with no PII and calibration sampled from existing training sets rather than new collection (REVIEW EXPERIENCE 65c284ff…).\n- One hit recorded a weakness where licensing of datasets *and pretrained checkpoints* was left implicit, including whether calibration sampling was within permitted use (REVIEW EXPERIENCE 65c284ff…).\n- Actionable: add a brief data-usage statement naming each dataset/checkpoint, its source and license/terms, and confirming no personally identifiable or sensitive data are involved.\n\n### 3. Ethics / broader impact (POL-ETH, POL-IMP)\n- Recurring weakness across all four hits: no ethics, harms, fairness, bias, or broader-impact discussion, and no evidence of venue-required checklists (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- Severity was calibrated to the domain: judged a more serious gap where taxonomy-driven errors could propagate or where deployment in sensitive contexts (surveillance, autonomous vehicles, safety-critical perception) was explicitly motivated (REVIEW EXPERIENCE 0152ce8d…, 65c284ff…); judged minor/neutral for general-purpose compression or representation-learning methods with no direct human-subjects involvement (REVIEW EXPERIENCE af6e5e54…, 6896d79b…, 65c284ff…).\n- Actionable: complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph covering foreseeable misuse and mitigations, even where risk is judged minimal.\n\n### 4. Plagiarism / dual submission (POL-PLG)\n- No hit found evidence of plagiarism or dual submission; positioning against prior art with citations was recorded as a strength or neutral (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- Note: absence of an explicit originality/non-duplicate assertion was itself recorded as a neutral observation (REVIEW EXPERIENCE 0152ce8d…).\n\n### 5. Reproducibility / compliance transparency (POL-IMP)\n- Weakness recorded where key experimental details were deferred to an external companion report rather than included (REVIEW EXPERIENCE af6e5e54…).\n- Weakness recorded where no code release or software license was stated (REVIEW EXPERIENCE 6896d79b…, 65c284ff…).\n- Strength recorded where concrete resource details (memory budgets, training times, hardware) were provided, supporting transparent impact assessment (REVIEW EXPERIENCE 6896d79b…).\n- Actionable: include essential configuration in-paper or supplementary; state code/model release and license.\n\n### 6. Explicit corrections to preserve\n- REVIEW EXPERIENCE 0152ce8d…: the original claim is that the submission violates double-blind policy via an Acknowledgments section naming individuals and an institution. This is the finding as stated; no correction is recorded in the hit.\n- REVIEW EXPERIENCE af6e5e54…: the original claim is that the submission is not anonymised (full author block). This is the finding as stated; no correction is recorded in the hit.\n- REVIEW EXPERIENCE 6896d79b…: the original claim is that the submission is properly anonymized (strength), *and separately* that a repository link could weaken anonymity (weakness, confidence 2). These are distinct claims at different confidence levels and should not be merged.\n- REVIEW EXPERIENCE 65c284ff…: the original claim is that the submission is properly anonymized (strength, confidence 4), while ethics discussion is absent (weakness) and the method is otherwise low-risk (neutral). These coexist and should not be collapsed.\n\n### 7. Key questions to carry into a POL review\n- Is any author-identifying information present in the main text, acknowledgments, references, or supplementary material?\n- What are the licensing/usage terms of all datasets and pretrained checkpoints, and is any consent or privacy handling required?\n- Where is the venue-required broader-impact/ethics checklist, and is there any discussion of harms or bias?\n- Are there dual-submission or overlap concerns?\n- Will code/models be released, and under what license?\n\n**Caveat:** These are patterns from the supplied hits only. They do not establish that any of these issues are present in the query paper \"Linear Label Ranking with Bounded Noise,\" and no such claim should be made without independent evidence from that paper.",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "0152ce8dcb23b2a5747a7e9378d89f12ad770bef9b5d9e507433e3ae48a772af",
+              "role": "POL",
+              "score": 0.45410446982815816
+            },
+            {
+              "id": "af6e5e545ada23e4884ae0158d9d1c81d722a6ab37066fdf878ef9e3d251fc32",
+              "role": "POL",
+              "score": 0.4401306810980277
+            },
+            {
+              "id": "6896d79b60212dd15a22a802ac448a4c5e17be9e9e1372d563e711e1ade99dca",
+              "role": "POL",
+              "score": 0.4350424542550413
+            },
+            {
+              "id": "65c284ff30a5ba41a20856e5380b97c1863debfb076829abe60113fb9f994262",
+              "role": "POL",
+              "score": 0.40899810646898827
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## POL Review Guidance — Query: \"Linear Label Ranking with Bounded Noise\"\n\n**Scope note:** The frozen hit set contains no POL review of a paper on linear label ranking with bounded noise. The four hits below concern unrelated papers (soft-NLL/hierarchical classification; SPN/MPN autoencoders; differentiable mixed-precision quantization; PTQ for vision transformers). The guidance below is therefore *reusable policy-review practice* distilled from those hits, not findings about the query paper. No prior-paper fact is asserted to hold for the current paper.\n\n### 1. Anonymity / double-blind (POL-ANO)\n- Check the title page, headers, acknowledgments, references, and any URLs for author-identifying content. Prior hits show both failure modes: an Acknowledgments section naming individuals and an institution (REVIEW EXPERIENCE 0152ce8d…), and a fully non-anonymized author block with names, departments, institutions, and emails (REVIEW EXPERIENCE af6e5e54…). Both were flagged as policy violations with high confidence.\n- Also flag weaker leakage vectors: project-specific repository links or framework-specific implementation details that narrow the author pool (REVIEW EXPERIENCE 6896d79b…, confidence 2), and self-identifying phrasing such as \"following the initial work of [Author] et al.\" (REVIEW EXPERIENCE af6e5e54…).\n- Correctly anonymized submissions were recorded as strengths when the placeholder and \"under double-blind review\" markers were used and no names/affiliations/self-URLs appeared in body or references (REVIEW EXPERIENCE 6896d79b…, 65c284ff…).\n- Actionable: remove/fully anonymize acknowledgments and self-identifying references for review; defer to camera-ready.\n\n### 2. Data provenance and licensing (POL-DAT)\n- Recurring neutral finding: papers used only public benchmarks with citations but gave no explicit licensing, usage-permission, or consent statement (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- One hit recorded a strength where public datasets were used with no PII and calibration sampled from existing training sets rather than new collection (REVIEW EXPERIENCE 65c284ff…).\n- One hit recorded a weakness where licensing of datasets *and pretrained checkpoints* was left implicit, including whether calibration sampling was within permitted use (REVIEW EXPERIENCE 65c284ff…).\n- Actionable: add a brief data-usage statement naming each dataset/checkpoint, its source and license/terms, and confirming no personally identifiable or sensitive data are involved.\n\n### 3. Ethics / broader impact (POL-ETH, POL-IMP)\n- Recurring weakness across all four hits: no ethics, harms, fairness, bias, or broader-impact discussion, and no evidence of venue-required checklists (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- Severity was calibrated to the domain: judged a more serious gap where taxonomy-driven errors could propagate or where deployment in sensitive contexts (surveillance, autonomous vehicles, safety-critical perception) was explicitly motivated (REVIEW EXPERIENCE 0152ce8d…, 65c284ff…); judged minor/neutral for general-purpose compression or representation-learning methods with no direct human-subjects involvement (REVIEW EXPERIENCE af6e5e54…, 6896d79b…, 65c284ff…).\n- Actionable: complete the venue's required broader-impact/ethics checklist and add a concise societal-considerations paragraph covering foreseeable misuse and mitigations, even where risk is judged minimal.\n\n### 4. Plagiarism / dual submission (POL-PLG)\n- No hit found evidence of plagiarism or dual submission; positioning against prior art with citations was recorded as a strength or neutral (REVIEW EXPERIENCE 0152ce8d…, af6e5e54…, 6896d79b…, 65c284ff…).\n- Note: absence of an explicit originality/non-duplicate assertion was itself recorded as a neutral observation (REVIEW EXPERIENCE 0152ce8d…).\n\n### 5. Reproducibility / compliance transparency (POL-IMP)\n- Weakness recorded where key experimental details were deferred to an external companion report rather than included (REVIEW EXPERIENCE af6e5e54…).\n- Weakness recorded where no code release or software license was stated (REVIEW EXPERIENCE 6896d79b…, 65c284ff…).\n- Strength recorded where concrete resource details (memory budgets, training times, hardware) were provided, supporting transparent impact assessment (REVIEW EXPERIENCE 6896d79b…).\n- Actionable: include essential configuration in-paper or supplementary; state code/model release and license.\n\n### 6. Explicit corrections to preserve\n- REVIEW EXPERIENCE 0152ce8d…: the original claim is that the submission violates double-blind policy via an Acknowledgments section naming individuals and an institution. This is the finding as stated; no correction is recorded in the hit.\n- REVIEW EXPERIENCE af6e5e54…: the original claim is that the submission is not anonymised (full author block). This is the finding as stated; no correction is recorded in the hit.\n- REVIEW EXPERIENCE 6896d79b…: the original claim is that the submission is properly anonymized (strength), *and separately* that a repository link could weaken anonymity (weakness, confidence 2). These are distinct claims at different confidence levels and should not be merged.\n- REVIEW EXPERIENCE 65c284ff…: the original claim is that the submission is properly anonymized (strength, confidence 4), while ethics discussion is absent (weakness) and the method is otherwise low-risk (neutral). These coexist and should not be collapsed.\n\n### 7. Key questions to carry into a POL review\n- Is any author-identifying information present in the main text, acknowledgments, references, or supplementary material?\n- What are the licensing/usage terms of all datasets and pretrained checkpoints, and is any consent or privacy handling required?\n- Where is the venue-required broader-impact/ethics checklist, and is there any discussion of harms or bias?\n- Are there dual-submission or overlap concerns?\n- Will code/models be released, and under what license?\n\n**Caveat:** These are patterns from the supplied hits only. They do not establish that any of these issues are present in the query paper \"Linear Label Ranking with Bounded Noise,\" and no such claim should be made without independent evidence from that paper."
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "Linear Label Ranking with Bounded Noise",
+        "reviewer_dimension": "POL"
+      },
+      "resources": {
+        "completion_chars": 6339,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 9.832977471873164,
+        "prompt_chars": 25215,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "a3764ddd9d1a367a9bcdc6bfffa2769fe97e379dfc7e5f8ad3afe7cdf6b8cfe7",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "a4cb5e8d042da3b2275f124f0e1bc3162dc12c3f33de08a1b991145f678eb1a5",
+  "review_text": "Reviewer dimension: POL\nPaper summary: This is a purely theoretical NeurIPS 2022 submission on learning Linear Sorting Functions (LSFs) under bounded (Massart-style) noise with Gaussian marginals. It provides efficient non-proper and proper algorithms for Kendall's Tau distance and a proper algorithm for top-r disagreement, with sample complexity and runtime guarantees. The paper contains no human-subjects experiments, no datasets, and no code; it is a mathematical/algorithmic contribution. The only policy-relevant content is the anonymity block, the absence of any ethics/broader-impact discussion, and a single closing sentence asserting no negative social impact.\n\nDimension score (1-10): 8\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized: the author block uses \"Anonymous Author(s) / Affiliation / Address / email\" placeholders and no author names, affiliations, or self-identifying URLs appear in the body or reference list.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A — maintain the current anonymization through the review cycle and only de-anonymize at camera-ready.\n- subcategory: POL-ANO\n  polarity: neutral\n  claim: The reference list contains only third-party citations with no self-identifying phrasing (e.g., no \"our prior work\" or \"following the initial work of [Author] et al.\"), so no indirect anonymity leakage is evident from the references.\n  evidence_anchors: [SRC-026, SRC-032]\n  confidence: 3\n  actionable_suggestion: N/A — no change needed; authors should continue to avoid self-referential phrasing in any supplementary material.\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper provides no discussion of ethical considerations, fairness, bias, or potential harms, despite motivating the work with ad targeting, a deployment context with known fairness and manipulation concerns.\n  evidence_anchors: [SRC-002, SRC-025]\n  confidence: 4\n  actionable_suggestion: Add a short ethics paragraph acknowledging that ranking/ad-targeting applications can raise fairness, filter-bubble, and manipulation concerns, and clarify that the theoretical guarantees are distribution-specific and not a deployment endorsement.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The broader-impact statement is a single boilerplate sentence (\"This paper is theoretical and does not have any negative social impact\") with no discussion of foreseeable misuse, dual-use, or mitigations, and no evidence of a completed venue-required checklist.\n  evidence_anchors: [SRC-025]\n  confidence: 4\n  actionable_suggestion: Replace the one-line claim with a concise societal-considerations paragraph and complete the NeurIPS broader-impact/ethics checklist, even if the assessed risk is low.\n- subcategory: POL-DAT\n  polarity: neutral\n  claim: The paper uses no datasets, no human-subject data, and no pretrained checkpoints; all inputs are synthetic Gaussian samples, so there is no privacy, consent, or licensing exposure to evaluate.\n  evidence_anchors: [SRC-004, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A — no data-usage statement is required for a purely theoretical paper, though a one-line note that no data were collected would preempt reviewer questions.\n- subcategory: POL-PLG\n  polarity: neutral\n  claim: No evidence of plagiarism, self-plagiarism, or dual submission is present; the paper positions itself against prior work with citations and does not reuse figures or text from other sources.\n  evidence_anchors: [SRC-011, SRC-026]\n  confidence: 3\n  actionable_suggestion: N/A — no action needed; the absence of an explicit originality assertion is a neutral observation, not a defect.\n- subcategory: POL-IMP\n  polarity: neutral\n  claim: The paper does not state whether code or models will be released, but for a purely theoretical contribution with no experiments this is a minor transparency gap rather than a compliance failure.\n  evidence_anchors: [SRC-009, SRC-015]\n  confidence: 3\n  actionable_suggestion: Optionally state in the conclusion whether reference implementations of the algorithms will be released and under what license.\n\nKey questions for the authors:\n- Will you add an ethics/societal-considerations paragraph that addresses the ad-targeting motivation and any fairness or manipulation risks of ranking systems?\n- Have you completed the NeurIPS broader-impact/ethics checklist, and can you confirm the one-line \"no negative social impact\" claim is supported by a fuller discussion?\n- Do you plan to release reference code for the algorithms, and if so under what license?\n- Can you confirm that no author-identifying information appears in the supplementary material (which is not visible in this review copy)?\n\nRecommendation: Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer POL",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "debba91293d892908e7a3e393b3c28bb9b46f42fd4d8220f190344abfa6835e1",
+    "task_id": "POL"
+  },
+  "role": "POL",
+  "run_id": "seed-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "completion": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "annotations": null,
+          "audio": null,
+          "content": "## QUAL Peer-Review Guidance\n\n### MET\n- Check whether any weighting/normalization matrix (e.g., row-wise Π) is explicitly defined as normalized; if not, ask how the loss scale is controlled and whether the \"probability\" interpretation holds. [022b5b8de748]\n- Ask authors to state whether each row sums to 1; if not, require justification of the resulting loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n\n### EXP\n- Verify that selective/robustness experiments compare against the original baseline the mechanism is imported from, not only a standard model. [8e6443e23cdd]\n- Require exact hyperparameters, resulting embedding/parameter sizes, and structural statistics sufficient to reproduce the method from the main text. [1256c258eecb]\n- Check that reported gains are accompanied by variance or confidence intervals, especially for risk-coverage or top-1 style curves. [8e6443e23cdd]\n\n### STA\n- Check whether significance tests, confidence intervals, or variance across runs are reported; single-run point estimates with small gains are insufficient. [3d7e1e1ea980]\n- Ask: are the reported improvements statistically significant across multiple runs? [6d28e566769c]\n- Require mean and standard deviation over multiple runs plus significance tests for main comparisons. [3d7e1e1ea980]\n\n### REP\n- Check whether code release is stated; if not, request it. [ddcc66ac5731]\n- Require precise description of forward/backward procedures (e.g., rounding/STE handling) and exact dataset splits. [ddcc66ac5731]\n\n### CMP\n- Ensure the comparison set includes the source baseline for any imported mechanism, not just a generic alternative. [8e6443e23cdd]\n- Require variance/confidence intervals alongside comparative numbers so gains are interpretable. [8e6443e23cdd]\n\n### Corrections\n- Original erroneous claim: selective classification reuses the same trained model and compares only against a standard softmax model. Correction: the Geifman & El-Yaniv (2017) selective-classification baseline must be added, and variance/confidence intervals reported over risk-coverage curves. [8e6443e23cdd]\n- Original erroneous claim: results are single-run point estimates. Correction: report mean and standard deviation over multiple runs and apply significance tests for main comparisons. [3d7e1e1ea980]\n- Original erroneous claim: normalization of row-wise Π is unspecified. Correction: state explicitly whether each row sums to 1; if not, justify loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n- Original erroneous claim: code release and some implementation details are only partially described. Correction: release code and provide precise forward/backward rounding procedure and data splits. [ddcc66ac5731]",
+          "function_call": null,
+          "refusal": null,
+          "role": "assistant",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791546300,
+    "id": "02179154629995801eed278f237d49413dcbc4d74636cb3922fc0",
+    "model": "deepseek-v4-1-flash-260910",
+    "object": "chat.completion",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 624,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens": 963,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "total_tokens": 1587
+    }
+  },
+  "effective_max_tokens": 393216,
+  "raw_model_output": "## QUAL Peer-Review Guidance\n\n### MET\n- Check whether any weighting/normalization matrix (e.g., row-wise Π) is explicitly defined as normalized; if not, ask how the loss scale is controlled and whether the \"probability\" interpretation holds. [022b5b8de748]\n- Ask authors to state whether each row sums to 1; if not, require justification of the resulting loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n\n### EXP\n- Verify that selective/robustness experiments compare against the original baseline the mechanism is imported from, not only a standard model. [8e6443e23cdd]\n- Require exact hyperparameters, resulting embedding/parameter sizes, and structural statistics sufficient to reproduce the method from the main text. [1256c258eecb]\n- Check that reported gains are accompanied by variance or confidence intervals, especially for risk-coverage or top-1 style curves. [8e6443e23cdd]\n\n### STA\n- Check whether significance tests, confidence intervals, or variance across runs are reported; single-run point estimates with small gains are insufficient. [3d7e1e1ea980]\n- Ask: are the reported improvements statistically significant across multiple runs? [6d28e566769c]\n- Require mean and standard deviation over multiple runs plus significance tests for main comparisons. [3d7e1e1ea980]\n\n### REP\n- Check whether code release is stated; if not, request it. [ddcc66ac5731]\n- Require precise description of forward/backward procedures (e.g., rounding/STE handling) and exact dataset splits. [ddcc66ac5731]\n\n### CMP\n- Ensure the comparison set includes the source baseline for any imported mechanism, not just a generic alternative. [8e6443e23cdd]\n- Require variance/confidence intervals alongside comparative numbers so gains are interpretable. [8e6443e23cdd]\n\n### Corrections\n- Original erroneous claim: selective classification reuses the same trained model and compares only against a standard softmax model. Correction: the Geifman & El-Yaniv (2017) selective-classification baseline must be added, and variance/confidence intervals reported over risk-coverage curves. [8e6443e23cdd]\n- Original erroneous claim: results are single-run point estimates. Correction: report mean and standard deviation over multiple runs and apply significance tests for main comparisons. [3d7e1e1ea980]\n- Original erroneous claim: normalization of row-wise Π is unspecified. Correction: state explicitly whether each row sums to 1; if not, justify loss scaling and its effect on learning rate/optimization. [022b5b8de748]\n- Original erroneous claim: code release and some implementation details are only partially described. Correction: release code and provide precise forward/backward rounding procedure and data splits. [ddcc66ac5731]",
+  "request_id": "b027106a3c0aa32d2882ac8e3bccdddb1ba3dbfcf8f40209c579d3dec8342c49",
+  "response_sha256": "81ec3b5678599219d6868c5acfc1abcb12fc8fbb0129499762d283966d09c19d",
+  "tokens": {
+    "input_tokens": 963,
+    "max_model_len": 1048576,
+    "method": "deepseek-v4.1-local-estimate"
+  }
+}

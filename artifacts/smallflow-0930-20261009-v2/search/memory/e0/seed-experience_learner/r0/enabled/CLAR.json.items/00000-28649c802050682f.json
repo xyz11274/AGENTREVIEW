@@ -1,0 +1,86 @@
+{
+  "checkpoint_id": "dc5ba5f72905c81caa85b881d797b0d7d498b52949f501f9a7e2b609f4786973",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "5c84533c524eee23361f55f0597e6cfa5d40fec3ada5bdb32631d2e23ce8bc6a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-experience_learner/program.py",
+    "program_sha256": "463c2fd759203232c5e8f74494dc80ad0514d9919725634d185193a9cf15d574",
+    "program_version": "seed-experience_learner",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "CLAR",
+    "seed_kind": "experience_learner",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 0,
+      "review_id": "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692",
+      "review_sha256": "b1aa352b50e5f21b24219886cc2aa2cd88b296d2a949f2ec46ee8cf0c2da59f1"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-experience_learner",
+    "experience_sha256": "1561a536dca37e4349ae2e8924a78542311be2974b59c23a5ca507e274b88823",
+    "item_id": "1a1c0322d950cd107d65256229c45c4eb83b18a1ef1eba95fe0f1a63881f5951",
+    "payload": {
+      "evidence_to_check": "Look for: undefined symbols appearing before definition (e.g., a selection function g(x), threshold theta, SR_top-1(x), or a set like 1-hCorrectSet); ambiguous glyphs (lowercase ell vs digit one); a target distribution written with different symbols in different places (e.g., pi(y|x) vs Pi_{y0,y}); a hyper-parameter defined by an equation but whose normalization is never worked out; figure captions that admit only partial symbol mapping or omit panel descriptions; table rows encoding hyper-parameter vectors without a legend; and abstract/intro claims of 'order of magnitude' improvement versus results showing only tens-of-percent relative gains.",
+      "failure_mode": "The reviewer praises the high-level organization and a clear illustrative figure, but misses that the core algorithm is not reproducible from the prose, that notation is inconsistent and under-specified, and that figures/tables are partially unlabelled — or conversely, the reviewer flags only surface typos without checking whether the algorithm, notation, and visual aids actually let an expert reproduce the method.",
+      "review_heuristic": "For CLAR, check three things systematically: (1) Writing/terminology — scan for recurring typos, inconsistent naming of the proposed method (e.g., soft-NLL vs softmax-NLL vs hard-NLL), and quantitative claims in the abstract/intro that do not match the numbers reported in the results; (2) Algorithm/notation — verify that every algorithm is given as self-contained pseudocode with explicit inputs, outputs, and named variables, that every symbol used in the loss and selection rules is defined at first use, and that index conventions and normalization steps are stated; (3) Figures/tables — confirm every curve/symbol is labelled, captions describe all panels, and table columns/rows (including cryptic model-name encodings) are self-explanatory or footnoted.",
+      "reviewer_dimension": "CLAR",
+      "trigger": "Reviewing a paper that introduces a new loss or algorithm built on a taxonomy/graph, where the method is described in prose and evaluated with hit@k / precision@k tables and multiple figures.",
+      "why_it_matters": "Clarity determines whether an expert reader can reproduce the method and correctly interpret the reported results. Undefined symbols, inconsistent notation, and cryptic tables/figures block reproduction and can hide unsupported claims, so a CLAR review must separate cosmetic language issues from substantive exposition gaps and verify that quantitative claims match the evidence."
+    },
+    "role": "CLAR",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "952e56d1d1641af4b39bb7eb5eb74272d27d79d9358536f7eabfb2da8479a692"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

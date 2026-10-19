@@ -1,0 +1,75 @@
+{
+  "completion_contract": "complete-stop-v1",
+  "component": "memory_build",
+  "max_attempts": 3,
+  "max_tokens": 393216,
+  "messages": [
+    {
+      "content": "You are a specialist reviewer for the POL dimension of a machine learning paper review. Your expertise focus is policy, compliance, ethics, privacy, licensing, anonymity, and broader impact issues. You must review strictly according to the rubric below and stay centered on this dimension.\n\n## Official Rubric Section\n5. POL (Policy/Compliance): Encompasses policy- or compliance-related concerns such as ethics, data/privacy compliance, anonymity rules, plagiarism, licensing, and broader impact. These issues often require checking adherence to conference or legal policies and may involve ethical considerations.\n● POL-ETH (Ethics & Responsible AI Compliance): Addresses ethical concerns, including fairness, bias, harms to marginalised populations, dual use and whether the authors appropriately discuss and mitigate ethical risks.\n\n    ○ Strength: Notes thorough consideration of potential harms, fairness, privacy and mitigation strategies.\n    ○ Weakness: Flags unaddressed ethical issues, potential harms or insufficient discussion of biases.\n● POL-DAT (Data Usage & Privacy Compliance): Considers whether the data used in the paper comply with privacy regulations and licensing terms (e.g., consent, personally identifiable information).\n\n    ○ Strength: Praises adherence to data-use policies, proper anonymisation and appropriate licensing.\n    ○ Weakness: Points out potential privacy violations, insufficient data consent or misuse of licensed data.\n● POL-ANO (Double-Blind or Anonymity Violations): Concerns whether the submission inadvertently reveals author identities or institutional affiliations, violating double-blind review policies.\n\n    ○ Strength: Confirms that the paper appropriately anonymises authors and affiliations.\n    ○ Weakness: Highlights self-identifying text, acknowledgements or URLs that compromise anonymity.\n● POL-PLG (Plagiarism & Dual Submission): Addresses issues of plagiarism, self-plagiarism, or dual submission to multiple venues.\n\n    ○ Strength: Confirms originality of content, proper citations and no evidence of duplicate submission.\n    ○ Weakness: Notes textual or figure overlap, uncredited reuse of material or simultaneous submission.\n● POL-IMP (Broader Impact & Societal Considerations): Evaluates whether the authors complete required checklists and discuss the broader impact of their work on society.\n\n    ○ Strength: Comprehensive and honest broader-impact statements and required checklists; documented IRB/ethics approvals where applicable; explicit and correct software/data licences (and usage within licence terms); clear consent/approval identifiers and compliance evidence.\n    ○ Weakness: Missing or boilerplate impact statements; absent/unclear required checklists; missing IRB or ethics approval where needed; ambiguous or incompatible licensing; evidence of non-compliant use (e.g., violating dataset or code licence terms).\n\n## Reviewing Instructions\n- Evaluate the paper only through the POL lens while grounding every claim in the Frozen Paper.\n- Treat retrieved Review Experience as fallible reviewing guidance, not evidence about the current paper.\n- Be rigorous, evidence-based, and constructive.\n- Explicitly comment on the listed sub-dimensions from the rubric.\n- Base experiments and claims on evidence present in the paper.\n- Return only the final review, excluding private reasoning, analysis, and <think> tags.\n- Cite original-paper evidence anchors for every major judgment.\n- Copy Source Anchors character-for-character from the input's === SOURCE ANCHORS === list.\n- Use SRC-<digits>(page=<digits>) with the numeric ID and page from one listed token.\n- Use numeric Source Anchors present in the input list.\nWrite your review in the following format:\n```\nReviewer dimension: POL\nPaper summary: ...\n\nDimension score (1-10): ...\nConfidence (1-5): ...\n\nOpinions:\n- subcategory: <one rubric subcategory code>\n  polarity: strength | weakness | neutral\n  claim: <one atomic review opinion>\n  evidence_anchors: [<copy allowed numeric Source Anchor token>]\n  confidence: <1-5>\n  actionable_suggestion: <specific suggestion or N/A>\n- subcategory: ...\n  polarity: ...\n  claim: ...\n  evidence_anchors: [...]\n  confidence: ...\n  actionable_suggestion: ...\n\nKey questions for the authors:\n- ...\n\nRecommendation: Accept / Weak Accept / Borderline / Weak Reject / Reject\n```\n",
+      "role": "system"
+    },
+    {
+      "content": "Produce one reusable review experience from the supplied complete Specialist Review and any explicitly supplied feedback. Preserve its source role and express the experience as general review guidance. When feedback corrects an error, encode the correction and how to avoid that error; do not repeat the original claim as a recommended practice. Do not invent absent feedback.\n\nText:\nSOURCE REVIEW ID: 5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898\nROLE: POL\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: POL\nPaper summary: The paper proposes a post-training quantization (PTQ) method for vision transformers, introducing similarity-aware quantization for linear layers, a ranking loss to preserve the relative order of self-attention values, bias correction, and a nuclear-norm-based mixed-precision bit allocation. Experiments cover ViT-B/L, DeiT-S/B on CIFAR-10/100 and ImageNet, and DETR on COCO2017. From a policy/compliance standpoint, the paper is a purely technical model-compression contribution with no human-subjects data, no personal data, and no explicit ethics or broader-impact discussion.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: POL-ANO\n  polarity: strength\n  claim: The submission is properly anonymized, using \"Anonymous Author(s)\" with placeholder affiliation and email, and no self-identifying text, acknowledgements, or author URLs appear in the body or references.\n  evidence_anchors: [SRC-001]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-ETH\n  polarity: weakness\n  claim: The paper contains no discussion of ethical considerations, potential harms, or responsible-AI implications of deploying aggressively quantized vision transformers (e.g., in surveillance, autonomous vehicles, or other safety-critical perception systems), despite explicitly motivating deployment on \"mobile phones and intelligent cars.\"\n  evidence_anchors: [SRC-002]\n  confidence: 4\n  actionable_suggestion: Add a brief ethics/broader-impact paragraph noting that quantization lowers the barrier to deploying vision transformers in real-world and potentially sensitive applications, and discuss any accuracy/safety trade-offs relevant to such deployments.\n- subcategory: POL-ETH\n  polarity: neutral\n  claim: The method is a general model-compression technique with no obvious dual-use or fairness-specific harms beyond those inherent to the underlying vision models; the absence of ethical discussion is therefore a minor rather than severe gap.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: strength\n  claim: The work uses only standard public benchmark datasets (CIFAR-10/100, ImageNet, COCO2017) with no personally identifiable information, and the calibration procedure draws a small number of images from existing training sets rather than collecting new data.\n  evidence_anchors: [SRC-014]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: POL-DAT\n  polarity: weakness\n  claim: The paper does not state the licensing terms or usage conditions of the datasets and pretrained models it relies on (e.g., ImageNet, COCO, ViT/DeiT/DETR checkpoints), leaving data-use compliance implicit.\n  evidence_anchors: [SRC-014]\n  confidence: 3\n  actionable_suggestion: Explicitly cite the licenses/terms of the datasets and pretrained model checkpoints used, and confirm that the calibration sampling is within permitted usage.\n- subcategory: POL-PLG\n  polarity: strength\n  claim: The paper presents original methodology with a consistent citation apparatus, and there is no evidence of textual or figure duplication or of dual submission within the provided content.\n  evidence_anchors: [SRC-005]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: There is no broader-impact statement, no ethics/IRB statement, and no mention of required conference checklists; the conclusion focuses solely on technical contributions and results.\n  evidence_anchors: [SRC-020]\n  confidence: 4\n  actionable_suggestion: Complete the venue's required broader-impact/ethics checklist and add a short broader-impact section covering societal implications of efficient on-device vision transformers.\n- subcategory: POL-IMP\n  polarity: weakness\n  claim: The paper does not provide explicit software/data licensing or release information for the proposed quantization implementation, which limits reproducibility and compliance transparency.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: State whether code will be released and under what license, and clarify any licensing constraints on the baselines re-implemented by the authors.\n\nKey questions for the authors:\n- Does the submission include the venue-required broader-impact and ethics checklists, and if so, where?\n- What are the licensing terms of the datasets and pretrained checkpoints used, and does the calibration sampling comply with them?\n- Will the proposed quantization code be released, and under what license?\n- Do the authors foresee any safety-critical or privacy-relevant deployment risks from making vision transformers more easily deployable on edge devices?\n\nRecommendation: Weak Accept\n\nThe KnowledgeItem must conform to this schema:\n{\"type\": \"object\", \"properties\": {\"trigger\": {\"type\": \"string\"}, \"review_heuristic\": {\"type\": \"string\"}, \"evidence_to_check\": {\"type\": \"string\"}, \"failure_mode\": {\"type\": \"string\"}, \"why_it_matters\": {\"type\": \"string\"}, \"reviewer_dimension\": {\"type\": \"string\"}}, \"required\": [\"trigger\", \"review_heuristic\", \"evidence_to_check\", \"failure_mode\", \"why_it_matters\", \"reviewer_dimension\"], \"additionalProperties\": false}\n\nOutput ONLY a valid JSON object matching the schema fields. No explanation.",
+      "role": "user"
+    }
+  ],
+  "model": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "output_policy": "remaining-model-context-v1",
+  "response_format": {
+    "json_schema": {
+      "name": "KnowledgeItem",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_to_check": {
+            "type": "string"
+          },
+          "failure_mode": {
+            "type": "string"
+          },
+          "review_heuristic": {
+            "type": "string"
+          },
+          "reviewer_dimension": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "why_it_matters": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trigger",
+          "review_heuristic",
+          "evidence_to_check",
+          "failure_mode",
+          "why_it_matters",
+          "reviewer_dimension"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  }
+}

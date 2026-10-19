@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T07:35:33.071762+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "8835e3c040e033c033844fbfcc12f134b84186df52a34dfa06b5f50f596ac5cb",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "f-FQE1fjPK",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper introduces NSNet, a graph neural network framework that parameterizes Belief Propagation in a latent space to solve SAT (via marginal inference plus SLS initialization) and #SAT (via learning the Bethe approximation of the partition function). The paper is organized into Abstract, Introduction, Preliminaries, Methodology (BP rewriting, NSNet framework, SAT solving, Model counting), Experiments, Related Work, and Discussion. It includes two propositions, several equations, two figures, and three tables.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is well organized, with a clear narrative arc from BP preliminaries to the NSNet message-passing scheme and then to the two downstream tasks (SAT and #SAT), making the overall pipeline easy to follow.\n  evidence_anchors: [SRC-001, SRC-005, SRC-008, SRC-010, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper explicitly motivates its design choices, e.g., framing the marginal-inference approach through \"Question 1\" about which satisfying assignment a network should predict, which aids reader comprehension of the method's rationale.\n  evidence_anchors: [SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The message-passing scheme in Equations 6-7 is presented with several undefined or under-explained components: the neural networks A1, A2, A3 are only described as \"parameterized by MLPs in our implementation\" without specifying their input/output dimensions or internal structure, and the enumeration semantics of the LSE subscript are described only in prose.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a compact pseudocode block or a table specifying each operator's inputs, outputs, and MLP dimensions, and clarify how the LSE enumeration over satisfying assignments is implemented in practice.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The claim that NSNet \"subsumes\" BP (Proposition 1) is stated but its proof is only sketched in a single sentence, and the paper defers Proposition 2's explanations and proofs to the Appendix, which weakens the self-containedness of the main text.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Provide at least a short proof sketch for Proposition 1 in the main text and summarize the key argument of Proposition 2 so the reader need not consult the Appendix to follow the core claims.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The terminology around \"marginal inference\" and the Bayesian derivation of the unsupervised loss is somewhat compressed; the step from P_θ(S=1) to the per-clause product decomposition in Equation 9 is asserted rather than derived, which may slow readers trying to reproduce the training objective.\n  evidence_anchors: [SRC-011, SRC-012]\n  confidence: 3\n  actionable_suggestion: Add a brief derivation or intuitive explanation of why the clause-level independence assumption yields the product form in Equation 9, and explicitly state the independence assumptions being made.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Notation is generally consistent and well defined: variable/factor messages, beliefs, and the partition function are introduced with clear definitions in the Preliminaries and reused consistently in the Methodology.\n  evidence_anchors: [SRC-005, SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: There is a notational inconsistency between the BP messages m_{i→a}(x_i) and the NSNet embeddings m_{i→a}(x_i), which are scalars in BP but vectors in R^d in NSNet; the paper reuses the same symbol without a clear visual distinction, and the normalization term z_{i→a}^{(k)} in Equation 5 is introduced without a full definition of how it is computed.\n  evidence_anchors: [SRC-007, SRC-008]\n  confidence: 4\n  actionable_suggestion: Use distinct notation (e.g., bold vs. non-bold, or a superscript) to differentiate BP scalar messages from NSNet vector embeddings, and explicitly define z_{i→a}^{(k)}.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: Equation 10 defines the factor belief via a normalization step b_a(x_a) = b̃_a(x_a) − LSE(b̃_a(x_a)), but the paper does not explain why this particular normalization is used or how it relates to the BP factor belief in Equation 3, leaving a mathematical step under-explained.\n  evidence_anchors: [SRC-013]\n  confidence: 3\n  actionable_suggestion: Add a sentence connecting Equation 10's normalization to the BP factor belief definition and justify the choice of the LSE-based normalization.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 1 provides a clear high-level overview of the pipeline for both SAT and #SAT, and Figure 2 effectively illustrates the graph representation with solid/dashed edges distinguishing satisfying vs. dissatisfying assignments, which aids understanding of the encoding.\n  evidence_anchors: [SRC-001, SRC-008]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 3 (Left and Right) presents RMSE and cactus plots for the BIRD benchmark, but the caption is minimal and the plots lack detailed axis labels/legends in the provided rendering, making it hard to read exact values or identify which curve corresponds to which solver without consulting the text.\n  evidence_anchors: [SRC-018, SRC-019]\n  confidence: 3\n  actionable_suggestion: Expand the Figure 3 caption to define axes, units, and solver-to-curve mapping, and ensure legends are legible in the final rendering.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 1 and Table 2 are dense and the paper does not clearly explain the meaning of some columns (e.g., T_best in Table 1) or the ± values in Table 2 within the table captions themselves, requiring readers to search the body text.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add self-contained captions that define T_best, the ± notation, and the category abbreviations so tables can be interpreted independently of the main text.\n\nKey questions for the authors:\n- Can you provide a self-contained pseudocode or algorithm box for the NSNet message-passing and training procedure, including the exact roles and dimensions of A1, A2, A3?\n- How is the LSE enumeration over satisfying assignments in Equations 5 and 7 implemented efficiently, and what is its computational cost?\n- Can you clarify the notational distinction between BP scalar messages and NSNet vector embeddings, and define z_{i→a}^{(k)} explicitly?\n- What independence assumptions underlie the per-clause product decomposition in Equation 9, and can you provide a short derivation?\n- Can the captions of Figure 3 and Tables 1-2 be made self-contained with axis/column definitions and solver-to-curve mappings?\n\nRecommendation: Weak Accept",
+  "request_sha256": "54699c66f86c645bb159aab17f02c61e24c31aece3af1b6fbe7873ef015f3a7d",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "ce65792ef017ec6d88a73e4ff6017892ec39cc1c14df65c136e5fa080bcc96cb"
+  },
+  "review_plan_identity_sha256": "f2cfe9296179aa1a4cecf8430fbbe8308b793f3b4ce851df9d84df345c4f0b2a",
+  "role": "CLAR",
+  "run_id": "no-memory-llm_summarizer"
+}

@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:54:52.933193+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "5cdccd836d9f2a88cca6d8b9ca400f7a89b66fa34fcf1ea0899c1b198cf61f99",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VHmdFPy4U_u",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper analyzes the iterative trimmed maximum likelihood estimator (MLE) for robust learning in generalized linear models (GLMs) under adversarial label corruption, proving minimax near-optimal rates for Gaussian, Poisson, Binomial, and a general class of smooth GLMs. It then extends the estimator to joint label and covariate corruption via a semidefinite-programming (SDP) based alternating minimization algorithm, claiming the same recovery bounds under identity/known covariance. The work is primarily theoretical, with proof sketches in the main text and full proofs deferred to the appendix.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core method is well-formulated: the trimmed MLE objective is clearly defined, the alternating minimization is a coherent heuristic for the biconvex problem, and the paper is explicit that the algorithm returns a first-order stationary point rather than a global optimum.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proof strategy is conceptually consistent: it decomposes the analysis into (i) showing the algorithm reaches an approximate stationary point and (ii) showing any approximate stationary point is close to β*, with a tailored argument for the non-smooth Poisson case exploiting b'(θ)=b''(θ).\n  evidence_anchors: [SRC-011, SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The SDP-based extension for sample corruption is only sketched; the main text states the algorithm and claims the same bounds as the label-corruption case but defers the algorithm, results, and proofs to Appendix B, so the central methodological claim for the harder setting is not verifiable from the main paper.\n  evidence_anchors: [SRC-017, SRC-018, SRC-019]\n  confidence: 4\n  actionable_suggestion: Move a self-contained statement of the SDP algorithm, its feasibility argument, and the key lemmas for the sample-corruption setting into the main text.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The sample-corruption guarantee is restricted to identity or known covariance, and the paper itself concedes the resulting error rate is \"incomparable\" to general-covariance results, which limits the scope of the claimed optimality.\n  evidence_anchors: [SRC-004, SRC-019]\n  confidence: 4\n  actionable_suggestion: Clearly delimit the covariance assumptions and discuss how the bound degrades or what is lost relative to general-covariance robust estimators.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and reports no empirical experiments; there is no validation that the iterative trimmed MLE or the SDP variant performs as predicted on synthetic or real data, despite the abstract framing the estimator as \"known to be effective against label corruptions in practice.\"\n  evidence_anchors: [SRC-001, SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: Add synthetic experiments (varying ε, d, n, and GLM family) comparing the estimator's empirical error to the proven rates and to baselines such as [26] and [4].\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: No ablation or sensitivity analysis is provided for the algorithm's key hyperparameters (ε, η, R) or for the SDP covariance constraint threshold (1+ε log(1/ε))·I, so the practical impact of these choices is untested.\n  evidence_anchors: [SRC-010, SRC-017]\n  confidence: 3\n  actionable_suggestion: Empirically study sensitivity to ε, η, and the PSD constraint level, and report how violations of the identity-covariance assumption affect recovery.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility is limited: no code is referenced, and the full proofs, the general-GLM result (Appendix A.4), and the entire sample-corruption analysis (Appendix B) are deferred to an appendix not included in the reviewed text, making the central claims hard to verify.\n  evidence_anchors: [SRC-015, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: Provide the appendix, release code for both algorithms, and specify constants hidden in the O(·) rates and the exact SDP solver used.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The paper positions its results against relevant prior work, explicitly contrasting its O(σε log(1/ε)) Gaussian rate with the O(σ) bounds of [26] and [4] and the minimax lower bound of [15], and it surveys robust GLM/regression literature.\n  evidence_anchors: [SRC-003, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: For the sample-corruption setting, the comparison to prior covariate-robust GLM work (e.g., the O(√ε) guarantees of [10] and the reweighted MLE of [31]) is qualitative; no side-by-side rate comparison under matched assumptions is given.\n  evidence_anchors: [SRC-004, SRC-005]\n  confidence: 3\n  actionable_suggestion: Add a table comparing error rates, assumptions (covariance, moment bounds), and computational complexity against [10], [25], and [31].\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The theoretical guarantees are stated with high probability (1-δ or 0.99), but the main text does not report the constants or the precise dependence on δ in the final bounds, and there is no discussion of whether the O(ε^{1-δ}) claim holds uniformly across the GLM family.\n  evidence_anchors: [SRC-003, SRC-010, SRC-016]\n  confidence: 3\n  actionable_suggestion: State the explicit δ-dependence and constants in the main theorems, and clarify the uniformity of the O(ε^{1-δ}) statement across GLMs.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The Poisson result relies on a max(ε, ε²/‖β*−β̂‖)-approximate stationary point condition, and the proof of Theorem 4.3 chains Lemmas 4.5 and 4.6; the main text does not verify that the stationarity threshold is consistent with the claimed final rate, leaving a potential gap in the argument as presented.\n  evidence_anchors: [SRC-016]\n  confidence: 3\n  actionable_suggestion: Explicitly show in the main text how the max(ε, ε²/‖β*−β̂‖) stationarity condition yields the stated O(ε exp(√log(1/ε))) rate without circularity.\n\nKey questions for the authors:\n- Can you provide the full appendix (A.4 general GLM, Appendix B sample corruption) so the central claims are verifiable?\n- How does the max(ε, ε²/‖β*−β̂‖) stationarity condition in Lemma 4.6 combine with Lemma 4.5 to give the final Poisson rate without circular dependence on ‖β*−β̂‖?\n- What are the explicit constants and δ-dependence in the main theorems, and does the O(ε^{1-δ}) claim hold uniformly over the GLM family?\n- Why are no empirical experiments included, given the abstract's practical framing, and how do the SDP hyperparameters (ε, η, PSD threshold) affect performance?\n- How does the sample-corruption rate compare quantitatively to [10], [25], and [31] under matched assumptions, and what is lost by requiring identity/known covariance?\n\nRecommendation: Weak Accept",
+  "request_sha256": "c1dae8bbf0f06377e3bfc26cb677808a6a4ebae91b3a5049bdeb270e2f7645ef",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "4521476097288d7e945a5127603161e47781b631668493ce4e678e23ade95992"
+  },
+  "review_plan_identity_sha256": "2c135706365bfa8684162a78e2af8476973f963b82262ba877744e4ad30d1983",
+  "role": "QUAL",
+  "run_id": "candidate-0003"
+}

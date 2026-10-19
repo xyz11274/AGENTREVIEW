@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-10-09T11:09:23.266077+00:00",
+  "generation_config": {
+    "attempts": 1,
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "preparation_sha256": "596c4f7714bb40c66814b891b17847fb2ecbe86ceb3d4e60cfc9776fdb6b7ec0",
+    "request_sha256": "3ec08a2892d8d2423d737a6cbec770965f6ce8a81f45a24d30fcd01191f96ebf",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "So6YAqnqgMj",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. By shifting the penalty from a ratio-based coefficient to a linear penalty direction, the update decomposes cleanly over data partitions, enabling data parallelism and larger effective batch sizes. The authors prove asymptotic equivalence to α-EigenGame, zero bias of the stochastic update, global convergence, and that SVD is the unique Nash of a new game. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important problem—scalable top-k eigendecomposition/SVD for massive datasets—and reframes it as a game, a conceptual bridge that could interest optimization, game theory, and neuroscience communities.\n  evidence_anchors: [SRC-001, SRC-002, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper explicitly positions its contribution as a paradigm shift from optimization to games and connects μ-EigenGame to Hebbian learning (GHA), suggesting a reusable abstraction beyond a single task.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact claim by demonstrating the game/update-design paradigm on at least one additional problem family (e.g., a non-spectral learning rule) rather than only eigendecomposition variants.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated on genuinely large-scale, domain-relevant tasks: a 14-billion-sample, 131TB Meena embedding dataset and spectral clustering of a 134,833-node Facebook graph with 99.92% cluster recovery.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is concentrated in a small set of benchmarks (MNIST, one embedding dataset, one graph), and the spectral-clustering result is reported on a single graph without per-dataset statistical significance.\n  evidence_anchors: [SRC-015, SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add at least one additional graph/dataset and report corrected paired significance tests for the clustering accuracy and subspace-distance comparisons.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: μ-EigenGame shows substantial, consistent gains over α-EigenGame and other baselines (GHA, Matrix Krasulina, Oja's algorithm) on MNIST, and uniquely scales with data parallelism on the Meena dataset where α-EigenGame does not.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline scaling advantage is demonstrated primarily against the predecessor α-EigenGame; comparisons to modern distributed/randomized/sketching PCA baselines at the same scale are not provided, so the SOTA claim is narrower than implied.\n  evidence_anchors: [SRC-005, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include at least one strong modern distributed or randomized SVD baseline (e.g., randomized Krylov/sketching) under matched compute and batch-size budgets to substantiate the SOTA claim.\n- subcategory: SIGN-SOT\n  polarity: neutral\n  claim: Variance is reported (standard error over 10 MNIST trials, 5 seeds on Meena), which supports the reliability of the reported gains, though formal significance tests are absent.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add explicit significance tests or confidence intervals for the key win/loss comparisons.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal impact, fairness, environmental cost of the large-scale TPU training, or who benefits/harms from faster eigendecomposition, despite running on 32 TPUs and a 131TB dataset.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering compute/energy cost of the large-scale experiments, potential downstream fairness implications of spectral methods, and accessibility of the method.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has concrete practical value: it enables data parallelism for spectral methods, recovers 256 eigenvectors in under 3 hours on a 14-billion-sample dataset, and connects to downstream uses like spectral clustering and deep-learning spectral regularization.\n  evidence_anchors: [SRC-016, SRC-018, SRC-020]\n  confidence: 4\n  actionable_suggestion: Quantify practical benefits more explicitly (wall-clock/GPU-hour savings vs. baselines, memory footprint) to make the deployment case concrete.\n\nKey questions for the authors:\n- Can you provide comparisons against modern distributed/randomized/sketching SVD baselines at matched compute and batch-size budgets, rather than primarily against α-EigenGame?\n- What is the statistical significance of the MNIST and Meena improvements, and can you report corrected paired tests?\n- Can you demonstrate the game/update-design paradigm on a problem beyond eigendecomposition to substantiate the broad-impact framing?\n- What are the energy/compute costs of the 32-TPU, 131TB experiment, and what societal or fairness considerations arise from faster spectral methods?\n- How does the method behave on additional graph or embedding datasets to establish domain generality?\n\nRecommendation: Weak Accept",
+  "retrieval_provenance": {
+    "assembly": {
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "paper_context_sha256": "c1aacbc322db50573b75aee4240ef9aa90291b55a93dec01dde25f1af28028c5",
+      "prompt_sha256": "3ec08a2892d8d2423d737a6cbec770965f6ce8a81f45a24d30fcd01191f96ebf"
+    },
+    "memory": {
+      "always_on_knowledge": "The summary is guidance, not evidence about the Frozen Paper.",
+      "budget_trace": [
+        {
+          "entries": [
+            {
+              "index": 0,
+              "selected": true,
+              "sha256": "f4b6c88fd4d0dcad3f3bb71c7149d39e4879caaa62342520b132e7e43ef28ea9",
+              "tokens": 1372
+            },
+            {
+              "index": 1,
+              "selected": true,
+              "sha256": "57f494445940f2b836e3f895c274a5981c77d5221896dee24715eedfebbb5413",
+              "tokens": 1351
+            },
+            {
+              "index": 2,
+              "selected": true,
+              "sha256": "e388953cd6f95ba17787bd27192fa2b774343885f74fa5812fa2824d37085a2f",
+              "tokens": 1299
+            },
+            {
+              "index": 3,
+              "selected": true,
+              "sha256": "6e6a32886d470a74c0ee47d39e8a93136cd4edc03f61b852bbecc686a9c517ff",
+              "tokens": 1222
+            }
+          ],
+          "limit_tokens": 1048575,
+          "purpose": "summary_input",
+          "selected_tokens": 5247
+        }
+      ],
+      "context": "## Reusable SIGN Peer-Review Guidance\n\n### 1. Broader Relevance / Significance (SIGN-BRD)\n- **Credit genuine conceptual bridges.** Recognize when a paper reframes an existing tool into a reusable abstraction (e.g., encoder/decoder, optimization insight) that can interest multiple sub-communities. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Distinguish programmatic framing from demonstrated breadth.** If broad-impact claims are asserted but experiments stay within one task family, flag the gap and ask for at least one out-of-domain demonstration. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Assess whether the contribution is incremental or paradigmatic.** If the core idea is a modification of a standard objective, ask the authors to position it against prior related objectives and state the conceptual advance beyond re-weighting. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Ask for explicit scoping** of broad-impact claims when analysis/experiments are confined to one modality or task. [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n\n### 2. Domain Contribution (SIGN-DOM)\n- **Verify domain relevance is demonstrated across architectures/datasets**, not a single model or benchmark. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Flag narrow domain evidence** (single dataset family, single taxonomy, single task) and request at least one additional dataset/taxonomy/modality to establish generality. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Ask for per-dataset statistical significance** (corrected paired tests) to substantiate domain-level advantages. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Request analysis of when the method helps vs. fails**, including data conditions (e.g., strong input-label dependence) that determine benefit. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Encourage discussion of deployment constraints beyond the headline metric** (latency, energy, hardware support). [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n\n### 3. State-of-the-Art Comparison (SIGN-SOT)\n- **Credit substantial, consistent gains over strong baselines** when reported across settings. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Check for uniformity of dominance.** If some datasets show the method losing to baselines, require clear delineation of win/loss regimes and warn against overgeneralizing SOTA claims. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Demand stronger and more recent baselines** when comparisons are thin or rely on older methods. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Require variance/seed statistics and significance tests** for headline comparisons, especially where differences are small or marginal. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Verify apples-to-apples comparisons.** When competitors use different quantization scope, step-size constraints, or model sizes, require controlled comparisons and separate \"better under our constraints\" from \"better overall.\" [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Quantify asserted trade-offs** (e.g., \"minor\" flat-accuracy drop) with tabulated numbers, error bars, and explicit magnitudes. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Mark non-significant deltas** rather than presenting all improvements as meaningful. [74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n\n### 4. Impact / Societal Considerations (SIGN-IMP)\n- **Flag absence of societal-impact discussion** (fairness, environmental cost, who benefits/harms) as a recurring weakness across papers. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Request a brief impact statement** covering potential applications, limitations, fairness/resource considerations, and risks specific to the method (e.g., super-class predictions in safety-critical settings, over-compression, quantization-induced accuracy shifts). [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Credit concrete practical value** (e.g., decoding/imputation for missing data, selective classification, training-cost parity with float32, memory/compute savings without fine-tuning). [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Ask for quantification** of practical benefits: compression ratios, reconstruction fidelity, wall-clock/GPU-hours, measured latency/energy on real hardware, downstream task demonstrations. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n\n### 5. Cross-Cutting Review Practices\n- **Preserve explicit corrections and distinguish them from original erroneous claims.** When a paper itself notes a competitor's protocol differed (e.g., non-quantized first/last layers, non-power-of-two step sizes), report that correction alongside the original comparison rather than collapsing them. [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Do not claim prior-paper facts apply to the current paper.** Each review's evidence anchors and claims are specific to its own submission. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Do not filter, add, or replace hits.** Guidance above reflects only the supplied REVIEW EXPERIENCE entries. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Calibrate confidence to evidence.** Strength claims with high confidence (4–5) and weakness claims with moderate confidence (3–4) should be reported with matching hedging. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]",
+      "instruction_response": "Summarize only the already frozen retrieved Review Experience.",
+      "logs": [
+        {
+          "event": "retrieval_hits",
+          "payload": [
+            {
+              "id": "ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7",
+              "role": "SIGN",
+              "score": 0.43446990463180174
+            },
+            {
+              "id": "f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034",
+              "role": "SIGN",
+              "score": 0.42180731281201794
+            },
+            {
+              "id": "cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351",
+              "role": "SIGN",
+              "score": 0.4060370263346314
+            },
+            {
+              "id": "74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434",
+              "role": "SIGN",
+              "score": 0.403787335760107
+            }
+          ]
+        },
+        {
+          "event": "summarizer_output",
+          "payload": "## Reusable SIGN Peer-Review Guidance\n\n### 1. Broader Relevance / Significance (SIGN-BRD)\n- **Credit genuine conceptual bridges.** Recognize when a paper reframes an existing tool into a reusable abstraction (e.g., encoder/decoder, optimization insight) that can interest multiple sub-communities. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Distinguish programmatic framing from demonstrated breadth.** If broad-impact claims are asserted but experiments stay within one task family, flag the gap and ask for at least one out-of-domain demonstration. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Assess whether the contribution is incremental or paradigmatic.** If the core idea is a modification of a standard objective, ask the authors to position it against prior related objectives and state the conceptual advance beyond re-weighting. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Ask for explicit scoping** of broad-impact claims when analysis/experiments are confined to one modality or task. [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n\n### 2. Domain Contribution (SIGN-DOM)\n- **Verify domain relevance is demonstrated across architectures/datasets**, not a single model or benchmark. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Flag narrow domain evidence** (single dataset family, single taxonomy, single task) and request at least one additional dataset/taxonomy/modality to establish generality. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Ask for per-dataset statistical significance** (corrected paired tests) to substantiate domain-level advantages. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Request analysis of when the method helps vs. fails**, including data conditions (e.g., strong input-label dependence) that determine benefit. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Encourage discussion of deployment constraints beyond the headline metric** (latency, energy, hardware support). [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n\n### 3. State-of-the-Art Comparison (SIGN-SOT)\n- **Credit substantial, consistent gains over strong baselines** when reported across settings. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Check for uniformity of dominance.** If some datasets show the method losing to baselines, require clear delineation of win/loss regimes and warn against overgeneralizing SOTA claims. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7]\n- **Demand stronger and more recent baselines** when comparisons are thin or rely on older methods. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Require variance/seed statistics and significance tests** for headline comparisons, especially where differences are small or marginal. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Verify apples-to-apples comparisons.** When competitors use different quantization scope, step-size constraints, or model sizes, require controlled comparisons and separate \"better under our constraints\" from \"better overall.\" [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Quantify asserted trade-offs** (e.g., \"minor\" flat-accuracy drop) with tabulated numbers, error bars, and explicit magnitudes. [f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034]\n- **Mark non-significant deltas** rather than presenting all improvements as meaningful. [74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n\n### 4. Impact / Societal Considerations (SIGN-IMP)\n- **Flag absence of societal-impact discussion** (fairness, environmental cost, who benefits/harms) as a recurring weakness across papers. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Request a brief impact statement** covering potential applications, limitations, fairness/resource considerations, and risks specific to the method (e.g., super-class predictions in safety-critical settings, over-compression, quantization-induced accuracy shifts). [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Credit concrete practical value** (e.g., decoding/imputation for missing data, selective classification, training-cost parity with float32, memory/compute savings without fine-tuning). [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Ask for quantification** of practical benefits: compression ratios, reconstruction fidelity, wall-clock/GPU-hours, measured latency/energy on real hardware, downstream task demonstrations. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n\n### 5. Cross-Cutting Review Practices\n- **Preserve explicit corrections and distinguish them from original erroneous claims.** When a paper itself notes a competitor's protocol differed (e.g., non-quantized first/last layers, non-power-of-two step sizes), report that correction alongside the original comparison rather than collapsing them. [cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351]\n- **Do not claim prior-paper facts apply to the current paper.** Each review's evidence anchors and claims are specific to its own submission. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Do not filter, add, or replace hits.** Guidance above reflects only the supplied REVIEW EXPERIENCE entries. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]\n- **Calibrate confidence to evidence.** Strength claims with high confidence (4–5) and weakness claims with moderate confidence (3–4) should be reported with matching hedging. [ce1176322d71362b2091c09ef7df51d3a27cb15a662f03b1fdb5bd7859f008c7; f33ef223e372e76850977b31a8d35251e502cdd65c527ce0602e86fc31943034; cccd56fe89cc4588f634674826ba8c68f6643f72c54e6a8088e6fae2cb3fe351; 74d991bc9fbf9f322d73ace83396a1254cee2bbe1a7ab962726daab31cb27434]"
+        }
+      ],
+      "memory_contract": "complete-experience-model-capacity-v3",
+      "memory_enabled": true,
+      "memory_runtime": {
+        "build_llm_calls": 2,
+        "context_max_tokens": 1048575,
+        "max_tokens": 393216,
+        "query_mode": "instruction",
+        "read_llm_calls": 2,
+        "summary_input_max_tokens": 1048575,
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      },
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c",
+      "program_version": "seed-llm_summarizer",
+      "query": {
+        "query_text": "EigenGame Unloaded: When playing games is better than optimizing. We build on the recently proposed EigenGame that views eigendecomposition as a competitive game. EigenGame's updates are biased if computed using minibatches of data, which hinders convergence and more sophisticated parallelism in the stochastic setting. In this work, we propose an unbiased stochastic update that is asymptotically equivalent to EigenGame, enjoys greater parallelism allowing computation on datasets of larger sample sizes, and outperforms EigenGame in experiments. We present applications to finding the principal components of massive datasets and performing spectral clustering of graphs. We analyze and discuss our proposed update in the context of EigenGame and the shift in perspective from optimization to games.",
+        "reviewer_dimension": "SIGN"
+      },
+      "resources": {
+        "completion_chars": 8923,
+        "completion_tokens": 0,
+        "llm_call_count": 2,
+        "llm_latency_seconds": 15.673277009278536,
+        "prompt_chars": 28408,
+        "prompt_tokens": 0,
+        "s2_call_count": 1,
+        "s2_result_count": 0
+      },
+      "seed_kind": "llm_summarizer",
+      "snapshot_id": "96d4203e9a72df9ff156c7e2e645c5ca3333ce746d28063ea5793f8b8d490064",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "protocol": "retrieval-provenance-v2",
+    "s2": {
+      "candidate_evidence": [],
+      "candidate_ids": [],
+      "capability_available": false,
+      "capability_manifest": {
+        "interface_version": "evolvable-review-plan-v1",
+        "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+        "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+        "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+      },
+      "context_order": [
+        "memory",
+        "s2",
+        "strategy"
+      ],
+      "context_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "decision_label": "seed_always_consult_top5",
+      "dropped_ids": [],
+      "evidence": [],
+      "injected_ids": [],
+      "intervention": {
+        "label": "shared-frozen-off-v1",
+        "mode": "forced_off",
+        "protocol": "s2-intervention-v1"
+      },
+      "lookup_count": 1,
+      "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+      "pool_path": null,
+      "pool_sha256": null,
+      "pool_version": null,
+      "requested_limits": [
+        5
+      ],
+      "review_strategy": "Review the Frozen Paper for the assigned specialist dimension. Apply Memory conditionally and keep current-paper claims grounded in the paper.",
+      "s2_disposition": "consulted_no_use",
+      "selected_ids": [],
+      "usage_instruction": "Use selected frozen S2 evidence only for related-work context; cite its IDs and do not treat it as evidence for claims about the current paper."
+    }
+  },
+  "review_id": "662ec24ef067efa657f27e4c6cf99c79e05c3174deda69facf664d80330e9824",
+  "review_text": "Reviewer dimension: SIGN\nPaper summary: The paper introduces μ-EigenGame, an unbiased stochastic reformulation of EigenGame (α-EigenGame) for top-k eigendecomposition/SVD. By shifting the penalty from a ratio-based coefficient to a linear penalty direction, the update decomposes cleanly over data partitions, enabling data parallelism and larger effective batch sizes. The authors prove asymptotic equivalence to α-EigenGame, zero bias of the stochastic update, global convergence, and that SVD is the unique Nash of a new game. Experiments cover MNIST, a 14-billion-sample Meena embedding dataset (131TB) on TPUs, and spectral clustering of a Facebook graph.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper addresses a broadly important problem—scalable top-k eigendecomposition/SVD for massive datasets—and reframes it as a game, a conceptual bridge that could interest optimization, game theory, and neuroscience communities.\n  evidence_anchors: [SRC-001, SRC-002, SRC-020]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-BRD\n  polarity: strength\n  claim: The paper explicitly positions its contribution as a paradigm shift from optimization to games and connects μ-EigenGame to Hebbian learning (GHA), suggesting a reusable abstraction beyond a single task.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 4\n  actionable_suggestion: Strengthen the broad-impact claim by demonstrating the game/update-design paradigm on at least one additional problem family (e.g., a non-spectral learning rule) rather than only eigendecomposition variants.\n- subcategory: SIGN-DOM\n  polarity: strength\n  claim: The method is demonstrated on genuinely large-scale, domain-relevant tasks: a 14-billion-sample, 131TB Meena embedding dataset and spectral clustering of a 134,833-node Facebook graph with 99.92% cluster recovery.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-DOM\n  polarity: weakness\n  claim: Domain evidence is concentrated in a small set of benchmarks (MNIST, one embedding dataset, one graph), and the spectral-clustering result is reported on a single graph without per-dataset statistical significance.\n  evidence_anchors: [SRC-015, SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: Add at least one additional graph/dataset and report corrected paired significance tests for the clustering accuracy and subspace-distance comparisons.\n- subcategory: SIGN-SOT\n  polarity: strength\n  claim: μ-EigenGame shows substantial, consistent gains over α-EigenGame and other baselines (GHA, Matrix Krasulina, Oja's algorithm) on MNIST, and uniquely scales with data parallelism on the Meena dataset where α-EigenGame does not.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: SIGN-SOT\n  polarity: weakness\n  claim: The headline scaling advantage is demonstrated primarily against the predecessor α-EigenGame; comparisons to modern distributed/randomized/sketching PCA baselines at the same scale are not provided, so the SOTA claim is narrower than implied.\n  evidence_anchors: [SRC-005, SRC-016]\n  confidence: 3\n  actionable_suggestion: Include at least one strong modern distributed or randomized SVD baseline (e.g., randomized Krylov/sketching) under matched compute and batch-size budgets to substantiate the SOTA claim.\n- subcategory: SIGN-SOT\n  polarity: neutral\n  claim: Variance is reported (standard error over 10 MNIST trials, 5 seeds on Meena), which supports the reliability of the reported gains, though formal significance tests are absent.\n  evidence_anchors: [SRC-015, SRC-016]\n  confidence: 3\n  actionable_suggestion: Add explicit significance tests or confidence intervals for the key win/loss comparisons.\n- subcategory: SIGN-IMP\n  polarity: weakness\n  claim: The paper does not discuss societal impact, fairness, environmental cost of the large-scale TPU training, or who benefits/harms from faster eigendecomposition, despite running on 32 TPUs and a 131TB dataset.\n  evidence_anchors: [SRC-016, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add a brief impact statement covering compute/energy cost of the large-scale experiments, potential downstream fairness implications of spectral methods, and accessibility of the method.\n- subcategory: SIGN-IMP\n  polarity: strength\n  claim: The work has concrete practical value: it enables data parallelism for spectral methods, recovers 256 eigenvectors in under 3 hours on a 14-billion-sample dataset, and connects to downstream uses like spectral clustering and deep-learning spectral regularization.\n  evidence_anchors: [SRC-016, SRC-018, SRC-020]\n  confidence: 4\n  actionable_suggestion: Quantify practical benefits more explicitly (wall-clock/GPU-hour savings vs. baselines, memory footprint) to make the deployment case concrete.\n\nKey questions for the authors:\n- Can you provide comparisons against modern distributed/randomized/sketching SVD baselines at matched compute and batch-size budgets, rather than primarily against α-EigenGame?\n- What is the statistical significance of the MNIST and Meena improvements, and can you report corrected paired tests?\n- Can you demonstrate the game/update-design paradigm on a problem beyond eigendecomposition to substantiate the broad-impact framing?\n- What are the energy/compute costs of the 32-TPU, 131TB experiment, and what societal or fairness considerations arise from faster spectral methods?\n- How does the method behave on additional graph or embedding datasets to establish domain generality?\n\nRecommendation: Weak Accept",
+  "reviewer_identity": {
+    "identity_version": "frozen-specialist-identity-v3",
+    "name": "Reviewer SIGN",
+    "request_protocol_version": "specialist-review-request-v2",
+    "request_template_sha256": "3c56e5bcf6f71488f34515192c625162c028ce09e726c207d3ac99618d295dc5",
+    "source_sha256": "28c975c55fb2594346d52d0e548e9d6fe87d7f189d06189113c2f531a18ea3e2",
+    "suite_identity_sha256": "99c3a7938b4357b2cf748d188a8d2176e5510d62214773b17424abb22db0d130",
+    "system_prompt_sha256": "f3b4f1b59c42d151ea75f7b845f0602b4051f738f91a8d6ea91bd4a9f383221c",
+    "task_id": "SIGN"
+  },
+  "role": "SIGN",
+  "run_id": "seed-llm_summarizer",
+  "schema_version": "research-core-v2-artifact-v1"
+}

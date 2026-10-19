@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:59:38.140156+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "bbb4a58485ba110634ea516944be7c6863b1a1bfcfc1a02cd7a0ab781eff1176",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "qf12cWVSksq",
+  "program_version": "candidate-0001",
+  "raw_model_output": "Reviewer dimension: CLAR\nPaper summary: The paper proposes iFormer, a vision transformer backbone that splits channels into a high-frequency mixer (max-pooling + depthwise convolution) and a low-frequency mixer (self-attention), plus a \"frequency ramp\" that shifts channel capacity from high- to low-frequency branches across depth. It reports ImageNet classification, COCO detection/segmentation, ADE20K segmentation, ablations, and Grad-CAM/Fourier visualizations.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: CLAR-WRT\n  polarity: strength\n  claim: The paper is organized along a conventional and easy-to-follow arc (Abstract → Introduction → Related work → Method → Experiments → Conclusion), and the core idea is stated early and repeated consistently.\n  evidence_anchors: [SRC-001, SRC-004, SRC-005]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The motivation is restated at length across the Abstract, Introduction, and Sec. 3.1 (low-frequency bias of ViTs, high-frequency value of CNNs), producing redundancy that could be tightened.\n  evidence_anchors: [SRC-001, SRC-003, SRC-007]\n  confidence: 4\n  actionable_suggestion: State the frequency-bias motivation once in the Introduction and in Sec. 3.1 only briefly reference it, removing duplicated sentences.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Method section contains a dangling forward reference: the text explains \"The upsample operation in Eq. (7)...\" before Eq. (7) has been introduced, and Eq. (7) is only defined later under \"Low-frequency mixer.\"\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Move the fusion-module discussion after Eq. (7), or reorder so the low-frequency mixer (Eq. 7) is defined before it is referenced.\n- subcategory: CLAR-WRT\n  polarity: weakness\n  claim: The Inception mixer is described only in prose plus equations; there is no self-contained pseudocode or step-by-step algorithm listing inputs, outputs, and the channel-splitting/fusion order, which makes exact reproduction harder.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Add a compact pseudocode block for the Inception token mixer specifying input X, split sizes C_h/C_l, branch operations, concatenation order, and fusion.\n- subcategory: CLAR-NOT\n  polarity: strength\n  claim: Core notation is introduced and used consistently: X ∈ R^{N×C}, the split X_h/X_l with C_h + C_l = C, and the ratio definitions C_h/C and C_l/C with C_h/C + C_l/C = 1.\n  evidence_anchors: [SRC-008, SRC-010]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The high-frequency mixer equations are ambiguous about the output channel dimensions: Y_h1 and Y_h2 are produced from C_h/2 inputs, but the concatenation in Eq. (3) and the final FC in Eq. (4) do not state the resulting channel counts, so the reader cannot verify dimension consistency.\n  evidence_anchors: [SRC-008, SRC-009]\n  confidence: 4\n  actionable_suggestion: Annotate each equation with output shapes (e.g., Y_h1, Y_h2 ∈ R^{N×C_h/2}) and state the concatenated dimension before the final FC.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The pooling/upsampling configuration is under-specified: the text says kernel size and stride are \"set to 2 only at the first two stages,\" but does not state the values used at the remaining stages, nor the pooling type/kernel for the low-frequency branch beyond \"average pooling.\"\n  evidence_anchors: [SRC-009]\n  confidence: 4\n  actionable_suggestion: Give a small table of per-stage pooling/upsample kernel sizes and strides, and specify the max-pooling kernel used in the high-frequency branch.\n- subcategory: CLAR-NOT\n  polarity: weakness\n  claim: The frequency ramp is defined only qualitatively (\"C_h/C gradually decreases... C_l/C gradually increases\"), with the actual per-stage ratios deferred to the appendix, so the central structural claim is not self-contained in the main text.\n  evidence_anchors: [SRC-010]\n  confidence: 4\n  actionable_suggestion: Include the concrete per-stage C_h/C and C_l/C values for at least one model variant in the main text.\n- subcategory: CLAR-FIG\n  polarity: strength\n  claim: Figure 2 (overall architecture and block details) and Figure 3 (Inception mixer) are used effectively to convey the architecture, with color coding (yellow/green for low/high frequency) explained in the caption.\n  evidence_anchors: [SRC-004, SRC-019]\n  confidence: 3\n  actionable_suggestion: N/A\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 1's caption is not self-contained: it references \"(a) Fourier spectrum of ViT and iFormer\" and \"(b) Relative log amplitudes\" without stating axes, units, or what the curves encode, and the subfigure labels (a)/(b)/(c) appear out of order in the extracted layout.\n  evidence_anchors: [SRC-003]\n  confidence: 3\n  actionable_suggestion: Rewrite the Fig. 1 caption to define each panel's axes/units and the meaning of the plotted quantities, and ensure panel labels are ordered.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Figure 4's caption describes Fourier spectra of the MaxPool, DwConv, and Attention branches but the figure is presented as separate unlabeled image panels without stated axes or a shared color scale, limiting interpretability.\n  evidence_anchors: [SRC-019, SRC-020]\n  confidence: 3\n  actionable_suggestion: Add axis labels, a shared colorbar/legend, and per-panel branch labels to Fig. 4.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 5's ablation is hard to parse: the \"Structure\" rows use only symbolic entries (C_l/C↓, C_h/C↑ etc.) without numeric ratios, and the Mixer rows use ✓/✘ marks whose column meaning depends on the header, making the comparison non-self-contained.\n  evidence_anchors: [SRC-020]\n  confidence: 3\n  actionable_suggestion: Add the numeric channel ratios for each Structure row and clarify the ✓/✘ column semantics in the caption.\n- subcategory: CLAR-FIG\n  polarity: weakness\n  claim: Table 2's caption notes \"models in gray color are trained with larger input size,\" but the gray encoding is not visible/verifiable in the table content, and the ↑384 notation is not defined in the caption.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 3\n  actionable_suggestion: Define the ↑384 notation and the gray-shading convention explicitly in the Table 2 caption, or replace shading with an explicit column.\n\nKey questions for the authors:\n- Can you provide explicit pseudocode for the Inception token mixer with all inputs, outputs, split sizes, and the concatenation/fusion order?\n- What are the exact output channel dimensions of Y_h1, Y_h2, and Y_c, and how do they reconcile with the final FC in Eq. (4)?\n- What pooling/upsampling kernel sizes and strides are used at stages 3 and 4, and what max-pooling kernel is used in the high-frequency branch?\n- Can the concrete per-stage C_h/C and C_l/C ratios be given in the main text rather than deferred to the appendix?\n- Can the captions of Figures 1 and 4 and Tables 2 and 5 be made self-contained (axes, units, color scales, numeric ratios, notation definitions)?\n\nRecommendation: Weak Accept",
+  "request_sha256": "3c052f993e8c17177addbb4b63d4ec35c9d0bb5664e87c2c6530fa3e1f44005e",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "d0ac9efe9a4e81d965978a4099c78d100b1f068f92f0115445ec576546663d09",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "938baa911224d7747bb8b9348e51731e58e2b38fbedbe979a85ee693898d4829"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "bc6e72aa1b083217a5a09796c67defb4f471956d57b848d7f7494192c0ca482b"
+  },
+  "review_plan_identity_sha256": "f3340941b3065b517a3c9027fa54e69f8b85b56f99ea5bd64f3b74c613760eaa",
+  "role": "CLAR",
+  "run_id": "candidate-0001"
+}

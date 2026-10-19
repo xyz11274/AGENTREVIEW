@@ -1,0 +1,339 @@
+{
+  "completeness_checks": [
+    {
+      "completed_categories": [
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ],
+      "paper_id": "dgWo-UyVEsa",
+      "paper_judge_complete": true,
+      "required_categories": [
+        "CLAR-WRT",
+        "ORIG-MTH",
+        "QUAL-EXP",
+        "QUAL-MET"
+      ]
+    }
+  ],
+  "input": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/coco-native/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/stages/classify/result-001.jsonl",
+    "sha256": "609595a1e17ccc1f5c0f5b4105406393cf9af7bb719fda4c8bd4aef76b79be28"
+  },
+  "integrity": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/coco-native/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/integrity/evaluation.json",
+    "sha256": "1e4a202bcf91f42a3f83a836779143fb9ce201a01bfc15390452ac0653236530"
+  },
+  "paper_ids": [
+    "dgWo-UyVEsa"
+  ],
+  "papers": {
+    "dgWo-UyVEsa": {
+      "category_judge_scores": {
+        "category_scores": {
+          "CLAR-WRT": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 3,
+              "average": 2.5,
+              "claim_extraction": "normal",
+              "clarity": 4,
+              "completeness": 2,
+              "grounding_specificity": 1,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 1,\n  \"verifiability\": \"X\",\n  \"alignment\": 3,\n  \"completeness\": 2,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "Clarity: The submission is clearly written and well-organized.\n\nNot any as of now.\n\nStrengths:\n- Presentation: the problem is well introduced and the main results are clearly presented\n\n- Clarity: although the first two sections are very clear, the second half of the paper feels harder to follow. It does not feel clear to me whether the stated algorithms are solutions to the problem with KT Distance or with top-r Disagreement, or both.\n\n- Is Algorithm 2 used for both Theorem 1 and 2?",
+            "test_text": "6. The paper is well-written and technically sound, with clear explanations of the main ideas and proof sketches.\n## Weaknesses"
+          },
+          "ORIG-MTH": {
+            "judge_scores": {
+              "actionability": "X",
+              "alignment": 5,
+              "average": 4.25,
+              "claim_extraction": "normal",
+              "clarity": 5,
+              "completeness": 3,
+              "grounding_specificity": 4,
+              "raw_response": "{\n  \"claim_extraction\": \"normal\",\n  \"actionability\": \"X\",\n  \"grounding_specificity\": 4,\n  \"verifiability\": \"X\",\n  \"alignment\": 5,\n  \"completeness\": 3,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": "X"
+            },
+            "ref_text": "The work makes a significant contribution by proposing the first efficient algorithm for learning of LSFs with bounded noise. The basic algorithmic ingredient is an efficient learner ([ZSA20]) for the class of halfspaces (for the special case of k=2).\n\nOriginality: I am not an expert in this area so I am not entirely sure about other related work. The proposed algorithms and getting them to work (as in proving guarantees for them) are quite non-trivial and so the paper is quite original in my opinion.",
+            "test_text": "1. Provides the first efficient algorithms with provable guarantees for learning linear label ranking under bounded noise, addressing an important and well-motivated problem."
+          },
+          "QUAL-EXP": {
+            "judge_scores": {
+              "actionability": 3,
+              "alignment": 5,
+              "average": 4.333333333333333,
+              "claim_extraction": "claim",
+              "clarity": 5,
+              "completeness": 5,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 3,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 3,\n  \"alignment\": 5,\n  \"completeness\": 5,\n  \"clarity\": 5\n}",
+              "success": true,
+              "verifiability": 3
+            },
+            "ref_text": "- No experimental results limit the impact of the work.",
+            "test_text": "5. The paper does not include any experimental evaluation, even on synthetic data, to illustrate the practical performance of the algorithms.\n\nWhile this is a theoretical paper, some empirical validation could strengthen the claims.\n## Questions\n\n6. Is the angle metric d_angle(W, W*) the right measure for other ranking losses, such as Spearman's footrule or top-r precision?"
+          },
+          "QUAL-MET": {
+            "judge_scores": {
+              "actionability": 4,
+              "alignment": 3,
+              "average": 3.8333333333333335,
+              "claim_extraction": "claim",
+              "clarity": 4,
+              "completeness": 3,
+              "grounding_specificity": 5,
+              "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 3,\n  \"completeness\": 3,\n  \"clarity\": 4\n}",
+              "success": true,
+              "verifiability": 4
+            },
+            "ref_text": "However, the algorithm is generalized to any k (improperly), and is further used to obtain a proper learner using the ellipsoid method.\nWhen the error is measured by top-r disagreement loss, the proper learner also achieves improved sample complexity comparing to a naive invocation of the improper learner. The paper is very well-written with technical highlights appropriately placed and the analysis is sound.\n\nThe current work studies bounded noise type. Is there any possibility or evidence of extending it to more challenging noise types, e.g. adversarial noise?\n\nQuality: The submission is technically sound. All claims are well-supported with proofs.",
+            "test_text": "3. The proper learning algorithm yields a compact representation (O(kd) memory) and efficient prediction (O(kd + k log k) time), which is practically desirable.\n\n6. The paper is well-written and technically sound, with clear explanations of the main ideas and proof sketches.\n## Weaknesses\n\n1. The assumption of Gaussian marginals is strong, though the authors justify it by noting hardness results for distribution-independent learning. It would be interesting to see if the results extend to isotropic log-concave distributions, as the authors mention.\n\n2. The sample complexity for top-r disagreement has a factor of k, which may be suboptimal for large r. The authors acknowledge this and leave it as an open question.\n\n3. The proper learning algorithm relies on solving a convex program via the ellipsoid method, which may be impractical despite being polynomial-time. The paper does not provide an efficient separation oracle or discuss practical implementation.\n\n4. The noise model assumes a uniform bound η on pairwise flips, which may not capture all realistic noise patterns.\n\nHowever, this is a standard and reasonable assumption.\n\n1. Can the proper learning algorithm be made practical? Is there a more efficient separation oracle for the convex program than the ellipsoid method?\n\n2. The sample complexity for top-r disagreement is Õ(dkr/ε). Is this tight? Can the factor of k be improved for r > 1?\n\n5. The improper learning algorithm uses a 3-approximation for MFAS. Could a better approximation ratio lead to improved sample complexity or accuracy?\n\n7. The paper does not discuss the computational complexity of the improper learning algorithm in detail. Is it polynomial in all parameters, including k and d?\n## Limitations"
+          }
+        },
+        "only_ref_tag": [
+          "CLAR-NOT",
+          "ORIG-NEG",
+          "ORIG-PROB",
+          "POL-ETH",
+          "POL-IMP",
+          "SIGN-BRD",
+          "SIGN-DOM",
+          "SIGN-IMP"
+        ],
+        "only_test_tag": [
+          "QUAL-CMP"
+        ]
+      },
+      "full_text_metrics": {
+        "bertscore_f1": 0.8379597663879395,
+        "bertscore_precision": 0.8267245292663574,
+        "bertscore_recall": 0.8495044708251953,
+        "bleu": 0.003766146904904489,
+        "rougeL": 0.0631188118811881
+      },
+      "paper_judge_scores": {
+        "actionability": 4,
+        "alignment": 4,
+        "average": 3.8333333333333335,
+        "claim_extraction": "claim",
+        "clarity": 3,
+        "completeness": 3,
+        "grounding_specificity": 5,
+        "raw_response": "{\n  \"claim_extraction\": \"claim\",\n  \"actionability\": 4,\n  \"grounding_specificity\": 5,\n  \"verifiability\": 4,\n  \"alignment\": 4,\n  \"completeness\": 3,\n  \"clarity\": 3\n}",
+        "success": true,
+        "verifiability": 4
+      },
+      "raw_table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.7874999999999996,
+          "BERT-F1": 83.79597663879395,
+          "BERT.": null,
+          "BLEU": 0.37661469049044893,
+          "Clarity": 4.5,
+          "Complete.": 50.0,
+          "Correct.": null,
+          "Correctness": 4.0,
+          "Ground.": null,
+          "Grounding": 3.75,
+          "Paper.": 3.8,
+          "ROUGE-L": 6.311881188118811,
+          "Thoro.": null,
+          "Thoroughness": 3.25,
+          "Verifiability": 3.5,
+          "Verify.": null
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 50.0
+          }
+        },
+        "input_label": "dgWo-UyVEsa",
+        "paper_counts": {
+          "Average": 1,
+          "BERT-F1": 1,
+          "BERT.": 0,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 0,
+          "Correctness": 1,
+          "Ground.": 0,
+          "Grounding": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 0,
+          "Thoroughness": 1,
+          "Verifiability": 1,
+          "Verify.": 0
+        }
+      },
+      "table_1_summary": {
+        "absolute_scores": {
+          "Average": 3.7874999999999996,
+          "BERT.": 83.79597663879395,
+          "BLEU": 0.37661469049044893,
+          "Clarity": 4.5,
+          "Complete.": 50.0,
+          "Correct.": 4.0,
+          "Ground.": 3.75,
+          "Paper.": 3.8,
+          "ROUGE-L": 6.311881188118811,
+          "Thoro.": 3.25,
+          "Verify.": 3.5
+        },
+        "category_coverage": {
+          "item_count": 1,
+          "metric_counts": {
+            "Complete.": 1
+          },
+          "metrics": {
+            "Complete.": 50.0
+          }
+        },
+        "input_label": "dgWo-UyVEsa",
+        "paper_counts": {
+          "Average": 1,
+          "BERT.": 1,
+          "BLEU": 1,
+          "Clarity": 1,
+          "Complete.": 1,
+          "Correct.": 1,
+          "Ground.": 1,
+          "Paper.": 1,
+          "ROUGE-L": 1,
+          "Thoro.": 1,
+          "Verify.": 1
+        }
+      }
+    }
+  },
+  "raw_table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.7874999999999996,
+      "BERT-F1": 83.79597663879395,
+      "BERT.": null,
+      "BLEU": 0.37661469049044893,
+      "Clarity": 4.5,
+      "Complete.": 50.0,
+      "Correct.": null,
+      "Correctness": 4.0,
+      "Ground.": null,
+      "Grounding": 3.75,
+      "Paper.": 3.8,
+      "ROUGE-L": 6.311881188118811,
+      "Thoro.": null,
+      "Thoroughness": 3.25,
+      "Verifiability": 3.5,
+      "Verify.": null
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 50.0
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT-F1": 1,
+      "BERT.": 0,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 0,
+      "Correctness": 1,
+      "Ground.": 0,
+      "Grounding": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 0,
+      "Thoroughness": 1,
+      "Verifiability": 1,
+      "Verify.": 0
+    }
+  },
+  "request": {
+    "path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/final/assessments/e0/coco-native/r0/coco/parts/1da277eabb0eb924f23d77e2e81fc54db2b517222ef278824b398df54d68a3c7/request.json",
+    "sha256": "3d9f470dc485492e0ff6e4d1e82fef8a72aed9c7bb60c7be7c3da44742ae39f6"
+  },
+  "service_runtime": {
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": true,
+      "max_model_len": 1048576,
+      "max_output_tokens": 131072,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "transport": "ark-chat-completions"
+  },
+  "table_1_summary": {
+    "absolute_scores": {
+      "Average": 3.7874999999999996,
+      "BERT.": 83.79597663879395,
+      "BLEU": 0.37661469049044893,
+      "Clarity": 4.5,
+      "Complete.": 50.0,
+      "Correct.": 4.0,
+      "Ground.": 3.75,
+      "Paper.": 3.8,
+      "ROUGE-L": 6.311881188118811,
+      "Thoro.": 3.25,
+      "Verify.": 3.5
+    },
+    "category_coverage": {
+      "item_count": 1,
+      "metric_counts": {
+        "Complete.": 1
+      },
+      "metrics": {
+        "Complete.": 50.0
+      }
+    },
+    "input_label": "candidate",
+    "paper_counts": {
+      "Average": 1,
+      "BERT.": 1,
+      "BLEU": 1,
+      "Clarity": 1,
+      "Complete.": 1,
+      "Correct.": 1,
+      "Ground.": 1,
+      "Paper.": 1,
+      "ROUGE-L": 1,
+      "Thoro.": 1,
+      "Verify.": 1
+    }
+  },
+  "transport_diagnostics": {
+    "attempts": 5,
+    "failed_attempts": 0,
+    "failure_kinds": {},
+    "repeated_attempts": 0
+  }
+}

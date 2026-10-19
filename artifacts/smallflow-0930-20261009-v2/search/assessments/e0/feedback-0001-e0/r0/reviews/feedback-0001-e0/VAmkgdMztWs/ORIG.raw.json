@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T08:14:49.407673+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "806ac66121a5b8b01ac37c649d48883de8155bd62b627ba08033a634dc5bc05e",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "VAmkgdMztWs",
+  "program_version": "seed-llm_summarizer",
+  "raw_model_output": "Reviewer dimension: ORIG\nPaper summary: The paper treats robustness as a stand-alone mathematical property and systematically compares four formal definitions — Standard Robustness (SR), Classification Robustness (CR), Lipschitz Robustness (LR), and Strong Classification Robustness (SCR) — that implicitly underlie four families of constraint-driven training (data augmentation, adversarial training, Lipschitz training, logical-constraint training). It analyses logical relationships (LR⇒SR, SCR⇒CR, incomparability of the two groups), dataset assumptions, interpretability, and verifiability; shows how the chosen definition determines the nature of evaluation metrics and attacks; and empirically compares training regimes on FASHION-MNIST and GTSRB.\n\nDimension score (1-10): 6\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-PROB\n  polarity: strength\n  claim: The paper introduces a meaningful new framing by treating robustness as a stand-alone mathematical property and systematically comparing SR, CR, LR, and SCR as distinct formal specifications, which the authors claim is the first systematic study of robustness training from the perspective of precise formalisation.\n  evidence_anchors: [SRC-001, SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Strengthen the \"first systematic study\" claim by explicitly enumerating which prior works touched on subsets of these definitions (e.g., Fischer et al. 2019, Pauli et al. 2021) and stating precisely which comparison dimensions were previously unaddressed.\n- subcategory: ORIG-PROB\n  polarity: weakness\n  claim: The individual robustness definitions (SR, CR, LR, SCR) are not newly introduced by this paper; they are attributed to prior work (adversarial training, Balan et al. 2018, Fischer et al. 2019), so the problem formulation novelty lies in the comparative framing rather than in new definitions.\n  evidence_anchors: [SRC-005, SRC-007, SRC-008]\n  confidence: 4\n  actionable_suggestion: Clarify explicitly which definitions are inherited verbatim versus reformulated, and highlight any definitional refinements (e.g., the η>0.5 recommendation for SCR) as the paper's own contribution.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The paper does not introduce a genuinely new training algorithm; it reuses the DL2 constraint-to-loss translation of Fischer et al. (2019) and standard PGD/FGSM sampling, so the methodological contribution is the modular separation of constraint definition from training/evaluation/attack rather than a new algorithm.\n  evidence_anchors: [SRC-006, SRC-014, SRC-018]\n  confidence: 4\n  actionable_suggestion: State clearly that the methodological novelty is the modular decomposition (constraint vs. loss vs. attack), and demonstrate its utility by instantiating at least one non-robustness constraint to show generality beyond the robustness case.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides useful formal insights, notably the ordering LR⇒SR and SCR⇒CR, the incomparability of the two groups, and the concrete SR-vs-CR disagreement on high-uncertainty examples illustrated with the MNIST 7/9 example.\n  evidence_anchors: [SRC-009, SRC-010, SRC-011]\n  confidence: 4\n  actionable_suggestion: Formalise the ordering and incomparability claims as propositions with proofs (even short ones) rather than prose arguments, and state the exact conditions (e.g., η>0.5) under which each implication holds.\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The analysis of dataset assumptions and interpretability yields a non-obvious practical insight: (S)CR implicitly assumes training points lie away from decision boundaries, and LR, while most desirable, is least interpretable because it requires relating input and output distances.\n  evidence_anchors: [SRC-012, SRC-013]\n  confidence: 4\n  actionable_suggestion: Turn the interpretability ranking into a more operational criterion (e.g., a checklist or user study) so the claim is not purely qualitative.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The paper proposes a structured evaluation framework with three distinct metrics — constraint satisfaction, constraint security, and constraint accuracy — that separate verifiability, attackability, and average-user exposure, which is a useful conceptual contribution to robustness evaluation.\n  evidence_anchors: [SRC-014, SRC-015, SRC-016]\n  confidence: 4\n  actionable_suggestion: Report constraint satisfaction results (even partial, via Marabou/ERAN) in the main text rather than deferring them, since this is the metric that most distinguishes the framework from standard adversarial accuracy.\n- subcategory: ORIG-EXP\n  polarity: weakness\n  claim: The experimental setup is derivative: it reuses FASHION-MNIST and GTSRB with a small fully-connected architecture and standard PGD/FGSM attacks, adding no new dataset or benchmark, and constraint satisfaction experiments are explicitly left to future work.\n  evidence_anchors: [SRC-017, SRC-018, SRC-020]\n  confidence: 4\n  actionable_suggestion: Add at least one new evaluation resource — e.g., a released benchmark suite of trained networks across the four constraints with standardized attack protocols — to make the evaluation contribution reusable.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper's central creative combination is the modular decoupling of robustness definition from training mode, evaluation metric, and attack type, enabling cross-combinations such as training with SCR while attacking with SR, with a clear rationale that the definition determines the nature of the attack.\n  evidence_anchors: [SRC-003, SRC-016, SRC-019]\n  confidence: 4\n  actionable_suggestion: Make the modularity claim more compelling by presenting a design-principle table mapping each robustness definition to its induced loss, metric, and attack, and by showing at least one combination not explored in prior work.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper offers a critical assessment of existing methods, including the observation that data augmentation can perform worse than the baseline network and that the DL2 method of Fischer et al. (2019) is not a strict generalisation of the other techniques.\n  evidence_anchors: [SRC-019, SRC-020, SRC-022]\n  confidence: 3\n  actionable_suggestion: Develop these negative findings into a systematic failure analysis, quantifying when and why data augmentation underperforms and under what conditions the DL2 non-generality matters in practice.\n- subcategory: ORIG-NEG\n  polarity: weakness\n  claim: The critical assessment is not fully rigorous: the claim that unstable constraint-driven training reported by Ayers et al. (2020) is \"not observed\" is asserted without a controlled comparison, and the negative results are not backed by variance estimates or multi-seed runs.\n  evidence_anchors: [SRC-003, SRC-021]\n  confidence: 3\n  actionable_suggestion: Report results across multiple seeds with variance, and directly reproduce the Ayers et al. (2020) setting to substantiate the claim that instability is not observed.\n\nKey questions for the authors:\n- Beyond the comparative framing, which specific definitional or algorithmic element of SR/CR/LR/SCR is newly contributed by this paper rather than inherited from Fischer et al. (2019), Balan et al. (2018), or Madry et al. (2018)?\n- Can the ordering (LR⇒SR, SCR⇒CR) and incomparability claims be stated as formal propositions with proofs, including the exact conditions on η, δ, and L?\n- Since constraint satisfaction is the metric that most distinguishes your framework, why is it deferred to future work, and can partial Marabou/ERAN results be reported in the main text?\n- Does the modular separation of constraint, loss, metric, and attack yield any capability that cannot be obtained by the original DL2 pipeline, and can you demonstrate this with a concrete non-robustness constraint?\n- How do you substantiate the claim that you do not observe the training instability reported by Ayers et al. (2020) — is this based on multi-seed runs and a direct reproduction?\n- What is the primary source of the reported gains: the choice of constraint, the PGD sampling, or the loss weighting (α, β), and can these be isolated under identical conditions?\n\nRecommendation: Weak Accept",
+  "request_sha256": "0b8abbe4ff8a4ec219c95685e92b9eeecf75e25c2a93b732c29365c359a6497b",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "0d44f519e56b54e241245f59bcbaa66586a8cc1dbad9e2c89620410869d6edb1",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "69af610841c2d003a78cbde8ad6a094d80179687542ba5a135db4a36d34f887c"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "7208e13f6dd9aeab6012aecc069b06d2523628f4f8ab890c9cf41dc7a50ba8db"
+  },
+  "review_plan_identity_sha256": "ab2733f5a7d8b7cf178d924d3d7f68814470b80b74a60e3dae5c0fd42cc7fa58",
+  "role": "ORIG",
+  "run_id": "feedback-0001-e0"
+}

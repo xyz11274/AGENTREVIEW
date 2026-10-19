@@ -1,0 +1,77 @@
+{
+  "attempts": 1,
+  "created_at": "2026-10-09T11:49:47.684363+00:00",
+  "generation_identity": {
+    "completion_contract": "complete-stop-v1",
+    "enable_thinking": false,
+    "max_tokens": 393216,
+    "model_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "protocol": "research-v2-specialist-invocation-v1",
+    "retry": {
+      "max_attempts": 3,
+      "owner": "persistent-logical-request",
+      "sdk_max_retries": 0
+    },
+    "temperature": 0.0
+  },
+  "memory_snapshot_id": "5cdccd836d9f2a88cca6d8b9ca400f7a89b66fa34fcf1ea0899c1b198cf61f99",
+  "model_identity": {
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "enable_thinking": false,
+    "max_model_len": 1048576,
+    "max_output_tokens": 393216,
+    "model": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "response_model": "deepseek-v4-1-flash-260910",
+    "temperature": 0.0,
+    "token_accounting": {
+      "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+      "method": "deepseek-v4.1-local-estimate",
+      "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    }
+  },
+  "paper_id": "dgWo-UyVEsa",
+  "program_version": "candidate-0003",
+  "raw_model_output": "Reviewer dimension: QUAL\nPaper summary: The paper studies linear label ranking (LSF) under Gaussian marginals with bounded (Massart-style) noise, where the observed ranking flips each pair with probability at most η<1/2. It provides two main theoretical results: (1) a proper learning algorithm achieving ε expected normalized Kendall-Tau distance with Õ(d log(k)/ε) samples, via a reduction to O(k²) Massart halfspace problems plus a second-order conic \"compression\" program; and (2) a proper algorithm for top-r disagreement with Õ(dkr/ε) samples, supported by a new geometric lemma bounding top-r disagreement by Õ(kr)·d_angle. The paper is purely theoretical, with proofs deferred to supplementary material.\n\nDimension score (1-10): 7\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The core reduction is technically coherent: each pair (i,j) yields a binary Massart halfspace problem with optimal classifier sgn((W*_i−W*_j)·x) and noise ≤η, and the aggregation via a 3-approximation MFAS algorithm yields a clean 4ε' KT bound, which is a well-formulated pipeline.\n  evidence_anchors: [SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: strength\n  claim: The proper-learning step is mathematically consistent: Lemma 2 links KT distance to d_angle, and CP 1 enforces (W_i−W_j)·v_ij ≥ (1−φ)‖W_i−W_j‖₂, with feasibility established by setting φ=2(cε)² from the angle bound θ(W*_i−W*_j, v_ij) ≤ cε.\n  evidence_anchors: [SRC-016, SRC-017, SRC-018]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The feasibility/conditioning argument for CP 1 is only sketched in the main text: Claim 2 asserts a feasible ball of radius r ≥ 2^{−poly(d,k,1/ε,log(1/δ))} but the derivation is deferred, and the paper does not discuss whether the ellipsoid runtime (logarithmic in 1/r) remains genuinely polynomial given the doubly-exponential-looking radius bound.\n  evidence_anchors: [SRC-017, SRC-018]\n  confidence: 3\n  actionable_suggestion: State the explicit polynomial runtime of the ellipsoid step as a function of d,k,1/ε,1/δ and show that log(1/r) is polynomial, not merely finite.\n- subcategory: QUAL-MET\n  polarity: weakness\n  claim: The top-r geometric bound (Lemma 1) is presented as Õ(kr)·d_angle, but the main-text proof sketch only covers the top-1 case (Lemma 3, O(k√log k)·d_angle) and the general r>1 proof is deferred; the jump from the top-1 constant to the claimed kr factor is not justified in the main text.\n  evidence_anchors: [SRC-010, SRC-019]\n  confidence: 3\n  actionable_suggestion: Provide at least the key step showing how the per-cone disagreement bound aggregates to a kr factor for general r, or clarify the dependence on r.\n- subcategory: QUAL-EXP\n  polarity: weakness\n  claim: The paper is entirely theoretical and contains no empirical validation; while this is acceptable for a theory contribution, there are no experiments (synthetic or otherwise) illustrating the algorithms, the MFAS aggregation behavior, or the tightness of the sample-complexity bounds.\n  evidence_anchors: [SRC-005, SRC-006]\n  confidence: 4\n  actionable_suggestion: Add small-scale synthetic experiments (e.g., k=3,4, d small) comparing the improper and proper learners and verifying the predicted sample-complexity scaling.\n- subcategory: QUAL-EXP\n  polarity: strength\n  claim: The theoretical evaluation is well-anchored to known lower bounds: the paper notes that for k=2 the problem subsumes Massart halfspace learning with Ω(d/ε) information-theoretic necessity, and that Θ(kd) samples are necessary for top-1 classification, giving meaningful tightness context for the claimed rates.\n  evidence_anchors: [SRC-006, SRC-007]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: Reproducibility of the theoretical results is limited by the heavy reliance on supplementary material: Algorithm 1's MFAS subroutine, the MassartLTF routine, the proofs of Claims 1–4, and the top-r proof are all deferred, so the main text alone does not let a reader verify the central claims.\n  evidence_anchors: [SRC-013, SRC-014, SRC-015]\n  confidence: 4\n  actionable_suggestion: Inline the key constants and the precise statement of the MassartLTF guarantee used, and summarize the proof of Claim 2 in the main text.\n- subcategory: QUAL-REP\n  polarity: weakness\n  claim: The paper does not specify the exact Massart halfspace algorithm instantiated (only citing [ZSA20]) nor the concrete parameter mapping (ε'=ε/4, δ'=δ/(10k²)) beyond a brief mention, which hinders independent re-derivation of the sample complexity.\n  evidence_anchors: [SRC-008, SRC-014]\n  confidence: 3\n  actionable_suggestion: Give the precise theorem statement from the cited Massart learner and show the arithmetic that yields the Õ(d log(k)/ε) total sample bound.\n- subcategory: QUAL-CMP\n  polarity: strength\n  claim: The related-work section is thorough, positioning the contribution against Massart halfspace learning, the Mallows and Bradley-Terry-Mallows noise models, and prior label-ranking literature, and it correctly identifies the gap (no prior provable guarantees for noisy linear LR).\n  evidence_anchors: [SRC-011, SRC-004]\n  confidence: 4\n  actionable_suggestion: N/A\n- subcategory: QUAL-CMP\n  polarity: weakness\n  claim: The comparison to prior label-ranking theory (e.g., [FKP21], [CV20], [CKS18]) is qualitative; the paper does not tabulate sample-complexity or noise-tolerance guarantees against these works, making it hard to assess the precise improvement.\n  evidence_anchors: [SRC-011, SRC-030]\n  confidence: 3\n  actionable_suggestion: Add a comparison table of sample complexity, noise model, and metric for prior theoretical LR results versus Theorems 1 and 2.\n- subcategory: QUAL-STA\n  polarity: weakness\n  claim: The guarantees are stated as high-probability (1−δ) bounds, but the paper does not discuss how the per-pair confidence δ/(10k²) union-bounds across O(k²) subproblems, nor does it report any empirical variance or significance analysis (there are no experiments).\n  evidence_anchors: [SRC-007, SRC-014]\n  confidence: 3\n  actionable_suggestion: Explicitly show the union bound over the O(k²) binary subproblems and confirm the final δ dependence in Theorems 1 and 2.\n\nKey questions for the authors:\n- Can you provide the explicit polynomial runtime of the ellipsoid step for CP 1, i.e., show log(1/r) is polynomial in d,k,1/ε,1/δ?\n- How does the top-1 cone-disagreement bound (O(k√log k)) generalize to the Õ(kr) factor claimed in Lemma 1 for general r?\n- Which exact Massart halfspace algorithm and theorem from [ZSA20] is used, and what is the arithmetic producing the Õ(d log(k)/ε) sample bound?\n- Can you add synthetic experiments to empirically validate the sample-complexity scaling and the MFAS aggregation?\n- How is the δ/(10k²) per-pair confidence union-bounded to the final 1−δ guarantee?\n\nRecommendation: Weak Accept",
+  "request_sha256": "c84bcc132d4f6710f02b2f46301023f5d55dc0b98f823db7e5bc33a4bb7a2057",
+  "review_plan_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "dfc7c4930d1e54da92e6f91c727f3b194437ddcf71aa6123c380fb8cd5a2c418",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "4d2c77b00914d4423fd6e569e89a40b8ae65062207d1eafd0460cb8e7f12a2c0"
+    },
+    "intervention": {
+      "label": "shared-frozen-off-v1",
+      "mode": "forced_off",
+      "protocol": "s2-intervention-v1"
+    },
+    "plan_sha256": "23a4a8993a5e08244bf9a6fbd74e36b8c316787bc6a0600b6f55a7f94c22718c",
+    "preparation_sha256": "60838e4f6bfbb19d9010f6bde44fadec4cd483cff3fc4c381bf2ba04019b5497"
+  },
+  "review_plan_identity_sha256": "4b33b8568066c47e1caf8b032b846d0bd40ab28777302f74219e739d95a5bc34",
+  "role": "QUAL",
+  "run_id": "candidate-0003"
+}

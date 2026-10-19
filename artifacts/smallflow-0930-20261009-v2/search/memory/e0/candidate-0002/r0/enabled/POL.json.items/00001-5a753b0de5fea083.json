@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "bfab359755196ac51ac4427f735ceece0c0e38e0159870ffe5791831be629a65",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "7a927e76503a4e9e0b4d9d9b32bf164c4739f51d7edce649bd286c45c812e44a",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/proposals/a2-e0/program.py",
+    "program_sha256": "42a15b34617dc99550d616d13a7ba8e83d352c05716052fb2ed4df974a8be27e",
+    "program_version": "candidate-0002",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "POL",
+    "seed_kind": "evolved",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 1,
+      "review_id": "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898",
+      "review_sha256": "b9efcc5eb674a47390d545b8219d2706ecb4afd7cdb493ca15791b462a467c58"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "candidate-0002",
+    "experience_sha256": "e4db65691c3c3f94e970f2ec672811df8eb3d7b4c5d854cf43ac2f512a950dd1",
+    "item_id": "4850d23b6fec77afbcd9331769edc547840cde0865181bdfe8a5fb1f8abbb09e",
+    "payload": {
+      "content": "Reusable POL reviewing guidance for technical model-compression papers (e.g., post-training quantization for vision transformers) with no human-subjects data.\n\n- POL-ANO (strength): Submissions using 'Anonymous Author(s)' with placeholder affiliation/email and no self-identifying text, acknowledgements, or author URLs in body/references are properly anonymized. Confidence 4.\n- POL-ETH (weakness): Papers that motivate deployment on edge/safety-relevant platforms (e.g., 'mobile phones and intelligent cars') but omit any ethics/harms/responsible-AI discussion have a gap. Suggest adding an ethics/broader-impact paragraph on lowered deployment barriers and accuracy/safety trade-offs. Confidence 4.\n- POL-ETH (neutral): For general model-compression methods with no obvious dual-use or fairness-specific harms beyond the underlying vision models, the absence of ethical discussion is a minor rather than severe gap. Confidence 3.\n- POL-DAT (strength): Use of only standard public benchmarks (CIFAR-10/100, ImageNet, COCO2017) with no PII, and calibration sampling from existing training sets rather than new data collection, is compliant. Confidence 4.\n- POL-DAT (weakness): Failing to state licensing terms/usage conditions of datasets and pretrained checkpoints (ImageNet, COCO, ViT/DeiT/DETR) leaves data-use compliance implicit. Suggest explicitly citing licenses and confirming calibration sampling is within permitted usage. Confidence 3.\n- POL-PLG (strength): Original methodology with consistent citations and no evidence of textual/figure duplication or dual submission is a strength. Confidence 3.\n- POL-IMP (weakness): Missing broader-impact statement, ethics/IRB statement, and required conference checklists (conclusion only technical) is a weakness. Suggest completing the venue's required broader-impact/ethics checklist and adding a short broader-impact section. Confidence 4.\n- POL-IMP (weakness): No explicit software/data licensing or release information for the proposed implementation limits reproducibility and compliance transparency. Suggest stating whether code will be released and under what license, and clarifying licensing constraints on re-implemented baselines. Confidence 3.\n\nCorrection note: Do not treat any prior-paper fact (e.g., specific dataset names, specific anonymity placeholders, or specific missing statements) as applying to the current paper; re-verify each claim against the current submission's own evidence anchors.",
+      "reviewer_dimension": "POL",
+      "reviewer_name": "POL Specialist",
+      "topic": "POL review of a PTQ method for vision transformers: anonymity, ethics, data licensing, plagiarism, and broader impact"
+    },
+    "role": "POL",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "5f844f825a7c789904392497958af97f5ff31b1631703ac6b29fd2f3953b2898"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}

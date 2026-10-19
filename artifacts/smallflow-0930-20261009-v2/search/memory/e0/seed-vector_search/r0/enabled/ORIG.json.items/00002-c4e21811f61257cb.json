@@ -1,0 +1,84 @@
+{
+  "checkpoint_id": "7847670f7803fe534552ed7c8feb268e791fa8bfd2082bee6a5a66bd5dd5f24a",
+  "input_identity": {
+    "capability_manifest": {
+      "interface_version": "evolvable-review-plan-v1",
+      "memory_ast_sha256": "e598099755c225f281529c918e9d5d84ac8a72913a3ab8781de255ee3ca93f38",
+      "policy_ast_sha256": "027bb41d6243266bb45ff3b432ce2c9f90a8c2cc28a60af7eee98df484bbbd3c",
+      "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9"
+    },
+    "completion_contract": "complete-stop-v1",
+    "completion_identity": {
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "enable_thinking": false,
+      "max_model_len": 1048576,
+      "max_output_tokens": 393216,
+      "model": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "response_model": "deepseek-v4-1-flash-260910",
+      "temperature": 0.0,
+      "token_accounting": {
+        "encoder_sha256": "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035c1",
+        "method": "deepseek-v4.1-local-estimate",
+        "source_revision": "dba1be0a40aa45a94ad051997016db3960a90277",
+        "tokenizer": {
+          "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+          "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+        }
+      }
+    },
+    "embedding_identity": {
+      "cache_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/embedding.sqlite3",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "provider": "qwen3_embedding",
+      "revision": "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af"
+    },
+    "memory_contract": "complete-experience-model-capacity-v3",
+    "memory_runtime": {
+      "build_llm_calls": 2,
+      "context_max_tokens": 1048575,
+      "max_tokens": 393216,
+      "query_mode": "instruction",
+      "read_llm_calls": 2,
+      "summary_input_max_tokens": 1048575,
+      "tokenizer": {
+        "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+        "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+      }
+    },
+    "program_path": "/data/xyj/shengao/AgentReview_0930/artifacts/smallflow-0930-20261009-v2/search/programs/seed-vector_search/program.py",
+    "program_sha256": "47e3f7581edeadd58ad89a6a726f2a4d87915d52d627e619cdb72bbe59491ba9",
+    "program_version": "seed-vector_search",
+    "protocol": "research-v2-memory-build-input-v1",
+    "role": "ORIG",
+    "seed_kind": "vector_search",
+    "source": {
+      "evaluation_id": "",
+      "evaluation_sha256": "",
+      "ordinal": 2,
+      "review_id": "85af518a1f2f23453c57c8eda6717bd5d7c97c87f7ba3ee3c89fac8c1b76a49f",
+      "review_sha256": "1ee4f8e0c156982f31325c22413bd2af2ec25868cc31453cb4a1900beafb3c43"
+    },
+    "tokenizer": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/vendor/deepseek_v41/tokenizer.json",
+      "sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+    }
+  },
+  "item": {
+    "derivation_version": "seed-vector_search",
+    "experience_sha256": "38b6c9b284c570cb70d27ba07aa357ee9abdd1454d1967374f500cc2ceedc10c",
+    "item_id": "d72b202555a990c34999139ab7bae8cacdf04eb2391f7e42baa4596e11a7dad2",
+    "payload": {
+      "content": "SOURCE REVIEW ID: 85af518a1f2f23453c57c8eda6717bd5d7c97c87f7ba3ee3c89fac8c1b76a49f\nROLE: ORIG\n\nCOMPLETE SPECIALIST REVIEW:\nReviewer dimension: ORIG\n\nPaper summary: The paper studies differentiable quantization (DQ) for mixed-precision DNNs and argues that the choice of quantizer parametrization is the key to stable training and good final performance. It analyzes three equivalent parametrizations for uniform quantization (U1: [b,d], U2: [b,qmax], U3: [d,qmax]) and three for power-of-two quantization, showing that parametrizations that directly include bitwidth b have unbounded and coupled gradients, whereas parametrizing by step size and dynamic range yields bounded, decoupled gradients and an approximately diagonal Hessian. It then formulates training under weight/activation memory constraints as a constrained optimization problem solved with a penalty method, and demonstrates learned heterogeneous bitwidths on CIFAR-10 and ImageNet, including a heavily quantized MobileNetV2.\n\nDimension score (1-10): 7\n\nConfidence (1-5): 4\n\nOpinions:\n- subcategory: ORIG-ANL\n  polarity: strength\n  claim: The paper provides a genuinely useful and non-obvious analysis showing that among three mathematically equivalent quantizer parametrizations, the one using step size and dynamic range yields bounded, decoupled gradients and an approximately diagonal Hessian, while bitwidth-based parametrizations yield unbounded and coupled gradients.\n  evidence_anchors: [SRC-005, SRC-007, SRC-008]\n  confidence: 5\n  actionable_suggestion: Strengthen the analysis by giving a formal proposition/lemma for the boundedness and decoupling claims, and by quantifying how the diagonal-Hessian argument translates into convergence-rate or learning-rate robustness guarantees.\n- subcategory: ORIG-MTH\n  polarity: strength\n  claim: The core methodological idea—learning quantization parameters via STE while inferring bitwidth from learned step size and dynamic range, rather than learning bitwidth directly—is a conceptually clean and practically meaningful algorithmic contribution.\n  evidence_anchors: [SRC-001, SRC-006]\n  confidence: 4\n  actionable_suggestion: Clarify explicitly which parts are new relative to Jain et al. (2019) and Esser et al. (2019), e.g., by a table contrasting learned parameters, bitwidth learning, and constraint handling.\n- subcategory: ORIG-COM\n  polarity: strength\n  claim: The paper creatively combines differentiable quantization with a penalty-based constrained optimization framework over weight and activation memory budgets, enabling joint learning of weights and heterogeneous bitwidths under global memory constraints.\n  evidence_anchors: [SRC-015, SRC-017]\n  confidence: 4\n  actionable_suggestion: Justify the penalty formulation more thoroughly, e.g., compare against Lagrangian/dual methods or projection, and discuss sensitivity to the penalty weights beyond the brief statement that performance is insensitive to λ.\n- subcategory: ORIG-EXP\n  polarity: strength\n  claim: The experimental setup meaningfully evaluates the central claim across controlled Gaussian-data quantization, CIFAR-10 ResNet-20, and ImageNet ResNet-18/MobileNetV2, including heterogeneous bitwidth assignments under memory constraints.\n  evidence_anchors: [SRC-010, SRC-012, SRC-018]\n  confidence: 4\n  actionable_suggestion: Add a controlled ablation isolating the effect of the parametrization from the effect of the memory-constraint penalty, and report variance across seeds to substantiate the claimed superiority of U3/P3.\n- subcategory: ORIG-PROB\n  polarity: neutral\n  claim: The problem formulation—mixed-precision quantization with learned bitwidths under memory constraints—is a useful but incremental extension of existing learned-quantization tasks rather than a fundamentally new problem.\n  evidence_anchors: [SRC-003, SRC-004]\n  confidence: 4\n  actionable_suggestion: Articulate more sharply what new problem aspect is introduced (e.g., joint weight+activation memory constraints with per-tensor quantization) and why existing formulations cannot address it.\n- subcategory: ORIG-NEG\n  polarity: strength\n  claim: The paper provides a critical comparative assessment of alternative parametrizations, effectively presenting negative results for bitwidth-based parametrizations (U1/U2, P2) that challenge the intuitive choice of learning bitwidth directly.\n  evidence_anchors: [SRC-011, SRC-013]\n  confidence: 4\n  actionable_suggestion: Extend the negative-result analysis to more recent bitwidth-learning methods and discuss conditions under which bitwidth-based parametrizations might still be preferable.\n- subcategory: ORIG-MTH\n  polarity: weakness\n  claim: The method builds directly on existing STE-based differentiable quantization and per-tensor quantization, so the algorithmic novelty is concentrated in the parametrization choice and constraint handling rather than in a wholly new quantization mechanism.\n  evidence_anchors: [SRC-002, SRC-006]\n  confidence: 4\n  actionable_suggestion: Position the contribution more precisely against prior STE-based learned-quantization work and consider whether the parametrization insight generalizes to non-uniform or per-channel quantizers.\n\nKey questions for the authors:\n- Can you provide a formal theorem or lemma establishing boundedness and decoupling of gradients for U3/P3, rather than relying on the displayed gradient expressions and plots?\n- How much of the final performance gain is attributable to the U3/P3 parametrization versus the memory-constraint penalty framework, and can these be ablated independently?\n- Why is the penalty method preferred over a Lagrangian or augmented-Lagrangian approach, and how sensitive are results to the penalty weights λ_j across datasets and architectures?\n- Does the parametrization insight extend to per-channel quantization or non-uniform quantizers, and if so, how?\n- How do you ensure fair comparison with Jain et al. (2019) and Esser et al. (2019) given differences in first/last layer quantization and step-size constraints?\n\nRecommendation: Weak Accept",
+      "reviewer_dimension": "ORIG",
+      "reviewer_name": "Reviewer ORIG",
+      "topic": ""
+    },
+    "role": "ORIG",
+    "source_evaluation_ids": [],
+    "source_review_ids": [
+      "85af518a1f2f23453c57c8eda6717bd5d7c97c87f7ba3ee3c89fac8c1b76a49f"
+    ]
+  },
+  "protocol": "research-v2-memory-item-checkpoint-v1"
+}
