@@ -11,6 +11,7 @@
 | 准备导师汇报、理解当前进展与问题 | [AgentReview记忆自进化_实验汇报.md](AgentReview记忆自进化_实验汇报.md) |
 | 理解算法接口、调用链、数据边界 | [算法流程与源码对应.md](算法流程与源码对应.md) |
 | 看候选如何变化，以及真实论文上发生了什么 | [真实案例与实验结果.md](真实案例与实验结果.md) |
+| 逐轮看一个案例的实际调用、提示词原文和修改细节 | [NSNet案例_三轮调用与提示词变更详解.md](NSNet案例_三轮调用与提示词变更详解.md) |
 | 让 GPT 根据证据生成讲稿、PPT 或配图说明 | [网页端汇报提示词.md](网页端汇报提示词.md) |
 | 读取可计算的小表，而不遍历原始请求目录 | [逐篇分数 CSV](evidence/per-paper-scores.csv)、[重算结果 JSON](evidence/recomputed-results.json) |
 | 核对发布范围和文件身份 | [数据发布说明.md](数据发布说明.md)、[发布摘要](evidence/publication-summary.json)、[文件清单](evidence/publication-manifest.jsonl) |
