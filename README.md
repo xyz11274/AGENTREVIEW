@@ -1,5 +1,7 @@
 # AgentReview 0930
 
+当前记忆库构建仅支持**人工评审原文＋规则组织（human）**。正式入口拒绝旧 AI 构建、缺失来源模式和旧快照，历史数据与结果保留追溯。请使用 [human pending 配置](AgentReview/configs/human_memory_experiment.pending.json)，并先阅读[根因审计、离线回执与正式运行前置条件](docs/audits/2026-10-23-human-hardening/README.md)；未完成来源家族与 token 计量准入时不能正式运行。下文历史实验配置和结果链接不代表当前仍可启动旧方法。
+
 AgentReview 使用五个固定审稿角色、共享记忆程序和 CoCo 评分完成离线自进化实验。当前代码采用方舟 API 生成评审和反思程序，M★ 负责记忆程序进化，CoCo 负责最终评审评分。
 
 **2026-10-23 源码架构已更新**：[当前架构与验证边界](docs/ARCHITECTURE_0930.md)。主线是一个共享候选池、同一 MemoryProgram、五份独立角色记忆、Meta 最终评审和完整 CoCo 回执。执行层支持显式选择 v3，将审稿与评分通过有界持久队列解耦，配合跨进程请求限流、远程 FP32 Embedding 与固定身份的 CPU 回退。吞吐配置仍有资源与完整链路验收缺口，不能视作已完成正式实验；本次只更新代码、测试和文档，没有启动模型服务。

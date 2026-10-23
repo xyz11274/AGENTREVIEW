@@ -11,6 +11,8 @@ import json
 import urllib.request
 from pathlib import Path
 
+from .redact_errors import exception_diagnostic
+
 from .io import atomic_write_json, read_json, value_sha256
 from .request_admission import async_request_slot
 from .execution_telemetry import span, RequestTrace
@@ -114,7 +116,7 @@ def audited_client_class(base):
                 record["status"] = "complete"
                 return response
             except Exception as exc:
-                record.update(status="failed", error={"type": type(exc).__name__, "message": str(exc)})
+                record.update(status="failed", error={"type": type(exc).__name__, "message": exception_diagnostic(exc)})
                 raise
             finally:
                 atomic_write_json(directory / f"attempt-{attempt}.result.json", record)

@@ -13,7 +13,6 @@ from agentreview.reviewer_identity import SPECIALIST_REQUEST_TEMPLATE, load_revi
 from .constants import ENABLE_THINKING, REVIEW_MAX_TOKENS, ROLES, TEMPERATURE
 from .io import atomic_write_json, file_sha256, read_json, value_sha256
 from .llm import CompletionClient, EmptyCompletionOutput
-from .memory import retrieve_memory, seed_program_path
 from .models import Paper, SpecialistReview
 from .review_preparation import (
     frozen_paper_context,
@@ -260,19 +259,12 @@ def _review_request_input_identity_matches(
     expected: dict[str, Any],
     allow_legacy_missing_require_bubblewrap: bool,
 ) -> bool:
-    if stored == expected:
-        return True
-    if (
-        allow_legacy_missing_require_bubblewrap is not True
-        or protocol != REVIEW_REQUEST_MATERIALIZATION_PROTOCOL
-        or expected.get("require_bubblewrap") is not True
-        or not isinstance(stored, dict)
-        or "require_bubblewrap" in stored
-    ):
-        return False
-    historical_expected = dict(expected)
-    historical_expected.pop("require_bubblewrap")
-    return stored == historical_expected
+    if allow_legacy_missing_require_bubblewrap:
+        raise ValueError("Legacy request compatibility removed")
+    # Identities are JSON artifacts: compare their exact canonical JSON meaning,
+    # not incidental in-memory tuple/list representations or bool/int equality.
+    from .io import canonical_json_bytes
+    return isinstance(stored, dict) and canonical_json_bytes(stored) == canonical_json_bytes(expected)
 
 
 def _load_review_request(
@@ -342,6 +334,14 @@ def run_specialist_review(
     max_tokens: int = REVIEW_MAX_TOKENS,
 ) -> dict[str, Any]:
     """Generate and save one full Review; this function has no evaluator hook."""
+    if _canonical_bootstrap_s2_enabled is not None or _allow_legacy_missing_require_bubblewrap:
+        raise ValueError("Old AI bootstrap/legacy recovery removed; explicit human review preparation required")
+    from .memory import validate_memory_snapshot_artifact
+    validate_memory_snapshot_artifact(read_json(snapshot_path), path=snapshot_path)
+    if not isinstance(memory_runtime, dict) or memory_runtime.get("source_mode") != "human":
+        raise ValueError("Specialist invocation requires explicit human runtime")
+    from .io import safe_component
+    safe_component(run_id,name="run_id")
     if role not in ROLES:
         raise ValueError(f"Unknown Specialist role: {role}")
     paper = Paper.from_dict(read_json(paper_path))
@@ -371,147 +371,88 @@ def run_specialist_review(
             raise ValueError("Injected Frozen S2 store lacks a content identity")
     review_plan_identity = None
     review_plan_identity_sha256 = ""
-    if _canonical_bootstrap_s2_enabled is None:
-        input_identity = _review_request_input_identity(
-            paper_path=paper_path,
-            paper=paper,
-            role=role,
-            program_path=program_path,
-            snapshot_path=snapshot_path,
-            snapshot_id=str(snapshot.get("snapshot_id") or ""),
-            program_version=program_version,
-            frozen_s2_path=frozen_s2_path,
-            frozen_s2_sha256=frozen_s2_sha256,
-            s2_intervention=s2_intervention,
-            model_identity=model_identity,
-            embedding_identity=embedding_identity,
-            require_bubblewrap=require_bubblewrap,
-        )
-        if memory_runtime is not None or memory_enabled is False or max_tokens != REVIEW_MAX_TOKENS:
-            from agentreview.paper_context import CANONICAL_PAPER_CONTEXT_VERSION
-            input_identity.update({"memory_enabled": memory_enabled, "memory_runtime": memory_runtime,
-                                   "max_tokens": max_tokens, "paper_context_version": CANONICAL_PAPER_CONTEXT_VERSION})
-        request_path = target_dir / f"{role}.request.json"
-        if request_path.is_file():
-            request_materialization = _load_review_request(
-                request_path,
-                input_identity=input_identity,
-                allow_legacy_missing_require_bubblewrap=(
-                    _allow_legacy_missing_require_bubblewrap
-                ),
-            )
-        else:
-            try:
-                prepared = prepare_review_invocation(
-                    paper=paper,
-                    role=role,
-                    program_path=program_path,
-                    snapshot_path=snapshot_path,
-                    frozen_s2_path=frozen_s2_path,
-                    frozen_s2_store=frozen_s2_store,
-                    s2_intervention=s2_intervention,
-                    embedding_client=embedding_client,
-                    embedding_identity=embedding_identity,
-                    completion_client=completion_client,
-                    require_bubblewrap=require_bubblewrap,
-                    memory_enabled=memory_enabled,
-                    memory_runtime=memory_runtime,
-                )
-            except Exception as exc:
-                _save_failure_attempt(
-                    target_dir,
-                    role,
-                    {
-                        "paper_id": paper.paper_id,
-                        "role": role,
-                        "run_id": run_id,
-                        "status": "failed",
-                        "phase": "review_preparation",
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "input_identity": input_identity,
-                        "created_at": _utc_now(),
-                    },
-                )
-                raise
-            request_materialization = _materialize_review_request(
-                path=request_path,
-                input_identity=input_identity,
-                messages=prepared.messages,
-                retrieval_provenance=prepared.retrieval_provenance,
-                review_plan=prepared.review_plan,
-            )
-        messages = list(request_materialization["messages"])
-        retrieval_provenance = dict(
-            request_materialization["retrieval_provenance"]
-        )
-        s2_provenance = dict(retrieval_provenance["s2"])
-        review_plan_identity = {
-            "intervention": dict(s2_provenance["intervention"]),
-            "capability_manifest": dict(s2_provenance["capability_manifest"]),
-            "plan_sha256": str(s2_provenance["plan_sha256"]),
-            "preparation_sha256": str(
-                request_materialization["preparation_sha256"]
+    input_identity = _review_request_input_identity(
+        paper_path=paper_path,
+        paper=paper,
+        role=role,
+        program_path=program_path,
+        snapshot_path=snapshot_path,
+        snapshot_id=str(snapshot.get("snapshot_id") or ""),
+        program_version=program_version,
+        frozen_s2_path=frozen_s2_path,
+        frozen_s2_sha256=frozen_s2_sha256,
+        s2_intervention=s2_intervention,
+        model_identity=model_identity,
+        embedding_identity=embedding_identity,
+        require_bubblewrap=require_bubblewrap,
+    )
+    if memory_runtime is not None or memory_enabled is False or max_tokens != REVIEW_MAX_TOKENS:
+        from agentreview.paper_context import CANONICAL_PAPER_CONTEXT_VERSION
+        input_identity.update({"memory_enabled": memory_enabled, "memory_runtime": memory_runtime,
+                               "max_tokens": max_tokens, "paper_context_version": CANONICAL_PAPER_CONTEXT_VERSION})
+    request_path = target_dir / f"{role}.request.json"
+    if request_path.is_file():
+        request_materialization = _load_review_request(
+            request_path,
+            input_identity=input_identity,
+            allow_legacy_missing_require_bubblewrap=(
+                _allow_legacy_missing_require_bubblewrap
             ),
-        }
-        review_plan_identity_sha256 = value_sha256(review_plan_identity)
+        )
     else:
-        if program_version != "canonical-no-memory-v1":
-            raise ValueError(
-                "The fixed Review path is reserved for canonical no-Memory bootstrap"
+        try:
+            prepared = prepare_review_invocation(
+                paper=paper,
+                role=role,
+                program_path=program_path,
+                snapshot_path=snapshot_path,
+                frozen_s2_path=frozen_s2_path,
+                frozen_s2_store=frozen_s2_store,
+                s2_intervention=s2_intervention,
+                embedding_client=embedding_client,
+                embedding_identity=embedding_identity,
+                completion_client=completion_client,
+                require_bubblewrap=require_bubblewrap,
+                memory_enabled=memory_enabled,
+                memory_runtime=memory_runtime,
             )
-        if Path(program_path).expanduser().resolve() != seed_program_path(
-            "no_memory"
-        ).resolve():
-            raise ValueError(
-                "Canonical bootstrap requires the frozen no-Memory seed Program"
+        except Exception as exc:
+            _save_failure_attempt(
+                target_dir,
+                role,
+                {
+                    "paper_id": paper.paper_id,
+                    "role": role,
+                    "run_id": run_id,
+                    "status": "failed",
+                    "phase": "review_preparation",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "input_identity": input_identity,
+                    "created_at": _utc_now(),
+                },
             )
-        if s2_intervention is not None:
-            raise ValueError("Canonical bootstrap does not accept s2_intervention")
-        memory = retrieve_memory(
-            paper=paper,
-            role=role,
-            program_path=program_path,
-            snapshot_path=snapshot_path,
-            embedding_client=embedding_client,
-            completion_client=completion_client,
-            require_bubblewrap=require_bubblewrap,
+            raise
+        request_materialization = _materialize_review_request(
+            path=request_path,
+            input_identity=input_identity,
+            messages=prepared.messages,
+            retrieval_provenance=prepared.retrieval_provenance,
+            review_plan=prepared.review_plan,
         )
-        s2_values: list[dict[str, Any]] = []
-        s2_provenance: dict[str, Any] = {"enabled": False, "result_ids": []}
-        if _canonical_bootstrap_s2_enabled:
-            if frozen_s2_path is None:
-                raise ValueError("canonical bootstrap with S2 requires its frozen pool")
-            s2_store = (
-                frozen_s2_store
-                if frozen_s2_store is not None
-                else FrozenS2Store(frozen_s2_path)
-            )
-            s2_values, s2_provenance = s2_store.retrieve(
-                paper_id=paper.paper_id,
-                target_title=paper.title,
-                limit=5,
-            )
-            s2_provenance["enabled"] = True
-        user_parts = [
-            SPECIALIST_REQUEST_TEMPLATE.format(
-                task_id=role,
-                paper_context=frozen_paper_context(paper, role),
-            ),
-            "[REVIEW EXPERIENCE]\n" + (memory["context"] or "(none)"),
-            "[FROZEN S2 EVIDENCE]\n"
-            + (format_s2_evidence(s2_values) or "(disabled or empty)"),
-        ]
-        messages = [
-            {
-                "role": "system",
-                "content": load_reviewer_suite().task(role).system_prompt,
-            },
-            {"role": "user", "content": "\n\n".join(user_parts)},
-        ]
-        retrieval_provenance = {
-            "memory": memory,
-            "s2": {**s2_provenance, "evidence": s2_values},
-        }
+    messages = list(request_materialization["messages"])
+    retrieval_provenance = dict(
+        request_materialization["retrieval_provenance"]
+    )
+    s2_provenance = dict(retrieval_provenance["s2"])
+    review_plan_identity = {
+        "intervention": dict(s2_provenance["intervention"]),
+        "capability_manifest": dict(s2_provenance["capability_manifest"]),
+        "plan_sha256": str(s2_provenance["plan_sha256"]),
+        "preparation_sha256": str(
+            request_materialization["preparation_sha256"]
+        ),
+    }
+    review_plan_identity_sha256 = value_sha256(review_plan_identity)
     request_sha256 = value_sha256(messages)
     generation_identity = specialist_generation_identity(model_identity, max_tokens=max_tokens,
         retry_policy=getattr(completion_client, "retry_policy", None))

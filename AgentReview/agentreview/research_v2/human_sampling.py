@@ -42,6 +42,38 @@ def load_catalog(path):
     return rows
 
 
+def normalize_planning_manifest(document, *, scope, catalog_rows):
+    """Normalize checked-in identity-only legacy inventories without admitting them.
+
+    Old development manifests list IDs by split; CoCo manifests omit titles.
+    Resolve those metadata fields from the audited catalog, retaining only known
+    links. This is a quarantine inventory, never a research-family resolution.
+    """
+    catalog = {row["id"]: row for row in catalog_rows}
+    if isinstance(document, dict) and "splits" in document:
+        split_key = {"build": "canonical_review_corpus", "static": "evolution_static",
+                     "rotating": "evolution_rotating_pool"}.get(scope.rsplit("/", 1)[-1])
+        if split_key is None or split_key not in document["splits"]:
+            raise ValueError("Legacy identity inventory requires an explicit recognized split")
+        section = document["splits"][split_key]
+        ids = section.get("paper_ids")
+        if not isinstance(ids, list) or section.get("count") != len(ids):
+            raise ValueError("Legacy identity inventory count differs")
+        records = [{"paper_id": pid, "source_partition": scope.rsplit("/", 1)[-1]} for pid in ids]
+    else:
+        records = document.get("records") if isinstance(document, dict) else document
+    if not isinstance(records, list):
+        raise ValueError("Protected inventory must have actual identity rows")
+    result = []
+    for row in records:
+        if not isinstance(row, dict) or not isinstance(row.get("paper_id"), str):
+            raise ValueError("Protected inventory identity is malformed")
+        pid = row["paper_id"]
+        known = catalog.get(pid, {})
+        result.append({**row, "title": row.get("title") or known.get("title", "")})
+    return {"records": result}
+
+
 def default_sampling_policy(quotas, *, seed="human-memory-20261023-v1", scenario_minima=None):
     """Return a serializable policy to freeze *before* scanning raw features."""
     if not quotas or any(
@@ -96,7 +128,7 @@ def build_planning_pool(catalog_rows, protected_manifests):
     ids = [row["id"] for row in catalog_rows]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate catalog paper ID")
-    parents, indices = {}, {key: {} for key in ("id", "title", "path", "family")}
+    parents, indices = {}, {key: {} for key in ("id", "title", "path", "family", "content", "normalized_content")}
 
     def find(node):
         parents.setdefault(node, node)
@@ -120,6 +152,8 @@ def build_planning_pool(catalog_rows, protected_manifests):
         link(node, "id", row["id"])
         link(node, "title", canonical_title(row.get("title")))
         link(node, "path", row.get("mapped_MD_path"))
+        link(node, "path", row.get("MD_path"))
+        link(node, "path", row.get("PDF_path"))
     scope_nodes = defaultdict(list)
     for scope, manifest in sorted(protected_manifests.items()):
         rows = manifest["records"] if isinstance(manifest, dict) else manifest
@@ -129,6 +163,11 @@ def build_planning_pool(catalog_rows, protected_manifests):
             link(node, "id", row["paper_id"])
             link(node, "title", canonical_title(row.get("title")))
             link(node, "family", row.get("work_family"))
+            link(node, "content", row.get("content_sha256"))
+            link(node, "normalized_content", row.get("normalized_content_sha256"))
+            asset = row.get("assets", {}).get("paper")
+            if isinstance(asset, dict):
+                link(node, "path", asset.get("path"))
             for version in row.get("version_ids", []):
                 link(node, "id", version)
             scope_nodes[scope].append(node)
@@ -139,8 +178,19 @@ def build_planning_pool(catalog_rows, protected_manifests):
     for row in catalog_rows:
         component_ids[find("paper:" + row["id"])].append(row["id"])
     test_components = {find("paper:" + row["id"]) for row in catalog_rows if row.get("test_line")}
-    evaluation_scopes = {scope for scope in protected_manifests
-                         if scope.endswith(("/static", "/rotating", "/sealed_test"))}
+    # Unknown/new inventory names must fail closed as evaluation material.
+    # Previously only three suffixes counted, silently ignoring original/CoCo
+    # inventories or a newly named evaluation partition.
+    evaluation_scopes = set()
+    for scope, manifest in protected_manifests.items():
+        if scope == "historical-exposure":
+            continue
+        if scope.endswith("/build"):
+            rows = manifest["records"] if isinstance(manifest, dict) else manifest
+            if any(row.get("source_partition") != "build" for row in rows):
+                raise ValueError("A build scope must bind actual declared build records; renaming evaluation is insufficient")
+            continue
+        evaluation_scopes.add(scope)
     records, excluded = [], []
     for row in catalog_rows:
         if not row.get("train_line") or int(row.get("train_reviewer_scored_candidates") or 0) <= 0:
@@ -203,6 +253,10 @@ def scan_review_features(raw_path, pool_rows, policy, *, expected_sha256=None):
         raise ValueError("Duplicate planning pool paper ID")
     features, source_hash = {}, hashlib.sha256()
     whitelist = set(policy["field_whitelist"])
+    if whitelist != set(FIELD_WHITELIST) or len(policy["field_whitelist"]) != len(FIELD_WHITELIST):
+        raise ValueError("Sampling must use the complete frozen verified field whitelist")
+    if policy["paragraph_separator_regex"] != r"\r?\n[ \t]*\r?\n" or policy["long_paragraph_codepoints"] != 1024:
+        raise ValueError("Feature definitions differ from the frozen literal scenario policy")
     separator = re.compile(policy["paragraph_separator_regex"])
     for forbidden in ("summary", "summary_of_the_paper"):
         if forbidden in whitelist:

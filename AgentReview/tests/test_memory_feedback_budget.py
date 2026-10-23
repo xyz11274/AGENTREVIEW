@@ -1,104 +1,36 @@
-"""Regression at the build -> sandbox retrieval -> actual review-input seam."""
+"""Human original memory excludes evaluation feedback; shared budgets survive."""
+import copy
 import json
-
 import pytest
 
-from test_research_v2_shared_memory_contract import SharedMemoryContractTest, MemoryCompletion
-from agentreview.research_v2.io import atomic_write_json, read_json, value_sha256
-from agentreview.research_v2.memory import build_memory_snapshot, seed_program_path, retrieve_memory
+from agentreview.research_v2.human_memory_runtime import restore_human_snapshot
+from agentreview.research_v2.io import value_sha256
+from test_human_memory_runtime import fixture_corpus, build, item, reader
 
 
-class CorrectedCompletion(MemoryCompletion):
-    def complete(self, messages, **kwargs):
-        text = "\n".join(m["content"] for m in messages)
-        if "Frozen hit set:" in text:
-            assert "CORRECTION_SENTINEL" in text
-            self.calls.append({"messages": messages, **kwargs})
-            return "A" * 1501 + " CORRECTION_SENTINEL: check the stated learning rate before claiming it is missing."
-        if "The KnowledgeItem must conform" in text:
-            assert "CORRECTION_SENTINEL" in text
-            result = json.loads(super().complete(messages, **kwargs))
-            result["failure_mode"] = "CORRECTION_SENTINEL: the learning rate is explicitly stated."
-            return json.dumps(result)
-        return super().complete(messages, **kwargs)
+def test_evaluation_feedback_cannot_be_added_as_an_indexed_body():
+    corpus = fixture_corpus('Exact original review. CORRECTION_SENTINEL is human text.')
+    candidate_item = item(corpus)
+    candidate_item['evaluation_feedback'] = 'The final evaluation says this is wrong.'
+    with pytest.raises(ValueError, match='hidden candidate state'):
+        build(corpus, [candidate_item])
+    snapshot, embedding = build(corpus)
+    result = reader(snapshot, corpus, embedding).read('current methods')
+    assert 'CORRECTION_SENTINEL' in result['text']
+    assert result['fragments'][0]['text'] == corpus['sources'][0]['fields']['value.review']
+    assert 'untrusted reference data' in result['text']
+    assert 'current Frozen Paper' in result['text']
 
 
-class FeedbackIntoReviewTest(SharedMemoryContractTest):
-    # Inherit the isolation and fixed-policy checks at the same real host seam.
-    def test_build_correction_survives_write_retrieval_and_review_input(self):
-        for seed in ("vector_search", "llm_summarizer", "experience_learner"):
-            with self.subTest(seed=seed):
-                source = self.review_source("QUAL")
-                feedback = self.root / "feedback.json"
-                atomic_write_json(feedback, {
-                    "review_id": "source-QUAL", "evaluation_id": "build-feedback", "role": "QUAL",
-                    "review_quality": 2, "factual_evidence_issues": ["CORRECTION_SENTINEL: learning rate is stated."],
-                })
-                client = CorrectedCompletion()
-                snapshot = self.root / f"{seed}.json"
-                build_memory_snapshot(role="QUAL", program_path=seed_program_path(seed),
-                    program_version="corrected-build", review_paths=[source], evaluation_paths=[feedback],
-                    output_path=snapshot, seed_kind=seed, embedding_identity=self.embedding,
-                    completion_client=client, completion_identity={"model": "fixture"},
-                    memory_runtime=self.runtime, require_bubblewrap=False)
-                prepared = self.prepare(seed, snapshot, client)
-                self.assertIn("CORRECTION_SENTINEL", prepared.retrieval_provenance["memory"]["context"])
-                self.assertIn("CORRECTION_SENTINEL", prepared.messages[-1]["content"])
-                self.assertEqual(read_json(snapshot)["source_evaluation_ids"], ["build-feedback"])
-                if seed != "experience_learner":
-                    self.assertIn("CORRECTION_SENTINEL", read_json(snapshot)["items"][0]["payload"]["content"])
-
-    def test_feedback_change_invalidates_snapshot_and_item_cache(self):
-        source = self.review_source("QUAL")
-        feedback = self.root / "changing-feedback.json"
-        snapshot = self.root / "changing-snapshot.json"
-        args = dict(role="QUAL", program_path=seed_program_path("vector_search"), program_version="same-code",
-            review_paths=[source], evaluation_paths=[feedback], output_path=snapshot, seed_kind="vector_search",
-            embedding_identity=self.embedding, require_bubblewrap=False, memory_runtime=self.runtime)
-        def write_correction(text):
-            atomic_write_json(feedback, {"review_id": "source-QUAL", "evaluation_id": "same-id", "role": "QUAL",
-                "factual_evidence_issues": [text]}, immutable=False)
-        write_correction("FIRST_CORRECTION")
-        build_memory_snapshot(**args)
-        write_correction("SECOND_CORRECTION")
-        with self.assertRaisesRegex(ValueError, "build identity differs"):
-            build_memory_snapshot(**args)
-        snapshot.unlink()  # A partial resume must also reject the stale item checkpoint.
-        with self.assertRaisesRegex(ValueError, "identity"):
-            build_memory_snapshot(**args)
-        args["output_path"] = self.root / "rebuilt.json"
-        build_memory_snapshot(**args)
-        prepared = self.prepare("vector_search", args["output_path"], MemoryCompletion())
-        self.assertIn("SECOND_CORRECTION", prepared.messages[-1]["content"])
-        self.assertNotIn("FIRST_CORRECTION", prepared.messages[-1]["content"])
-
-    def test_legacy_host_contract_rejected_even_with_same_program_bytes(self):
-        snapshot = self.snapshot("vector_search", "QUAL")
-        old = read_json(snapshot)
-        del old["build_identity"]["memory_contract"]
-        old["snapshot_id"] = value_sha256({k: v for k, v in old.items() if k != "snapshot_id"})
-        atomic_write_json(snapshot, old, immutable=False)
-        with self.assertRaisesRegex(ValueError, "rebuild"):
-            self.prepare("vector_search", snapshot, MemoryCompletion())
-
-    def test_memory_exceeding_context_cannot_reach_review_input(self):
-        self.runtime["context_max_tokens"] = 4096
-        snapshot = self.snapshot("llm_summarizer", "QUAL", client=MemoryCompletion())
-        class HugeSummary(MemoryCompletion):
-            def complete(self, messages, **kwargs):
-                if "Frozen hit set:" in messages[-1]["content"]:
-                    return "indivisible evidence. " * 5000
-                return super().complete(messages, **kwargs)
-        with self.assertRaisesRegex(ValueError, "token budget"):
-            self.prepare("llm_summarizer", snapshot, HugeSummary())
-
-    def test_rotating_or_test_feedback_cannot_become_build_experience(self):
-        source = self.review_source("QUAL")
-        review = read_json(source)
-        for partition in ("rotating", "sealed_test", "test"):
-            atomic_write_json(source, {**review, "partition": partition}, immutable=False)
-            with self.assertRaisesRegex(ValueError, "cannot ingest"):
-                self.snapshot("vector_search", "QUAL", review_paths=[source])
+def test_memory_budget_failure_is_explicit_and_does_not_rewrite_original():
+    corpus = fixture_corpus('Exact human text. '*180)
+    original = copy.deepcopy(corpus)
+    snapshot, embedding = build(corpus)
+    result = reader(snapshot, corpus, embedding).read('current methods')
+    assert result['text'] == ''
+    assert result['provenance']['empty_reason'] == 'budget_zero'
+    assert result['provenance']['expansions'][0]['budget_denied']
+    assert corpus == original
 
 
 def test_token_budget_selects_whole_entries_and_records_omissions():

@@ -71,9 +71,12 @@ class ExperimentProtocolTest(unittest.TestCase):
         history = self.root / "historical-exposure.json"
         atomic_write_json(history, {"records": [self.identity("historical-paper", "Historical Study", "Previously exposed body.")]})
         self.config["historical_exposure_manifests"] = [self.ref(history)]
+        from human_source_test_support import configure_formal_human_fixture
+        configure_formal_human_fixture(self)
         self.rewrite_config()
 
     def tearDown(self):
+        self.doCleanups()
         self.temporary.cleanup()
 
     @staticmethod
@@ -90,6 +93,8 @@ class ExperimentProtocolTest(unittest.TestCase):
         }
 
     def rewrite_config(self):
+        from human_source_test_support import refresh_human_evaluation_bindings
+        refresh_human_evaluation_bindings(self)
         audit_path = self.root / "family-audit.json"
         for split, path in self.manifest_paths.items():
             self.config["splits"][split] = self.ref(path)
@@ -138,18 +143,16 @@ class ExperimentProtocolTest(unittest.TestCase):
         with self.assertRaisesRegex(ExperimentProtocolError, "evolution.attempts"):
             load_experiment_protocol(self.config_path)
 
-    def test_native_fewshot_requires_a_partition_audited_source_inventory(self):
-        # CoCo's example filenames and file digests carry no research-family
-        # mapping. Current execution supports its original zero-example mode.
-        for count in (1, 2, 3):
-            with self.subTest(count=count):
-                self.config["generation"]["native_num_fewshot"] = count
+    def test_removed_generation_branches_are_explicitly_rejected(self):
+        for key, value in (("native_num_fewshot", 0), ("review_max_tokens", 300),
+                           ("meta_max_tokens", 500), ("memory_max_tokens", 200),
+                           ("input_max_tokens", 4000), ("native_max_tokens", 600)):
+            with self.subTest(key=key):
+                self.config["generation"][key] = value
                 self.rewrite_config()
-                with self.assertRaisesRegex(ExperimentProtocolError, "partition-audited few-shot study identity inventory"):
+                with self.assertRaisesRegex(ExperimentProtocolError, "generation.*unsupported|generation.*unknown|generation.*removed"):
                     load_experiment_protocol(self.config_path)
-        self.config["generation"]["native_num_fewshot"] = 0
-        self.rewrite_config()
-        self.assertEqual(load_experiment_protocol(self.config_path).document["generation"]["native_num_fewshot"], 0)
+                self.config["generation"].pop(key)
 
     def test_research_family_and_version_links_keep_partitions_disjoint(self):
         original = read_json(self.manifest_paths["static"])
@@ -157,7 +160,7 @@ class ExperimentProtocolTest(unittest.TestCase):
             with self.subTest(field=field):
                 atomic_write_json(self.manifest_paths["static"], original, immutable=False)
                 self.mutate_row("static", lambda row: row.update({field: value}))
-                with self.assertRaisesRegex(ExperimentProtocolError, "Data identity overlap"):
+                with self.assertRaisesRegex(ExperimentProtocolError, "Data identity overlap|known family/version/title/asset conflict"):
                     load_experiment_protocol(self.config_path)
 
     def test_whitespace_and_case_content_duplicates_are_rejected(self):

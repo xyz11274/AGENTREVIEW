@@ -1,0 +1,191 @@
+{
+  "expected_raw_train_sha256": "940ea0cd7256d9a5e7c4aa68223626097f5cee8ab91372ec6cefe19774f008b5",
+  "family_boundary": "known_family_key is an identity/title/path proxy, not a completed research-family identity; every output remains family_audit_pending and admitted=false",
+  "feature_definitions": {
+    "boundary_whitespace": "An original value field has leading or trailing whitespace.",
+    "long_paragraph": "An original paragraph between the frozen literal separators exceeds1024 codepoints.",
+    "missing_md": "Either of the two Markdown files was not nonempty in the catalog stat audit.",
+    "multi_field": "At least one eligible scored Reviewer message has two or more nonempty allowed value fields.",
+    "paragraph_separator": "An original value field contains the frozen blank-line separator.",
+    "single_field": "At least one eligible scored Reviewer message has exactly one nonempty allowed value field.",
+    "unicode": "An eligible original value string contains a codepoint greater than127."
+  },
+  "field_whitelist": [
+    "review",
+    "main_review",
+    "strengths",
+    "weaknesses",
+    "questions",
+    "limitations",
+    "strength_and_weaknesses",
+    "strengths_and_weaknesses",
+    "clarity,_quality,_novelty_and_reproducibility",
+    "needs_ethics_review"
+  ],
+  "long_paragraph_codepoints": 1024,
+  "paragraph_separator_regex": "\\r?\\n[ \\t]*\\r?\\n",
+  "planning_pool_revision_explicit": true,
+  "protected_scope_rule": "Every supplied scope is evaluation-protected except exact historical-exposure and scopes ending /build",
+  "protocol": "human-memory-sampling-policy-v1",
+  "quotas": {
+    "ICLR 2017|2017": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 9
+    },
+    "ICLR 2018|2018": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 9
+    },
+    "ICLR 2019|2019": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 9
+    },
+    "ICLR 2020|2020": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 9
+    },
+    "ICLR 2021|2021": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "ICLR 2022|2022": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "ICLR 2023|2023": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "ICLR 2024|2024": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "ICLR 2025|2025": {
+      "offline_acceptance_40": 4,
+      "train_build_125": 10
+    },
+    "NeurIPS 2021|2021": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 9
+    },
+    "NeurIPS 2022|2022": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "NeurIPS 2023|2023": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    },
+    "NeurIPS 2024|2024": {
+      "offline_acceptance_40": 3,
+      "train_build_125": 10
+    }
+  },
+  "ranking": "SHA256(UTF8(seed + NUL + purpose + NUL + stratum + NUL + known_family_key + NUL + paper_id)); tie by paper_id",
+  "scenario_algorithm": "Process scenario_priority in order. Until its minimum is met, consider only unselected known families satisfying that feature and a nonfull stratum. Prefer the stratum with the greatest initial feature-support fraction, then greatest remaining quota, then stratum lexicographic order; choose its lowest stable hash. Update all coverage counters. Then fill each remaining acceptance quota by stable hash. Remove all selected known families globally before selecting build by its per-stratum stable hashes. Fail rather than hand-replace if a quota/minimum cannot be met.",
+  "scenario_priority": [
+    {
+      "feature": "missing_md",
+      "minimum_papers": 10
+    },
+    {
+      "feature": "single_field",
+      "minimum_papers": 6
+    },
+    {
+      "feature": "multi_field",
+      "minimum_papers": 6
+    },
+    {
+      "feature": "unicode",
+      "minimum_papers": 8
+    },
+    {
+      "feature": "long_paragraph",
+      "minimum_papers": 8
+    },
+    {
+      "feature": "boundary_whitespace",
+      "minimum_papers": 8
+    },
+    {
+      "feature": "paragraph_separator",
+      "minimum_papers": 8
+    }
+  ],
+  "seed": "human-memory-20261023-v1",
+  "source_bindings": {
+    "availability": {
+      "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/openreview-20261023/human-memory-sampling-availability.json",
+      "sha256": "1ee0ddf04a74f055482c971b1f1664427af891b8b1637a2e60f806c5ef092103"
+    },
+    "catalog": {
+      "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/openreview-20261023/paper-catalog.csv",
+      "sha256": "5881e5eda070cc0e78a829200cd6280e7c2e3faba60e55f7c8694c9f4ccee8fc"
+    },
+    "inventory": {
+      "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/openreview-20261023/inventory.json",
+      "sha256": "99e3bfbbad06cb02b8b7d3af575f5f873c83086f92f5a77c5dc49ffe65eac150"
+    },
+    "launcher": {
+      "path": "/data/xyj/shengao/AgentReview_0930/deployment/prepare_human_memory_samples.py",
+      "sha256": "248718ff8257fc0d92c6fbec979f11933e40ad37c934f71d670cb876af0d422b"
+    },
+    "manifest:historical-exposure": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/provenance/historical-exposure.json",
+      "sha256": "830e245cb82c29bde89fa4d253fb09fd4eb31d54feb4a4a22e992667f2402231"
+    },
+    "manifest:original/build": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/manifest.json",
+      "sha256": "fccf9c6a3ff8fdeee9bb4e2974370022bb93a5027f805a5747da94a14a9f594e"
+    },
+    "manifest:original/coco_1300": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/coco_1300/manifest.json",
+      "sha256": "83bbef81f2979cdaba95d88a497717fb34b4dfae0d4738c0f3e018ff4d03f179"
+    },
+    "manifest:original/rotating": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/manifest.json",
+      "sha256": "fccf9c6a3ff8fdeee9bb4e2974370022bb93a5027f805a5747da94a14a9f594e"
+    },
+    "manifest:original/static": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/manifest.json",
+      "sha256": "fccf9c6a3ff8fdeee9bb4e2974370022bb93a5027f805a5747da94a14a9f594e"
+    },
+    "manifest:paired/build": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/paired/build/manifest.json",
+      "sha256": "be95b6fdb194b6f97036d67a286c932ea67278fe67f1cc00b7ab9d3a69f9a140"
+    },
+    "manifest:paired/rotating": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/paired/rotating/manifest.json",
+      "sha256": "00f82ac4a329a7b7018b9b61e3ea981661b7a61d61cbebd062a01f286e972b28"
+    },
+    "manifest:paired/sealed_test": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/paired/sealed_test/manifest.json",
+      "sha256": "fb6ff261191a82c8508389a7b69d440b13d49093f42c31f27dd984aa8371eb7e"
+    },
+    "manifest:paired/static": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/paired/static/manifest.json",
+      "sha256": "c7a0d18232e36bf6413ed3345c86f79e7d6f2443ca881aa651bf1e06c60b15b1"
+    },
+    "manifest:pilot-0930/build": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/build/manifest.json",
+      "sha256": "8f7cc1e27d211130f78d638e380a704d26aa31ed67468294467061310954f3b9"
+    },
+    "manifest:pilot-0930/rotating": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/rotating/manifest.json",
+      "sha256": "89a0ca20f55889691c1e366ed4f21c4f8dff45c9e7b724603a69972d3d8b4684"
+    },
+    "manifest:pilot-0930/sealed_test": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/sealed_test/manifest.json",
+      "sha256": "ce0116cae5fa066548146e7316ed107025bb40e77a5cef235a93a9bf3ac889ef"
+    },
+    "manifest:pilot-0930/static": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/pilot-0930/static/manifest.json",
+      "sha256": "ee937ae197586ab847665dfc25594e2d02251f31cd5230787d830100aca745f6"
+    },
+    "sampling_module": {
+      "path": "/data/xyj/shengao/AgentReview_0930/AgentReview/agentreview/research_v2/human_sampling.py",
+      "sha256": "0d98746ef73d1b53d96b79380ac82d5542d80a2e95577c1208a547082a4ef7c2"
+    }
+  }
+}

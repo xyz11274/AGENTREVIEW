@@ -59,10 +59,24 @@ def require_api_key(config: ModelConfig) -> str:
     return key
 
 
-def completion_payload(config, messages, *, max_tokens, response_format=None):
+def requires_fixed_output(component: str) -> bool:
+    return component.startswith(("specialist_review", "meta_synthesis"))
+
+
+def completion_output_budget(tokens, max_tokens, *, strict_output=False):
+    output = available_output_tokens(tokens, max_tokens)
+    if strict_output and output != max_tokens:
+        raise ValueError("Fixed review output budget does not fit the complete request; "
+                         "input and output are never reduced")
+    return output
+
+
+def completion_payload(config, messages, *, max_tokens, response_format=None,
+                       strict_output=False):
     if type(max_tokens) is not int or not 0 < max_tokens <= config.max_output_tokens:
         raise ValueError("Output budget exceeds the configured API output capacity")
-    output = available_output_tokens(count_chat_tokens(messages, config), max_tokens)
+    output = completion_output_budget(count_chat_tokens(messages, config), max_tokens,
+                                      strict_output=strict_output)
     payload = {"model": config.model, "messages": messages,
                "temperature": config.temperature, "max_tokens": output,
                "stream": True, "stream_options": {"include_usage": True},
@@ -99,7 +113,8 @@ class OpenAICompletionClient:
     ) -> str:
         self.last_completion = None
         request = completion_payload(self.config, messages, max_tokens=max_tokens,
-                                     response_format=response_format)
+                                     response_format=response_format,
+                                     strict_output=requires_fixed_output(component))
         trace = current_request()
         if trace is not None:
             trace.update(model=self.config.model, read_timeout_seconds=self.config.timeout_seconds,

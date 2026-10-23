@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from .constants import ROLES
-from .human_token_matching import match_human_memory_tokens
+from .human_token_matching import match_human_memory_tokens, _fragments, _prefix
 from .io import atomic_write_json, read_json, value_sha256
 
 PROTOCOL = "human-matched-review-pair-v1"
@@ -121,6 +121,7 @@ def match_prepared_human_reviews(left_prepared, right_prepared, *, paper_id, rol
                       "before_messages": messages,
                       "before_messages_sha256": value_sha256(messages),
                       "before_provenance_sha256": value_sha256(provenance),
+                      "render_parts": copy.deepcopy(provenance["assembly"]["render_parts"]),
                       "snapshot_binding": copy.deepcopy(read["provenance"]["binding"]),
                       "matched_read": matched_read, "matched_messages": matched_messages,
                       "matched_messages_sha256": value_sha256(matched_messages)}
@@ -135,26 +136,71 @@ def match_prepared_human_reviews(left_prepared, right_prepared, *, paper_id, rol
     return record
 
 
-def validate_human_comparison_record(record, *, paper_id=None, role=None):
+def validate_human_comparison_record(record, *, paper_id=None, role=None, expected_record_id=None):
     record = read_json(record) if isinstance(record, (str, Path)) else copy.deepcopy(record)
     if (record.get("protocol") != PROTOCOL or record.get("status") != "frozen_before_generation"
             or record.get("record_id") != value_sha256({k: v for k, v in record.items() if k != "record_id"})
             or set(record.get("arms", {})) != {"F", "E"}):
         raise ValueError("Frozen human comparison record identity differs")
+    if expected_record_id is not None and record["record_id"] != expected_record_id:
+        raise ValueError("Human comparison differs from externally frozen record identity")
     if paper_id is not None and record["paper_id"] != paper_id:
         raise ValueError("Human comparison paper identity differs")
     if role is not None and record["role"] != role:
         raise ValueError("Human comparison role identity differs")
-    for value in record["arms"].values():
+    match = record.get("match", {})
+    if (match.get("receipt_id") != value_sha256({k:v for k,v in match.items() if k != "receipt_id"})
+            or type(match.get("t")) is not int or not 0 <= match["t"] <= match.get("memory_cap", -1)
+            or match.get("memory_cap", 2049) > 2048 or match.get("matched") is not True
+            or match.get("effective_nonzero_pair") != (match["t"] > 0)):
+        raise ValueError("Frozen matching receipt or quota differs")
+    baseline_hashes = set()
+    for i, name in enumerate(("F", "E")):
+        value = record["arms"][name]
+        before, after = _fragments(value["before_read"]), _fragments(value["matched_read"])
         if (human_read_identity(value["before_read"]) != value["before_read_sha256"]
                 or value_sha256(value["before_messages"]) != value["before_messages_sha256"]
                 or value_sha256(value["matched_messages"]) != value["matched_messages_sha256"]):
             raise ValueError("Human comparison content differs from its frozen identity")
+        length = sum(len(f["text"]) for f in after)
+        if _prefix(before, length) != after:
+            raise ValueError("Matched content is not a legal frozen source prefix")
+        if (value["matched_read"].get("query") != value["before_read"].get("query")
+                or value["matched_read"].get("provenance", {}).get("binding") != value["snapshot_binding"]
+                or value["before_read"].get("provenance", {}).get("binding") != value["snapshot_binding"]):
+            raise ValueError("Matched content changed its retrieval binding")
+        prepared = {"messages": value["before_messages"], "retrieval_provenance": {
+            "memory": {"human_read": value["before_read"]},
+            "assembly": {"render_parts": value["render_parts"]}}}
+        renderer, _, _, _ = _renderer(prepared)
+        baseline_hashes.add(value_sha256(renderer("")))
+        if renderer(value["matched_read"]["text"]) != value["matched_messages"]:
+            raise ValueError("Matched messages change non-memory prompt content")
+        measurement = match["after"][i]
+        if (measurement["delta_tokens"] != match["t"]
+                or measurement["input_tokens"] - match["baseline_tokens"] != match["t"]
+                or not 0 <= measurement["block_tokens"] <= match["memory_cap"]
+                or measurement["output_tokens"] != match["output_tokens"]
+                or measurement["input_tokens"] + match["output_tokens"] > match["model_context"]
+                or measurement["messages_sha256"] != value["matched_messages_sha256"]):
+            raise ValueError("Matched quota or complete-request receipt is inconsistent")
+        if (match["before_fragments"][i] != before or match["after_fragments"][i] != after
+                or match["before_text"][i] != value["before_read"]["text"]
+                or match["after_text"][i] != value["matched_read"]["text"]):
+            raise ValueError("Matched before/after content receipt differs")
+    if (baseline_hashes != {record["baseline_messages_sha256"]}
+            or match["baseline_messages_sha256"] != record["baseline_messages_sha256"]
+            or match["identical_input"] != (record["arms"]["F"]["matched_messages"] == record["arms"]["E"]["matched_messages"])):
+        raise ValueError("Matched baseline or identical-input classification differs")
+
     return record
 
 
-def replay_human_comparison(record, prepared, *, arm, paper_id=None, role=None):
-    record = validate_human_comparison_record(record, paper_id=paper_id, role=role)
+def replay_human_comparison(record, prepared, *, arm, paper_id=None, role=None,
+                            expected_record_id=None, count_chat_tokens=None,
+                            count_text_tokens=None):
+    record = validate_human_comparison_record(record, paper_id=paper_id, role=role,
+                                               expected_record_id=expected_record_id)
     if arm not in {"F", "E"}:
         raise ValueError("Matched replay arm must be F or E")
     renderer, read, messages, _ = _renderer(prepared)
@@ -167,6 +213,21 @@ def replay_human_comparison(record, prepared, *, arm, paper_id=None, role=None):
     replayed = renderer(matched_read["text"])
     if value_sha256(replayed) != expected["matched_messages_sha256"]:
         raise ValueError("Matched complete messages differ during replay")
+    if (count_chat_tokens is None) != (count_text_tokens is None):
+        raise ValueError("Matched replay requires both verified token counters")
+    if count_chat_tokens is not None:
+        baseline_count, final_count = count_chat_tokens(renderer("")), count_chat_tokens(replayed)
+        block_count = count_text_tokens(matched_read["text"])
+        m = record["match"]
+        arm_index = 0 if arm == "F" else 1
+        if (any(type(n) is not int or n < 0 for n in (baseline_count, final_count, block_count))
+                or baseline_count != m["baseline_tokens"]
+                or final_count - baseline_count != m["t"]
+                or final_count != m["after"][arm_index]["input_tokens"]
+                or block_count != m["after"][arm_index]["block_tokens"]
+                or block_count > m["memory_cap"]
+                or final_count + m["output_tokens"] > m["model_context"]):
+            raise ValueError("Actual matched replay token accounting differs from frozen receipt")
     return {"messages": replayed, "read": matched_read,
             "provenance": {"comparison_id": record["record_id"], "arm": arm,
                            "t": record["match"]["t"], "messages_sha256": expected["matched_messages_sha256"]}}
@@ -203,6 +264,12 @@ def prepare_human_comparison(pairs, *, expected_paper_ids, count_chat_tokens,
              "identical_input_pairs": sum(r["match"]["identical_input"] for r in records),
              "nonzero_identical_input_pairs": sum(r["match"]["identical_input"] and r["match"]["t"] > 0 for r in records),
              "zero_reasons": dict(Counter(r["match"]["zero_reason"] for r in records if r["match"]["t"] == 0))}
+    table["effective_nonzero_nonidentical_pairs"] = sum(
+        r["match"]["t"] > 0 and not r["match"]["identical_input"] for r in records)
+    table["evidence_state"] = (
+        "no_effective_organization_evidence" if not table["effective_nonzero_nonidentical_pairs"] else
+        "contains_degenerate_pairs_report_full_cohort" if table["zero_pairs"] or table["identical_input_pairs"] else
+        "nonzero_nonidentical_pairs_present_not_real_model_acceptance")
     table["table_id"] = value_sha256(table)
     if output_path is not None:
         atomic_write_json(output_path, table, reject_symlink=True)

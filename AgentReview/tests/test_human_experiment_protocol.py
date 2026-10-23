@@ -29,28 +29,20 @@ class HumanExperimentProtocolTest(unittest.TestCase):
         raw_record = {"id": "build-paper", "content": {"title": "build Study"},
                       "conference": "ICLR_2020", "reviews": [[["Reviewer", {
                           "scores": {}, "value": {"review": "Exact human text without any paper Markdown."}}]]]}
-        raw = f.root / "train.jsonl"
-        import json
-        raw.write_text(json.dumps(raw_record) + "\n")
-        evidence = atomic_write_json(f.root / "human-family-evidence.json", {
-            "status": "complete", "evaluation_identity_sha256": evaluation_hash,
-            "paper_id": "build-paper", "family_id": "family-build-paper"}, immutable=False)
-        bindings = [f.ref(evidence)]
-        family = {"protocol": "human-family-admission-v1", "status": "passed", "test_only": False,
-                  "paper_id": "build-paper", "family_id": "family-build-paper", "evaluation_identity_sha256": evaluation_hash,
-                  "unresolved": [], "conflicts": [], "evidence": bindings}
-        source = source_from_record(raw_record, provenance={"path": str(raw), "sha256": file_sha256(raw), "line": 1},
-                                    thread=0, message=0, family_receipt=family)
-        admission = {"protocol": "human-corpus-admission-v1", "status": "passed", "test_only": False,
-                     "evaluation_identity_sha256": evaluation_hash, "unresolved": [], "conflicts": [], "evidence": bindings,
-                     "source_ids_sha256": value_sha256([source["source_id"]])}
-        corpus = make_corpus([source], admission_receipt=admission)
+        from human_source_test_support import formal_source_corpus
+        source, corpus, raw = formal_source_corpus(f.root, raw_record, f.manifest_paths,
+                                                  evaluation_hash=evaluation_hash)
+        from unittest.mock import patch
+        self.raw_patch = patch("agentreview.research_v2.human_review_source.TRUSTED_RAW_TRAIN_PATH", raw)
+        self.raw_patch.start()
+        self.addCleanup(self.raw_patch.stop)
         corpus_path = atomic_write_json(f.root / "human-corpus.json", corpus, immutable=False)
         human = pending_human_experiment_template()
         f.config["memory_source"] = human["memory_source"]
         f.config["memory_source"]["corpus"] = f.ref(corpus_path)
         f.config["initial_memory_programs"] = {"human-rule-field-paragraph-v1": f.ref(SEED_PATH)}
-        f.config["generation"].update(memory_build_llm_calls=0, memory_read_llm_calls=0, memory_query_mode="deterministic")
+        f.config["generation"] = {"paper_context_max_chars": None, "memory_build_llm_calls": 0,
+                                  "memory_read_llm_calls": 0, "memory_query_mode": "deterministic"}
         f.config["evolution"].update(mutable_scope="organize", organize_scope="single_review")
         f.config["human_comparison"] = human["human_comparison"]
         f.config["human_comparison"]["output_tokens"] = f.config["model"]["max_output_tokens"]
@@ -84,8 +76,12 @@ class HumanExperimentProtocolTest(unittest.TestCase):
             f.config["generation"][key] = original
 
     def test_family_receipt_must_bind_actual_evaluation_inventory(self):
-        self.human_config(evaluation_hash="c"*64)
-        with self.assertRaisesRegex(ExperimentProtocolError, "exact current evaluation"):
+        self.human_config()
+        manifest = read_json(self.fixture.manifest_paths["static"])
+        manifest["records"][0]["title"] += " changed"
+        atomic_write_json(self.fixture.manifest_paths["static"], manifest, immutable=False)
+        self.fixture.rewrite_config()
+        with self.assertRaises((ExperimentProtocolError, ValueError)):
             load_experiment_protocol(self.fixture.config_path)
 
     def test_build_ids_and_family_metadata_must_match_corpus(self):

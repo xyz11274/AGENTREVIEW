@@ -10,6 +10,8 @@ import random
 from pathlib import Path
 from typing import Any
 
+from .redact_errors import exception_diagnostic
+
 from .failure_policy import (FailureController, FailureLimits, EvolutionBudgetExhausted,
                              EvolutionPaused, failure_detail, validate_promotion_policy)
 from .io import atomic_write_json, read_json, value_sha256
@@ -45,8 +47,10 @@ class SharedEvolution:
     def __init__(self, *, protocol, output_root, backend):
         self.protocol = protocol
         self.config = protocol.document
-        self.human = self.config.get("memory_source", {}).get("mode") == "human"
-        self.seed_names = ("human-rule-field-paragraph-v1",) if self.human else SEED_NAMES
+        if self.config.get("memory_source", {}).get("mode") != "human":
+            raise ValueError("Evolution requires explicit human source; old modes removed")
+        self.human = True
+        self.seed_names = SEED_NAMES
         self.backend = backend
         self.root = Path(output_root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
@@ -303,7 +307,7 @@ class SharedEvolution:
         if self.controller.value.get("counting_contract") != "terminal-events-v2":
             return
         validate_frozen_policy(self.controller.value)
-        initial = [f"{prefix}-{seed}" for seed in self.seed_names for prefix in ("seed", "no-memory")] + ([] if self.human else ["coco-native"])
+        initial = [f"{prefix}-{seed}" for seed in self.seed_names for prefix in ("seed", "no-memory")]
         if any(self.state["results"].get(key, {}).get("status") != "complete" for key in initial):
             raise EvolutionPaused("Terminal freeze requires all initial comparison arms")
         entries = []
@@ -349,15 +353,11 @@ class SharedEvolution:
                     candidate = self.backend.seed(seed)
                     self._register(f"seed-{seed}", candidate, kind="seed")
                     self._register(f"no-memory-{seed}", candidate, kind="no_memory", memory_enabled=False)
-                if not self.human:
-                    self._register("coco-native", self.backend.native_identity(), kind="coco_native", memory_enabled=False)
                 for seed in self.seed_names:
                     for key in (f"seed-{seed}", f"no-memory-{seed}"):
                         result = self._evaluate(self.state["recipes"][key])
                         if result["status"] == "complete" and key.startswith("seed-"):
                             self._admit(key)
-                if not self.human:
-                    self._evaluate(self.state["recipes"]["coco-native"])
                 options = self.config["evolution"]
                 for ordinal in range(1, options["attempts"] + 1):
                     self.controller.require_running()
@@ -453,8 +453,8 @@ class SharedEvolution:
                     self.save()
             except EvolutionBudgetExhausted as exc:
                 if self.controller.value["status"] != "ended":
-                    self.controller.end(str(exc))
-                self.state.update(status="ended", end_reason=str(exc))
+                    self.controller.end(exception_diagnostic(exc))
+                self.state.update(status="ended", end_reason=exception_diagnostic(exc))
                 self.save()
                 self._freeze_terminal()
             except EvolutionPaused:
@@ -467,5 +467,5 @@ class SharedEvolution:
                 try:
                     self.backend.write_report_input(self.state)
                 except Exception as exc:
-                    atomic_write_json(self.root / "report-index.failure.json", {"error": str(exc)}, immutable=False)
+                    atomic_write_json(self.root / "report-index.failure.json", {"error": exception_diagnostic(exc)}, immutable=False)
             return self.state

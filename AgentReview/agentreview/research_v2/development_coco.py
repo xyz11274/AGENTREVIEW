@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from .redact_errors import exception_diagnostic, redact_error_text
+
 from .io import atomic_write_json, file_sha256, read_json, read_jsonl, value_sha256, write_immutable_jsonl
 from .config import ModelConfig
 from .execution_telemetry import timed
@@ -290,9 +292,9 @@ def _stage_failure(stage: str, exc: Exception) -> dict[str, Any]:
         ("connection refused", "connection reset", "timed out", "timeout", "service unavailable", "rate limit"))
     deterministic = any(marker in text.lower() for marker in ("official classification failed", "official split failed", "incomplete judge", "fields differ", "prompt budget", "context window"))
     return {"stage": stage, "category": "shared_runtime" if transient else "shared_evaluation",
-            "message": text, "error_type": type(exc).__name__,
+            "message": redact_error_text(text), "error_type": type(exc).__name__,
             "failure_kind": failure_kind(type(exc).__name__, text), "retryable": transient and deterministic is False,
-            "fingerprint": value_sha256({"stage": stage, "type": type(exc).__name__, "message": text})}
+            "fingerprint": value_sha256({"stage": stage, "type": type(exc).__name__, "message": redact_error_text(text)})}
 
 
 def _run_stage(*, stage: str, request_path: Path, output: Path, config: dict[str, Any]) -> Path:
@@ -496,7 +498,7 @@ def _evaluate_locked(*, review_manifest_path: Path, reference_manifest_path: Pat
         config = read_json(scoring_config_path)
         _validate_config(config)
     except (ValueError, TypeError, KeyError, OSError) as exc:
-        record = {"stage": "preflight", "category": "shared_data", "message": str(exc), "error_type": type(exc).__name__}
+        record = {"stage": "preflight", "category": "shared_data", "message": exception_diagnostic(exc), "error_type": type(exc).__name__}
         atomic_write_json(output / "preflight.failure.json", record, immutable=False)
         raise DevelopmentCoCoFailure(record) from exc
     identity = {"partition": partition, "run_id": run_id, "candidate_id": candidate_id, "evaluation_epoch": evaluation_epoch,

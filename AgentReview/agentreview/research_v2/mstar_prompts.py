@@ -34,12 +34,17 @@ fence instead. Do not emit placeholders or omit unchanged functions.
 
 def interface_spec(runtime):
     if runtime.get("source_mode") == "human":
-        return """HUMAN ORGANIZE-ONLY CONTRACT (human-rule-field-paragraph-v1):
+        return f"""HUMAN ORGANIZE-ONLY CONTRACT (human-rule-field-paragraph-v1):
+Pure rule dialect: only source.source_id, source.fields (read-only) and source.field_order.
+Use local deterministic lists/dicts/string operations and the bounded re facade;
+no self, globals/nonlocal, reflection, nested imports, sets or identity-dependent formatting.
 Only modify the body of KnowledgeBase.organize(self, source). Preserve every other
 AST node, imports, schemas, methods, constants and plan_review. Source is one
 immutable Review with source_id, fields (exact original text), and field_order.
 Return only dict span plans: source_id, field, start, end, target_roles, group, order.
 Indices are strict integer Unicode codepoint half-open intervals in that Review.
+Forbidden calls: {", ".join(sorted(FORBIDDEN_CALLS))}.
+Forbidden attributes: {", ".join(sorted(FORBIDDEN_ATTRIBUTES))}.
 No text/body/summary output. No toolkit calls, generation, network, other sources,
 state restoration or persistent mutable state. Partial selection is allowed.
 Route to QUAL/CLAR/SIGN/ORIG/POL (multiple allowed), or ALL for unclassified views.
@@ -47,55 +52,7 @@ The host refills exact original text, validates routing, rejects globally empty
 indexes, builds fresh snapshots, and freezes the same readonly reader and budget.
 Historical reviews suggest checks; current-paper criticism needs current evidence.
 """
-    write_calls = max(0, runtime["build_llm_calls"] - 1)
-    return f"""AgentReview memory program interface:
-
-Program structure:
-- KnowledgeItem and Query are dataclasses. Field types: {', '.join(sorted(ALLOWED_FIELD_TYPES))}.
-- Query includes query_text and reviewer_dimension.
-- KnowledgeBase defines __init__(self, toolkit), write(self, item, raw_text),
-  and read(self, query) -> str. Memory helpers belong to KnowledgeBase.
-- Four strings control memory interaction: INSTRUCTION_KNOWLEDGE_ITEM,
-  INSTRUCTION_QUERY, INSTRUCTION_RESPONSE, ALWAYS_ON_KNOWLEDGE.
-- These four strings are the only top-level assigned constants. Put additional
-  configuration on KnowledgeBase instances or class attributes, not module-level
-  assignments. Top-level statements may otherwise be imports, class/function
-  definitions, or docstrings.
-- Forbidden calls: {', '.join(sorted(FORBIDDEN_CALLS))}. Use explicit fields;
-  getattr/setattr are forbidden even for toolkit handles. Forbidden attribute
-  access: {', '.join(sorted(FORBIDDEN_ATTRIBUTES))}.
-- Preserve the supplied plan_review function and its imports verbatim. Reviewer
-  identities come from the frozen QUAL, CLAR, SIGN, ORIG and POL role definitions.
-- Available imports: {', '.join(sorted(DEFAULT_IMPORT_WHITELIST))}.
-
-Memory toolkit:
-- llm_completion(messages, **kwargs) -> str: the configured API model;
-  the host calculates output capacity from the complete request.
-- embed(list[str]) -> list[list[float]]: the configured embedding model.
-- create_vector_collection(name): collection.add(texts, embeddings, metadatas, ids)
-  and collection.query(embedding, top_k=...) -> ranked text/id/metadata/score records.
-- db: in-memory SQLite connection; chroma: the collection facade.
-- count_tokens(text), memory_token_limit(purpose='context'), and
-  select_memory_entries(complete_entries, purpose='context') select whole entries
-  within model context. Summary inputs use purpose='summary_input'.
-- log(event, payload), logger.debug(message): recorded memory diagnostics.
-
-Execution:
-- KnowledgeBase state must survive snapshot and restoration in a fresh process.
-  Use str/int/float/bool/None, lists, string-keyed dictionaries, tuples and sets,
-  plus the supplied toolkit, SQLite and vector collection handles. frozenset and
-  arbitrary Python objects are not checkpoint-serializable. Keep persistent
-  state explicit; validation reports the unsupported type and field path.
-- The host supplies write's {write_calls} LLM-call allowance and read's
-  {runtime['read_llm_calls']} allowance. KnowledgeItem induction consumes the
-  first build call; these allowances are numeric configuration values.
-- Each reviewer owns an independent memory instance built from its build reviews.
-- Return complete selected entries and complete model responses. Propagate
-  execution errors to the host so the reflection cycle can repair the program.
-- Use task-general strategies grounded in the frozen reviewer responsibilities
-  and the supplied development feedback. Treat retrieved experience as guidance;
-  derive current-paper claims and evidence from the current Frozen Paper.
-"""
+    raise ValueError("Mstar requires explicit human organize-only runtime; AI induction interface removed")
 
 
 def reflection_prompt(*, code, score, iteration, interface):
@@ -113,25 +70,7 @@ Current program:
 ```
 {PATCH_FORMAT}
 """
-    return f"""You design executable memory programs using the M★ evolution method.
-Identify the causes of low development scores from complete review trajectories,
-retrieval records and CoCo feedback. Improve both memory design (schemas, storage,
-retrieval) and the four memory interaction instructions. Explain why each change
-addresses the observed failure and generalizes across papers.
-
-{interface}
-
-{PATCH_FORMAT}
-
-<current_program iteration="{iteration}">
-```python
-{code}
-```
-</current_program>
-<evaluation_score>{score:.3f}</evaluation_score>
-
-Complete AgentReview rotating feedback and lineage:
-"""
+    raise ValueError("Mstar reflection requires the human organize-only interface")
 
 
 def repair_prompt(*, code, error_type, error_details, interface):

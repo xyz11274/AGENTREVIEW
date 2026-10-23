@@ -11,6 +11,7 @@ from agentreview.research_v2.memory import (
     build_memory_snapshot,
     retrieve_memory,
     seed_program_path,
+    validate_memory_snapshot_artifact,
 )
 from agentreview.research_v2.meta import generate_final_review
 from agentreview.research_v2.models import Paper
@@ -106,7 +107,7 @@ class ResearchV2Test(unittest.TestCase):
                     "context": "review experience",
                     "query": {"query_text": "Test Paper"},
                     "logs": [],
-                    "seed_kind": "vector_search",
+                    "seed_kind": "human-rule-field-paragraph-v1",
                 },
                 "s2": {"result_ids": [], "evidence": []},
             },
@@ -169,145 +170,81 @@ class ResearchV2Test(unittest.TestCase):
 
 
 
-    def test_vector_memory_is_role_local_deterministic_and_non_generative(self):
-        review = self._review_path(text="Check ablations and statistical variance.")
-        snapshot = self.root / "snapshot-vector.json"
-        build_memory_snapshot(
-            role="QUAL",
-            program_path=seed_program_path("vector_search"),
-            program_version="vector-v1",
-            review_paths=[review],
-            evaluation_paths=[],
-            output_path=snapshot,
-            seed_kind="vector_search",
-            require_bubblewrap=False,
-        )
-        first = retrieve_memory(
-            paper=Paper.from_dict(read_json(self.paper_path)),
-            role="QUAL",
-            program_path=seed_program_path("vector_search"),
-            snapshot_path=snapshot,
-            require_bubblewrap=False,
-        )
-        second = retrieve_memory(
-            paper=Paper.from_dict(read_json(self.paper_path)),
-            role="QUAL",
-            program_path=seed_program_path("vector_search"),
-            snapshot_path=snapshot,
-            require_bubblewrap=False,
-        )
-        self.assertEqual(first["query"], second["query"])
-        self.assertEqual(first["logs"], second["logs"])
-        self.assertIn("REVIEW EXPERIENCE", first["context"])
-        self.assertNotIn("# Test Paper", first["context"])
+    def test_removed_ai_builds_reject_before_model_or_artifact_access(self):
+        # Historical files remain traceable, without a current build adapter.
+        client = FakeCompletion(error=AssertionError("retired build must not generate"))
+        review_path = self._review_path(text="Historical AI output, not human corpus")
+        before = review_path.read_bytes()
+        for retired in ("vector_search", "llm_summarizer", "experience_learner"):
+            with self.subTest(seed=retired):
+                with self.assertRaisesRegex(ValueError, "removed"):
+                    seed_program_path(retired)
+                target = self.root / f"retired-{retired}.json"
+                with self.assertRaisesRegex(ValueError, "AI memory build removed"):
+                    build_memory_snapshot(role="QUAL", program_path=self.root / "missing.py",
+                        program_version="retired", review_paths=[review_path],
+                        evaluation_paths=[], output_path=target, seed_kind=retired,
+                        completion_client=client, require_bubblewrap=False)
+                self.assertFalse(target.exists())
+        self.assertEqual(client.calls, [])
+        self.assertEqual(review_path.read_bytes(), before)
 
-    def test_summarizer_selects_hits_before_one_explicit_call_and_has_no_fallback(self):
-        review = self._review_path(text="Check baselines and uncertainty.")
-        snapshot = self.root / "snapshot-summary.json"
-        build_memory_snapshot(
-            role="QUAL",
-            program_path=seed_program_path("llm_summarizer"),
-            program_version="summary-v1",
-            review_paths=[review],
-            evaluation_paths=[],
-            output_path=snapshot,
-            seed_kind="llm_summarizer",
-            require_bubblewrap=False,
-        )
-        client = FakeCompletion(["fixed-hit summary"])
-        result = retrieve_memory(
-            paper=Paper.from_dict(read_json(self.paper_path)),
-            role="QUAL",
-            program_path=seed_program_path("llm_summarizer"),
-            snapshot_path=snapshot,
-            completion_client=client,
-            require_bubblewrap=False,
-        )
-        self.assertEqual(result["context"], "fixed-hit summary")
-        self.assertEqual(len(client.calls), 1)
-        events = [value["event"] for value in result["logs"]]
-        self.assertEqual(events[:2], ["retrieval_hits", "summarizer_output"])
-        failing = FakeCompletion(error=RuntimeError("summary failed"))
-        with self.assertRaisesRegex(Exception, "summary failed"):
-            retrieve_memory(
-                paper=Paper.from_dict(read_json(self.paper_path)),
-                role="QUAL",
-                program_path=seed_program_path("llm_summarizer"),
-                snapshot_path=snapshot,
-                completion_client=failing,
-                require_bubblewrap=False,
-            )
+    def test_old_snapshot_and_missing_source_mode_are_explicitly_rejected(self):
+        legacy = self.root / "historical-snapshot.json"
+        atomic_write_json(legacy, {"snapshot_protocol": "research-v2-memory-snapshot-v1",
+                                  "snapshot": {"historical": "preserve"}})
+        before = legacy.read_bytes()
+        with self.assertRaisesRegex(ValueError, "old snapshots removed"):
+            validate_memory_snapshot_artifact(read_json(legacy), path=legacy)
+        for runtime in (None, {}, {"source_mode": "ai"}):
+            with self.subTest(runtime=runtime):
+                with self.assertRaisesRegex(ValueError, "explicit human runtime"):
+                    retrieve_memory(paper=Paper.from_dict(read_json(self.paper_path)), role="QUAL",
+                        program_path=seed_program_path("human-rule-field-paragraph-v1"),
+                        snapshot_path=legacy, require_bubblewrap=False, memory_runtime=runtime)
+        self.assertEqual(legacy.read_bytes(), before)
+
+    def test_human_memory_is_role_local_deterministic_and_non_generative(self):
+        from test_human_memory_adapter import build_fixture, retrieve
+        _, _, embedding, snapshots = build_fixture(self.root,
+            text="Quality:\nCheck ablations and statistical variance.")
+        paper = Paper.from_dict(read_json(self.paper_path))
+        first = retrieve(paper, embedding, snapshots["QUAL"])
+        second = retrieve(paper, embedding, snapshots["QUAL"])
+        self.assertEqual(first["query"], second["query"])
+        self.assertEqual(first["context"], second["context"])
+        self.assertIn("Check ablations and statistical variance.", first["context"])
+        self.assertNotIn("# Test Paper", first["context"])
+        empty = retrieve(paper, embedding, snapshots["CLAR"], role="CLAR")
+        self.assertEqual(empty["context"], "")
+        self.assertFalse(empty["memory_enabled"])
+        self.assertEqual(empty["human_read"]["provenance"]["empty_reason"], "index_empty")
 
     def test_review_saves_raw_and_full_without_online_evaluation_or_writeback(self):
-        snapshot = self.root / "snapshot-empty.json"
-        program = seed_program_path("vector_search")
-        build_memory_snapshot(
-            role="QUAL",
-            program_path=program,
-            program_version="vector-v1",
-            review_paths=[],
-            evaluation_paths=[],
-            output_path=snapshot,
-            seed_kind="vector_search",
-            require_bubblewrap=False,
-        )
+        from test_human_memory_adapter import build_fixture, runtime
+        _, _, embedding, snapshots = build_fixture(self.root, enabled=False)
+        snapshot = snapshots["QUAL"]
+        program = seed_program_path("human-rule-field-paragraph-v1")
         before = file_sha256(snapshot)
         client = FakeCompletion()
-        review = run_specialist_review(
-            paper_path=self.paper_path,
-            role="QUAL",
-            program_path=program,
-            snapshot_path=snapshot,
-            run_id="review-run",
-            output_root=self.root,
-            completion_client=client,
-            model_identity={"model": "mock"},
-            program_version="vector-v1",
-            frozen_s2_path=self._empty_s2_pool(),
-            require_bubblewrap=False,
-        )
+        arguments = dict(paper_path=self.paper_path, role="QUAL", program_path=program,
+            snapshot_path=snapshot, run_id="review-run", output_root=self.root,
+            completion_client=client, model_identity={"model": "explicit-offline-reviewer", "offline_fixture": True},
+            program_version="offline-human-seed", frozen_s2_path=self._empty_s2_pool(),
+            embedding_client=embedding, embedding_identity={"compute_identity": embedding.human_compute_identity},
+            require_bubblewrap=False, memory_enabled=False, memory_runtime=runtime(), max_tokens=4096)
+        review = run_specialist_review(**arguments)
         review_dir = self.root / "reviews" / "review-run" / "p1"
         self.assertTrue((review_dir / "QUAL.raw.json").is_file())
         self.assertTrue((review_dir / "QUAL.json").is_file())
         self.assertEqual(review["review_text"], "complete Specialist Review")
-        self.assertEqual(
-            review["retrieval_provenance"]["s2"]["s2_disposition"],
-            "consulted_no_use",
-        )
+        self.assertEqual(review["retrieval_provenance"]["s2"]["s2_disposition"], "consulted_no_use")
         self.assertEqual(file_sha256(snapshot), before)
         self.assertFalse((self.root / "evaluations").exists())
         self.assertEqual(len(client.calls), 1)
         with self.assertRaisesRegex(ValueError, "version differs"):
-            run_specialist_review(
-                paper_path=self.paper_path,
-                role="QUAL",
-                program_path=program,
-                snapshot_path=snapshot,
-                run_id="wrong-version",
-                output_root=self.root,
-                completion_client=client,
-                model_identity={"model": "mock"},
-                program_version="different-version",
-                frozen_s2_path=self._empty_s2_pool(),
-                require_bubblewrap=False,
-            )
-
-    def test_memory_build_rejects_cross_role_internal_evaluation(self):
-        with self.assertRaisesRegex(ValueError, "cross-role Internal Evaluation"):
-            build_memory_snapshot(
-                role="QUAL",
-                program_path=seed_program_path("experience_learner"),
-                program_version="experience-v1",
-                review_paths=[self._review_path(role="QUAL", review_id="r-cross")],
-                evaluation_paths=[
-                    self._evaluation_path(role="CLAR", review_id="r-cross")
-                ],
-                output_path=self.root / "cross-role-snapshot.json",
-                seed_kind="experience_learner",
-                completion_client=FakeCompletion(),
-                require_bubblewrap=False,
-            )
-
+            run_specialist_review(**{**arguments, "run_id": "wrong-version", "program_version": "different-version"})
+        self.assertEqual(len(client.calls), 1)
 
     def test_meta_has_no_score_and_never_falls_back_to_concat(self):
         paths = [

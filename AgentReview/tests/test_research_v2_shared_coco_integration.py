@@ -1,4 +1,4 @@
-"""Concrete shared backend, real memory/reviews and complete CoCo receipts."""
+"""Concrete human backend and complete receipts using explicit offline doubles."""
 
 from contextlib import contextmanager
 from pathlib import Path
@@ -100,7 +100,7 @@ def backend(monkeypatch):
     fixture = protocol_fixtures.ExperimentProtocolTest()
     fixture.setUp()
     try:
-        fixture.config["non_memory_conditions"]["review_policy_program"] = binding(seed_program_path("vector_search"))
+        fixture.config["non_memory_conditions"]["review_policy_program"] = binding(seed_program_path("human-rule-field-paragraph-v1"))
         fixture.config["embedding"]["cache_path"] = str(fixture.root / "embedding.sqlite")
         for split in ("static", "rotating", "sealed_test"):
             paper_id = f"{split}-paper"
@@ -129,7 +129,8 @@ def backend(monkeypatch):
         protocol = load_experiment_protocol(fixture.config_path)
         result = APISharedBackend(protocol=protocol, output_root=fixture.root / "run")
         result.require_bubblewrap = False
-        result.embedding_client = lambda texts: [[1.0, 0.0] for _ in texts]
+        from human_backend_test_support import install_offline_human_backend
+        install_offline_human_backend(result, monkeypatch)
         @contextmanager
         def client(directory):
             yield review_fixtures.FakeCompletion()
@@ -163,7 +164,7 @@ def install_model_scores(monkeypatch, *, fail_role=None):
 
 
 def recipe(backend):
-    return {"key": "seed-vector_search", "candidate": backend.seed("vector_search"), "kind": "seed", "split": "static",
+    return {"key": "seed-human-rule-field-paragraph-v1", "candidate": backend.seed("human-rule-field-paragraph-v1"), "kind": "seed", "split": "static",
             "paper_ids": ["static-paper"], "memory_enabled": False}
 
 
@@ -248,11 +249,10 @@ def test_current_parent_feedback_uses_its_existing_role_memory(backend, monkeypa
         def complete(self, messages, **kwargs):
             prompts.append(next(message["content"] for message in messages if message["role"] == "user"))
             assert kwargs.get("response_format") is None
-            line = next(x for x in seed_program_path("vector_search").read_text().splitlines()
-                        if "Ground every judgment in the Frozen Paper." in x)
-            replacement = line.replace("Ground every judgment in the Frozen Paper.",
-                                       "Verify each recalled heuristic against the Frozen Paper.")
-            return ("*** Commit Message\nUse rotating diagnosis in the memory instruction.\n\n"
+            line = next(x for x in seed_program_path("human-rule-field-paragraph-v1").read_text().splitlines()
+                        if "for offset in range(start, end, 1024):" in x)
+            replacement = line.replace("range(start, end, 1024)", "range(start, end, 512)")
+            return ("*** Commit Message\nUse rotating diagnosis to refine source span boundaries.\n\n"
                     "*** Begin Patch\n*** Update File: program.py\n@@\n-" + line + "\n+" + replacement + "\n*** End Patch\n")
     @contextmanager
     def reflector(directory):
@@ -277,6 +277,6 @@ def test_current_parent_feedback_uses_its_existing_role_memory(backend, monkeypa
         assert [row["paper_id"] for row in reflection_input["trajectories"][role]] == selected
         review = read_json(second["identity"]["role_reviews"][role][0]["path"])
         assert review["review_text"] == reflection_input["trajectories"][role][0]["review_text"]
-    assert "Verify each recalled heuristic" in Path(proposal["program"]["path"]).read_text()
+    assert "range(start, end, 512)" in Path(proposal["program"]["path"]).read_text()
     with pytest.raises(ValueError, match="rotating"):
         backend.propose(parent=static["candidate"], feedback=first, history={}, directory=backend.root / "rejected-static")

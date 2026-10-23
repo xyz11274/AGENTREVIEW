@@ -94,3 +94,19 @@ def test_rewritten_or_hash_mismatched_input_cannot_enter_matching():
     a = result("original"); a["fragments"][0]["text"] = "rewritten"
     with pytest.raises(ValueError, match="provenance"):
         match(a, result("text"))
+
+
+def test_large_literal_inputs_bound_total_prefix_work_not_only_option_count():
+    # Explicit offline counter models a very compressible string, not a real
+    # tokenizer and not a true-model token receipt.
+    from agentreview.research_v2.human_token_matching import MAX_PREFIX_SEARCH_CODEPOINTS
+    a, b = result('a'*10000), result('b'*10000)
+    report = match_human_memory_tokens(a, b, render_messages=messages,
+        count_chat_tokens=lambda m: 10+sum(len(x['content'])//20 for x in m),
+        count_text_tokens=lambda t: len(t)//20,
+        model_context=10000, output_tokens=1000, max_options=16384)
+    assert max(report['options_considered'])*10000 <= MAX_PREFIX_SEARCH_CODEPOINTS
+    assert report == match_human_memory_tokens(a,b,render_messages=messages,
+        count_chat_tokens=lambda m: 10+sum(len(x['content'])//20 for x in m),
+        count_text_tokens=lambda t: len(t)//20,
+        model_context=10000, output_tokens=1000, max_options=16384)

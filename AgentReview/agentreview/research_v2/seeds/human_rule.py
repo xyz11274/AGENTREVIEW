@@ -1,7 +1,6 @@
 """human-rule-field-paragraph-v1: deterministic spans over exact human fields.
 
-Only KnowledgeBase.organize may evolve in the human experiment.  Reading and
-materialization are host-owned; the legacy write/read methods are inert stubs.
+Only KnowledgeBase.organize may evolve. Reading and materialization are host-owned.
 """
 from dataclasses import dataclass
 import re
@@ -53,14 +52,6 @@ def plan_review(toolkit, query, memory_context):
 class KnowledgeBase:
     def __init__(self, toolkit):
         self.toolkit = toolkit
-
-    def write(self, item: KnowledgeItem, raw_text: str) -> None:
-        # Human mode never invokes legacy writes or publishes this instance.
-        return None
-
-    def read(self, query: Query) -> str:
-        # The host human-role-reader-v1 owns the frozen read implementation.
-        return ""
 
     def organize(self, source):
         terms = {

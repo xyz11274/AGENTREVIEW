@@ -131,3 +131,33 @@ def test_actual_runtime_reads_replay_after_new_session_and_vector_cache_reuse(tm
     fresh = invocation(fixed)
     assert human_read_identity(left["retrieval_provenance"]["memory"]) == human_read_identity(fresh["retrieval_provenance"]["memory"])
     assert replay_human_comparison(record, fresh, arm="F")["messages"] == record["arms"]["F"]["matched_messages"]
+
+
+def test_rehashed_comparison_cannot_replace_matched_source_body_or_token_receipt():
+    left, right = prepared('a'*30), prepared('b'*30, 'evolved')
+    record = match_prepared_human_reviews(left, right, paper_id='paper', role='QUAL', **KW)
+    changed = copy.deepcopy(record)
+    matched = changed['arms']['F']['matched_read']
+    matched['fragments'][0]['text'] = 'X'*len(matched['fragments'][0]['text'])
+    matched['fragments'][0]['text_sha256'] = hashlib.sha256(matched['fragments'][0]['text'].encode()).hexdigest()
+    matched['text'] = render_fragments(matched['fragments'])
+    changed['record_id'] = value_sha256({k:v for k,v in changed.items() if k != 'record_id'})
+    with pytest.raises(ValueError, match='matched|prefix|content'):
+        validate_human_comparison_record(changed)
+    changed = copy.deepcopy(record)
+    changed['match']['t'] += 1
+    changed['record_id'] = value_sha256({k:v for k,v in changed.items() if k != 'record_id'})
+    with pytest.raises(ValueError, match='matching|quota|receipt'):
+        validate_human_comparison_record(changed)
+
+
+def test_replay_rechecks_actual_tokenizer_and_external_record_identity():
+    left, right = prepared('a'*30), prepared('b'*30, 'evolved')
+    record = match_prepared_human_reviews(left, right, paper_id='paper', role='QUAL', **KW)
+    assert replay_human_comparison(record, left, arm='F', expected_record_id=record['record_id'],
+        count_chat_tokens=chat_count, count_text_tokens=text_count)['provenance']['t'] > 0
+    with pytest.raises(ValueError, match='accounting differs'):
+        replay_human_comparison(record, left, arm='F', count_chat_tokens=lambda m: chat_count(m)+1,
+                                count_text_tokens=text_count)
+    with pytest.raises(ValueError, match='externally frozen'):
+        replay_human_comparison(record, left, arm='F', expected_record_id='different')

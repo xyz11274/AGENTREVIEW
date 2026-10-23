@@ -13,7 +13,6 @@ from agentreview.paper_context import (
 from agentreview.research_v2.data import _paper_asset_path
 from agentreview.research_v2.constants import ROLES
 from agentreview.research_v2.io import atomic_write_json, write_derived_jsonl
-from agentreview.research_v2.memory import build_memory_snapshot, seed_program_path
 from agentreview.research_v2.models import Paper
 from agentreview.research_v2.review_preparation import frozen_paper_context
 from agentreview.research_v2.s2 import FrozenS2Store
@@ -70,6 +69,24 @@ class CompletePaperTest(unittest.TestCase):
             full.write_bytes(b"body\xffappendix")
             with self.assertRaises(UnicodeDecodeError):
                 build_canonical_paper_context(str(full), paper_id="p")
+
+
+    def test_human_preparation_preserves_full_paper_and_appendix(self):
+        from test_human_memory_adapter import build_fixture, prepare
+        text = "BEGIN FULL PAPER\n" + "Methods and observations.\n"*6000 + "APPENDIX FINAL EVIDENCE\n"
+        paper = Paper("new-paper", "Long paper", "Full study", text)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, _, encoder, paths = build_fixture(root)
+            invocation = prepare(root, paper, encoder, paths["QUAL"])
+            prompt = invocation.messages[1]["content"]
+            extracted = prompt.split("=== BEGIN PAPER (MD) ===\n", 1)[1].split("\n=== END PAPER (MD) ===", 1)[0]
+            self.assertEqual(extracted, text)
+            self.assertIn("APPENDIX FINAL EVIDENCE", prompt)
+            self.assertIn("Historical guidance: check the experiment.", prompt)
+            budget = invocation.retrieval_provenance["assembly"]["human_budget"]
+            self.assertEqual(budget["output_tokens"], 4096)
+            self.assertLessEqual(budget["input_tokens"]+4096, 65536)
 
 
 

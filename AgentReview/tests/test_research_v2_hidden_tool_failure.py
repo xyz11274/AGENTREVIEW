@@ -1,55 +1,37 @@
-"""A candidate cannot turn a failed host capability into valid memory."""
-
+"""Human organizers cannot generate; shared review-plan failures poison RPC."""
 import pytest
 
 from agentreview.research_v2.experiment_requests import ExperimentRequestFailure
 from agentreview.research_v2.failure_policy import failure_detail
-from agentreview.research_v2.memory import seed_program_path
-from agentreview.research_v2.program_checks import static_check
+from agentreview.research_v2.human_organization import HumanOrganizationError, SEED_PATH, organize_source
 from agentreview.reviewer_runtime.sandbox import SandboxError, SandboxSession
 from agentreview.reviewer_runtime.toolkit import MemoryToolkit
+from test_human_organization import source_for
 
 
-def program(tmp_path, statement):
-    source = seed_program_path("vector_search").read_text()
-    source = source[:source.index("    def read(self, query: Query) -> str:")] + f'''    def read(self, query: Query) -> str:
-        alias = self.toolkit
-        try:
-            {statement}
-        except Exception:
-            return "silently substituted memory"
-        return "success"
-'''
-    target = tmp_path / "program.py"
-    target.write_text(source)
-    return target
+@pytest.mark.parametrize('call', ['self.toolkit.llm("rewrite")',
+                                  'self.toolkit.llm_completion([])',
+                                  'self.toolkit.embed(["memory"])'])
+def test_organizer_cannot_hide_generation_or_embedding_requests(tmp_path, call):
+    path = tmp_path / 'program.py'
+    path.write_text(SEED_PATH.read_text().replace('        terms = {',
+        '        try:\n            ' + call + '\n        except:\n            pass\n        terms = {'))
+    with pytest.raises(HumanOrganizationError):
+        organize_source(source_for({'review': 'Exact original.'}), path,
+                        require_bubblewrap=True, allow_offline_fixture=True)
 
 
-def test_static_rejects_unsupported_toolkit_interface(tmp_path):
-    target = program(tmp_path, 'self.toolkit.llm("summarize", max_tokens=500)')
-    assert any("Unknown toolkit interface: llm" in error for error in static_check(target.read_text()))
-
-
-@pytest.mark.parametrize("statement,expected_category", [
-    ('alias.llm("summarize")', "candidate"),
-    ('alias.llm_completion([{"role": "user", "content": "summarize"}])', "shared_runtime"),
-    ('alias.embed(["memory"])', "shared_runtime"),
-])
-def test_caught_capability_failure_still_aborts_sandbox(tmp_path, statement, expected_category):
-    class FailedModel:
-        def llm_completion(self, *args, **kwargs):
-            raise ExperimentRequestFailure("finite retries exhausted: truncated completion")
-
-    toolkit = MemoryToolkit(llm_client=FailedModel())
-    def failed_embed(*args, **kwargs):
-        raise ExperimentRequestFailure("embedding service failed")
-    toolkit.embed = failed_embed
-    target = program(tmp_path, statement)
-    with SandboxSession(str(target), toolkit, require_bubblewrap=True) as sandbox:
-        query = sandbox.program_interface().Query(query_text="test", reviewer_dimension="QUAL")
-        with pytest.raises(SandboxError) as raised:
-            sandbox.read(query)
-        assert failure_detail(raised.value, phase="shared_candidate_run")["category"] == expected_category
-        # Catching the host exception must not let the same session publish state.
+def test_failed_authorized_s2_call_aborts_and_poisons_sandbox():
+    toolkit = MemoryToolkit(max_llm_calls_per_operation=0)
+    def failed(*args, **kwargs):
+        raise ExperimentRequestFailure('frozen S2 access failed')
+    toolkit.retrieve_current_s2 = failed
+    with SandboxSession(str(SEED_PATH), toolkit, require_bubblewrap=True) as worker:
+        query = worker.program_interface().Query(query_text='test', reviewer_dimension='QUAL')
+        with toolkit.paper_scope('current-paper'):
+            with toolkit.operation('review_plan', max_llm_calls=0, allowed_capabilities={'retrieve_current_s2'}):
+                with pytest.raises(SandboxError) as raised:
+                    worker.plan_review(query, '')
+        assert failure_detail(raised.value, phase='shared_candidate_run')['category'] == 'shared_runtime'
         with pytest.raises(SandboxError):
-            sandbox.snapshot()
+            worker.schemas()

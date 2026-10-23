@@ -1,4 +1,4 @@
-"""Exercise final-test boundaries through the concrete backend and artifacts."""
+"""Exercise human final boundaries with explicit offline build/model doubles."""
 
 from contextlib import contextmanager
 import json
@@ -17,7 +17,7 @@ from agentreview.research_v2.io import atomic_write_json, file_sha256, read_json
 
 
 def freeze_candidate(backend, monkeypatch):
-    """Construct real populated role-local development Memory snapshots."""
+    """Build populated offline snapshots, then freeze matching before generation."""
     install_model_scores(monkeypatch)
     final_client(backend, monkeypatch)
     candidate_recipe = recipe(backend)
@@ -26,11 +26,28 @@ def freeze_candidate(backend, monkeypatch):
     backend.validate(development, recipe=candidate_recipe, epoch=0)
     snapshots = development["identity"]["snapshots"]
     assert set(snapshots) == set(ROLES)
-    assert all(len(read_json(item["path"])["items"]) > 0 for item in snapshots.values())
-    frozen = atomic_write_json(backend.root / "fixture-frozen.json", {"snapshots": snapshots})
+    assert all(read_json(item["path"])["offline_fixture"] is True for item in snapshots.values())
+    assert all(read_json(read_json(item["path"])["bundle"]["path"])["roles"][role]
+               for role, item in snapshots.items())
+    FailureController(backend.root / "failure-policy.json")
+    winner = {**candidate_recipe["candidate"], **development, "key": candidate_recipe["key"]}
+    state = {"recipes": {candidate_recipe["key"]: candidate_recipe},
+             "results": {candidate_recipe["key"]: development}}
+    frozen = atomic_write_json(backend.root / "fixture-frozen.json", backend.freeze(winner, state))
     backend.frozen_system = shared.binding(frozen)
     backend.frozen_snapshots[candidate_recipe["candidate"]["candidate_id"]] = snapshots
     final_recipe = {**candidate_recipe, "key": "champion", "kind": "champion", "split": "sealed_test", "paper_ids": ["sealed_test-paper"]}
+    fixed = {**final_recipe, "key": "seed-human-rule-field-paragraph-v1", "kind": "seed"}
+    baseline = {**fixed, "key": "no-memory-human-rule-field-paragraph-v1", "kind": "no_memory",
+                "memory_enabled": False}
+    # Same organization in both positive arms deliberately exercises and records
+    # identical-input pairs; their score variation cannot mean organization gain.
+    quota_path = backend._prepare_human_final_matching(
+        {item["key"]: item for item in (fixed, baseline, final_recipe)})
+    quota = read_json(quota_path)
+    assert quota["prepared_before_generation"] is True
+    assert quota["summary"]["identical_input_pairs"] == len(ROLES)
+    assert quota["summary"]["effective_nonzero_pairs"] == len(ROLES)
     return final_recipe, snapshots
 
 
@@ -38,8 +55,9 @@ def forbid_memory_build(backend, monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("Final test attempted to rebuild development Memory")
 
-    monkeypatch.setattr(backend, "_bootstrap", forbidden)
-    monkeypatch.setattr(shared, "build_memory_snapshot", forbidden)
+    from agentreview.research_v2 import human_memory
+    monkeypatch.setattr(backend, "_human_build", forbidden)
+    monkeypatch.setattr(human_memory, "build_human_memory", forbidden)
 
 
 def final_client(backend, monkeypatch):

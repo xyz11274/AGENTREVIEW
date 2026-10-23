@@ -12,18 +12,33 @@ from .human_memory_runtime import _count, _sha, render_fragments
 from .io import value_sha256
 
 PROTOCOL = "human-memory-token-matching-v1"
+# Bound literal-prefix materialization work as well as callback count. This is
+# a protocol constant, never selected from an evaluation score.
+MAX_PREFIX_SEARCH_CODEPOINTS = 2097152
 
 
 def _fragments(result):
     fragments = result.get("fragments", [])
-    if not isinstance(fragments, list):
+    if not isinstance(fragments, list) or len(fragments) > 20:
         raise ValueError("Matching requires host-materialized original fragments")
     for f in fragments:
         if (not isinstance(f, dict) or not isinstance(f.get("text"), str)
                 or type(f.get("start")) is not int or type(f.get("end")) is not int
+                or f["start"] < 0 or f["end"] <= f["start"]
+                or not isinstance(f.get("source_id"), str) or not isinstance(f.get("field"), str)
+                or not f["text"].strip()
                 or f["end"]-f["start"] != len(f["text"])
                 or f.get("text_sha256") != _sha(f["text"])):
             raise ValueError("Matching fragment provenance differs from original span")
+    if sum(len(f["text"]) for f in fragments) > 262144:
+        raise ValueError("Matching input exceeds the frozen bounded codepoint envelope")
+    ranges = {}
+    for f in fragments:
+        key = (f["source_id"], f["field"])
+        for a, b in ranges.get(key, []):
+            if f["start"] < b and a < f["end"]:
+                raise ValueError("Matching input may not duplicate overlapping original spans")
+        ranges.setdefault(key, []).append((f["start"], f["end"]))
     if result.get("text") != render_fragments(fragments):
         raise ValueError("Matching input must use the deterministic host renderer")
     return copy.deepcopy(fragments)
@@ -85,12 +100,13 @@ def match_human_memory_tokens(left, right, *, render_messages, count_chat_tokens
     candidates, considered = [], []
     for fragments in original:
         length = sum(len(f["text"]) for f in fragments)
-        if length + 1 <= max_options:
+        option_limit = min(max_options, max(2, MAX_PREFIX_SEARCH_CODEPOINTS // max(1, length)))
+        if length + 1 <= option_limit:
             boundaries = list(range(length + 1))
         else:
             # The endpoints plus evenly spaced original-codepoint boundaries.
             # This deliberately makes no monotonicity assumption about BPE.
-            boundaries = sorted({i*length//(max_options-1) for i in range(max_options)})
+            boundaries = sorted({i*length//(option_limit-1) for i in range(option_limit)})
         options = {}
         for boundary in boundaries:
             selected = _prefix(fragments, boundary)
@@ -134,8 +150,11 @@ def match_human_memory_tokens(left, right, *, render_messages, count_chat_tokens
                "effective_nonzero_pair": t > 0, "zero_reason": zero_reason,
                "identical_input": render_messages(outputs[0]["text"]) == render_messages(outputs[1]["text"]),
                "memory_cap": memory_cap, "max_options": max_options,
-               "boundary_policy": "ordered-original-codepoint-prefix-uniform-bounded-v1",
+               "boundary_policy": "ordered-original-codepoint-prefix-uniform-work-bounded-v2",
+               "max_prefix_search_codepoints": MAX_PREFIX_SEARCH_CODEPOINTS,
                "options_considered": considered, "before": before, "after": after,
+               "before_fragments": copy.deepcopy(original), "after_fragments": copy.deepcopy([v["fragments"] for v in outputs]),
+               "before_text": [left["text"], right["text"]], "after_text": [v["text"] for v in outputs],
                "baseline_tokens": baseline_tokens, "baseline_messages_sha256": value_sha256(baseline),
                "model_context": model_context, "output_tokens": output_tokens}
     receipt["receipt_id"] = value_sha256(receipt)

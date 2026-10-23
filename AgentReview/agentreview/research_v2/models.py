@@ -22,6 +22,8 @@ class Paper:
     source: dict[str, Any] = field(default_factory=dict)
 
     def validate(self) -> None:
+        from .io import safe_component
+        safe_component(self.paper_id,name="Paper.paper_id")
         if not self.paper_id.strip():
             raise ValueError("Paper.paper_id is required")
         if not self.title.strip():

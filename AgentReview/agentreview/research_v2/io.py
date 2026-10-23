@@ -183,3 +183,11 @@ def write_immutable_jsonl(
         if temporary.exists():
             temporary.unlink()
     return target
+
+
+def safe_component(value: str, *, name="artifact identity") -> str:
+    """Identifiers become a single path component, never a path or shell code."""
+    if (not isinstance(value,str) or not value or len(value)>256 or value != value.strip()
+            or value in {".",".."} or "/" in value or "\\" in value or "\x00" in value):
+        raise ValueError(f"{name} must be a safe single path component")
+    return value

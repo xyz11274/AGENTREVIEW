@@ -35,7 +35,8 @@ LINEAGE_FIELDS = (
     "round", "program_sha256",
 )
 VARIANT_KINDS = {"seed", "no_memory", "coco_native", "candidate", "champion"}
-SEEDS = {"vector_search", "llm_summarizer", "experience_learner"}
+# Read-only historical labels; runtime construction registry lives in memory.py.
+SEEDS = {"human-rule-field-paragraph-v1", "vector_search", "llm_summarizer", "experience_learner"}
 ROLES = {"QUAL", "CLAR", "SIGN", "ORIG", "POL"}
 OUTPUT_NAMES = {"report.json", "papers.csv", "variants.csv", "role_diagnostics.csv", "README.md"}
 
@@ -131,7 +132,7 @@ def _lineage(variant: dict[str, Any]) -> dict[str, Any]:
     else:
         raise ValueError("variant.kind requires seed, no_memory, coco_native, candidate, or champion")
     if variant["kind"] == "seed" and variant.get("seed") not in SEEDS:
-        raise ValueError("A seed variant requires one of the three initial Memory seed identities")
+        raise ValueError("A seed variant requires a known current or historical report seed identity")
     if variant["kind"] == "no_memory" and variant.get("matched_seed") not in SEEDS:
         raise ValueError("A no_memory variant requires its matched Memory seed identity")
     return result

@@ -329,6 +329,8 @@ def generate_final_review(
     max_tokens: int = META_MAX_TOKENS,
 ) -> dict[str, Any]:
     paper_id, by_role = _load_bundle(review_paths)
+    from .io import safe_component
+    safe_component(run_id,name="run_id")
     paper = Paper.from_dict(read_json(paper_path))
     if paper.paper_id != paper_id:
         raise ValueError("Frozen Paper does not match the Specialist bundle")

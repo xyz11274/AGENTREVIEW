@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .io import atomic_write_json, file_sha256, read_json, value_sha256
+from .redact_errors import exception_diagnostic, redact_diagnostic
 
 
 FAILURE_POLICY_PROTOCOL = "research-v2-failure-policy-v1"
@@ -60,7 +61,8 @@ def failure_detail(error: Exception, *, phase: str) -> dict[str, Any]:
     from .review import SpecialistReviewPaperFailure
     from .review_preparation import ReviewPlanError
 
-    message = f"{type(error).__name__}: {error}"
+    raw_message = f"{type(error).__name__}: {error}"
+    message = exception_diagnostic(error)
     category = "shared_runtime"
     transient_names = {
         "TimeoutError", "ConnectionError", "APIConnectionError", "APITimeoutError",
@@ -73,9 +75,9 @@ def failure_detail(error: Exception, *, phase: str) -> dict[str, Any]:
         category = recorded_category
     elif "evaluation" in phase:
         category = "shared_evaluation"
-    elif isinstance(error, (FileNotFoundError, KeyError)) or "FileNotFoundError:" in message or "preflight" in phase:
+    elif isinstance(error, (FileNotFoundError, KeyError)) or "FileNotFoundError:" in raw_message or "preflight" in phase:
         category = "shared_data"
-    elif transient or any(marker in message for marker in shared_markers):
+    elif transient or any(marker in raw_message for marker in shared_markers):
         category = "shared_runtime"
     elif isinstance(error, (ReviewPlanError, SpecialistReviewPaperFailure, SandboxError)):
         category = "candidate"
@@ -89,11 +91,11 @@ def failure_detail(error: Exception, *, phase: str) -> dict[str, Any]:
         record["repair_exhausted"] = True
     reflection = getattr(error, "reflection", None)
     if reflection:
-        record["reflection"] = reflection
+        record["reflection"] = redact_diagnostic(reflection)
     record["fingerprint"] = value_sha256({"category": category, "phase": phase, "error": message})
     evaluator_record = getattr(error, "failure_record", None)
     if isinstance(evaluator_record, dict):
-        record["evaluation_failure"] = evaluator_record
+        record["evaluation_failure"] = redact_diagnostic(evaluator_record)
     return record
 
 

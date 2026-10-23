@@ -16,11 +16,13 @@ sys.path.insert(0, str(REPO / "AgentReview"))
 from agentreview.research_v2.human_sampling import (
     ACCEPTANCE, BUILD, build_planning_pool, default_sampling_policy, load_catalog,
     scan_review_features, select_provisional_samples, stratum_key,
+    normalize_planning_manifest,
 )
 from agentreview.research_v2.io import atomic_write_json, file_sha256, read_json, value_sha256
 
 
-def prepare(*, catalog, availability, inventory, raw_train, output_root, manifests=None):
+def prepare(*, catalog, availability, inventory, raw_train, output_root, manifests=None,
+            allow_planning_pool_revision=False):
     catalog, availability, inventory, raw_train = map(Path, (catalog, availability, inventory, raw_train))
     root = Path(output_root).resolve()
     availability_document = read_json(availability)
@@ -34,24 +36,33 @@ def prepare(*, catalog, availability, inventory, raw_train, output_root, manifes
                      for family in ("paired", "pilot-0930")
                      for split in ("build", "static", "rotating", "sealed_test")}
         manifests["historical-exposure"] = REPO / "data/provenance/historical-exposure.json"
+        for split in ("build", "static", "rotating"):
+            manifests[f"original/{split}"] = REPO / "data/original/manifest.json"
+        manifests["original/coco_1300"] = REPO / "data/original/coco_1300/manifest.json"
     refs = {"catalog": catalog, "availability": availability, "inventory": inventory,
             "sampling_module": REPO / "AgentReview/agentreview/research_v2/human_sampling.py",
             "launcher": Path(__file__), **{"manifest:" + k: Path(v) for k, v in manifests.items()}}
     policy = default_sampling_policy(quotas)
+    policy["planning_pool_revision_explicit"] = bool(allow_planning_pool_revision)
+    policy["protected_scope_rule"] = "Every supplied scope is evaluation-protected except exact historical-exposure and scopes ending /build"
     policy["source_bindings"] = {key: {"path": str(path.resolve()), "sha256": file_sha256(path)}
                                  for key, path in sorted(refs.items())}
     policy["expected_raw_train_sha256"] = read_json(inventory)["files"]["train.jsonl"]["sha256"]
     # This write occurs before raw feature inspection or sample ranking.
     policy_path = atomic_write_json(root / "sampling-policy.json", policy, reject_symlink=True)
-    pool = build_planning_pool(load_catalog(catalog), {key: read_json(value) for key, value in manifests.items()})
+    catalog_rows = load_catalog(catalog)
+    normalized_manifests = {key: normalize_planning_manifest(read_json(value), scope=key,
+                                                            catalog_rows=catalog_rows)
+                            for key, value in manifests.items()}
+    pool = build_planning_pool(catalog_rows, normalized_manifests)
     measured_pool = {"paper_ids": len(pool["records"]),
                      "formal_review_candidates": sum(r["formal_review_candidates"] for r in pool["records"]),
                      "known_groups": len({r["known_family_key"] for r in pool["records"]})}
     if "primary_planning_pool" in availability_document:
         expected = availability_document["primary_planning_pool"]
-        if measured_pool != {"paper_ids": expected["pending_paper_ids"],
-                              "formal_review_candidates": expected["pending_reviews"],
-                              "known_groups": expected["known_link_groups"]}:
+        if not allow_planning_pool_revision and measured_pool != {"paper_ids": expected["pending_paper_ids"],
+                                                                 "formal_review_candidates": expected["pending_reviews"],
+                                                                 "known_groups": expected["known_link_groups"]}:
             raise ValueError("Current metadata pool differs from audited availability")
     features = scan_review_features(raw_train, pool["records"], policy,
                                     expected_sha256=policy["expected_raw_train_sha256"])
@@ -61,6 +72,11 @@ def prepare(*, catalog, availability, inventory, raw_train, output_root, manifes
     result["sampling_policy"] = {"path": str(policy_path), "sha256": file_sha256(policy_path)}
     result["raw_source_path"] = str(raw_train.resolve())
     result["planning_pool"] = measured_pool
+    result["planning_pool_revision_explicit"] = bool(allow_planning_pool_revision)
+    result["protected_inventory_record_counts"] = {scope: len(doc["records"])
+                                                     for scope, doc in sorted(normalized_manifests.items())}
+    atomic_write_json(root / "known-conflict-exclusions.json", {"admitted": False,
+        "status": "known_links_only_full_family_audit_pending", "records": pool["excluded"]}, reject_symlink=True)
     result["feature_audit"] = {
         "papers_scanned": len(features["records"]),
         "papers_with_unknown_or_empty_reviews": sum(r["quarantined_review_count"] > 0 for r in features["records"].values()),
@@ -91,6 +107,8 @@ def main():
     parser.add_argument("--inventory", type=Path, default=base / "inventory.json")
     parser.add_argument("--raw-train", type=Path, default=Path("/data/xyj/shengao/OpenReview/train.jsonl"))
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--allow-planning-pool-revision", action="store_true",
+                        help="Explicitly record a new planning pool after expanding protected inventories; never admits it")
     args = parser.parse_args()
     result = prepare(**vars(args))
     print(json.dumps({"status": result["status"], "admitted": result["admitted"],

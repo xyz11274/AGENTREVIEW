@@ -1,6 +1,8 @@
 # 人工评审记忆：组织进化接口、准入与最小实验方案
 
-日期：2026-10-23。**本文件保留已定稿的设计契约；本轮已进入代码实施，新增 human 模式并进行明确标记的离线替身验证。40/125 名单仍为家族核验待完成的临时名单，真实构建和评测均未启动。** 实现、测试回执与尚缺事项见[实施记录](2026-10-23-human-review-memory-implementation.md)。原始 OpenReview 数据、旧 AI 模式、历史配置和产物保留；未启动真实模型服务、付费调用或实验。
+日期：2026-10-23。**本文件保留已定稿的设计契约；本轮已进入代码实施，新增 human 模式并进行明确标记的离线替身验证。40/125 名单仍为家族核验待完成的临时名单，真实构建和评测均未启动。** 实现、测试回执与尚缺事项见[实施记录](2026-10-23-human-review-memory-implementation.md)。原始 OpenReview 数据、历史配置和产物保留；运行代码只维护 human；未启动真实模型服务、付费调用或实验。
+
+2026-10-23 后续实施决定：取消维护旧 AI 构建模式。当前只接受显式 human 原文＋规则组织，旧模式、缺失来源及旧快照明确拒绝；历史数据、配置和结果保留。最新实现、问题闭环及真实证据缺口以[根因审计](../audits/2026-10-23-human-hardening/README.md)为准。
 
 ## 1. 定稿决定与设计范围
 
@@ -20,7 +22,7 @@
 
 允许部分索引、多角色路由、缺 Markdown 准入以及旧 experience_learner 不进入新实验，均不再列作待确认事项。剩余工作是补足证据和落实实现。
 
-当前 AI build 链路为 `_bootstrap()` 生成五角色 Review，再由候选重建角色快照；当前人类评审读取主要用于 CoCo 参考评分。新方案采用独立来源类型，不伪造成包含 `raw_model_output/model_identity/generation_config` 的 AI SpecialistReview，不把人工语料塞入当前论文正文或 S2。保留共享候选池、固定角色、Meta、原 CoCo 语义和冻结后评价流程。源码导航：[后端](../../AgentReview/agentreview/research_v2/shared_experiment.py)、[记忆](../../AgentReview/agentreview/research_v2/memory.py)、[沙箱 worker](../../AgentReview/agentreview/reviewer_runtime/sandbox_worker.py)。
+历史 AI build 链路曾为 `_bootstrap()` 生成五角色 Review，再由候选重建角色快照；当前人类评审读取主要用于 CoCo 参考评分。新方案采用独立来源类型，不伪造成包含 `raw_model_output/model_identity/generation_config` 的 AI SpecialistReview，不把人工语料塞入当前论文正文或 S2。保留共享候选池、固定角色、Meta、原 CoCo 语义和冻结后评价流程。源码导航：[后端](../../AgentReview/agentreview/research_v2/shared_experiment.py)、[记忆](../../AgentReview/agentreview/research_v2/memory.py)、[沙箱 worker](../../AgentReview/agentreview/reviewer_runtime/sandbox_worker.py)。
 
 ```mermaid
 flowchart TD
@@ -92,7 +94,7 @@ SpanPlan = {
 
 ### 3.2 新规则身份
 
-首版固定 seed 定名 `human-rule-field-paragraph-v1`，读取身份为 `human-role-reader-v1`。旧 `experience_learner` 的 AI induction 不进入 human 实验；旧 seeds、快照、协议和历史结果保留。
+首版固定 seed 定名 `human-rule-field-paragraph-v1`，读取身份为 `human-role-reader-v1`。旧 `experience_learner` 的 AI induction 不进入 human 实验；旧 seed 实现从运行代码删除；其 Git 历史、快照、协议及实验结果保留追溯。
 
 固定组织规则逐一遍历全部白名单正文，以原始字段顺序为序，按字面段落分隔；分隔符附于相邻片段，保留首尾空白。超长段按冻结的 1,024 codepoint 硬边界进一步分割，仍保留全部字符。明确的字段/标题角色词表采用固定、版本化的匹配表；strengths/weaknesses 等通用字段不强行一一映射角色，无明确匹配的片段向五角色建 view。全局区间并集必须覆盖 100% 准入正文，不能静默丢弃空白分隔符或无法分类的内容。
 

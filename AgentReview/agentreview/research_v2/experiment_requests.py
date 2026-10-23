@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from .io import atomic_write_json, read_json, value_sha256
-from .token_accounting import available_output_tokens
+from .llm import completion_output_budget, requires_fixed_output
+from .redact_errors import exception_diagnostic
 from .execution_telemetry import RequestTrace, emit
 
 
@@ -33,11 +34,20 @@ class PersistentCompletionClient:
         return self.client.count_chat_tokens(messages)
 
     def complete(self, messages, *, max_tokens, component, response_format=None):
+        strict_output = requires_fixed_output(component)
+        # Check fixed output even before a cache hit. Cached success must not
+        # bypass the current complete-request capacity contract.
+        if strict_output:
+            try:
+                completion_output_budget(self.client.count_chat_tokens(messages), max_tokens,
+                                         strict_output=True)
+            except Exception as exc:
+                raise ExperimentRequestFailure(exception_diagnostic(exc)) from exc
         identity = {"messages": messages, "max_tokens": max_tokens, "component": component,
                     "completion_contract": "complete-stop-v1",
                     "model": self.identity, "response_format": response_format,
                     "max_attempts": self.max_attempts,
-                    "output_policy": "remaining-model-context-v1"}
+                    "output_policy": "fixed-review-output-v1" if strict_output else "remaining-model-context-v1"}
         directory = self.root / value_sha256(identity)
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / "request.lock").open("a+b") as lock:
@@ -51,7 +61,8 @@ class PersistentCompletionClient:
                 if (result.get("response_sha256") != value_sha256(body)
                         or result.get("request_id") != directory.name
                         or not isinstance(result.get("raw_model_output"), str)
-                        or not result["raw_model_output"].strip()):
+                        or not result["raw_model_output"].strip()
+                        or (strict_output and result.get("effective_max_tokens") != max_tokens)):
                     raise ExperimentRequestFailure("Cached response integrity check failed")
                 return result["raw_model_output"]
             if failure_path.is_file():
@@ -71,7 +82,7 @@ class PersistentCompletionClient:
                 atomic_write_json(reserve, {"attempt": attempt, "request_id": directory.name})
                 try:
                     tokens = self.client.count_chat_tokens(messages)
-                    output = available_output_tokens(tokens, max_tokens)
+                    output = completion_output_budget(tokens, max_tokens, strict_output=strict_output)
                     with RequestTrace(directory / f'attempt-{attempt}.progress.json',
                                       request_id=directory.name, attempt=attempt, component=component,
                                       input_tokens=tokens['input_tokens'], output_budget=output):
@@ -87,7 +98,8 @@ class PersistentCompletionClient:
                     raise ValueError("Completion requires nonempty text")
                 except Exception as exc:
                     transient = transient_error(exc)
-                    error = {"type": type(exc).__name__, "message": str(exc), "transient": transient}
+                    error = {"type": type(exc).__name__,
+                             "message": exception_diagnostic(exc, include_type=False), "transient": transient}
                     if getattr(exc, "completion", None) is not None:
                         error["completion"] = exc.completion
                     error["fingerprint"] = value_sha256({"type": error["type"], "message": error["message"]})
@@ -101,7 +113,8 @@ class PersistentCompletionClient:
                         atomic_write_json(directory / f"attempt-{attempt}.retry.json", {"delay_seconds": delay})
                         emit(event='retry', stage='api_request', request_id=directory.name,
                              component=component, attempt=attempt, next_attempt=attempt + 1,
-                             delay_seconds=delay, error_type=type(exc).__name__, error=str(exc))
+                             delay_seconds=delay, error_type=type(exc).__name__,
+                             error=exception_diagnostic(exc, include_type=False))
                         from .execution_telemetry import span
                         with span('api_retry_wait', component=component, attempt=attempt):
                             time.sleep(delay)

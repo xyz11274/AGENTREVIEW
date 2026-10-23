@@ -11,6 +11,7 @@ from agentreview.research_v2.failure_policy import FailureController
 
 def protocol(attempts=2, **limits):
     return SimpleNamespace(protocol_sha256="frozen", document={
+        "memory_source": {"mode": "human"},
         "failure_policy": {"candidate_repairs": 1, "round_repairs": 10, "candidate_failures": 5, **limits},
         "evolution": {"attempts": attempts, "rotating_sample_size": 1, "random_seed": 4, "parent_temperature": 1.0}},
         records=lambda split: [{"paper_id": split + "-one"}, {"paper_id": split + "-two"}])
@@ -51,7 +52,7 @@ class Backend:
 
     def propose(self, *, parent, feedback, history, directory):
         self.proposals.append((parent["candidate_id"], feedback, str(directory)))
-        return {"seed": parent["seed"], "seed_kind": "evolved", "change": "new memory schema"}
+        return {"seed": parent["seed"], "seed_kind": "evolved", "change": "new organization rules"}
 
     def freeze(self, winner, state):
         return {"status": "complete", "candidate_id": winner["candidate_id"]}
@@ -65,14 +66,15 @@ def run(tmp_path, backend, config=None, evidence=None):
     return SharedEvolution(protocol=config or protocol(), output_root=tmp_path, backend=backend).run(repair_evidence=evidence)
 
 
-def test_shared_pool_retains_valid_low_score_children_and_scores_all_seed_controls(tmp_path):
+def test_shared_pool_retains_low_score_organizers_and_single_human_control(tmp_path):
     backend = Backend()
     result = run(tmp_path, backend)
     assert result["status"] == "complete"
-    assert len(result["pool"]) == 5
+    assert len(result["pool"]) == 3
     assert result["results"]["candidate-0001"]["static_score"] == 1
-    assert len([name for name in result["recipes"] if name.startswith("no-memory-")]) == 3
-    assert "coco-native" in result["results"]
+    assert len([name for name in result["recipes"] if name.startswith("no-memory-")]) == 1
+    assert "coco-native" not in result["results"]
+    assert "seed-human-rule-field-paragraph-v1" in result["results"]
     assert [key for key, epoch, revision in backend.calls if key.startswith("feedback-")] == ["feedback-0001-e0", "feedback-0002-e0"]
     assert len(backend.proposals) == 2
     calls = list(backend.calls)
@@ -299,3 +301,17 @@ def test_recovery_policy_commit_crash_replays_population_with_same_evidence(tmp_
     assert result["status"] == "complete" and result["recovery_applied_epoch"] == 1
     assert backend.calls == calls
     assert read_json(tmp_path / "failure-policy.json")["repair_budget"]["used"] == 1
+
+
+@pytest.mark.parametrize("mode", [None, "ai", "legacy", ""])
+def test_search_requires_explicit_human_source_and_never_dispatches(tmp_path, mode):
+    settings = protocol(attempts=0)
+    if mode is None:
+        settings.document.pop("memory_source")
+    else:
+        settings.document["memory_source"] = {"mode": mode}
+    backend = Backend()
+    with pytest.raises(ValueError, match="explicit human"):
+        run(tmp_path, backend, settings)
+    assert backend.calls == backend.proposals == []
+    assert not (tmp_path / "search.json").exists()

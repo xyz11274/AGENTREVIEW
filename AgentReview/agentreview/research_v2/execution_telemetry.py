@@ -10,6 +10,7 @@ import threading
 import time
 
 from .io import atomic_write_json
+from .redact_errors import exception_diagnostic, redact_diagnostic
 
 _REQUEST = ContextVar('api_request_trace', default=None)
 
@@ -26,8 +27,12 @@ def emit(**value):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as handle:
         fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        # Diagnostic payloads may contain SDK exception text. Successful model
+        # chunks and source text are stored elsewhere and remain verbatim.
+        safe = {key: redact_diagnostic(item) if key in {"error", "errors", "diagnostic"}
+                else item for key, item in value.items()}
         handle.write(json.dumps({"time": time.time(), "pid": os.getpid(),
-                     "thread": threading.get_ident(), **value}, ensure_ascii=False) + "\n")
+                     "thread": threading.get_ident(), **safe}, ensure_ascii=False) + "\n")
 
 
 @contextmanager
@@ -40,7 +45,7 @@ def span(stage, **tags):
     except BaseException as exc:
         emit(event="end", stage=stage, span=identity, seconds=time.monotonic()-start,
              status="interrupted" if isinstance(exc, (KeyboardInterrupt, SystemExit)) else "failed",
-             error=str(exc), **tags)
+             error=exception_diagnostic(exc, include_type=False), **tags)
         raise
     else:
         emit(event="end", stage=stage, span=identity, seconds=time.monotonic()-start,
@@ -112,12 +117,14 @@ class RequestTrace:
     def __exit__(self, kind, error, traceback):
         try:
             status = 'complete' if kind is None else ('interrupted' if issubclass(kind, (KeyboardInterrupt, SystemExit)) else 'failed')
-            details = {} if kind is None else {'error': {'type': kind.__name__, 'message': str(error)}}
+            details = {} if kind is None else {'error': {'type': kind.__name__,
+                'message': exception_diagnostic(error, include_type=False)}}
             if error is not None:
                 cause = error
                 chain = []
                 while cause is not None and len(chain) < 8:
-                    chain.append({'type': type(cause).__name__, 'message': str(cause)})
+                    chain.append({'type': type(cause).__name__,
+                                  'message': exception_diagnostic(cause, include_type=False)})
                     cause = cause.__cause__
                 details['error']['causes'] = chain
             self.update(status=status, finished_at=time.time(), **details)

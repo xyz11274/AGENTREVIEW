@@ -12,6 +12,8 @@ import threading
 import time
 from pathlib import Path
 
+from .redact_errors import exception_diagnostic
+
 from .io import atomic_write_json, read_json, value_sha256
 from .execution_telemetry import span
 
@@ -114,14 +116,14 @@ class PaperPipeline:
                 stats[kind + "_peak"] = max(stats[kind + "_peak"], stats[key])
 
         def fail(pid, exc):
-            error = {"type": type(exc).__name__, "message": str(exc), "paper_id": pid}
+            error = {"type": type(exc).__name__, "message": exception_diagnostic(exc), "paper_id": pid}
             self.cancel.set()
             with self.lock:
                 errors.append(error)
             try:
                 save(pid, phase="failed", error=error)
             except Exception as storage_exc:
-                error["failure_record_error"] = f"{type(storage_exc).__name__}: {storage_exc}"
+                error["failure_record_error"] = exception_diagnostic(storage_exc)
 
         def review_worker():
             while not self.cancel.is_set():

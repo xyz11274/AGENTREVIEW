@@ -11,7 +11,7 @@ import hashlib
 import math
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -181,6 +181,9 @@ def _validate_s2_asset(ref: dict[str, str], split: str, splits: dict[str, list[d
 
 def _validate_model(value: Any) -> dict[str, Any]:
     model = dict(_object(value, "model"))
+    from dataclasses import fields
+    if set(model) != {f.name for f in fields(ModelConfig)}:
+        raise ExperimentProtocolError("Model parameters must all be explicitly frozen, without implicit defaults")
     try:
         return ModelConfig(**model).protocol_config()
     except (TypeError, ValueError) as exc:
@@ -193,6 +196,7 @@ class FrozenExperimentProtocol:
     document: dict[str, Any]
     protocol_sha256: str
     splits: dict[str, list[dict[str, Any]]]
+    verified_corpus: Any = field(default=None, repr=False, compare=False)
 
     def records(self, split: str) -> list[dict[str, Any]]:
         _choice(split, set(SPLIT_NAMES), "split")
@@ -262,41 +266,29 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         pass
     else:
         raise ExperimentProtocolError("experiment requires shared-memory-experiment-v1 and status=frozen")
-    _text(document.get("experiment_id"), "experiment_id")
-    model = _validate_model(document.get("model"))
-    document["model"] = model
-    human_corpus = None
     memory_source = document.get("memory_source")
-    if memory_source is not None:
-        memory_source = _object(memory_source, "memory_source")
-        _choice(memory_source.get("mode"), {"human"}, "memory_source.mode")
-        memory_source["corpus"] = _reference(memory_source.get("corpus"), source.parent, "memory_source.corpus", read=True)
-        from .human_review_source import HumanSourceError, load_corpus
-        try:
-            # A test fixture opt-in is intentionally unavailable in this loader.
-            human_corpus = load_corpus(memory_source["corpus"]["path"])
-        except (HumanSourceError, OSError, KeyError, TypeError, ValueError) as exc:
-            raise ExperimentProtocolError(f"Human experiment requires a formally admitted raw train corpus: {exc}") from exc
-        memory_source["corpus_id"] = human_corpus["corpus_id"]
-    human_mode = human_corpus is not None
+    if not isinstance(memory_source, dict) or memory_source.get("mode") != "human":
+        raise ExperimentProtocolError("Formal experiments require explicit human memory_source; old/missing modes removed")
+    _text(document.get("experiment_id"), "experiment_id")
+    document["model"] = _validate_model(document.get("model"))
+    model = document["model"]
+    memory_source["corpus"] = _reference(memory_source.get("corpus"), source.parent, "memory_source.corpus", read=True)
+    from .human_review_source import HumanSourceError, load_verified_corpus
+    try:
+        human_corpus = load_verified_corpus(memory_source["corpus"]["path"])
+    except (HumanSourceError, OSError, KeyError, TypeError, ValueError) as exc:
+        raise ExperimentProtocolError(f"Human experiment requires a formally admitted raw train corpus: {exc}") from exc
+    memory_source["corpus_id"] = human_corpus["corpus_id"]
+    human_mode = True
     generation = _object(document.get("generation"), "generation")
-    _integer(generation.get("memory_build_llm_calls"), "generation.memory_build_llm_calls", 0 if human_mode else 1)
-    if "paper_context_max_chars" in generation and generation["paper_context_max_chars"] is None:
-        pass
-    else:
-        _integer(generation.get("paper_context_max_chars"), "generation.paper_context_max_chars")
-    _integer(generation.get("memory_read_llm_calls"), "generation.memory_read_llm_calls", 0 if human_mode else 1)
-    _integer(generation.get("native_num_fewshot"), "generation.native_num_fewshot", 0)
-    if generation["native_num_fewshot"] == 0:
-        pass
-    else:
-        raise ExperimentProtocolError(
-            "generation.native_num_fewshot requires 0 in the current frozen protocol; "
-            "positive counts require a partition-audited few-shot study identity inventory"
-        )
-    _choice(generation.get("memory_query_mode"), {"deterministic", "instruction"}, "generation.memory_query_mode")
-    if human_mode and (generation["memory_build_llm_calls"] != 0 or generation["memory_read_llm_calls"] != 0
-                       or generation["memory_query_mode"] != "deterministic"):
+    expected_generation = {"paper_context_max_chars", "memory_build_llm_calls", "memory_read_llm_calls", "memory_query_mode"}
+    if set(generation) != expected_generation:
+        raise ExperimentProtocolError("generation contains unsupported/unknown/removed fields or omits explicit human parameters")
+    if generation["paper_context_max_chars"] is not None:
+        raise ExperimentProtocolError("Formal human experiments cannot truncate or compress paper context")
+    if (type(generation["memory_build_llm_calls"]) is not int or generation["memory_build_llm_calls"] != 0
+            or type(generation["memory_read_llm_calls"]) is not int or generation["memory_read_llm_calls"] != 0
+            or generation["memory_query_mode"] != "deterministic"):
         raise ExperimentProtocolError("Human main experiment requires zero build/read LLM calls and deterministic fixed Query/reader")
     evolution = _object(document.get("evolution"), "evolution")
     for field, minimum in (("attempts", 0), ("rotating_sample_size", 1), ("random_seed", 0)):
@@ -306,7 +298,7 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         pass
     else:
         raise ExperimentProtocolError("evolution.parent_temperature requires a finite positive number")
-    _choice(evolution.get("mutable_scope"), {"organize"} if human_mode else {"memory"}, "evolution.mutable_scope")
+    _choice(evolution.get("mutable_scope"), {"organize"}, "evolution.mutable_scope")
     if human_mode:
         _choice(evolution.get("organize_scope"), {"single_review"}, "evolution.organize_scope")
         reader_policy = _object(memory_source.get("reader_policy"), "memory_source.reader_policy")
@@ -382,7 +374,7 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     non_memory["review_policy_program"] = _reference(non_memory.get("review_policy_program"), source.parent, "non_memory_conditions.review_policy_program", read=True)
     if "initial_memory_programs" in document:
         seeds = _object(document["initial_memory_programs"], "initial_memory_programs")
-        expected_seeds = {"human-rule-field-paragraph-v1"} if human_mode else {"vector_search", "llm_summarizer", "experience_learner"}
+        expected_seeds = {"human-rule-field-paragraph-v1"}
         if set(seeds) != expected_seeds:
             raise ExperimentProtocolError("Initial programs require exactly " + ", ".join(sorted(expected_seeds)))
         document["initial_memory_programs"] = {
@@ -540,10 +532,16 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
                 _validate_s2_asset(s2[split], split, splits)
     else:
         raise ExperimentProtocolError("frozen_s2 requires one asset per split for frozen mode, or an empty object for off mode")
-    return FrozenExperimentProtocol(source, document, value_sha256(document), splits)
+    document["token_accounting_admission"] = _reference(document.get("token_accounting_admission"), source.parent, "token_accounting_admission", read=True)
+    from .human_token_admission import validate_token_admission
+    try:
+        validate_token_admission(document["token_accounting_admission"], model)
+    except (ValueError, KeyError, OSError, TypeError) as exc:
+        raise ExperimentProtocolError(f"Formal token accounting is unverified: {exc}") from exc
+    return FrozenExperimentProtocol(source, document, value_sha256(document), splits, human_corpus)
 
 
-def pending_experiment_template() -> dict[str, Any]:
+def _pending_common_template() -> dict[str, Any]:
     """Produce a reviewable template; unresolved fields keep execution pending."""
     return {
         "protocol": EXPERIMENT_PROTOCOL,
@@ -552,7 +550,7 @@ def pending_experiment_template() -> dict[str, Any]:
         "model": {**ModelConfig().protocol_config(), "api_key_env": "ARK_API_KEY", "temperature": None, "enable_thinking": None},
         "generation": {name: None for name in (
             "paper_context_max_chars", "memory_build_llm_calls",
-            "memory_read_llm_calls", "memory_query_mode", "native_num_fewshot",
+            "memory_read_llm_calls", "memory_query_mode",
         )},
         "evolution": {
             "attempts": None, "rotating_sample_size": None, "parent_temperature": None,
@@ -577,7 +575,7 @@ def pending_experiment_template() -> dict[str, Any]:
 
 def pending_human_experiment_template() -> dict[str, Any]:
     """Non-executable human organize-only plan; no test fixture admission escape."""
-    value = pending_experiment_template()
+    value = _pending_common_template()
     value["memory_source"] = {
         "mode": "human", "corpus": {"path": None, "sha256": None}, "corpus_id": None,
         "vector_cache_root": None,
@@ -586,7 +584,7 @@ def pending_human_experiment_template() -> dict[str, Any]:
                                      "after_tokens": 128, "adjacent_tokens": 512}},
     }
     value["generation"].update(memory_build_llm_calls=0, memory_read_llm_calls=0,
-                               memory_query_mode="deterministic", native_num_fewshot=0)
+                               memory_query_mode="deterministic")
     value["evolution"].update(mutable_scope="organize", organize_scope="single_review")
     value["initial_memory_programs"] = {"human-rule-field-paragraph-v1": {"path": None, "sha256": None}}
     value["embedding"]["human_compute_identity"] = {
@@ -600,8 +598,14 @@ def pending_human_experiment_template() -> dict[str, Any]:
         "memory_cap": 2048, "max_options": 4096, "output_policy": "fixed", "output_tokens": None,
         "freeze_all_pairs_before_generation": True, "summary_enabled": False,
     }
+    value["token_accounting_admission"] = {"path": None, "sha256": None}
     value["evidence_status"] = {
         "source_admission": "pending_family_audit", "embedding_runtime": "pending_verification",
-        "offline_validation": "pending", "real_review_and_coco": "not_started",
+        "offline_fixture_validation": "separate_test_receipt", "real_40_paper_acceptance": "pending", "real_review_and_coco": "not_started",
     }
     return value
+
+
+def pending_experiment_template() -> dict[str, Any]:
+    """The sole pending configuration is explicit human, never an implicit mode."""
+    return pending_human_experiment_template()

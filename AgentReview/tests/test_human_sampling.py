@@ -8,6 +8,7 @@ import pytest
 from agentreview.research_v2.human_sampling import (
     ACCEPTANCE, BUILD, build_planning_pool, default_sampling_policy,
     scan_review_features, select_provisional_samples, stable_sample_key,
+    normalize_planning_manifest,
 )
 from agentreview.research_v2.io import file_sha256, value_sha256
 
@@ -49,6 +50,45 @@ def test_known_version_title_and_test_asset_components_are_excluded():
     assert [r["paper_id"] for r in pool["records"]] == ["safe"]
     assert {r["paper_id"] for r in pool["excluded"]} == {"version", "title", "asset"}
     assert pool["admitted"] is False
+
+
+def test_unknown_evaluation_scope_and_shared_assets_are_protected():
+    rows = [catalog_row("protected", 1), catalog_row("asset-linked", 2), catalog_row("safe", 3)]
+    pool = build_planning_pool(rows, {"new-evaluation-name-without-standard-suffix": {"records": [
+        {"paper_id": "protected", "title": "Different metadata", "version_ids": ["protected"],
+         "assets": {"paper": {"path": rows[1]["mapped_MD_path"]}}}]}})
+    assert [row["paper_id"] for row in pool["records"]] == ["safe"]
+    assert {row["paper_id"] for row in pool["excluded"]} == {"protected", "asset-linked"}
+
+
+def test_shared_scoring_reference_file_is_not_a_paper_family_link():
+    rows = [catalog_row("candidate", 1)]
+    common = {"coco_reference": {"path": "shared-reference-database.json"}}
+    pool = build_planning_pool(rows, {
+        "other/build": {"records": [{"paper_id": "candidate", "title": "Candidate", "source_partition": "build", "assets": common}]},
+        "evaluation": {"records": [{"paper_id": "evaluation-only", "title": "Different work", "assets": common}]},
+    })
+    assert [row["paper_id"] for row in pool["records"]] == ["candidate"]
+
+
+def test_legacy_split_and_coco_identity_inventories_are_normalized_without_admission():
+    rows = [catalog_row("p", 1)]
+    old = {"splits": {"evolution_static": {"count": 1, "paper_ids": ["p"]}}}
+    normalized = normalize_planning_manifest(old, scope="original/static", catalog_rows=rows)
+    assert normalized == {"records": [{"paper_id": "p", "title": "Study p", "source_partition": "static"}]}
+    assert build_planning_pool(rows, {"original/static": normalized})["records"] == []
+    coco = normalize_planning_manifest({"records": [{"paper_id": "p", "path": "asset.json"}]},
+                                       scope="original/coco_1300", catalog_rows=rows)
+    assert coco["records"][0]["title"] == "Study p"
+    old["splits"]["evolution_static"]["count"] = 2
+    with pytest.raises(ValueError, match="count differs"):
+        normalize_planning_manifest(old, scope="original/static", catalog_rows=rows)
+
+
+def test_evaluation_inventory_cannot_be_hidden_by_naming_scope_build():
+    with pytest.raises(ValueError, match="renaming evaluation"):
+        build_planning_pool([catalog_row("p", 1)], {"fraud/build": {"records": [
+            {"paper_id": "p", "source_partition": "sealed_test"}]}})
 
 
 def test_features_use_actual_value_strings_and_quarantine_unknown_fields(tmp_path):

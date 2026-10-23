@@ -107,7 +107,7 @@ class HumanOrganizationTest(unittest.TestCase):
             validate_organize_only_candidate(path)
             path.write_text(original.replace('"group": "paragraph"', '"group": "segment"'))
             validate_organize_only_candidate(path)
-            for code in (original.replace('return ""', 'return "MODIFIED READER"'),
+            for code in (original.replace('ALWAYS_ON_KNOWLEDGE = ', 'ALWAYS_ON_KNOWLEDGE = "Changed" + '),
                          original.replace('class Query:', 'class Query:\n    extra: str = ""'),
                          original.replace('self.toolkit = toolkit', 'self.toolkit = None'),
                          original + '\nopen("SENTINEL", "w").write("bad")\n',
@@ -123,15 +123,16 @@ class HumanOrganizationTest(unittest.TestCase):
         items = organize_source(source, require_bubblewrap=True, allow_offline_fixture=True)
         self.assertEqual(source["fields"], original)
         self.assertEqual(require_nonempty_memory([source], items, fixed_baseline=True)["character_coverage"], 1)
-        # Rewriting the child's input dictionary cannot rewrite the host registry.
+        # Even the isolated input projection is read-only; failure is explicit.
         code = SEED_PATH.read_text().replace('        terms = {',
             '        source.fields["value.review"] = "Changed child text"\n        terms = {')
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "program.py"
             path.write_text(code)
-            items = organize_source(source, path, require_bubblewrap=True, allow_offline_fixture=True)
-        self.assertTrue(all(item["text"] in original["value.review"] for item in items))
-        self.assertNotIn("Changed child", "".join(item["text"] for item in items))
+            from agentreview.reviewer_runtime.sandbox import SandboxError
+            with self.assertRaisesRegex(SandboxError, "mappingproxy"):
+                organize_source(source, path, require_bubblewrap=True, allow_offline_fixture=True)
+        self.assertEqual(source["fields"], original)
 
     def test_organizer_model_capability_is_denied_in_child_and_host(self):
         from agentreview.reviewer_runtime.sandbox import SandboxError
@@ -141,7 +142,7 @@ class HumanOrganizationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "program.py"
             path.write_text(code)
-            with self.assertRaisesRegex(SandboxError, "unavailable"):
+            with self.assertRaisesRegex(HumanOrganizationError, "pure-rule|nonlocal"):
                 organize_source(source, path, require_bubblewrap=True, allow_offline_fixture=True)
 
 

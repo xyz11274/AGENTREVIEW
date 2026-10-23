@@ -12,6 +12,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Dict
 
+from .redact_errors import exception_diagnostic
+
 from .io import atomic_write_json, file_sha256, read_json, value_sha256
 from .llm import CompletionClient
 from .models import Paper
@@ -188,9 +190,9 @@ def generate_native_review(
                 else:
                     raise ValueError("CoCo native completion requires nonempty assistant text")
             except Exception as exc:
-                raw = {"request_id": request["request_id"], "status": "failed", "failure": {"stage": "coco_native_generation", "category": "shared_runtime", "error_type": type(exc).__name__, "message": str(exc)}}
+                raw = {"request_id": request["request_id"], "status": "failed", "failure": {"stage": "coco_native_generation", "category": "shared_runtime", "error_type": type(exc).__name__, "message": exception_diagnostic(exc)}}
                 atomic_write_json(raw_path, raw, reject_symlink=True)
-                raise NativeReviewFailure(str(exc), failure_record=raw["failure"]) from exc
+                raise NativeReviewFailure(exception_diagnostic(exc), failure_record=raw["failure"]) from exc
             atomic_write_json(raw_path, raw, reject_symlink=True)
         if raw.get("status") == "failed":
             raise NativeReviewFailure(raw["failure"]["message"], failure_record=raw["failure"])
@@ -217,7 +219,7 @@ def generate_native_review(
     except NativeReviewFailure:
         raise
     except Exception as exc:
-        raise NativeReviewFailure(f"CoCo native source or extraction failed: {exc}") from exc
+        raise NativeReviewFailure("CoCo native source or extraction failed: " + exception_diagnostic(exc)) from exc
 
 
 __all__ = ["NativeReviewFailure", "generate_native_review", "load_native_helpers"]

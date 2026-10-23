@@ -226,20 +226,8 @@ class TaskAgent:
         self.last_parser_debug.update({"parser_success": True, "parser_result": value})
         return dataclass_type(**value)
 
-    def extract_knowledge_item(self, program, raw_text: str):
-        schema = json.dumps(dataclass_schema(program.KnowledgeItem), ensure_ascii=False)
-        prompt = f"""
-{program.INSTRUCTION_KNOWLEDGE_ITEM}
-
-Text:
-{raw_text}
-
-The KnowledgeItem must conform to this schema:
-{schema}
-
-Output ONLY a valid JSON object matching the schema fields. No explanation.
-""".strip()
-        return self._structured_completion(prompt, program.KnowledgeItem)
+    def extract_knowledge_item(self, *args, **kwargs):
+        raise ValueError("AI knowledge induction removed; human source text is filled by the host")
 
     def generate_query(self, program, question: str):
         schema = json.dumps(dataclass_schema(program.Query), ensure_ascii=False)

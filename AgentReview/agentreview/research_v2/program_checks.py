@@ -7,18 +7,8 @@ import hashlib
 from pathlib import Path
 
 DEFAULT_IMPORT_WHITELIST = {
-    "collections",
     "dataclasses",
-    "hashlib",
-    "heapq",
-    "itertools",
-    "json",
-    "math",
     "re",
-    "sqlite3",
-    "statistics",
-    "textwrap",
-    "typing",
 }
 REQUIRED_CLASSES = {"KnowledgeItem", "Query", "KnowledgeBase"}
 REQUIRED_INSTRUCTIONS = {
@@ -174,6 +164,13 @@ def static_check(code: str, import_whitelist: set[str] | None = None) -> list[st
     except SyntaxError as exc:
         return [f"AST parse failed: {exc}"]
     errors: list[str] = []
+    knowledge_base = next((node for node in tree.body
+                           if isinstance(node, ast.ClassDef) and node.name == "KnowledgeBase"), None)
+    if knowledge_base is not None:
+        methods = [node.name for node in knowledge_base.body
+                   if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        if sorted(methods) != ["__init__", "organize"]:
+            errors.append("Human-only KnowledgeBase must define exactly __init__ and organize; legacy write/read/state methods are rejected")
     class_nodes = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef)]
     classes = [node.name for node in class_nodes]
     top_level_classes = {
@@ -356,11 +353,9 @@ def static_check(code: str, import_whitelist: set[str] | None = None) -> list[st
     for node in imports:
         if any(alias.name == "*" for alias in node.names):
             errors.append("Star imports are not allowed")
-        if id(node) not in referenced_import_ids:
-            errors.append(
-                "Every import must be referenced by the Memory or S2 policy component: "
-                + ast.unparse(node)
-            )
+        # Imports are frozen to the human seed by host validation. An evolved
+        # organizer may stop using re without being allowed to delete that
+        # immutable import; an unused frozen import is not a capability grant.
         collisions = _bound_import_names(node).intersection(
             REQUIRED_CLASSES | REQUIRED_INSTRUCTIONS | {REVIEW_PLAN_FUNCTION}
         )

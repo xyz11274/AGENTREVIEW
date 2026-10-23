@@ -130,22 +130,15 @@ class HumanReviewSourceTest(unittest.TestCase):
             record = {"id": "formal", "content": {"title": "Raw human paper"},
                       "reviews": [[["Reviewer", {"scores": {}, "value": {"review": "Raw exact text."}}]]]}
             raw.write_text(json.dumps(record) + "\n")
-            evidence = root / "family.json"
-            evidence.write_text(json.dumps({"status": "complete", "paper_id": "formal", "family_id": "family"}))
-            bindings = [{"path": str(evidence), "sha256": file_sha256(evidence)}]
-            family = {"protocol": "human-family-admission-v1", "status": "passed", "test_only": False,
-                      "paper_id": "formal", "family_id": "family", "evaluation_identity_sha256": "b" * 64,
-                      "unresolved": [], "conflicts": [], "evidence": bindings}
-            source = source_from_record(record, provenance={"path": str(raw), "sha256": file_sha256(raw), "line": 1},
-                                        thread=0, message=0, family_receipt=family)
-            receipt = {"protocol": "human-corpus-admission-v1", "status": "passed", "test_only": False,
-                       "evaluation_identity_sha256": "b" * 64, "unresolved": [], "conflicts": [], "evidence": bindings,
-                       "source_ids_sha256": value_sha256([source["source_id"]])}
-            corpus = make_corpus([source], admission_receipt=receipt)
-            self.assertEqual(validate_corpus(corpus), corpus)
+            from unittest.mock import patch
+            from human_source_test_support import formal_source_corpus, evaluation_fixture_paths
+            source, corpus, raw = formal_source_corpus(root, record, evaluation_fixture_paths(root))
+            with patch("agentreview.research_v2.human_review_source.TRUSTED_RAW_TRAIN_PATH", raw):
+                self.assertEqual(validate_corpus(corpus), corpus)
             raw.write_text(raw.read_text().replace("Raw exact text.", "Changed text."))
-            with self.assertRaisesRegex(HumanSourceError, "raw train locator"):
-                validate_corpus(corpus)
+            with patch("agentreview.research_v2.human_review_source.TRUSTED_RAW_TRAIN_PATH", raw):
+                with self.assertRaisesRegex(HumanSourceError, "raw train locator"):
+                    validate_corpus(corpus)
 
     def test_pending_admission_or_missing_evidence_is_never_formal(self):
         corpus = fixture_corpus([fixture_source()])

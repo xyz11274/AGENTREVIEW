@@ -279,8 +279,13 @@ def prepare_review_invocation(
     require_bubblewrap: bool = True,
     memory_enabled: bool = True,
     memory_runtime: dict[str, Any] | None = None,
+    prepare_for_matching: bool = False,
 ) -> PreparedReviewInvocation:
     """Execute and validate one Program plan, then assemble the exact prompt."""
+    runtime = dict(memory_runtime or {})
+    required = {"model_context", "review_output_tokens", "model_config"}
+    if runtime.get("source_mode") != "human" or not required <= set(runtime):
+        raise ReviewPlanError("Human request requires explicit model, chat counter and fixed output parameters")
     intervention = normalize_s2_intervention(s2_intervention)
     available_evidence, pool_provenance, capability_available = _load_s2_capability(
         paper=paper,
@@ -410,7 +415,13 @@ def prepare_review_invocation(
         match = runtime.get("matched_read")
         if match is not None and memory_enabled:
             from .human_comparison import replay_human_comparison
-            replay = replay_human_comparison(match["record"], prepared, arm=match["arm"])
+            from .token_accounting import count_chat_tokens, text_tokenizer
+            from .config import ModelConfig
+            accounting_model = ModelConfig(**runtime["model_config"])
+            replay = replay_human_comparison(match["record"], prepared, arm=match["arm"],
+                expected_record_id=match["expected_record_id"],
+                count_chat_tokens=lambda messages: count_chat_tokens(messages, accounting_model)["input_tokens"],
+                count_text_tokens=lambda text: len(text_tokenizer().encode(text,add_special_tokens=False).ids))
             messages = replay["messages"]
             memory_result["context"] = replay["read"]["text"]
             memory_result["human_read"] = replay["read"]
@@ -422,9 +433,10 @@ def prepare_review_invocation(
         from .config import ModelConfig
         from .token_accounting import count_chat_tokens, text_tokenizer
         # Verify both the complete request and the memory block before generation.
-        if "model_context" in runtime and not runtime.get("prepare_for_matching"):
-            model = ModelConfig(**runtime["model_config"]) if runtime.get("model_config") else ModelConfig(
-                max_model_len=runtime["model_context"], max_output_tokens=runtime["review_output_tokens"])
+        if not prepare_for_matching:
+            model = ModelConfig(**runtime["model_config"])
+            if model.max_model_len != runtime["model_context"] or model.max_output_tokens != runtime["review_output_tokens"]:
+                raise ReviewPlanError("Human output/context values differ from the frozen explicit model")
             amount = count_chat_tokens(messages, model)["input_tokens"]
             if amount + runtime["review_output_tokens"] > runtime["model_context"]:
                 raise ReviewPlanError("Human request exceeds context with its frozen review output allowance")

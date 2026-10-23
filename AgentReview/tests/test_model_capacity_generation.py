@@ -1,69 +1,43 @@
-"""Exercise the paused pilot's host -> memory completion -> review boundary."""
-from agentreview.research_v2.config import ModelConfig
-from agentreview.research_v2.shared_experiment import APISharedBackend
-from agentreview.research_v2.llm import ToolkitCompletionAdapter
-from agentreview.reviewer_runtime.toolkit import MemoryToolkit
+"""Frozen human review output capacity; no silently shortened output allowance."""
+import pytest
+
+from agentreview.research_v2.human_token_matching import match_human_memory_tokens
+from agentreview.research_v2.token_accounting import available_output_tokens
+from test_human_token_matching import result, messages, chat_count
 
 
-def memory_runtime():
-    backend = APISharedBackend.__new__(APISharedBackend)
-    backend.model = ModelConfig()
-    backend.generation = {
-        "memory_query_mode": "instruction", "memory_read_llm_calls": 2,
-        "memory_build_llm_calls": 2, "memory_max_tokens": 4096,
-        "input_max_tokens": 1032192,
-    }
-    return backend.memory_runtime(), backend.model
+def test_human_matching_preserves_complete_input_and_fixed_output_budget():
+    baseline = chat_count(messages(''))
+    report = match_human_memory_tokens(result('human evidence '*30),result('other guidance '*30),
+        render_messages=messages, count_chat_tokens=chat_count, count_text_tokens=len,
+        model_context=baseline+1000+600, output_tokens=1000)
+    assert all(v['output_tokens'] == 1000 for v in report['after'])
+    assert all(v['input_tokens']+1000 <= baseline+1600 for v in report['after'])
+    assert all(m[1]['content'].endswith('\nS2') for m in (report['messages_left'],report['messages_right']))
 
 
-def test_memory_completion_can_finish_beyond_old_4096_token_ceiling():
-    runtime, model = memory_runtime()
-    calls = []
-
-    class RecordedEndpoint:
-        def complete(self, messages, *, max_tokens, component, response_format=None):
-            calls.append(max_tokens)
-            assert max_tokens >= 6000, "The 4096-token pilot failure remains reproducible"
-            return "complete summary with its final correction"
-
-    adapter = ToolkitCompletionAdapter(RecordedEndpoint(), runtime["max_tokens"], "memory_summarizer")
-    assert adapter.llm_completion([{"role": "user", "content": "summarize retrieved experiences"}]).endswith("correction")
-    assert calls == [model.max_output_tokens]
+def test_human_empty_prompt_exhaustion_rejected_before_any_generation():
+    baseline = chat_count(messages(''))
+    with pytest.raises(ValueError, match='preserve frozen output'):
+        match_human_memory_tokens(result('evidence'),result('guidance'), render_messages=messages,
+            count_chat_tokens=chat_count,count_text_tokens=len,
+            model_context=baseline+999,output_tokens=1000)
 
 
-def test_complete_memory_above_4096_reaches_review_context():
-    runtime, model = memory_runtime()
-    toolkit = MemoryToolkit(memory_token_counter=lambda text: len(text.split()),
-                            memory_context_tokens=runtime["context_max_tokens"])
-    context = "evidence " * 5000 + "FINAL_CORRECTION"
-    toolkit.validate_memory_context(context)
-    assert toolkit.select_memory_entries([context]) == [context]
-    assert runtime["context_max_tokens"] < model.max_model_len
-    assert runtime["context_max_tokens"] > model.max_output_tokens
+def test_generic_capacity_utility_does_not_trim_any_input():
+    # Generic capacity arithmetic remains useful outside the frozen human
+    # specialist dispatch. It is not permission to lower human output quotas.
+    assert available_output_tokens({'input_tokens':95,'max_model_len':100},20) == 5
+    assert available_output_tokens({'input_tokens':70,'max_model_len':100},20) == 20
 
 
-def test_long_input_uses_remaining_context_and_records_actual_output_allowance(tmp_path):
-    from agentreview.research_v2.experiment_requests import PersistentCompletionClient
-    from agentreview.research_v2.io import read_json
-
-    class Endpoint:
-        def count_chat_tokens(self, messages):
-            return {"input_tokens": 95, "max_model_len": 100}
-
-        def complete(self, messages, *, max_tokens, **kwargs):
-            assert messages[0]["content"].endswith("COMPLETE_INPUT_TAIL")
-            assert max_tokens == 5
-            return "done"
-
-    client = PersistentCompletionClient(Endpoint(), tmp_path, identity={}, max_attempts=1)
-    assert client.complete([{"role": "user", "content": "COMPLETE_INPUT_TAIL"}],
-                           max_tokens=20, component="review") == "done"
-    result = read_json(next(tmp_path.glob('*/response.json')))
-    assert result["effective_max_tokens"] == 5
+@pytest.mark.parametrize('input_tokens',[100,101])
+def test_model_context_exhaustion_stays_explicit(input_tokens):
+    with pytest.raises(ValueError, match='never truncated'):
+        available_output_tokens({'input_tokens':input_tokens,'max_model_len':100},20)
 
 
-def test_model_context_exhaustion_stays_explicit():
-    import pytest
-    from agentreview.research_v2.token_accounting import available_output_tokens
-    with pytest.raises(ValueError, match="never truncated"):
-        available_output_tokens({"input_tokens": 100, "max_model_len": 100}, 20)
+@pytest.mark.parametrize('maximum',[0,-1,True,None])
+def test_invalid_output_allowance_is_not_replaced_by_a_default(maximum):
+    with pytest.raises(ValueError, match='positive integer'):
+        available_output_tokens({'input_tokens':10,'max_model_len':100},maximum)

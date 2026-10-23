@@ -63,6 +63,8 @@ def backend_fixture(tmp_path, *, identical_program=False):
         {"status": "explicit_offline_frozen_system"}))
     backend.frozen_snapshots = snapshots
     backend.human_matched_reads = {}
+    backend.human_context_id = "explicit-offline-final-context"
+    backend._authorize_human_snapshots = lambda paths, **kwargs: None  # fixture-only trust boundary
     backend.protocol = SimpleNamespace(protocol_sha256="e"*64, records=lambda split: rows if split == "sealed_test" else [])
     backend.embedding = lambda: (encoder, {"compute_identity": encoder.human_compute_identity})
     backend._paper = lambda row: Path(row["paper"]["path"])

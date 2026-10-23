@@ -42,7 +42,7 @@ def forbidden_legacy(monkeypatch):
     monkeypatch.setattr(SandboxSession, "restore", forbidden)
     monkeypatch.setattr(SandboxSession, "read", forbidden)
     monkeypatch.setattr(MemoryToolkit, "llm_completion", forbidden)
-    monkeypatch.setattr(APISharedBackend, "_bootstrap", forbidden)
+    assert not hasattr(APISharedBackend, "_bootstrap")
     monkeypatch.setattr(APISharedBackend, "client", forbidden)
     return commands
 
@@ -103,7 +103,7 @@ def test_real_sandbox_seed_build_role_restore_host_read_and_complete_prompt(tmp_
     assert receipt["evidence_kind"] == "offline_validation"
     assert "organize" in forbidden_legacy
     artifact = read_json(paths["QUAL"])
-    assert artifact["snapshot_protocol"] == "human-role-memory-v1"
+    assert artifact["snapshot_protocol"] == "human-role-memory-v2"
     assert bundle["snapshot_id"] == receipt["snapshot_id"]
     value = retrieve(current_paper, embedding, paths["QUAL"])
     assert value["source_mode"] == "human" and value["context"]
@@ -145,7 +145,7 @@ def test_disabled_or_single_role_empty_has_no_memory_template_or_query_encoding(
 def test_fixture_needs_explicit_runtime_opt_in(tmp_path, current_paper, forbidden_legacy):
     _, _, embedding, paths = build_fixture(tmp_path)
     with pytest.raises(ValueError, match="explicit test opt-in"):
-        retrieve(current_paper, embedding, paths["QUAL"], memory_runtime={})
+        retrieve(current_paper, embedding, paths["QUAL"], memory_runtime={"source_mode":"human"})
 
 
 @pytest.mark.parametrize("change", ["role", "candidate", "outer-hash", "bundle-hash"])
@@ -180,6 +180,9 @@ def test_backend_human_build_uses_real_organizer_and_never_ai_bootstrap(tmp_path
     backend.root = tmp_path / "host"
     backend.config = {"memory_source": {"corpus": binding(corpus_path)}}
     backend.require_bubblewrap = False
+    from types import SimpleNamespace
+    backend.protocol = SimpleNamespace(verified_corpus=None)
+    backend._authorize_human_snapshots = lambda paths: None  # explicit offline-only harness
     backend.embedding = lambda: (encoder, {"compute_identity": encoder.human_compute_identity})
     # Production backend intentionally has no fixture escape hatch. This
     # explicit test wrapper still executes the complete host implementation.
@@ -231,6 +234,7 @@ def test_human_ast_violation_returns_validation_feedback_and_uses_mstar_repair(t
     backend.model = model
     backend.config = {"evolution": {}, "memory_source": {}}
     backend.human_matched_reads = {}
+    backend.human_context_id = "explicit-offline-reflection-context"
     backend.reflection_client = reflection_client
     parent = {"candidate_id": "human-parent", "program": binding(SEED_PATH),
               "program_sha256": binding(SEED_PATH)["sha256"], "seed": "human-rule-field-paragraph-v1",

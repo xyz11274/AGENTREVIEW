@@ -102,6 +102,26 @@ class ExperimentReportTests(unittest.TestCase):
             self.assertIsNone(summary["aggregate"]["absolute_scores"]["Paper."])
             self.assertEqual(summary["aggregate"]["paper_counts"]["Paper."], 0)
 
+    def test_human_report_labels_and_historical_traceability_do_not_register_old_builds(self):
+        from agentreview.research_v2.memory import SEED_NAMES, seed_program_path
+        seed = "human-rule-field-paragraph-v1"
+        scope = self.scope()
+        scope["variants"] = [
+            {"variant_id": "human-fixed", "kind": "seed", "seed": seed, "assessment": None},
+            {"variant_id": "human-no-memory", "kind": "no_memory", "matched_seed": seed, "assessment": None},
+            {"variant_id": "human-evolved", "kind": "champion", "seed": seed, "assessment": None},
+        ]
+        _, report = self.run_report([scope])
+        self.assertEqual(len(report["papers"]), 9)
+        self.assertEqual([row["kind"] for row in report["variants"]], ["seed", "no_memory", "champion"])
+        self.assertEqual(SEED_NAMES, (seed,))
+        for retired in ("vector_search", "llm_summarizer", "experience_learner"):
+            with self.assertRaisesRegex(ValueError, "removed"):
+                seed_program_path(retired)
+        scope["variants"][0]["seed"] = "unrecognized-method"
+        with self.assertRaisesRegex(ValueError, "seed|identity"):
+            self.run_report([scope], output=self.root / "unknown-report")
+
     def test_development_stage_skips_sealed_assets_before_reading_or_hashing(self):
         sealed = self.scope(partition="sealed_test")
         sealed["variants"][0]["assessment"] = {"path": "/sealed/private/assessment.json", "sha256": "0" * 64}

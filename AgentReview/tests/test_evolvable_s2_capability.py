@@ -1,358 +1,122 @@
-import tempfile
-import unittest
-from pathlib import Path
+"""Frozen human review policy retains current-paper-only S2; it cannot evolve."""
+import pytest
 
-from agentreview.research_v2.program_checks import (
-    REVIEW_PLAN_PROTOCOL,
-    program_capability_manifest,
-    static_check,
+from agentreview.research_v2.human_organization import (
+    HumanOrganizationError, SEED_PATH, validate_organize_only_candidate,
 )
-from agentreview.reviewer_runtime.sandbox import SandboxError, SandboxSession
+from agentreview.research_v2.program_checks import REVIEW_PLAN_PROTOCOL, program_capability_manifest, static_check
+from agentreview.reviewer_runtime.sandbox import SandboxError, SandboxSession, _validated_review_plan
 from agentreview.reviewer_runtime.toolkit import MemoryToolkit
 
 
-SEED_ROOT = (
-    Path(__file__).resolve().parents[1] / "agentreview" / "research_v2" / "seeds"
-)
-EVOLUTION_SEEDS = (
-    "vector_search.py",
-    "llm_summarizer.py",
-    "experience_learner.py",
-)
+def candidate(tmp_path, code):
+    path = tmp_path / 'program.py'
+    path.write_text(code)
+    return path
 
 
-class CurrentPaperS2CapabilityTest(unittest.TestCase):
-    def test_current_paper_capability_is_scoped_traced_and_single_use(self):
-        toolkit = MemoryToolkit(
-            s2_retrieval_pool={
-                "p1": [
-                    {"paperId": "s1", "title": "First"},
-                    {"paper_id": "s2", "title": "Second"},
-                ],
-                "p2": [{"paperId": "other", "title": "Other paper"}],
-            }
-        )
-        with self.assertRaisesRegex(RuntimeError, "requires paper_scope"):
-            toolkit.retrieve_current_s2()
-
-        with toolkit.paper_scope("p1::QUAL"):
-            with self.assertRaisesRegex(ValueError, "between 1 and 5"):
-                toolkit.retrieve_current_s2(limit=0)
-            selected = toolkit.retrieve_current_s2(limit=2)
-            self.assertEqual(
-                [value.get("paperId") or value.get("paper_id") for value in selected],
-                ["s1", "s2"],
-            )
-            self.assertEqual(
-                toolkit.s2_trace_snapshot(),
-                {
-                    "paper_id": "p1",
-                    "calls": [{"requested_limit": 2, "result_ids": ["s1", "s2"]}],
-                },
-            )
-            with self.assertRaisesRegex(RuntimeError, "one call per paper scope"):
-                toolkit.retrieve_current_s2(limit=1)
-
-        self.assertEqual(toolkit.s2_trace_snapshot()["paper_id"], "p1")
-        with toolkit.paper_scope("p2"):
-            self.assertEqual(
-                toolkit.retrieve_current_s2(limit=1)[0]["paperId"], "other"
-            )
-        self.assertEqual(toolkit.resource_snapshot()["s2_call_count"], 2)
-
-    def test_all_evolution_seeds_return_a_strict_autonomous_plan(self):
-        for seed_name in EVOLUTION_SEEDS:
-            with self.subTest(seed=seed_name):
-                toolkit = MemoryToolkit(
-                    s2_retrieval_pool={
-                        "p1": [
-                            {"paperId": "s1", "title": "First"},
-                            {"paperId": "s2", "title": "Second"},
-                        ]
-                    }
-                )
-                with SandboxSession(
-                    str(SEED_ROOT / seed_name),
-                    toolkit,
-                    require_bubblewrap=False,
-                ) as sandbox:
-                    program = sandbox.program_interface()
-                    query = program.Query(
-                        query_text="A robust evaluation paper",
-                        reviewer_dimension="QUAL",
-                    )
-                    with toolkit.paper_scope("p1"):
-                        plan = sandbox.plan_review(query, "frozen Memory context")
-                self.assertEqual(plan["protocol"], REVIEW_PLAN_PROTOCOL)
-                self.assertEqual(plan["s2_disposition"], "use")
-                self.assertEqual(plan["selected_s2_ids"], ["s1", "s2"])
-                self.assertEqual(
-                    set(plan["context_order"]), {"memory", "s2", "strategy"}
-                )
-                self.assertEqual(toolkit.resource_snapshot()["s2_call_count"], 1)
-                self.assertEqual(
-                    toolkit.s2_trace_snapshot()["calls"][0]["result_ids"],
-                    ["s1", "s2"],
-                )
-
-    def test_seed_records_consulted_no_use_when_pool_has_no_identified_result(self):
-        toolkit = MemoryToolkit(s2_retrieval_pool={"p1": [{"title": "No ID"}]})
-        with SandboxSession(
-            str(SEED_ROOT / "vector_search.py"),
-            toolkit,
-            require_bubblewrap=False,
-        ) as sandbox:
-            program = sandbox.program_interface()
-            query = program.Query(query_text="paper", reviewer_dimension="ORIG")
-            with toolkit.paper_scope("p1"):
-                plan = sandbox.plan_review(query, "")
-        self.assertEqual(plan["s2_disposition"], "consulted_no_use")
-        self.assertEqual(plan["selected_s2_ids"], [])
-
-    def test_sandbox_rejects_non_dict_plan(self):
-        source = """
-from dataclasses import dataclass
-
-INSTRUCTION_KNOWLEDGE_ITEM = "item"
-INSTRUCTION_QUERY = "query"
-INSTRUCTION_RESPONSE = "response"
-ALWAYS_ON_KNOWLEDGE = "always"
-
-@dataclass
-class KnowledgeItem:
-    content: str = ""
-
-@dataclass
-class Query:
-    query_text: str = ""
-
-class KnowledgeBase:
-    def __init__(self, toolkit):
-        self.toolkit = toolkit
-    def write(self, item, raw_text):
-        return None
-    def read(self, query):
-        return ""
-
-def plan_review(toolkit, query, memory_context):
-    return []
-"""
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "program.py"
-            path.write_text(source, encoding="utf-8")
-            toolkit = MemoryToolkit()
-            with SandboxSession(
-                str(path), toolkit, require_bubblewrap=False
-            ) as sandbox:
-                query = sandbox.program_interface().Query(query_text="paper")
-                with toolkit.paper_scope("p1"):
-                    with self.assertRaisesRegex(SandboxError, "must return dict"):
-                        sandbox.plan_review(query, "")
-
-    def test_review_plan_operation_exposes_only_current_s2(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        source = source.replace(
-            "evidence = toolkit.retrieve_current_s2(limit=5)",
-            'toolkit.embed(["forbidden during planning"])\n    evidence = []',
-            1,
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "program.py"
-            path.write_text(source, encoding="utf-8")
-            toolkit = MemoryToolkit()
-            with SandboxSession(
-                str(path), toolkit, require_bubblewrap=False
-            ) as sandbox:
-                query = sandbox.program_interface().Query(
-                    query_text="paper", reviewer_dimension="QUAL"
-                )
-                with toolkit.paper_scope("p1"):
-                    with toolkit.operation(
-                        "review_plan",
-                        max_llm_calls=0,
-                        allowed_capabilities={"retrieve_current_s2"},
-                    ):
-                        with self.assertRaisesRegex(
-                            SandboxError, "has no attribute 'embed'"
-                        ):
-                            sandbox.plan_review(query, "")
-
-    def test_review_plan_runtime_facade_does_not_expose_memory_state(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        source = source.replace(
-            "evidence = toolkit.retrieve_current_s2(limit=5)",
-            "alias = toolkit\n    _ = alias.db\n    evidence = []",
-            1,
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "program.py"
-            path.write_text(source, encoding="utf-8")
-            toolkit = MemoryToolkit()
-            with SandboxSession(
-                str(path), toolkit, require_bubblewrap=False
-            ) as sandbox:
-                query = sandbox.program_interface().Query(
-                    query_text="paper", reviewer_dimension="QUAL"
-                )
-                with toolkit.paper_scope("p1"):
-                    with self.assertRaisesRegex(SandboxError, "has no attribute 'db'"):
-                        sandbox.plan_review(query, "")
+def test_current_paper_capability_is_scoped_traced_and_single_use():
+    toolkit = MemoryToolkit(s2_retrieval_pool={
+        'p1': [{'paperId': 's1', 'title': 'First'}, {'paper_id': 's2', 'title': 'Second'}],
+        'p2': [{'paperId': 'other', 'title': 'Other paper'}],
+    })
+    with pytest.raises(RuntimeError, match='requires paper_scope'):
+        toolkit.retrieve_current_s2()
+    with toolkit.paper_scope('p1::QUAL'):
+        with pytest.raises(ValueError, match='between 1 and 5'):
+            toolkit.retrieve_current_s2(limit=0)
+        selected = toolkit.retrieve_current_s2(limit=2)
+        assert [value.get('paperId') or value.get('paper_id') for value in selected] == ['s1', 's2']
+        assert toolkit.s2_trace_snapshot() == {'paper_id': 'p1', 'calls': [{'requested_limit': 2, 'result_ids': ['s1', 's2']}]}
+        with pytest.raises(RuntimeError, match='one call per paper scope'):
+            toolkit.retrieve_current_s2(limit=1)
+        with pytest.raises(PermissionError, match='currently reviewed'):
+            toolkit.retrieve_s2('p2')
+    with toolkit.paper_scope('p2'):
+        assert toolkit.retrieve_current_s2(limit=1)[0]['paperId'] == 'other'
+    assert toolkit.resource_snapshot()['s2_call_count'] == 2
 
 
-class ProgramCapabilityManifestTest(unittest.TestCase):
-    def test_evolution_seeds_pass_static_check_and_have_stable_manifests(self):
-        for seed_name in EVOLUTION_SEEDS:
-            with self.subTest(seed=seed_name):
-                path = SEED_ROOT / seed_name
-                source = path.read_text(encoding="utf-8")
-                self.assertEqual(static_check(source), [])
-                self.assertEqual(
-                    program_capability_manifest(path=path),
-                    program_capability_manifest(code=source),
-                )
-
-    def test_static_check_requires_plan_and_rejects_host_only_s2_lookup(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        missing_plan = source.replace("def plan_review(", "def choose_review(", 1)
-        self.assertTrue(
-            any(
-                "exactly one top-level plan_review" in error
-                for error in static_check(missing_plan)
-            )
-        )
-        host_lookup = source.replace(
-            "toolkit.retrieve_current_s2(limit=5)",
-            'toolkit.retrieve_s2("p1", limit=5)',
-            1,
-        )
-        self.assertTrue(
-            any("host-only capability" in error for error in static_check(host_lookup))
-        )
-
-    def test_manifest_separates_policy_and_memory_ast_identities(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        baseline = program_capability_manifest(code=source)
-        policy_change = program_capability_manifest(
-            code=source.replace(
-                "seed_always_consult_top5", "seed_consult_for_novelty", 1
-            )
-        )
-        self.assertNotEqual(
-            baseline["policy_ast_sha256"], policy_change["policy_ast_sha256"]
-        )
-        self.assertEqual(
-            baseline["memory_ast_sha256"], policy_change["memory_ast_sha256"]
-        )
-        self.assertNotEqual(baseline["program_sha256"], policy_change["program_sha256"])
-
-        memory_change = program_capability_manifest(
-            code=source.replace("research_v2_vector", "research_v2_vector_v2", 1)
-        )
-        self.assertEqual(
-            baseline["policy_ast_sha256"], memory_change["policy_ast_sha256"]
-        )
-        self.assertNotEqual(
-            baseline["memory_ast_sha256"], memory_change["memory_ast_sha256"]
-        )
-
-        instruction_change = program_capability_manifest(
-            code=source.replace(
-                "Store traceable Review Experience without paper prose.",
-                "Store role-local Review Experience without paper prose.",
-                1,
-            )
-        )
-        self.assertEqual(
-            baseline["policy_ast_sha256"], instruction_change["policy_ast_sha256"]
-        )
-        self.assertNotEqual(
-            baseline["memory_ast_sha256"], instruction_change["memory_ast_sha256"]
-        )
-
-    def test_static_check_keeps_policy_component_self_contained_and_deterministic(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        helper = source.replace(
-            "def plan_review(toolkit, query, memory_context):",
-            "def policy_threshold():\n    return 2\n\n\n"
-            "def plan_review(toolkit, query, memory_context):",
-            1,
-        )
-        self.assertTrue(
-            any("helper functions" in error for error in static_check(helper))
-        )
-        nondeterministic = source.replace(
-            "from hashlib import sha256",
-            "from hashlib import sha256\nimport time",
-            1,
-        )
-        self.assertTrue(
-            any(
-                "Import is not allowed: time" in error
-                for error in static_check(nondeterministic)
-            )
-        )
-
-    def test_static_check_rejects_cross_component_symbol_dependencies(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        policy_reads_memory = source.replace(
-            "def plan_review(toolkit, query, memory_context):",
-            "def plan_review(toolkit, query, memory_context):\n    _ = KnowledgeBase",
-            1,
-        )
-        self.assertTrue(
-            any(
-                "independent from Memory classes" in error
-                for error in static_check(policy_reads_memory)
-            )
-        )
-        memory_reads_policy = source.replace(
-            "def read(self, query: Query) -> str:",
-            "def read(self, query: Query) -> str:\n        _ = plan_review",
-            1,
-        )
-        self.assertTrue(
-            any(
-                "independent from plan_review" in error
-                for error in static_check(memory_reads_policy)
-            )
-        )
-
-    def test_static_check_rejects_toolkit_and_query_aliases(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        toolkit_alias = source.replace(
-            "def plan_review(toolkit, query, memory_context):",
-            "def plan_review(toolkit, query, memory_context):\n    alias = toolkit",
-            1,
-        )
-        self.assertTrue(
-            any(
-                "direct retrieve_current_s2" in error
-                for error in static_check(toolkit_alias)
-            )
-        )
-        query_alias = source.replace(
-            "def plan_review(toolkit, query, memory_context):",
-            "def plan_review(toolkit, query, memory_context):\n    alias = query",
-            1,
-        )
-        self.assertTrue(
-            any("canonical query_text" in error for error in static_check(query_alias))
-        )
-
-    def test_static_check_rejects_untracked_import_execution(self):
-        source = (SEED_ROOT / "vector_search.py").read_text(encoding="utf-8")
-        unused_import = source.replace(
-            "from dataclasses import dataclass",
-            "from dataclasses import dataclass\nimport math",
-            1,
-        )
-        self.assertTrue(
-            any(
-                "Every import must be referenced" in error
-                for error in static_check(unused_import)
-            )
-        )
+def test_fixed_human_seed_returns_strict_frozen_plan():
+    toolkit = MemoryToolkit(s2_retrieval_pool={'p1': [{'paperId': 's1'}, {'paperId': 's2'}]})
+    with SandboxSession(str(SEED_PATH), toolkit, require_bubblewrap=True) as worker:
+        query = worker.program_interface().Query('Evaluation paper', 'QUAL')
+        with toolkit.paper_scope('p1'):
+            with toolkit.operation('review_plan', max_llm_calls=0, allowed_capabilities={'retrieve_current_s2'}):
+                plan = worker.plan_review(query, 'Historical reference data')
+    assert plan['protocol'] == REVIEW_PLAN_PROTOCOL and plan['s2_disposition'] == 'use'
+    assert plan['selected_s2_ids'] == ['s1', 's2']
+    assert set(plan['context_order']) == {'memory', 's2', 'strategy'}
+    assert toolkit.s2_trace_snapshot()['calls'][0]['result_ids'] == ['s1', 's2']
+    assert toolkit.resource_snapshot()['s2_call_count'] == 1
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_fixed_seed_records_consulted_no_use_for_unidentified_results():
+    toolkit = MemoryToolkit(s2_retrieval_pool={'p1': [{'title': 'No ID'}]})
+    with SandboxSession(str(SEED_PATH), toolkit, require_bubblewrap=True) as worker:
+        query = worker.program_interface().Query('paper', 'ORIG')
+        with toolkit.paper_scope('p1'):
+            plan = worker.plan_review(query, '')
+    assert plan['s2_disposition'] == 'consulted_no_use' and plan['selected_s2_ids'] == []
+
+
+def test_host_rejects_non_dict_plan():
+    with pytest.raises(SandboxError, match='must return a dict'):
+        _validated_review_plan([])
+
+
+@pytest.mark.parametrize('replacement', [
+    'return []',
+    'toolkit.embed(["forbidden"])\n    evidence = []',
+    'alias = toolkit\n    evidence = alias.db',
+    'evidence = toolkit.retrieve_s2("different-paper", limit=5)',
+])
+def test_policy_changes_are_rejected_before_candidate_execution(tmp_path, replacement):
+    code = SEED_PATH.read_text().replace('evidence = toolkit.retrieve_current_s2(limit=5)', replacement, 1)
+    with pytest.raises(HumanOrganizationError):
+        SandboxSession(str(candidate(tmp_path, code)), MemoryToolkit(), require_bubblewrap=True)
+
+
+def test_organizer_cannot_mutate_s2_policy_or_global_objects(tmp_path):
+    for statement in ('plan_review.cache = source.fields', 'self.toolkit.retrieve_current_s2()',
+                      'KnowledgeBase.policy = source.source_id'):
+        code = SEED_PATH.read_text().replace('        terms = {', '        ' + statement + '\n        terms = {')
+        with pytest.raises(HumanOrganizationError):
+            validate_organize_only_candidate(candidate(tmp_path, code))
+
+
+def test_human_seed_has_stable_program_and_component_manifests():
+    source = SEED_PATH.read_text()
+    assert static_check(source) == []
+    assert program_capability_manifest(path=SEED_PATH) == program_capability_manifest(code=source)
+
+
+def test_manifest_distinguishes_policy_and_organization_but_policy_is_frozen(tmp_path):
+    source = SEED_PATH.read_text()
+    baseline = program_capability_manifest(code=source)
+    code = source.replace('seed_always_consult_top5', 'different_policy', 1)
+    changed_policy = program_capability_manifest(code=code)
+    assert baseline['policy_ast_sha256'] != changed_policy['policy_ast_sha256']
+    assert baseline['memory_ast_sha256'] == changed_policy['memory_ast_sha256']
+    with pytest.raises(HumanOrganizationError, match='only KnowledgeBase.organize'):
+        validate_organize_only_candidate(candidate(tmp_path, code))
+    code = source.replace('"group": "paragraph"', '"group": "segment"', 1)
+    changed_memory = program_capability_manifest(code=code)
+    assert baseline['policy_ast_sha256'] == changed_memory['policy_ast_sha256']
+    assert baseline['memory_ast_sha256'] != changed_memory['memory_ast_sha256']
+    validate_organize_only_candidate(candidate(tmp_path, code))
+
+
+@pytest.mark.parametrize('old,new,error', [
+    ('def plan_review(', 'def choose_review(', 'exactly one top-level plan_review'),
+    ('toolkit.retrieve_current_s2(limit=5)', 'toolkit.retrieve_s2("p1", limit=5)', 'host-only capability'),
+    ('def plan_review(toolkit, query, memory_context):', 'def helper():\n    return 2\n\ndef plan_review(toolkit, query, memory_context):', 'helper functions'),
+    ('import re', 'import re\nimport time', 'Import is not allowed: time'),
+    ('def plan_review(toolkit, query, memory_context):', 'def plan_review(toolkit, query, memory_context):\n    _ = KnowledgeBase', 'independent from Memory classes'),
+    ('        terms = {', '        _ = plan_review\n        terms = {', 'independent from plan_review'),
+    ('def plan_review(toolkit, query, memory_context):', 'def plan_review(toolkit, query, memory_context):\n    alias = toolkit', 'direct retrieve_current_s2'),
+    ('def plan_review(toolkit, query, memory_context):', 'def plan_review(toolkit, query, memory_context):\n    alias = query', 'canonical query_text'),
+])
+def test_static_policy_boundaries_still_have_specific_errors(old, new, error):
+    errors = static_check(SEED_PATH.read_text().replace(old, new, 1))
+    assert any(error in message for message in errors), errors

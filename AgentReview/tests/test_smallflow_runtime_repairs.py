@@ -26,8 +26,8 @@ def test_study_report_reads_bound_telemetry_and_stage(tmp_path):
 
 
 def test_reflector_receives_actual_static_restrictions():
-    prompt = interface_spec({'build_llm_calls': 2, 'read_llm_calls': 1})
-    assert 'only top-level assigned constants' in prompt
+    prompt = interface_spec({'source_mode':'human','build_llm_calls':0,'read_llm_calls':0})
+    assert 'Only modify the body of KnowledgeBase.organize' in prompt
     assert all(name in prompt for name in FORBIDDEN_CALLS | FORBIDDEN_ATTRIBUTES)
 
 

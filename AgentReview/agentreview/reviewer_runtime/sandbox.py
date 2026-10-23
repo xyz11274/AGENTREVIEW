@@ -1,6 +1,7 @@
 """Process-level capability sandbox for executable MemoryPrograms."""
 
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -133,13 +134,19 @@ class SandboxSession:
         program_path: str,
         toolkit,
         timeout_seconds: float = 60.0,
-        memory_mb: int = 1024,
-        cpu_seconds: int = 60,
+        memory_mb: int = 256,
+        cpu_seconds: int = 10,
         require_bubblewrap: bool = True,
     ):
         self.program_path = Path(program_path).expanduser().resolve()
         self.toolkit = toolkit
-        self.timeout_seconds = max(1.0, float(timeout_seconds))
+        if not math.isfinite(float(timeout_seconds)) or not 0 < float(timeout_seconds) <= 60:
+            raise ValueError("Sandbox wall limit must be finite and at most 60 seconds")
+        if type(memory_mb) is not int or not 64 <= memory_mb <= 1024:
+            raise ValueError("Sandbox memory limit must be an integer from 64 to 1024 MiB")
+        if type(cpu_seconds) is not int or not 1 <= cpu_seconds <= 60:
+            raise ValueError("Sandbox CPU limit must be an integer from 1 to 60 seconds")
+        self.timeout_seconds = float(timeout_seconds)
         self.memory_mb = memory_mb
         self.cpu_seconds = cpu_seconds
         self.require_bubblewrap = require_bubblewrap
@@ -167,7 +174,15 @@ class SandboxSession:
         self._tempdir = tempfile.TemporaryDirectory(prefix="mstar_sandbox_")
         temp_root = Path(self._tempdir.name)
         candidate = temp_root / "program.py"
-        candidate.write_bytes(self.program_path.read_bytes())
+        with self.program_path.open("rb") as source:
+            candidate_bytes = source.read(262145)
+        if len(candidate_bytes) > 262144:
+            raise SandboxError("Human candidate exceeds finite source limit")
+        candidate.write_bytes(candidate_bytes)
+        # Validate the exact immutable copy that will execute, closing the
+        # validation/read race on a mutable candidate path.
+        from agentreview.research_v2.human_organization import validate_organize_only_candidate
+        validate_organize_only_candidate(candidate)
         worker = Path(__file__).resolve().with_name("sandbox_worker.py")
         python_executable = Path(sys.executable).resolve()
         python_root = python_executable.parents[1]
@@ -269,7 +284,7 @@ class SandboxSession:
 
         def read():
             try:
-                line_holder.append(self._process.stdout.readline())
+                line_holder.append(self._process.stdout.readline(16 * 1024 * 1024 + 1))
             except BaseException as exc:
                 error_holder.append(exc)
 
@@ -284,6 +299,9 @@ class SandboxSession:
         if error_holder:
             raise SandboxError(str(error_holder[0]))
         line = line_holder[0] if line_holder else ""
+        if len(line) > 16 * 1024 * 1024 or (line and not line.endswith("\n")):
+            self.close(force=True)
+            raise SandboxError("Sandbox wire response exceeds finite limit")
         if not line:
             stderr = ""
             if self._process.stderr is not None:
@@ -301,7 +319,10 @@ class SandboxSession:
     def _send(self, value: dict[str, Any]):
         if self._process is None or self._process.stdin is None:
             raise SandboxError("sandbox process is not available")
-        self._process.stdin.write(json.dumps(value, ensure_ascii=False) + "\n")
+        rendered = json.dumps(value, ensure_ascii=False, allow_nan=False) + "\n"
+        if len(rendered) > 16 * 1024 * 1024:
+            raise SandboxError("Sandbox command exceeds finite wire limit")
+        self._process.stdin.write(rendered)
         self._process.stdin.flush()
 
     def _handle_tool_call(self, message: dict[str, Any]):
@@ -382,15 +403,10 @@ class SandboxSession:
         return self._command("schemas")
 
     def snapshot(self) -> dict[str, Any]:
-        value = self._command("snapshot")
-        if not isinstance(value, dict):
-            raise SandboxError("MemoryProgram snapshot must be a JSON object")
-        return value
+        raise SandboxError("Legacy candidate-state snapshot is disabled; human snapshots are host-owned")
 
     def restore(self, snapshot: dict[str, Any]) -> None:
-        if not isinstance(snapshot, dict):
-            raise TypeError("MemoryProgram snapshot must be a dict")
-        self._command("restore", snapshot=snapshot)
+        raise SandboxError("Legacy candidate-state restore is disabled; human snapshots are host-owned")
 
     def program_interface(self):
         schema = self.schemas()
@@ -461,7 +477,7 @@ class SandboxSession:
         )
 
     def write(self, item, raw_text: str):
-        return self._command("write", item=_value_dict(item), raw_text=str(raw_text))
+        raise SandboxError("Legacy AI memory write is disabled; use human organize")
 
     def organize(self, source) -> list[dict[str, Any]]:
         """Return a bounded JSON span plan; the host validates every reference."""
@@ -471,10 +487,7 @@ class SandboxSession:
         return value
 
     def read(self, query) -> str:
-        value = self._command("read", query=_value_dict(query))
-        if not isinstance(value, str):
-            raise SandboxError("KnowledgeBase.read() returned a non-string")
-        return value
+        raise SandboxError("Legacy candidate read is disabled; use the host human reader")
 
     def plan_review(self, query, memory_context: str) -> dict[str, Any]:
         query_values = _value_dict(query)
