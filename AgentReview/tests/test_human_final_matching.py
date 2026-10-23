@@ -57,7 +57,8 @@ def backend_fixture(tmp_path, *, identical_program=False):
     backend.human = True
     backend.model = model
     backend.config = {"experiment_id": "explicit-offline-final-test",
-                      "memory_source": {"vector_cache_root": str(tmp_path/"vectors")}}
+                      "memory_source": {"vector_cache_root": str(tmp_path/"vectors")},
+                      "output_budgets": {"specialist": 4096, "meta": 4096, "reflection": 4096}}
     backend.require_bubblewrap = False
     backend.frozen_system = binding(atomic_write_json(tmp_path/"system.frozen.json",
         {"status": "explicit_offline_frozen_system"}))

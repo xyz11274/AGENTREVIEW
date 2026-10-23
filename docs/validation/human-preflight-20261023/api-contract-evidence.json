@@ -1,0 +1,49 @@
+{
+  "protocol": "human-preflight-api-contract-evidence-v1",
+  "checked_date": "2026-10-23",
+  "evidence_type": "official_documentation_not_live_model_receipt",
+  "sources": [
+    {
+      "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/deepseek-v4-1-flash",
+      "claim": "The documented DeepSeek-V4.1-Flash 260910 and 261017 max_tokens allowance includes both reasoning and answer tokens. A length limit may truncate thinking; the requested allowance is not a guarantee of a complete answer."
+    },
+    {
+      "url": "https://docs.volcengine.com/docs/ark/chat-api?lang=zh&redirect=1",
+      "claim": "Chat usage reports prompt_tokens and completion_tokens; completion_tokens_details.reasoning_tokens is a detail of generated usage, not an extra quantity to add a second time."
+    }
+  ],
+  "preflight_request_config": {
+    "model": "deepseek-v4.1-flash",
+    "expected_response_model": "deepseek-v4-1-flash-260910",
+    "thinking": "disabled",
+    "temperature": 0.0,
+    "max_tokens_per_request": 512,
+    "sdk_retries": 0,
+    "application_retries": 0
+  },
+  "live_observation": {
+    "attempts": 5,
+    "outcome": "HTTP 400 InvalidSubscription for all five distinct purposes",
+    "actual_response_model": null,
+    "usage": null,
+    "finish_reason": null,
+    "reasoning_usage_verified": false,
+    "token_calibration_verified": false,
+    "prompt_injection_resistance_observed": false,
+    "monetary_cost": "unknown"
+  },
+  "additional_read_only_discovery": {
+    "method": "GET",
+    "url": "https://ark.cn-beijing.volces.com/api/plan/v3/models",
+    "http_status": 404,
+    "generation_requests": 0,
+    "boundary": "No response identity or model availability can be inferred from this unsupported discovery endpoint."
+  },
+  "future_review_allowances": {
+    "specialist": 4096,
+    "meta": 8192,
+    "approved_for_preparation_only": true,
+    "sufficiency_verified": false,
+    "automatic_increase_permitted": false
+  }
+}

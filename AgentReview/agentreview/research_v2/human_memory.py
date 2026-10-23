@@ -25,8 +25,8 @@ def bound(ref):
 
 
 def token_tools():
-    from .token_accounting import text_tokenizer, tokenizer_identity
-    return (lambda text: len(text_tokenizer().encode(text, add_special_tokens=False).ids)), tokenizer_identity()
+    from .token_accounting import DeepSeekTextTokenCounter, tokenizer_identity
+    return DeepSeekTextTokenCounter(), tokenizer_identity()
 
 
 def build_human_memory(*, corpus_path, program_path, program_version, output_root,

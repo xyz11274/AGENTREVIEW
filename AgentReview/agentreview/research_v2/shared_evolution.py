@@ -113,7 +113,7 @@ class SharedEvolution:
         if recovery:
             for name in ("repair_budget", "candidate_failure_budget"):
                 budget = self.controller.value[name]
-                if name == "repair_budget" and self.controller.value.get("counting_contract") == "terminal-events-v2" and budget["used"] == budget["limit"]:
+                if name == "repair_budget" and self.controller.value.get("counting_contract") == "separate-candidate-round-repairs-v3" and budget["used"] == budget["limit"]:
                     continue
                 if budget["used"] >= budget["limit"]:
                     raise EvolutionBudgetExhausted(f"Recovery reached {name}")
@@ -304,7 +304,11 @@ class SharedEvolution:
 
     def _freeze_terminal(self):
         from .failure_policy import validate_frozen_policy
-        if self.controller.value.get("counting_contract") != "terminal-events-v2":
+        if self.controller.value.get("counting_contract") != "separate-candidate-round-repairs-v3":
+            return
+        if self.controller.value.get("pending_candidates") or not self.controller.value.get("champions"):
+            self.state["terminal_freeze_blocked"] = "shared comparison remains incomplete; no frozen winner published"
+            self.save()
             return
         validate_frozen_policy(self.controller.value)
         initial = [f"{prefix}-{seed}" for seed in self.seed_names for prefix in ("seed", "no-memory")]

@@ -22,7 +22,7 @@ from agentreview.research_v2.io import atomic_write_json, file_sha256, read_json
 
 
 def prepare(*, catalog, availability, inventory, raw_train, output_root, manifests=None,
-            allow_planning_pool_revision=False):
+            allow_planning_pool_revision=False, admission_quarantine=None):
     catalog, availability, inventory, raw_train = map(Path, (catalog, availability, inventory, raw_train))
     root = Path(output_root).resolve()
     availability_document = read_json(availability)
@@ -42,6 +42,8 @@ def prepare(*, catalog, availability, inventory, raw_train, output_root, manifes
     refs = {"catalog": catalog, "availability": availability, "inventory": inventory,
             "sampling_module": REPO / "AgentReview/agentreview/research_v2/human_sampling.py",
             "launcher": Path(__file__), **{"manifest:" + k: Path(v) for k, v in manifests.items()}}
+    if admission_quarantine is not None:
+        refs["admission_quarantine"] = Path(admission_quarantine)
     policy = default_sampling_policy(quotas)
     policy["planning_pool_revision_explicit"] = bool(allow_planning_pool_revision)
     policy["protected_scope_rule"] = "Every supplied scope is evaluation-protected except exact historical-exposure and scopes ending /build"
@@ -55,6 +57,32 @@ def prepare(*, catalog, availability, inventory, raw_train, output_root, manifes
                                                             catalog_rows=catalog_rows)
                             for key, value in manifests.items()}
     pool = build_planning_pool(catalog_rows, normalized_manifests)
+    if admission_quarantine is not None:
+        decisions = read_json(admission_quarantine)
+        if (decisions.get("protocol") != "human-source-admission-quarantine-v1"
+                or decisions.get("test_only") is not False
+                or not isinstance(decisions.get("records"), list)):
+            raise ValueError("Admission quarantine requires explicit non-test documented decisions")
+        excluded_ids = set()
+        for decision in decisions["records"]:
+            if (not isinstance(decision, dict) or decision.get("status") not in {"conflict", "unresolved"}
+                    or not isinstance(decision.get("paper_id"), str)
+                    or not isinstance(decision.get("reason"), str) or not decision["reason"].strip()
+                    or not isinstance(decision.get("evidence"), list) or not decision["evidence"]):
+                raise ValueError("Each quarantine entry requires a paper, reason and supporting evidence")
+            for binding in decision["evidence"]:
+                if set(binding) != {"path", "sha256"} or file_sha256(binding["path"]) != binding["sha256"]:
+                    raise ValueError("Admission quarantine supporting bytes changed")
+            excluded_ids.add(decision["paper_id"])
+        quarantined_families = {row["known_family_key"] for row in pool["records"]
+                                if set(row["known_component_paper_ids"]) & excluded_ids}
+        retained = []
+        for row in pool["records"]:
+            if row["known_family_key"] in quarantined_families:
+                pool["excluded"].append({"paper_id": row["paper_id"], "reasons": ["documented_source_admission_quarantine"]})
+            else:
+                retained.append(row)
+        pool["records"] = retained
     measured_pool = {"paper_ids": len(pool["records"]),
                      "formal_review_candidates": sum(r["formal_review_candidates"] for r in pool["records"]),
                      "known_groups": len({r["known_family_key"] for r in pool["records"]})}
@@ -109,6 +137,8 @@ def main():
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--allow-planning-pool-revision", action="store_true",
                         help="Explicitly record a new planning pool after expanding protected inventories; never admits it")
+    parser.add_argument("--admission-quarantine", type=Path,
+                        help="Bound documented conflict/unresolved decisions; rerun the frozen selection rule, never hand-pick replacements")
     args = parser.parse_args()
     result = prepare(**vars(args))
     print(json.dumps({"status": result["status"], "admitted": result["admitted"],

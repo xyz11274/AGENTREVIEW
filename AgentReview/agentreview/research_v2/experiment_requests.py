@@ -45,6 +45,7 @@ class PersistentCompletionClient:
                 raise ExperimentRequestFailure(exception_diagnostic(exc)) from exc
         identity = {"messages": messages, "max_tokens": max_tokens, "component": component,
                     "completion_contract": "complete-stop-v1",
+                    "retry_contract": "only-transient-at-most-configured-sends-v2",
                     "model": self.identity, "response_format": response_format,
                     "max_attempts": self.max_attempts,
                     "output_policy": "fixed-review-output-v1" if strict_output else "remaining-model-context-v1"}
@@ -73,9 +74,10 @@ class PersistentCompletionClient:
                 reserve = directory / f"attempt-{attempt}.reserved.json"
                 error_path = directory / f"attempt-{attempt}.error.json"
                 if reserve.is_file():
-                    recorded = read_json(error_path) if error_path.is_file() else {"fingerprint": "interrupted", "transient": True}
+                    recorded = read_json(error_path) if error_path.is_file() else {
+                        "fingerprint": "interrupted_unknown_dispatch_outcome", "transient": False}
                     errors.append(recorded)
-                    if recorded["transient"] is False and previous is not None and previous["fingerprint"] == recorded["fingerprint"]:
+                    if recorded["transient"] is False:
                         break
                     previous = recorded
                     continue
@@ -105,8 +107,7 @@ class PersistentCompletionClient:
                     error["fingerprint"] = value_sha256({"type": error["type"], "message": error["message"]})
                     atomic_write_json(error_path, error)
                     errors.append(error)
-                    repeated = previous is not None and previous["fingerprint"] == error["fingerprint"]
-                    if transient is False and repeated:
+                    if transient is False:
                         break
                     if transient and attempt < self.max_attempts:
                         delay = retry_delay(exc, attempt)
@@ -119,6 +120,6 @@ class PersistentCompletionClient:
                         with span('api_retry_wait', component=component, attempt=attempt):
                             time.sleep(delay)
                     previous = error
-            failure = {"status": "paused", "reason": "Request exhausted its finite attempts or repeated a deterministic error", "errors": errors}
+            failure = {"status": "paused", "reason": "Request exhausted its finite attempts, failed deterministically, or has an unknown interrupted outcome", "errors": errors}
             atomic_write_json(failure_path, failure)
             raise ExperimentRequestFailure(failure["reason"])

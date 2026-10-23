@@ -2,6 +2,9 @@
 
 from pathlib import Path
 from functools import lru_cache
+from collections import OrderedDict
+import hashlib
+import threading
 
 from .io import file_sha256
 from .vendor.deepseek_v41.encoding import encode_messages
@@ -23,6 +26,58 @@ def text_tokenizer():
     path = ROOT / "tokenizer.json"
     stat = path.stat()
     return _tokenizer(str(path), TOKENIZER_SHA256, stat.st_size, stat.st_mtime_ns)
+
+
+class DeepSeekTextTokenCounter:
+    """One pinned in-memory tokenizer; exact scalar and bounded batch counting."""
+    def __init__(self):
+        self._tokenizer = text_tokenizer()
+        self._counts = OrderedDict()
+        self._count_lock = threading.RLock()
+        self.cache_limit = 131072
+
+    def _key(self, text):
+        data = text.encode("utf-8")
+        return hashlib.sha256(data).digest(), len(data)
+
+    def _remember(self, key, value):
+        self._counts[key] = value
+        self._counts.move_to_end(key)
+        while len(self._counts) > self.cache_limit:
+            self._counts.popitem(last=False)
+
+    def __call__(self, text):
+        key = self._key(text)
+        with self._count_lock:
+            if key in self._counts:
+                self._counts.move_to_end(key)
+                return self._counts[key]
+        value = len(self._tokenizer.encode(text, add_special_tokens=False).ids)
+        with self._count_lock:
+            self._remember(key, value)
+        return value
+
+    def count_batch(self, texts):
+        keys = [self._key(text) for text in texts]
+        missing, found = {}, {}
+        with self._count_lock:
+            for key, text in zip(keys, texts):
+                if key in self._counts:
+                    found[key] = self._counts[key]
+                    self._counts.move_to_end(key)
+                else:
+                    missing.setdefault(key, text)
+        pending = list(missing.items())
+        # At most 128 encodings live at once; no tokenizer truncation is set.
+        for offset in range(0, len(pending), 128):
+            batch = pending[offset:offset + 128]
+            encoded = self._tokenizer.encode_batch([text for _, text in batch], add_special_tokens=False)
+            values = [(key, len(value.ids)) for (key, _), value in zip(batch, encoded)]
+            with self._count_lock:
+                for key, count in values:
+                    found[key] = count
+                    self._remember(key, count)
+        return [found[key] for key in keys]
 
 
 @lru_cache(maxsize=1)

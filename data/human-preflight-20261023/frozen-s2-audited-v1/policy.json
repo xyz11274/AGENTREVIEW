@@ -1,0 +1,66 @@
+{
+  "acceptance_corpus": {
+    "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/human-preflight-20261023/source-admission-final-v1/acceptance-40-corpus.json",
+    "sha256": "66f9e9df9337f492fcdb2daada3d768a6c7f4d5b80f6e1e1a2b9f0785f2e3f5e"
+  },
+  "build_corpus": {
+    "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/human-preflight-20261023/source-admission-final-v1/build-125-corpus.json",
+    "sha256": "243cc957ec6770fb59598c9ce76f23147348e7498de3d35c48011c33b9bb59d5"
+  },
+  "build_corpus_id": "1ba96e9c37e94e50fc1647491e2ad6d34a0301b290f43b9ddfa9191480040373",
+  "cohort_manifests": {
+    "rotating": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/rotating/manifest.json",
+      "sha256": "116d4c11050958a3b7f1b215443cc8d9d68e748844325b13ab8cac75e1c4f063"
+    },
+    "sealed_test": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/sealed_test/manifest.json",
+      "sha256": "78657932b10102b6633ac979f2b8b6c4d55241df711f02411625503c41284c60"
+    },
+    "static": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/static/manifest.json",
+      "sha256": "a4bff08a8c9bc48d91ea91baaaabfb66376689e1fca477e4da92dc3329f8b971"
+    }
+  },
+  "cross_partition_rule": "Reject ID/external-ID/title matches to any actual evaluation paper or known version, including the target; also reject all human build/acceptance paper-family identity/title keys. Never replace missing query records with empty retrieval.",
+  "deriver": {
+    "path": "/data/xyj/shengao/AgentReview_0930/deployment/prepare_human_preflight_s2.py",
+    "sha256": "0aa3ae3816360540aff3c5099b09ff28c77a0b5c2399cd645383ac00b4c14421"
+  },
+  "field_allowlist": [
+    "abstract",
+    "authors",
+    "externalIds",
+    "openAccessPdf",
+    "paperId",
+    "publicationDate",
+    "title",
+    "url",
+    "venue",
+    "year"
+  ],
+  "live_retrieval_calls": 0,
+  "metadata_declaration_basis": "Strict published-paper API field and nested-type whitelist; builder/target/query/record/result identities checked against original frozen bytes. No review/note/body/score field accepted. Not a new live API provenance assertion.",
+  "protocol": "human-preflight-frozen-s2-policy-v1",
+  "s2_mode": "frozen",
+  "source_bindings": {
+    "development": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/frozen_s2_external_development_v1.jsonl",
+      "sha256": "231430ed3ce7cff9d53bc5c962df7062b25807fcc79bc483e7fad720849ad8cc"
+    },
+    "final": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/frozen_s2_coco1300_v1.jsonl",
+      "sha256": "9d5eb43166d9f8b9b34fcc5dcf9382b54e40adb006d8e8aa227ad6befe63956e"
+    }
+  },
+  "source_query_bindings": {
+    "development": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/s2_title_queries.jsonl",
+      "sha256": "4c62e392668f3a828f67039dcfc33ae083bddbb20f7eef63d6089c03cb1fe4d0"
+    },
+    "final": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/coco_1300/s2_title_queries.jsonl",
+      "sha256": "a9a9f37224f0d83e8e6ff89cd98a9d1d73551b752600d70dc7d1b69746ef3cd7"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "build_corpus": {
+    "path": "/data/xyj/shengao/AgentReview_0930/docs/data-audits/human-preflight-20261023/source-admission-final-v1/build-125-corpus.json",
+    "sha256": "243cc957ec6770fb59598c9ce76f23147348e7498de3d35c48011c33b9bb59d5"
+  },
+  "build_corpus_id": "1ba96e9c37e94e50fc1647491e2ad6d34a0301b290f43b9ddfa9191480040373",
+  "cohort_manifests": {
+    "rotating": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/rotating/manifest.json",
+      "sha256": "116d4c11050958a3b7f1b215443cc8d9d68e748844325b13ab8cac75e1c4f063"
+    },
+    "sealed_test": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/sealed_test/manifest.json",
+      "sha256": "78657932b10102b6633ac979f2b8b6c4d55241df711f02411625503c41284c60"
+    },
+    "static": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/human-preflight-20261023/static/manifest.json",
+      "sha256": "a4bff08a8c9bc48d91ea91baaaabfb66376689e1fca477e4da92dc3329f8b971"
+    }
+  },
+  "cross_partition_rule": "Reject any retrieved evidence with ID/external-ID/title matching another frozen partition, including human build",
+  "field_allowlist": [
+    "abstract",
+    "authors",
+    "externalIds",
+    "openAccessPdf",
+    "paperId",
+    "publicationDate",
+    "title",
+    "url",
+    "venue",
+    "year"
+  ],
+  "live_retrieval_calls": 0,
+  "protocol": "human-preflight-frozen-s2-policy-v1",
+  "s2_mode": "frozen",
+  "source_bindings": {
+    "development": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/frozen_s2_external_development_v1.jsonl",
+      "sha256": "231430ed3ce7cff9d53bc5c962df7062b25807fcc79bc483e7fad720849ad8cc"
+    },
+    "final": {
+      "path": "/data/xyj/shengao/AgentReview_0930/data/original/frozen_s2_coco1300_v1.jsonl",
+      "sha256": "9d5eb43166d9f8b9b34fcc5dcf9382b54e40adb006d8e8aa227ad6befe63956e"
+    }
+  }
+}

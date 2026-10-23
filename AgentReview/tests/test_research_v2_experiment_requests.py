@@ -36,10 +36,10 @@ def test_deterministic_repetition_stops_and_resume_has_zero_calls(tmp_path):
     client = Client([ValueError("same")] * 3)
     with pytest.raises(ExperimentRequestFailure):
         invoke(wrapped(tmp_path, client))
-    assert client.calls == 2
+    assert client.calls == 1
     with pytest.raises(ExperimentRequestFailure):
         invoke(wrapped(tmp_path, client))
-    assert client.calls == 2
+    assert client.calls == 1
 
 
 def test_full_input_budget_failure_is_explicit_without_generation(tmp_path):
@@ -61,8 +61,8 @@ def test_interruption_after_repeated_error_preserves_stop_on_resume(tmp_path, mo
     monkeypatch.setattr(module, "atomic_write_json", interrupted)
     with pytest.raises(OSError):
         invoke(wrapped(tmp_path, client))
-    assert client.calls == 2
+    assert client.calls == 1
     monkeypatch.setattr(module, "atomic_write_json", original)
     with pytest.raises(ExperimentRequestFailure):
         invoke(wrapped(tmp_path, client))
-    assert client.calls == 2
+    assert client.calls == 1

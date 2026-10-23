@@ -85,6 +85,7 @@ def configure_formal_human_fixture(fixture, *, preserve_build_assets=True):
     f.config["generation"] = {"paper_context_max_chars": None, "memory_build_llm_calls": 0,
                               "memory_read_llm_calls": 0, "memory_query_mode": "deterministic"}
     f.config["evolution"].update(mutable_scope="organize", organize_scope="single_review")
+    f.config["output_budgets"] = {"specialist": f.config["model"]["max_output_tokens"], "meta": f.config["model"]["max_output_tokens"], "reflection": f.config["model"]["max_output_tokens"]}
     f.config["human_comparison"] = template["human_comparison"]
     f.config["human_comparison"]["output_tokens"] = f.config["model"]["max_output_tokens"]
     f.config["embedding"]["human_compute_identity"] = {

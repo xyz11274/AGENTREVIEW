@@ -1,6 +1,6 @@
 # AgentReview 0930
 
-当前记忆库构建仅支持**人工评审原文＋规则组织（human）**。正式入口拒绝旧 AI 构建、缺失来源模式和旧快照，历史数据与结果保留追溯。请使用 [human pending 配置](AgentReview/configs/human_memory_experiment.pending.json)，并先阅读[根因审计、离线回执与正式运行前置条件](docs/audits/2026-10-23-human-hardening/README.md)；未完成来源家族与 token 计量准入时不能正式运行。下文历史实验配置和结果链接不代表当前仍可启动旧方法。
+当前记忆库构建仅支持**人工评审原文＋规则组织（human）**。正式入口拒绝旧 AI 构建、缺失来源模式和旧快照，历史数据与结果保留追溯。最新准备版本为 [human 5/10/20 pending 配置](AgentReview/configs/human_memory_experiment.preflight-20261023.pending.json)，状态及证据见[正式来源准入与有限真实预检](docs/validation/human-preflight-20261023/README.md)。40/125 来源已准入，40 篇原文契约采用明确测试编码器；真实 embedding 仅完成 2 条功能观察，5 次生成预检均因订阅错误失败，因此仍不能正式启动。下文按日期保留的历史配置和实验结果不表示当前旧方法可启动。
 
 AgentReview 使用五个固定审稿角色、共享记忆程序和 CoCo 评分完成离线自进化实验。当前代码采用方舟 API 生成评审和反思程序，M★ 负责记忆程序进化，CoCo 负责最终评审评分。
 
@@ -34,7 +34,7 @@ flowchart TD
 | `deployment/pilot_data.py` | 可复现的数据选取、论文家族隔离和完整正文复制 |
 | `AgentReview/agentreview/research_v2/shared_evolution.py` | 父代选择、候选池、轮次、失败归因与冻结 |
 | `AgentReview/agentreview/research_v2/shared_experiment.py` | 记忆、审稿、评分与反思阶段的具体实现 |
-| `AgentReview/agentreview/research_v2/mstar_adapter.py` | 显式反思、验证、三次修复与过程记录 |
+| `AgentReview/agentreview/research_v2/mstar_adapter.py` | 显式反思、验证与过程记录；human 由候选账本独立限制修复，关闭内部隐式 compile-fix |
 | `AgentReview/agentreview/research_v2/mstar_prompts.py` | 当前宿主接口与肯定式任务说明 |
 | `AgentReview/agentreview/research_v2/program_patch.py` | 单个虚拟程序的顺序、原子差异应用 |
 | `AgentReview/agentreview/reviewer_runtime/` | 隔离沙箱、记忆工具和执行预算 |

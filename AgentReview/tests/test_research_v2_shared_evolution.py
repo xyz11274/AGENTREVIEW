@@ -107,7 +107,8 @@ def test_candidate_failure_is_bounded_and_preserves_other_population(tmp_path):
     assert "candidate-0001" not in result["pool"]
     assert len([call for call in backend.calls if call[0] == "candidate-0001"]) == 2
     policy = read_json(tmp_path / "failure-policy.json")
-    assert policy["repair_budget"]["used"] == 1
+    assert policy["repair_budget"]["used"] == 0
+    assert sum(policy["candidate_repairs"].values()) == 1
     assert policy["candidate_failure_budget"]["used"] == 1
 
 
@@ -129,20 +130,20 @@ def test_shared_fault_pauses_and_uniformly_reevaluates_candidates_and_controls(t
     assert {result["results"][key]["evaluation_epoch"] for key in result["pool"]} == {1}
 
 
-def test_round_budget_ends_without_publishing_new_winner(tmp_path):
+def test_zero_round_repair_budget_still_allows_candidate_local_repair(tmp_path):
     backend = Backend()
     backend.invalid.add("candidate-0001")
-    result = run(tmp_path, backend, protocol(round_repairs=1))
-    assert result["status"] == "ended"
+    result = run(tmp_path, backend, protocol(round_repairs=0))
+    assert result["status"] == "complete"
+    assert result["attempts"]["1"]["status"] == "candidate_failed"
     assert result["champion"] is not None
-    assert result["winner"] is None
-    assert (tmp_path / "winner.json").exists() is False
+    assert read_json(tmp_path / "failure-policy.json")["candidate_repairs"] == {"candidate-0001": 1}
 
 
 def test_recovery_budget_stops_later_model_dispatch(tmp_path):
     backend = Backend()
     backend.fail = lambda key, epoch: key == "candidate-0001" and epoch == 0
-    settings = protocol(attempts=1, round_repairs=1)
+    settings = protocol(attempts=1, round_repairs=0)
     assert run(tmp_path, backend, settings)["status"] == "paused"
     calls = list(backend.calls)
     evidence = atomic_write_json(tmp_path / "repair.json", {"cause": "endpoint", "repair": "restored", "validation": "checked"})
@@ -241,7 +242,8 @@ def test_repeated_proposal_contract_errors_consume_candidate_budget(tmp_path):
     assert result["attempts"]["1"]["status"] == "candidate_failed"
     assert len(backend.proposals) == 2
     policy = read_json(tmp_path / "failure-policy.json")
-    assert policy["repair_budget"]["used"] == 1
+    assert policy["repair_budget"]["used"] == 0
+    assert sum(policy["candidate_repairs"].values()) == 1
     assert policy["candidate_failure_budget"]["used"] == 1
     assert "candidate-0001" not in result["pool"]
 

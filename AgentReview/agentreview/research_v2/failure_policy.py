@@ -12,7 +12,7 @@ from .io import atomic_write_json, file_sha256, read_json, value_sha256
 from .redact_errors import exception_diagnostic, redact_diagnostic
 
 
-FAILURE_POLICY_PROTOCOL = "research-v2-failure-policy-v1"
+FAILURE_POLICY_PROTOCOL = "research-v2-failure-policy-v2"
 
 
 def _transaction(method):
@@ -49,10 +49,11 @@ class FailureLimits:
     def __post_init__(self) -> None:
         if self.consecutive_candidate_failures is not None and (type(self.consecutive_candidate_failures) is not int or self.consecutive_candidate_failures < 1):
             raise ValueError("Consecutive candidate failure limit requires a positive integer")
-        for value in (self.candidate_repairs, self.round_repairs, self.candidate_failures):
-            if type(value) is int and value > 0:
-                continue
-            raise ValueError("Failure budgets require positive integer limits")
+        for value in (self.candidate_repairs, self.round_repairs):
+            if type(value) is not int or value < 0:
+                raise ValueError("Repair budgets require nonnegative integer limits")
+        if type(self.candidate_failures) is not int or self.candidate_failures <= 0:
+            raise ValueError("Candidate failure budget requires a positive integer limit")
 
 
 def failure_detail(error: Exception, *, phase: str) -> dict[str, Any]:
@@ -110,7 +111,7 @@ def validate_promotion_policy(value: dict[str, Any]) -> None:
     for name in ("repair_budget", "candidate_failure_budget"):
         budget = value.get(name, {})
         used, limit = budget.get("used"), budget.get("limit")
-        inclusive = name == "repair_budget" and value.get("counting_contract") == "terminal-events-v2"
+        inclusive = name == "repair_budget" and value.get("counting_contract") == "separate-candidate-round-repairs-v3"
         if type(used) is int and type(limit) is int and 0 <= used and (used <= limit if inclusive else used < limit):
             continue
         raise EvolutionBudgetExhausted(f"Promotion requires available {name}")
@@ -122,7 +123,7 @@ def validate_promotion_policy(value: dict[str, Any]) -> None:
 
 def validate_frozen_policy(value):
     """A bounded early stop may freeze its already validated Champion, never admit a new candidate."""
-    if value.get("status") != "ended" or value.get("counting_contract") != "terminal-events-v2":
+    if value.get("status") != "ended" or value.get("counting_contract") != "separate-candidate-round-repairs-v3":
         return validate_promotion_policy(value)
     if value.get("pending_candidates") or not value.get("champions"):
         raise EvolutionPaused("Terminal freeze requires an intact validated comparison")
@@ -148,6 +149,7 @@ class FailureController:
             return
         self.value = {
             "protocol": FAILURE_POLICY_PROTOCOL,
+            "counting_contract": "separate-candidate-round-repairs-v3",
             "status": "running",
             "evaluation_epoch": 0,
             "pending_candidates": [],
@@ -159,7 +161,7 @@ class FailureController:
             "champions": {},
         }
         if limits.consecutive_candidate_failures is not None:
-            self.value.update(counting_contract="terminal-events-v2",
+            self.value.update(counting_contract="separate-candidate-round-repairs-v3",
                 consecutive_failures={"limit": limits.consecutive_candidate_failures, "used": 0})
         try:
             atomic_write_json(self.path, self.value)
@@ -177,7 +179,7 @@ class FailureController:
             raise EvolutionBudgetExhausted("Evolution round ended at its recorded budget")
         for name in ("repair_budget", "candidate_failure_budget"):
             budget = self.value[name]
-            if name == "repair_budget" and self.value.get("counting_contract") == "terminal-events-v2" and budget["used"] == budget["limit"]:
+            if name == "repair_budget" and self.value.get("counting_contract") == "separate-candidate-round-repairs-v3" and budget["used"] == budget["limit"]:
                 continue  # The tenth reserved repair may finish; an eleventh cannot start.
             if budget["used"] >= budget["limit"]:
                 self.end(name)
@@ -205,14 +207,16 @@ class FailureController:
             used = int(self.value["candidate_repairs"].get(candidate_id, 0))
             if used >= self.value["candidate_repair_limit"]:
                 return False
-        budget = self.value["repair_budget"]
-        if budget["used"] >= budget["limit"]:
-            self.end("repair_budget")
-            raise EvolutionBudgetExhausted("Evolution round repair budget is exhausted")
-        budget["used"] += 1
         if candidate_id is not None:
             self.value["candidate_repairs"][candidate_id] = used + 1
-        self.value["events"][operation_id] = {"kind": "repair", "candidate_id": candidate_id}
+        else:
+            budget = self.value["repair_budget"]
+            if budget["used"] >= budget["limit"]:
+                self.end("repair_budget")
+                raise EvolutionBudgetExhausted("Evolution round repair budget is exhausted")
+            budget["used"] += 1
+        self.value["events"][operation_id] = {"kind": "repair", "candidate_id": candidate_id,
+            "budget_scope": "candidate" if candidate_id is not None else "round"}
         self.save()
         return True
 
@@ -313,7 +317,7 @@ class FailureController:
         if self.value["status"] == "reevaluating" and expected == set(completed_candidates):
             for name in ("repair_budget", "candidate_failure_budget"):
                 budget = self.value[name]
-                if name == "repair_budget" and self.value.get("counting_contract") == "terminal-events-v2" and budget["used"] == budget["limit"]:
+                if name == "repair_budget" and self.value.get("counting_contract") == "separate-candidate-round-repairs-v3" and budget["used"] == budget["limit"]:
                     continue
                 if budget["used"] >= budget["limit"]:
                     self.end(name)

@@ -1,0 +1,56 @@
+{
+  "formal_provider_admitted": false,
+  "max_requests": 2,
+  "protocol": "human-real-embedding-preflight-budget-v1",
+  "requests": [
+    {
+      "audit": {
+        "max_actual_tokens": 193,
+        "max_length": 2048,
+        "raw_tokens": 192,
+        "terminal_token_upper_bound": 1,
+        "truncation": false
+      },
+      "input_sha256": "aca31d7dd09e331581a49fdf93376a60c7fe398f6bafaf8db99bd31e5fffc855",
+      "observed_identity_sha256": "9dd4bfdcf13cdc36d12e32cd84d9248b6532628e5216add170500044222a8048",
+      "ordinal": 1,
+      "purpose": "document",
+      "request": {
+        "dimensions": 4096,
+        "encoding_format": "float",
+        "input": [
+          "This paper proposes an alternative to Conditional Variational Auto-Encoders and Conditional MultiModal Auto-Encoders to perform inference of missing modalities in dataset with multiple modalities. The proposed approach is a Variational Auto-Encoder jointly on all the modalities  with additional KL divergence penalties between the approximate posterior given all the modalities and the approximate posterior given a subset of the modalities. The approach is named Joint Multimodal Variational Auto-Encoder.\nThe authors make a connection between this approach and the Variation of Information. It is unclear why the authors chose the JMVAE approach instead of a more elegant Variation of Information approach.\nAnother unaddressed issue is the scalability of the method. As far as I can tell (given that no code is provided and the specification of the encoder is missing), this approach requires a new encoder per subset of missing modalities. Right now this approach seems to scale since there are only two modalities.\nThe "
+        ],
+        "model": "Qwen/Qwen3-Embedding-8B"
+      },
+      "request_sha256": "19cf03f29a1df42de0daf174ad06ff6aeb4a2c6f3bcd0b289b94f139d7e6ab42",
+      "reserved_unix": 1792745838.830849,
+      "status": "reserved_counts_as_attempt"
+    },
+    {
+      "audit": {
+        "max_actual_tokens": 29,
+        "max_length": 2048,
+        "raw_tokens": 28,
+        "terminal_token_upper_bound": 1,
+        "truncation": false
+      },
+      "input_sha256": "502bf62ea9b7254af635feeb39e85e07ef663c931ea5615468685caf0b6f14db",
+      "observed_identity_sha256": "9dd4bfdcf13cdc36d12e32cd84d9248b6532628e5216add170500044222a8048",
+      "ordinal": 2,
+      "purpose": "query",
+      "request": {
+        "dimensions": 4096,
+        "encoding_format": "float",
+        "input": [
+          "Instruct: Retrieve human peer-review passages suggesting methodological checks.\nQuery: Check whether missing-modality inference and encoder scaling claims have evidence."
+        ],
+        "model": "Qwen/Qwen3-Embedding-8B"
+      },
+      "request_sha256": "02a6dbdc48e2e2f0f9b8246a479a4e120458a760faa86fc0f7f781766ab96f50",
+      "reserved_unix": 1792745839.0778215,
+      "status": "reserved_counts_as_attempt"
+    }
+  ],
+  "retries": 0
+}

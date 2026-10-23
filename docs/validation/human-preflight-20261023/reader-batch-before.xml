@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.098" timestamp="2026-10-23T17:11:31.046854+08:00" hostname="ubun"><testcase classname="AgentReview.tests.test_human_reader_batch_counting" name="test_adjacency_uses_batched_exact_counts_without_changing_span" time="0.009"><failure message="AssertionError: Every codepoint currently re-encodes via the scalar API&#10;assert 4353 &lt; 20&#10; +  where 4353 = &lt;test_human_reader_batch_counting.InstrumentedCounter object at 0x7f8af27aa540&gt;.scalar_calls">def test_adjacency_uses_batched_exact_counts_without_changing_span():
+        corpus = fixture_corpus("a" * 2048 + "ANCHOR" + "b" * 2048)
+        snapshot, embedding = build(corpus, [item(corpus, 2048, 2054)])
+        runtime = reader(snapshot, corpus, embedding)
+        counter = InstrumentedCounter()
+        runtime._count = counter
+        hit = runtime.query("offline query")[0]
+        result = runtime.expand_hit(hit["handle"])
+        assert (result["start"], result["end"]) == (1920, 2182)
+&gt;       assert counter.scalar_calls &lt; 20, "Every codepoint currently re-encodes via the scalar API"
+E       AssertionError: Every codepoint currently re-encodes via the scalar API
+E       assert 4353 &lt; 20
+E        +  where 4353 = &lt;test_human_reader_batch_counting.InstrumentedCounter object at 0x7f8af27aa540&gt;.scalar_calls
+
+AgentReview/tests/test_human_reader_batch_counting.py:27: AssertionError</failure></testcase><testcase classname="AgentReview.tests.test_human_reader_batch_counting" name="test_nonmonotonic_counter_keeps_later_legal_boundaries_and_unicode" time="0.009"><failure message="assert 0 == 4&#10; +  where 0 = &lt;test_human_reader_batch_counting.InstrumentedCounter object at 0x7f8af27e2030&gt;.batch_calls">def test_nonmonotonic_counter_keeps_later_legal_boundaries_and_unicode():
+        # A rejection at one prefix cannot justify an early stop or binary search.
+        fn = lambda text: len(text) + (200 if len(text) % 13 == 0 else 0)
+        text = "#x1F600中\n" * 100 + "ANCHOR" + "界e\u0301" * 100
+        corpus = fixture_corpus(text)
+        snapshot, embedding = build(corpus, [item(corpus, 300, 306)])
+        scalar = reader(snapshot, corpus, embedding)
+        scalar._count = fn
+        expected = scalar.expand_hit(scalar.query("q")[0]["handle"])
+        batched = reader(snapshot, corpus, embedding)
+        counter = InstrumentedCounter(fn)
+        batched._count = counter
+        actual = batched.expand_hit(batched.query("q")[0]["handle"])
+        for key in actual.keys() - {"handle"}:
+            assert actual[key] == expected[key]
+&gt;       assert counter.batch_calls == 4
+E       assert 0 == 4
+E        +  where 0 = &lt;test_human_reader_batch_counting.InstrumentedCounter object at 0x7f8af27e2030&gt;.batch_calls
+
+AgentReview/tests/test_human_reader_batch_counting.py:46: AssertionError</failure></testcase></testsuite></testsuites>

@@ -60,7 +60,8 @@ def test_three_failures_pause_then_five_total_end_with_frozen_champion(tmp_path)
     assert state["status"] == "paused_candidate"
     policy = read_json(tmp_path / "failure-policy.json")
     assert policy["candidate_failure_budget"]["used"] == 3
-    assert policy["repair_budget"]["used"] == 3
+    assert policy["repair_budget"]["used"] == 0
+    assert sum(policy["candidate_repairs"].values()) == 3
     calls = len(backend.calls)
     assert run(tmp_path, backend, config())["status"] == "paused_candidate"
     assert len(backend.calls) == calls
@@ -69,7 +70,8 @@ def test_three_failures_pause_then_five_total_end_with_frozen_champion(tmp_path)
     assert state["status"] == "ended" and state["winner"]["status"] == "complete"
     policy = read_json(tmp_path / "failure-policy.json")
     assert policy["candidate_failure_budget"]["used"] == 5
-    assert policy["repair_budget"]["used"] == 6  # five candidate repairs plus one diagnosed intervention
+    assert policy["repair_budget"]["used"] == 1  # diagnosed round intervention only
+    assert sum(policy["candidate_repairs"].values()) == 5
     assert policy["consecutive_failures"]["used"] == 2  # valid child four breaks the streak
     assert "candidate-0004" in state["pool"]
     assert all(f"candidate-{i:04d}" not in state["pool"] for i in (1,2,3,5,6))
@@ -78,10 +80,10 @@ def test_three_failures_pause_then_five_total_end_with_frozen_champion(tmp_path)
 def test_tenth_repair_can_finish_but_eleventh_is_never_reserved(tmp_path):
     c = FailureController(tmp_path / "policy.json", limits=FailureLimits(consecutive_candidate_failures=3))
     for i in range(10):
-        assert c.reserve_repair(operation_id=str(i), candidate_id=str(i))
+        assert c.reserve_repair(operation_id=str(i))
     c.require_running()
     with pytest.raises(EvolutionBudgetExhausted):
-        c.reserve_repair(operation_id="eleven", candidate_id="eleven")
+        c.reserve_repair(operation_id="eleven")
     assert read_json(c.path)["repair_budget"] == {"limit": 10, "used": 10}
 
 

@@ -232,17 +232,23 @@ def test_human_ast_violation_returns_validation_feedback_and_uses_mstar_repair(t
     backend = object.__new__(APISharedBackend)
     backend.human = True
     backend.model = model
-    backend.config = {"evolution": {}, "memory_source": {}}
+    backend.config = {"evolution": {}, "memory_source": {}, "output_budgets": {"specialist": 4096, "meta": 4096, "reflection": 4096}}
     backend.human_matched_reads = {}
     backend.human_context_id = "explicit-offline-reflection-context"
     backend.reflection_client = reflection_client
     parent = {"candidate_id": "human-parent", "program": binding(SEED_PATH),
               "program_sha256": binding(SEED_PATH)["sha256"], "seed": "human-rule-field-paragraph-v1",
               "seed_kind": "human-rule-field-paragraph-v1", "static_score": 2.0, "round": 0}
-    candidate = backend.propose(parent=parent, feedback={"contract_failure": {"error": "offline contract check"}},
-                                history={}, directory=tmp_path / "proposal")
+    from agentreview.research_v2.mstar_adapter import ReflectionFailure
+    with pytest.raises(ReflectionFailure) as failed:
+        backend.propose(parent=parent, feedback={"contract_failure": {"error": "offline contract check"}},
+                        history={}, directory=tmp_path / "proposal")
+    assert failed.value.repair_exhausted is False
+    assert len(client.prompts) == 1  # no hidden compile-fix loop inside a proposal
+    candidate = backend.propose(parent=parent, feedback={"contract_failure": {"error": str(failed.value)}},
+                                history={}, directory=tmp_path / "one-ledger-authorized-repair")
     assert len(client.prompts) == 2
     assert "only KnowledgeBase.organize" in client.prompts[1][1]["content"]
-    assert read_json(tmp_path / "proposal/mstar-trace.json")["status"] == "complete"
+    assert read_json(tmp_path / "one-ledger-authorized-repair/mstar-trace.json")["status"] == "complete"
     assert read_json(tmp_path / "proposal/mstar-trace.json")["events"][1]["error"]
     assert read_json(candidate["program"]["path"].replace("program.py", "program.source.json"))["code"]

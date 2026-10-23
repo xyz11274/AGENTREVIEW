@@ -46,7 +46,7 @@ class FailurePolicyTest(unittest.TestCase):
         controller = self.controller(candidate_repairs=1, round_repairs=3)
         self.assertTrue(controller.reserve_repair(operation_id="repair-1", candidate_id="child-1"))
         saved = read_json(self.path)
-        self.assertEqual(saved["repair_budget"], {"limit": 3, "used": 1})
+        self.assertEqual(saved["repair_budget"], {"limit": 3, "used": 0})
         self.assertEqual(saved["candidate_repairs"], {"child-1": 1})
         resumed = self.controller(candidate_repairs=5, round_repairs=100)
         self.assertTrue(resumed.reserve_repair(operation_id="repair-1", candidate_id="child-1"))
@@ -93,14 +93,13 @@ class FailurePolicyTest(unittest.TestCase):
         controller = self.controller(round_repairs=2)
         champion = {"candidate_id": "champion", "static_score": 4.0}
         controller.preserve_champion("QUAL", champion)
-        controller.reserve_repair(operation_id="repair-1", candidate_id="child-1")
-        controller.reserve_repair(operation_id="repair-2", candidate_id="child-2")
+        controller.reserve_repair(operation_id="repair-1")
+        controller.reserve_repair(operation_id="repair-2")
+        controller.require_running()
         with self.assertRaises(EvolutionBudgetExhausted):
-            controller.require_running()
-        with self.assertRaises(EvolutionBudgetExhausted):
-            self.controller().reserve_repair(operation_id="repair-3", candidate_id="child-3")
+            self.controller().reserve_repair(operation_id="repair-3")
         resumed = self.controller()
-        self.assertTrue(resumed.reserve_repair(operation_id="repair-2", candidate_id="child-2"))
+        self.assertTrue(resumed.reserve_repair(operation_id="repair-2"))
         self.assertEqual(read_json(self.path)["repair_budget"], {"used": 2, "limit": 2})
         self.assertEqual(read_json(self.path)["champions"]["QUAL"], champion)
 
@@ -238,8 +237,10 @@ class FailurePolicyTest(unittest.TestCase):
         controller.preserve_champion("QUAL", champion)
         controller.pause(operation_id="shared", detail={"category": "shared_evaluation"}, affected=["QUAL:verified"])
         controller.begin_recovery(repair_evidence_path=self.evidence())
+        controller.finish_recovery(completed_candidates=["QUAL:verified"])
+        controller.pause(operation_id="second-failure", detail={"category": "shared_evaluation"}, affected=["QUAL:verified"])
         with self.assertRaises(EvolutionBudgetExhausted):
-            controller.finish_recovery(completed_candidates=["QUAL:verified"], champions={"QUAL": {"candidate_id": "new", "static_score": 5.0}})
+            controller.begin_recovery(repair_evidence_path=self.evidence(cause="A second distinct outage"))
         self.assertEqual(read_json(self.path)["status"], "ended")
         self.assertEqual(read_json(self.path)["champions"], {"QUAL": champion})
 
@@ -249,7 +250,8 @@ class FailurePolicyTest(unittest.TestCase):
         first.reserve_repair(operation_id="repair-1", candidate_id="child-1")
         stale.reserve_repair(operation_id="repair-2", candidate_id="child-2")
         saved = read_json(self.path)
-        self.assertEqual(saved["repair_budget"]["used"], 2)
+        self.assertEqual(saved["repair_budget"]["used"], 0)
+        self.assertEqual(saved["candidate_repairs"], {"child-1": 1, "child-2": 1})
         self.assertEqual(set(saved["events"]), {"repair-1", "repair-2"})
         first.pause(operation_id="shared-failure", detail={"category": "shared_evaluation"}, affected=["QUAL:child-1"])
         with self.assertRaises(EvolutionPaused):

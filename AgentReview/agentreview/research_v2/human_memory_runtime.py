@@ -40,6 +40,16 @@ def _count(counter, text):
     return value
 
 
+def _count_batch(counter, texts):
+    """Batch exact counts without changing the finite boundary search space."""
+    batch = getattr(counter, "count_batch", None)
+    values = batch(texts) if callable(batch) else [_count(counter, text) for text in texts]
+    if (not isinstance(values, list) or len(values) != len(texts)
+            or any(type(value) is not int or value < 0 for value in values)):
+        raise ValueError("Batch token counter must return one nonnegative integer per text")
+    return values
+
+
 def _sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -692,7 +702,7 @@ class HumanMemoryReader:
                  "field": row["field"], "start": row["start"], "end": row["end"]}
                 for score, item_id, row in scored[:top_k]]
 
-    def _adjacent_count(self, proposed):
+    def _adjacent_text(self, proposed):
         chunks = []
         for (sid, field), intervals in sorted(proposed.items()):
             merged = []
@@ -703,7 +713,10 @@ class HumanMemoryReader:
                     merged.append([start, end])
             text = self._sources[sid]["fields"][field]
             chunks.extend(text[start:end] for start, end in merged)
-        return _count(self._count, "\n\n".join(chunks))
+        return "\n\n".join(chunks)
+
+    def _adjacent_count(self, proposed):
+        return _count(self._count, self._adjacent_text(proposed))
 
     def expand_hit(self, handle):
         anchor = self._get(handle, "hit")
@@ -714,18 +727,27 @@ class HumanMemoryReader:
         text = self._sources[sid]["fields"][field]
         start, end = anchor["start"], anchor["end"]
         expanded_start, expanded_end = start, end
-        # Bounded local codepoint search, with exact tokenizer verification at
-        # every accepted boundary. No assumption that characters are tokens.
+        # Preserve every boundary and its exact count, including nonmonotonic
+        # BPE cases. Batch the independent checks, never stop on first overflow
+        # or replace this search with binary search/character estimates.
         for side, limit in (("before", self.config["before_tokens"]), ("after", self.config["after_tokens"])):
             origin = start if side == "before" else end
             width = min(origin if side == "before" else len(text)-origin, 2048)
-            for step in range(1, width + 1):
-                a, b = (origin-step, origin) if side == "before" else (origin, origin+step)
-                if _count(self._count, text[a:b]) > limit:
+            candidates = [(origin-step, origin) if side == "before" else (origin, origin+step)
+                          for step in range(1, width + 1)]
+            counts = _count_batch(self._count, [text[a:b] for a, b in candidates])
+            eligible, union_texts = [], []
+            for (a, b), count in zip(candidates, counts):
+                if count > limit:
                     continue
-                proposed = copy.deepcopy(self._adjacent)
-                proposed.setdefault((sid, field), []).append((a, b))
-                if self._adjacent_count(proposed) <= self.config["adjacent_tokens"]:
+                # Only this key's list changes. Other lists remain read-only.
+                proposed = {**self._adjacent,
+                            (sid, field): [*self._adjacent.get((sid, field), []), (a, b)]}
+                eligible.append((a, b))
+                union_texts.append(self._adjacent_text(proposed))
+            union_counts = _count_batch(self._count, union_texts)
+            for (a, b), count in zip(eligible, union_counts):
+                if count <= self.config["adjacent_tokens"]:
                     if side == "before": expanded_start = a
                     else: expanded_end = b
             a, b = ((expanded_start, start) if side == "before" else (end, expanded_end))

@@ -272,6 +272,13 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     _text(document.get("experiment_id"), "experiment_id")
     document["model"] = _validate_model(document.get("model"))
     model = document["model"]
+    outputs = _object(document.get("output_budgets"), "output_budgets")
+    if set(outputs) != {"specialist", "meta", "reflection"}:
+        raise ExperimentProtocolError("output_budgets requires explicit independent specialist/meta/reflection allowances")
+    for stage, amount in outputs.items():
+        _integer(amount, "output_budgets." + stage)
+        if amount > model["max_output_tokens"]:
+            raise ExperimentProtocolError("Stage output allowance exceeds model API output capacity")
     memory_source["corpus"] = _reference(memory_source.get("corpus"), source.parent, "memory_source.corpus", read=True)
     from .human_review_source import HumanSourceError, load_verified_corpus
     try:
@@ -311,7 +318,7 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         expected_comparison = {
             "protocol": "human-final-matched-comparison-v1", "final_groups": ["N", "F_matched", "E_matched"],
             "memory_cap": 2048, "max_options": 4096, "output_policy": "fixed",
-            "output_tokens": model["max_output_tokens"],
+            "output_tokens": outputs["specialist"],
             "freeze_all_pairs_before_generation": True, "summary_enabled": False,
         }
         if value_sha256(comparison) != value_sha256(expected_comparison):
@@ -319,7 +326,7 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     _choice(evolution.get("reflection_scope"), {"scores_and_traces"}, "evolution.reflection_scope")
     failure = _object(document.get("failure_policy"), "failure_policy")
     for field in ("candidate_repairs", "round_repairs", "candidate_failures"):
-        _integer(failure.get(field), f"failure_policy.{field}")
+        _integer(failure.get(field), f"failure_policy.{field}", 1 if field == "candidate_failures" else 0)
     _integer(failure.get("request_attempts"), "failure_policy.request_attempts")
     if "consecutive_candidate_failures" in failure:
         _integer(failure["consecutive_candidate_failures"], "failure_policy.consecutive_candidate_failures")
@@ -524,14 +531,16 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     else:
         raise ExperimentProtocolError("evolution.rotating_sample_size exceeds the frozen rotating pool")
     s2 = _object(non_memory.get("frozen_s2"), "non_memory_conditions.frozen_s2")
-    expected_s2 = set(SPLIT_NAMES) if non_memory["s2_mode"] == "frozen" else set()
+    # Human build organizes raw Reviews and never reads source-paper S2.
+    # Requiring a fabricated build retrieval file obscures that boundary.
+    expected_s2 = {"static", "rotating", "sealed_test"} if non_memory["s2_mode"] == "frozen" else set()
     if set(s2) == expected_s2:
         for split in s2:
             s2[split] = _reference(s2[split], source.parent, f"frozen_s2.{split}", read=split != "sealed_test")
             if split != "sealed_test":
                 _validate_s2_asset(s2[split], split, splits)
     else:
-        raise ExperimentProtocolError("frozen_s2 requires one asset per split for frozen mode, or an empty object for off mode")
+        raise ExperimentProtocolError("frozen_s2 requires exactly the three evaluation split assets in frozen mode, or an empty object for off mode; human build has no S2")
     document["token_accounting_admission"] = _reference(document.get("token_accounting_admission"), source.parent, "token_accounting_admission", read=True)
     from .human_token_admission import validate_token_admission
     try:
@@ -598,6 +607,7 @@ def pending_human_experiment_template() -> dict[str, Any]:
         "memory_cap": 2048, "max_options": 4096, "output_policy": "fixed", "output_tokens": None,
         "freeze_all_pairs_before_generation": True, "summary_enabled": False,
     }
+    value["output_budgets"] = {"specialist": None, "meta": None, "reflection": None}
     value["token_accounting_admission"] = {"path": None, "sha256": None}
     value["evidence_status"] = {
         "source_admission": "pending_family_audit", "embedding_runtime": "pending_verification",

@@ -435,8 +435,10 @@ def prepare_review_invocation(
         # Verify both the complete request and the memory block before generation.
         if not prepare_for_matching:
             model = ModelConfig(**runtime["model_config"])
-            if model.max_model_len != runtime["model_context"] or model.max_output_tokens != runtime["review_output_tokens"]:
-                raise ReviewPlanError("Human output/context values differ from the frozen explicit model")
+            if (model.max_model_len != runtime["model_context"]
+                    or type(runtime["review_output_tokens"]) is not int
+                    or not 0 < runtime["review_output_tokens"] <= model.max_output_tokens):
+                raise ReviewPlanError("Human output/context values exceed the frozen explicit model capacity")
             amount = count_chat_tokens(messages, model)["input_tokens"]
             if amount + runtime["review_output_tokens"] > runtime["model_context"]:
                 raise ReviewPlanError("Human request exceeds context with its frozen review output allowance")

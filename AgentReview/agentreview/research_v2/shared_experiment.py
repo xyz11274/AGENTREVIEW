@@ -117,6 +117,12 @@ class APISharedBackend:
             from .request_admission import profile
             self.execution = profile()
 
+    def output_tokens(self, stage):
+        value = self.config["output_budgets"][stage]
+        if type(value) is not int or not 0 < value <= self.model.max_output_tokens:
+            raise ValueError("Frozen stage output allowance is missing or exceeds model capacity")
+        return value
+
     def preflight(self):
         from .development_coco import _validate_config
         # Reload and validate all development assets, using only sealed identities.
@@ -152,7 +158,8 @@ class APISharedBackend:
     @contextmanager
     def reflection_client(self, directory):
         # The upstream reflector requests high reasoning for mutation and fixes.
-        model = replace(self.model, enable_thinking=True, reasoning_effort="high")
+        model = replace(self.model, enable_thinking=True, reasoning_effort="high",
+                        max_output_tokens=self.output_tokens("reflection"))
         client = OpenAICompletionClient(model)
         try:
             yield PersistentCompletionClient(client, directory, identity=model.identity(),
@@ -191,7 +198,7 @@ class APISharedBackend:
         return {"source_mode": "human", "query_mode": "deterministic",
                 "read_llm_calls": 0, "build_llm_calls": 0,
                 "context_max_tokens": 2048, "model_context": self.model.max_model_len,
-                "review_output_tokens": self.model.max_output_tokens,
+                "review_output_tokens": self.output_tokens("specialist"),
                 "model_config": self.model.protocol_config(),
                 "matched_read": self.human_matched_reads.get(key),
                 "human_vector_cache_root": self.config["memory_source"].get("vector_cache_root"),
@@ -290,7 +297,7 @@ class APISharedBackend:
                 if path.exists():
                     record = validate_human_comparison_record(path, paper_id=paper.paper_id, role=role)
                     if (record["match"]["model_context"] != self.model.max_model_len
-                            or record["match"]["output_tokens"] != self.model.max_output_tokens):
+                            or record["match"]["output_tokens"] != self.output_tokens("specialist")):
                         raise ValueError("Human final resume changed its frozen token/output policy")
                     for arm, invocation in zip(("F", "E"), prepared):
                         replay_human_comparison(record, invocation, arm=arm, paper_id=paper.paper_id, role=role)
@@ -298,7 +305,7 @@ class APISharedBackend:
                     record = match_prepared_human_reviews(*prepared, paper_id=paper.paper_id, role=role,
                         count_chat_tokens=lambda messages: count_chat_tokens(messages, self.model)["input_tokens"],
                         count_text_tokens=counter, model_context=self.model.max_model_len,
-                        output_tokens=self.model.max_output_tokens, output_path=path)
+                        output_tokens=self.output_tokens("specialist"), output_path=path)
                 receipts.append(binding(path))
                 quota_records.append(record)
                 for arm, recipe in zip(("F", "E"), (fixed, evolved)):
@@ -325,7 +332,7 @@ class APISharedBackend:
         return atomic_write_json(self.root / "human-matched-quotas.json", {
             "protocol": "human-final-quota-table-v1", "frozen_system": self.frozen_system,
             "experiment_protocol_sha256": self.protocol.protocol_sha256,
-            "tokenizer_identity": tokenizer, "output_tokens": self.model.max_output_tokens,
+            "tokenizer_identity": tokenizer, "output_tokens": self.output_tokens("specialist"),
             "pairs": receipts, "summary": summary, "prepared_before_generation": True})
 
     def _human_build(self, candidate, *, epoch, memory_enabled):
@@ -396,13 +403,13 @@ class APISharedBackend:
                         model_identity=self.model.identity(), program_version=candidate["candidate_id"], frozen_s2_path=s2,
                         s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
                         require_bubblewrap=self.require_bubblewrap, memory_enabled=recipe["memory_enabled"],
-                        memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.model.max_output_tokens)
+                        memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.output_tokens("specialist"))
                     path = generation_dir / "reviews" / key / row["paper_id"] / f"{role}.json"
                     paper_reviews.append(path)
                     role_reviews[role].append({"paper_id": row["paper_id"], **binding(path)})
                 generate_final_review(paper_path=paper, review_paths=paper_reviews, mode=self.conditions["final_mode"],
                     run_id=key, output_root=generation_dir, completion_client=client, model_identity=self.model.identity(),
-                    max_tokens=self.model.max_output_tokens)
+                    max_tokens=self.output_tokens("meta"))
                 path = generation_dir / "final_reviews" / key / f"{row['paper_id']}.json"
                 reviews.append({"paper_id": row["paper_id"], **binding(path)})
         identity = {"experiment_protocol_sha256": self.protocol.protocol_sha256, "candidate": candidate,
@@ -439,7 +446,7 @@ class APISharedBackend:
                     model_identity=self.model.identity(), program_version=candidate["candidate_id"], frozen_s2_path=s2,
                     s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
                     require_bubblewrap=self.require_bubblewrap, memory_enabled=recipe["memory_enabled"],
-                    memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.model.max_output_tokens)
+                    memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.output_tokens("specialist"))
             return generation_dir / "reviews" / key / row["paper_id"] / f"{role}.json"
         workers = (self.execution or {}).get("role_workers", 2 if self.execution is None else 1)
         with ThreadPoolExecutor(max_workers=min(workers, len(ROLES))) as executor:
@@ -458,7 +465,7 @@ class APISharedBackend:
         with self.client(request_dir / "meta") as client:
             generate_final_review(paper_path=paper, review_paths=paths, mode=self.conditions["final_mode"],
                 run_id=key, output_root=generation_dir, completion_client=client, model_identity=self.model.identity(),
-                max_tokens=self.model.max_output_tokens)
+                max_tokens=self.output_tokens("meta"))
             path = generation_dir / "final_reviews" / key / f"{row['paper_id']}.json"
         return {"paper_id": row["paper_id"], **binding(path)}, role_reviews
 
@@ -711,8 +718,9 @@ class APISharedBackend:
                 return exception_diagnostic(exc)
             return None
         with self.reflection_client(directory / "requests") as client:
-            runner = MstarReflection(client=client, model=self.model, runtime=self.memory_runtime(),
-                                     directory=directory, validator=validate_mutation)
+            runner = MstarReflection(client=client, model=replace(self.model,
+                max_output_tokens=self.output_tokens("reflection")), runtime=self.memory_runtime(),
+                                     directory=directory, validator=validate_mutation, max_fix_attempts=0)
             code = source.read_text(encoding="utf-8")
             score = float(feedback.get("static_score", parent.get("static_score") or 0))
             iteration = int(parent.get("round", 0)) + 1
@@ -720,13 +728,21 @@ class APISharedBackend:
             from .reflection_budget import pack_reflection_feedback
             prompt, prompt_packet, budget = pack_reflection_feedback(prompt_packet, prefix=prefix,
                 count_chat_tokens=client.count_chat_tokens, input_limit=self.model.max_model_len - 1,
-                output_budget=self.model.max_output_tokens)
+                output_budget=self.output_tokens("reflection"))
             atomic_write_json(directory / "reflection-input.json", prompt_packet)
             budget["source_feedback"] = binding(directory / "feedback.json")
             atomic_write_json(directory / "reflection-budget.json", budget)
             violation = feedback.get("contract_failure")
-            code, change = runner.run(code=code, prompt=prompt, iteration=iteration, score=score,
-                                      violation=json.dumps(violation, ensure_ascii=False) if violation is not None else None)
+            try:
+                code, change = runner.run(code=code, prompt=prompt, iteration=iteration, score=score,
+                    violation=json.dumps(violation, ensure_ascii=False) if violation is not None else None)
+            except Exception as exc:
+                from .mstar_adapter import ReflectionFailure
+                if isinstance(exc, ReflectionFailure):
+                    # The shared candidate ledger owns the one code-repair slot.
+                    # This invocation performed zero hidden compile-fix calls.
+                    exc.repair_exhausted = False
+                raise
         target = directory / "program.py"
         self._write_program(target, code)
         return {"program": binding(target), "program_sha256": file_sha256(target), "seed_kind": "evolved",

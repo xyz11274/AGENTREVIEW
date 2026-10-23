@@ -249,7 +249,7 @@ class ExperimentProtocolTest(unittest.TestCase):
 
     def add_s2_assets(self, *, cross_partition_evidence=False):
         self.config["non_memory_conditions"]["s2_mode"] = "frozen"
-        for split in self.manifest_paths:
+        for split in ("static", "rotating", "sealed_test"):
             path = self.root / split / "s2.jsonl"
             evidence = [{"paperId": "external-paper", "title": "Independent external work", "abstract": "Related work"}]
             if cross_partition_evidence and split == "static":
