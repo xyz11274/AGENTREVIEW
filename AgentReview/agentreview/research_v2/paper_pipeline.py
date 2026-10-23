@@ -115,10 +115,13 @@ class PaperPipeline:
 
         def fail(pid, exc):
             error = {"type": type(exc).__name__, "message": str(exc), "paper_id": pid}
-            save(pid, phase="failed", error=error)
+            self.cancel.set()
             with self.lock:
                 errors.append(error)
-            self.cancel.set()
+            try:
+                save(pid, phase="failed", error=error)
+            except Exception as storage_exc:
+                error["failure_record_error"] = f"{type(storage_exc).__name__}: {storage_exc}"
 
         def review_worker():
             while not self.cancel.is_set():
@@ -174,9 +177,13 @@ class PaperPipeline:
                         continue
                     # Persist the claim before releasing queue capacity. A crash
                     # must never reconstruct five READY rows for a capacity of 4.
-                    with self.lock:
-                        save(pid, phase="scoring")
-                        permits.release()
+                    try:
+                        with self.lock:
+                            save(pid, phase="scoring")
+                            permits.release()
+                    except Exception as exc:
+                        fail(pid, exc)
+                        return
                 active("score", 1)
                 try:
                     payload = ticket(pid)

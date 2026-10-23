@@ -160,7 +160,8 @@ class APISharedBackend:
                     "revision": config["revision"], "cache_path": str(Path(config["cache_path"]).resolve())}
         if config.get("remote_service") is not None:
             identity.update(compute_identity=self.embedding_client.embedding_spec,
-                            compute_fingerprint=self.embedding_client.embedding_fingerprint)
+                            compute_fingerprint=self.embedding_client.embedding_fingerprint,
+                            cache_path=str(self.embedding_client.root))
         return self.embedding_client, identity
 
     def memory_runtime(self):
@@ -229,17 +230,31 @@ class APISharedBackend:
         rows = self.protocol.records("build")
         def generate_build_paper(row):
             from .execution_telemetry import span
-            with span("build_paper", paper_id=row["paper_id"]), self.client(directory / "paper-requests" / value_sha256(row["paper_id"])) as client:
+            with span("build_paper", paper_id=row["paper_id"]):
                 paper = self._paper(row)
-                for role in ROLES:
-                    run_specialist_review(paper_path=paper, role=role, program_path=bound(source["program"]),
-                        snapshot_path=snapshots[role], run_id="build", output_root=directory, completion_client=client,
-                        model_identity=self.model.identity(), program_version=source["candidate_id"], frozen_s2_path=s2,
-                        s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
-                        require_bubblewrap=self.require_bubblewrap, memory_enabled=False, memory_runtime=self.memory_runtime(),
-                        max_tokens=self.model.max_output_tokens)
+                def generate_role(role):
+                    with self.client(directory / "paper-requests" / value_sha256(row["paper_id"]) / role) as client:
+                        return run_specialist_review(paper_path=paper, role=role, program_path=bound(source["program"]),
+                            snapshot_path=snapshots[role], run_id="build", output_root=directory, completion_client=client,
+                            model_identity=self.model.identity(), program_version=source["candidate_id"], frozen_s2_path=s2,
+                            s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
+                            require_bubblewrap=self.require_bubblewrap, memory_enabled=False, memory_runtime=self.memory_runtime(),
+                            max_tokens=self.model.max_output_tokens)
+                role_workers = (self.execution or {}).get("role_workers", 2 if self.execution is None else 1)
+                with ThreadPoolExecutor(max_workers=min(role_workers, len(ROLES))) as pool:
+                    futures = [pool.submit(generate_role, role) for role in ROLES]
+                    try:
+                        done, _ = wait(futures, return_when=FIRST_EXCEPTION)
+                        for future in done:
+                            future.result()
+                        for future in futures:
+                            future.result()
+                    except BaseException:
+                        for future in futures:
+                            future.cancel()
+                        raise
             return row["paper_id"]
-        workers = self.execution["paper_workers"] if self.execution else 1
+        workers = self.execution.get("review_paper_workers", self.execution.get("paper_workers", 1)) if self.execution else 1
         completed = []
         pending_rows = iter(rows)
         with ThreadPoolExecutor(max_workers=workers) as executor:
@@ -415,7 +430,7 @@ class APISharedBackend:
                           embedding, embedding_identity):
         kwargs = dict(recipe=recipe, epoch=epoch, directory=directory, generation_dir=generation_dir,
                       rows=rows, snapshots=snapshots, embedding=embedding, embedding_identity=embedding_identity)
-        if self.execution["protocol"] == "shared-api-execution-v3":
+        if self.execution.get("protocol") == "shared-api-execution-v3":
             return self._assess_pipeline(**kwargs)
         return self._assess_coupled(**kwargs)
 
@@ -447,8 +462,10 @@ class APISharedBackend:
             roles = payload["roles"]
             if payload["identity"] != {**base_identity, "role_reviews": roles}:
                 raise ValueError("Handoff candidate/memory/runtime identity mismatch")
-            bound(recipe["candidate"]["program"]) if recipe["kind"] != "coco_native" else None
             if recipe["kind"] != "coco_native":
+                bound(recipe["candidate"]["program"])
+                if set(roles) != set(ROLES):
+                    raise ValueError("Handoff requires the original five-role cohort")
                 ids = []
                 for role in ROLES:
                     if len(roles.get(role, [])) != 1 or roles[role][0]["paper_id"] != pid:
@@ -473,7 +490,8 @@ class APISharedBackend:
                 raise ValueError("Score result is associated with another final review")
             receipt = validate_assessment_receipt(bound(value["assessment"]), expected_paper_ids=[pid],
                 candidate_identity=payload["identity"], expected_epoch=epoch)
-            if receipt["candidate_id"] != recipe["key"] or receipt["partition"] != recipe["split"]:
+            if (receipt["candidate_id"] != recipe["key"] or receipt["partition"] != recipe["split"]
+                    or receipt["run_id"] != self.config["experiment_id"]):
                 raise ValueError("Score result is associated with another candidate or partition")
         def score(pid, payload):
             part = directory / "coco" / "parts" / value_sha256(pid)

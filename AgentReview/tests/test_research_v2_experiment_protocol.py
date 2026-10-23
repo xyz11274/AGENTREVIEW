@@ -202,6 +202,30 @@ class ExperimentProtocolTest(unittest.TestCase):
                     load_experiment_protocol(self.config_path)
                 self.config["model"][field] = original
 
+    def test_remote_embedding_requires_finite_positive_timeouts(self):
+        embedding = self.config["embedding"]
+        service = {
+            "url": "http://127.0.0.1:14310",
+            "identity": {"model_id": embedding["model"], "model_revision": embedding["revision"],
+                         "compute_dtype": "float32", "batch_size": 1},
+            "max_tokens": 1843,
+            "timeout_seconds": 30,
+            "health_timeout_seconds": 2,
+            "cpu_timeout_seconds": 180,
+        }
+        embedding["remote_service"] = service
+        self.rewrite_config()
+        load_experiment_protocol(self.config_path)
+        for field in ("timeout_seconds", "health_timeout_seconds", "cpu_timeout_seconds"):
+            original = service[field]
+            for value in (float("nan"), float("inf"), float("-inf"), 0, -1, True, "30"):
+                with self.subTest(field=field, value=value):
+                    service[field] = value
+                    self.rewrite_config()
+                    with self.assertRaisesRegex(ExperimentProtocolError, f"finite positive {field}"):
+                        load_experiment_protocol(self.config_path)
+            service[field] = original
+
     def test_family_audit_binds_exact_manifest_versions(self):
         audit_path = self.root / "family-audit.json"
         audit = read_json(audit_path)

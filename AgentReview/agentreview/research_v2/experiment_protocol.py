@@ -304,6 +304,20 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         pass
     else:
         raise ExperimentProtocolError("embedding.device requires an explicit string")
+    if "remote_service" in embedding:
+        service = _object(embedding["remote_service"], "embedding.remote_service")
+        _text(service.get("url"), "embedding.remote_service.url")
+        identity = _object(service.get("identity"), "embedding.remote_service.identity")
+        if (identity.get("compute_dtype") != "float32" or identity.get("batch_size") != 1
+                or identity.get("model_id") != embedding["model"]
+                or identity.get("model_revision") != embedding["revision"]):
+            raise ExperimentProtocolError("Remote embedding requires the pinned original FP32 model and batch=1")
+        if type(service.get("max_tokens")) is not int or not 0 < service["max_tokens"] <= 1843:
+            raise ExperimentProtocolError("Remote embedding token envelope must be within the validated 1843 tokens")
+        for field in ("timeout_seconds", "health_timeout_seconds", "cpu_timeout_seconds"):
+            if (type(service.get(field)) not in (int, float)
+                    or not math.isfinite(service[field]) or service[field] <= 0):
+                raise ExperimentProtocolError(f"Remote embedding requires finite positive {field}")
     non_memory = _object(document.get("non_memory_conditions"), "non_memory_conditions")
     _choice(non_memory.get("final_mode"), {"meta", "concat"}, "non_memory_conditions.final_mode")
     _choice(non_memory.get("s2_mode"), {"frozen", "off"}, "non_memory_conditions.s2_mode")

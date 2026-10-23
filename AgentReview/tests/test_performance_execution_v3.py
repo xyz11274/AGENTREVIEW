@@ -113,3 +113,92 @@ def test_changed_candidate_or_ticket_is_rejected_before_dispatch(tmp_path):
     atomic_write_json(ticket, value, immutable=False)
     with pytest.raises(ValueError, match='identity'):
         run({'candidate': 'a'})
+
+from test_research_v2_shared_coco_integration import backend
+
+def test_real_host_role_parallelism_fixed_meta_order_and_completed_replay(backend, monkeypatch):
+    from contextlib import contextmanager
+    from test_research_v2_shared_coco_integration import recipe, install_model_scores
+    import test_research_v2 as fixtures
+    from agentreview.research_v2 import shared_experiment as shared
+    from agentreview.research_v2.constants import ROLES
+    backend.execution = {'protocol':'shared-api-execution-v3','review_paper_workers':2,
+                         'coco_paper_workers':2,'review_ready_capacity':4,'role_workers':2}
+    barrier, lock, clients = threading.Barrier(2), threading.Lock(), []
+    @contextmanager
+    def client(directory):
+        value = fixtures.FakeCompletion()
+        with lock:
+            clients.append((str(directory), value))
+        yield value
+    monkeypatch.setattr(backend, 'client', client)
+    original = shared.run_specialist_review
+    def role(**kwargs):
+        if kwargs['role'] in ROLES[:2]:
+            barrier.wait(timeout=10)
+        return original(**kwargs)
+    monkeypatch.setattr(shared, 'run_specialist_review', role)
+    calls = install_model_scores(monkeypatch)
+    r = recipe(backend)
+    value = backend.assess(r, epoch=0)
+    receipt = backend.validate(value, recipe=r, epoch=0)
+    assert receipt['mean_score'] == 2.0 and calls == [(0,'final')]
+    dirs = [d for d,c in clients if any(d.endswith('/'+role) for role in ROLES)]
+    assert len(dirs) == len(set(dirs)) == 5
+    assert len({id(c) for d,c in clients if d in dirs}) == 5
+    before = len(clients)
+    replay = backend.assess(r, epoch=0)
+    assert replay == value and calls == [(0,'final')]
+    assert [d for d,c in clients[before:] if any(d.endswith('/'+role) for role in ROLES)] == []
+
+
+def _shared_slots_child(root, active, peak, lock):
+    from concurrent.futures import ThreadPoolExecutor
+    from agentreview.research_v2.request_admission import Slot
+    def request(_):
+        with Slot(root, 'shared-classify-service', 32):
+            with lock:
+                active.value += 1
+                peak.value = max(peak.value, active.value)
+            time.sleep(.04)
+            with lock:
+                active.value -= 1
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        list(pool.map(request, range(64)))
+
+
+def test_two_scoring_processes_share_32_slots_not_64(tmp_path):
+    ctx = multiprocessing.get_context('fork')
+    active, peak, lock = ctx.Value('i', 0), ctx.Value('i', 0), ctx.Lock()
+    workers = [ctx.Process(target=_shared_slots_child,args=(tmp_path,active,peak,lock)) for _ in range(2)]
+    for p in workers:p.start()
+    for p in workers:p.join(10)
+    assert all(p.exitcode == 0 for p in workers)
+    assert 16 <= peak.value <= 32 and active.value == 0
+
+def test_v3_memory_enabled_build_and_role_snapshot_restore(backend, monkeypatch):
+    from contextlib import contextmanager
+    import test_research_v2 as fixtures
+    from test_research_v2_shared_coco_integration import recipe, install_model_scores
+    from agentreview.research_v2.constants import ROLES
+    backend.execution={'protocol':'shared-api-execution-v3','review_paper_workers':2,
+                       'coco_paper_workers':2,'review_ready_capacity':4,'role_workers':2}
+    class QueryCompletion(fixtures.FakeCompletion):
+        def complete(self, messages, *, max_tokens, component, response_format=None):
+            if response_format and response_format['json_schema']['name']=='Query':
+                return '{"query_text":"current paper methods","reviewer_dimension":"QUAL"}'
+            return super().complete(messages,max_tokens=max_tokens,component=component)
+    @contextmanager
+    def client(directory):
+        yield QueryCompletion()
+    monkeypatch.setattr(backend,'client',client)
+    calls=install_model_scores(monkeypatch)
+    r=recipe(backend);r['memory_enabled']=True
+    result=backend.assess(r,epoch=0)
+    receipt=backend.validate(result,recipe=r,epoch=0)
+    assert receipt['mean_score']==2.0 and calls==[(0,'final')]
+    assert len({read_json(v['path'])['snapshot_id'] for v in result['identity']['snapshots'].values()})==5
+    for role in ROLES:
+        snapshot=read_json(result['identity']['snapshots'][role]['path'])
+        assert snapshot['role']==role
+    assert backend.assess(r,epoch=0)==result and calls==[(0,'final')]

@@ -1,6 +1,6 @@
 # 0915 共享 M★ 实验实现
 
-0930 当前补丁协议、停机状态及实测修复以 [M★ 适配记录](MSTAR_ADAPTATION_0930.md) 为准；本文保留早期架构背景。
+2026-10-23 当前源码架构以 [架构说明](ARCHITECTURE_0930.md) 为准；0930 补丁协议及历史实测修复见 [M★ 适配记录](MSTAR_ADAPTATION_0930.md)。本文保留早期架构背景，运行状态只适用于原记录日期。
 
 本实现承接 ADR-0011–0016，当前配对实验的数据用途规则由 [ADR-0019](adr/0019-existing-benchmark-paired-evolution.md) 更新。实验以一个共享 MemoryProgram、一个候选池和一条进化谱系运行；QUAL、CLAR、SIGN、ORIG、POL 分别构建和读取自己的记忆库。仅最终完整评审进入标准 CoCo，Table-1 `Paper.` 决定父代抽样和 Champion；不再单独评分五角色。
 
@@ -48,7 +48,7 @@ PYTHONPATH=AgentReview python3 -m agentreview.research_v2 experiment-report \
 
 测试结果报告使用 `--report-stage final`；报告 manifest 可列出多个分区 scope，将开发和测试分别展示。报告工具读取冻结产物，生成统一报告的操作由用户单独执行。运行器只保存结果来源清单 `report-input.json`。
 
-旧 `formal-evolution` 与 `run-evolution` 入口保留历史角色内评运行协议。0915 共享标准 CoCo 实验使用 `shared-experiment`。
+旧 `formal-evolution` 与 `run-evolution` 属于历史角色内评入口；当前 `research_v2` CLI 只暴露 `shared-experiment` 与 `experiment-report`，不提供上述旧命令。
 
 ## 失败与恢复
 
@@ -63,10 +63,10 @@ PYTHONPATH=AgentReview python3 -m agentreview.research_v2 experiment-report \
 - [实验协议、数据隔离与正文输入](SHARED_EXPERIMENT_PROTOCOL.md)
 - [标准 CoCo 适配](STANDARD_COCO_ADAPTER.md)
 - [CoCo Native 基线](COCO_NATIVE_BASELINE.md)
-- [独立报告格式](EXPERIMENT_REPORT.md)
+- [独立报告设计记录](adr/0015-paper-fitness-and-separate-results-report.md)
 - [共享搜索运行器](../AgentReview/agentreview/research_v2/shared_evolution.py)
 - [真实阶段适配与冻结测试](../AgentReview/agentreview/research_v2/shared_experiment.py)
 
 本轮自动化验证覆盖本地文件、真实 Sandbox、Memory/Review/Meta 逻辑、标准 CoCo 纯函数与完整评价凭据；模型返回使用测试替身。2026-09-17 的反馈传递、token 预算及缓存修复见 [ADR-0020](adr/0020-complete-memory-experience-and-token-budgets.md)。复用已完成的真实全流程验收，本轮不新增 pilot；完整规模启动须使用明确的搜索数值预算。
 
-最终组合结果和可复现命令见 [实现验收记录](audit/20260915/SHARED_IMPLEMENTATION_VALIDATION.md)：28 文件组合 256 项测试、96 项子测试通过；最后变更相关 8 文件组合 84 项测试、25 项子测试通过。
+早期实现记录报告：28 文件组合 256 项测试、96 项子测试通过；最后变更相关 8 文件组合 84 项测试、25 项子测试通过。原引用的 `docs/audit/20260915/SHARED_IMPLEMENTATION_VALIDATION.md` 不包含在当前 0930 目录中，这些数字保留为历史背景；本次源码验证以 [当前架构说明](ARCHITECTURE_0930.md) 为准。
