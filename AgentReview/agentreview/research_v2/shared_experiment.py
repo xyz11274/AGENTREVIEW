@@ -17,6 +17,7 @@ from .experiment_protocol import load_experiment_protocol
 from .experiment_requests import PersistentCompletionClient
 from .io import atomic_write_json, file_sha256, read_json, value_sha256
 from .llm import OpenAICompletionClient
+from .models import Paper
 from .memory import build_memory_snapshot, seed_program_path, validate_memory_snapshot_artifact
 from .meta import generate_final_review
 from .program_checks import program_capability_manifest
@@ -61,6 +62,8 @@ def generation_identity():
     from agentreview.reviewer_identity import load_reviewer_suite, load_meta_synthesizer
     root = Path(__file__).parent
     sources = [root / name for name in ("memory.py", "review.py", "review_preparation.py", "meta.py", "coco_native.py", "experiment_requests.py", "llm.py", "streaming.py", "config.py", "token_accounting.py", "retry.py", "embedding.py", "local_service.py", "constants.py", "request_admission.py", "runtime_limits.py", "execution_telemetry.py")]
+    sources.extend(sorted(root.glob("human*.py")))
+    sources.append(root / "seeds/human_rule.py")
     sources.extend(root / name for name in ("io.py", "models.py", "s2.py", "data.py", "program_checks.py", "program_validation.py", "paper_pipeline.py", "embedding_remote.py"))
     sources.extend([root.parent / name for name in ("reviewer_identity.py", "paper_context.py", "source_map.py")])
     sources.extend(sorted((root.parent / "reviewer_runtime").glob("*.py")))
@@ -68,7 +71,7 @@ def generation_identity():
     sources.extend(sorted((root / "vendor/deepseek_v41").glob("*.*")))
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     backend = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "APISharedBackend")
-    methods = [node for node in backend.body if isinstance(node, ast.FunctionDef) and node.name in {"client", "embedding", "memory_runtime", "_paper", "_s2", "_bootstrap", "_candidate_check", "_generate_paper", "_assess_streaming", "_assess_coupled", "_assess_pipeline"}]
+    methods = [node for node in backend.body if isinstance(node, ast.FunctionDef) and node.name in {"client", "embedding", "memory_runtime", "_review_memory_runtime", "_paper", "_s2", "_bootstrap", "_candidate_check", "_human_build", "_prepare_human_final_matching", "_generate_paper", "_assess_streaming", "_assess_coupled", "_assess_pipeline"}]
     # The generation section of assess ends when the score manifest is committed.
     assess = next(node for node in backend.body if isinstance(node, ast.FunctionDef) and node.name == "assess")
     generation_nodes = []
@@ -83,6 +86,9 @@ def generation_identity():
 
 
 class APISharedBackend:
+    # Legacy isolated callers that do not run __init__ retain AI semantics.
+    human = False
+
     def __init__(self, *, protocol, output_root):
         self.protocol = protocol
         self.config = protocol.document
@@ -92,6 +98,8 @@ class APISharedBackend:
         self.model = ModelConfig(**self.config["model"])
         self.scoring = read_json(bound(self.config["scoring_config"]))
         self.embedding_client = None
+        self.human = self.config.get("memory_source", {}).get("mode") == "human"
+        self.human_matched_reads = {}
         self.require_bubblewrap = True
         self.frozen_snapshots = {}
         self.frozen_system = None
@@ -113,7 +121,7 @@ class APISharedBackend:
         _validate_config(self.scoring)
         self.protocol.freeze(self.root / "protocol.json")
         policy = program_capability_manifest(path=bound(self.conditions["review_policy_program"]))
-        for name in ("vector_search", "llm_summarizer", "experience_learner"):
+        for name in (("human-rule-field-paragraph-v1",) if self.human else ("vector_search", "llm_summarizer", "experience_learner")):
             if program_capability_manifest(path=seed_program_path(name))["policy_ast_sha256"] == policy["policy_ast_sha256"]:
                 continue
             raise ValueError("Initial seeds require the same frozen non-memory review policy")
@@ -162,9 +170,29 @@ class APISharedBackend:
             identity.update(compute_identity=self.embedding_client.embedding_spec,
                             compute_fingerprint=self.embedding_client.embedding_fingerprint,
                             cache_path=str(self.embedding_client.root))
+        if self.human:
+            from .human_memory_runtime import VerifiedHumanEmbeddingAdapter
+            expected = config.get("human_compute_identity")
+            if expected is None:
+                raise ValueError("Human embedding requires a verified complete human_compute_identity")
+            if not isinstance(self.embedding_client, VerifiedHumanEmbeddingAdapter):
+                self.embedding_client = VerifiedHumanEmbeddingAdapter(self.embedding_client, expected)
+            identity["compute_identity"] = expected
         return self.embedding_client, identity
 
-    def memory_runtime(self):
+    def memory_runtime(self, *, candidate=None, paper_id=None, role=None, comparison_key=None):
+        if self.human:
+            key = value_sha256({"program_sha256": candidate["program_sha256"],
+                "program_version": candidate["candidate_id"], "paper_id": paper_id, "role": role,
+                "comparison_key": comparison_key}) if candidate is not None else None
+            return {"source_mode": "human", "query_mode": "deterministic",
+                    "read_llm_calls": 0, "build_llm_calls": 0,
+                    "context_max_tokens": 2048, "model_context": self.model.max_model_len,
+                    "review_output_tokens": self.model.max_output_tokens,
+                    "model_config": self.model.protocol_config(),
+                    "matched_read": self.human_matched_reads.get(key),
+                    "human_vector_cache_root": self.config["memory_source"].get("vector_cache_root"),
+                    "tokenizer": self.model.identity()["token_accounting"]["tokenizer"]}
         return {"query_mode": self.generation["memory_query_mode"],
                 "read_llm_calls": self.generation["memory_read_llm_calls"],
                 "build_llm_calls": self.generation["memory_build_llm_calls"],
@@ -173,6 +201,11 @@ class APISharedBackend:
                 "summary_input_max_tokens": self.model.max_model_len - 1,
                 "tokenizer": self.model.identity()["token_accounting"]["tokenizer"]}
 
+
+    def _review_memory_runtime(self, recipe, row, role):
+        if self.human and recipe["memory_enabled"]:
+            return self.memory_runtime(candidate=recipe["candidate"], paper_id=row["paper_id"], role=role, comparison_key=recipe["key"])
+        return self.memory_runtime()
 
     def _write_program(self, path, code):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -215,6 +248,8 @@ class APISharedBackend:
 
     @timed('experience_build')
     def _bootstrap(self, epoch):
+        if self.human:
+            raise ValueError("Human build cannot invoke AI review bootstrap")
         source = self.seed("vector_search")
         directory = self.root / "bootstrap" / f"e{epoch}"
         embedding, embedding_identity = self.embedding()
@@ -285,6 +320,13 @@ class APISharedBackend:
 
     def _candidate_check(self, candidate):
         source = bound(candidate["program"])
+        if self.human:
+            from .human_organization import validate_organize_only_candidate, HumanOrganizationError
+            try:
+                validate_organize_only_candidate(source)
+            except HumanOrganizationError as exc:
+                raise CandidateContractError(str(exc)) from exc
+            return
         errors = validate_program(source, require_bubblewrap=self.require_bubblewrap,
                                   memory_runtime=self.memory_runtime(), seed_kind=candidate["seed_kind"])
         if errors:
@@ -295,12 +337,99 @@ class APISharedBackend:
             return
         raise CandidateContractError("Memory evolution preserves the frozen non-memory review policy")
 
+    def _prepare_human_final_matching(self, recipes):
+        """Freeze all final paired requests before any scored generation call."""
+        from .review_preparation import prepare_review_invocation
+        from .human_comparison import match_prepared_human_reviews, validate_human_comparison_record, replay_human_comparison
+        from .human_memory import token_tools
+        from .token_accounting import count_chat_tokens
+        if not self.human or self.frozen_system is None:
+            raise ValueError("Human final matching requires a verified frozen system before sealed inputs")
+        bound(self.frozen_system)
+        fixed_key = "seed-human-rule-field-paragraph-v1"
+        fixed, evolved = recipes[fixed_key], recipes["champion"]
+        if set(recipes) != {fixed_key, "no-memory-human-rule-field-paragraph-v1", "champion"}:
+            raise ValueError("Human final comparison requires exactly N, F_matched and E_matched")
+        self.human_matched_reads = {}
+        embedding, identity = self.embedding()
+        counter, tokenizer = token_tools()
+        s2, intervention = self._s2("sealed_test")
+        receipts, quota_records = [], []
+        for row in self.protocol.records("sealed_test"):
+            paper = Paper.from_dict(read_json(self._paper(row)))
+            for role in ROLES:
+                prepared = []
+                for recipe in (fixed, evolved):
+                    candidate = recipe["candidate"]
+                    snapshot = bound(self.frozen_snapshots[candidate["candidate_id"]][role])
+                    prepared.append(prepare_review_invocation(paper=paper, role=role,
+                        program_path=bound(candidate["program"]), snapshot_path=snapshot,
+                        completion_client=None, frozen_s2_path=s2, s2_intervention=intervention,
+                        embedding_client=embedding, embedding_identity=identity,
+                        require_bubblewrap=self.require_bubblewrap, memory_enabled=True,
+                        memory_runtime={**self.memory_runtime(), "prepare_for_matching": True}))
+                path = self.root / "human-matched-quotas" / f"{value_sha256([paper.paper_id, role])}.json"
+                if path.exists():
+                    record = validate_human_comparison_record(path, paper_id=paper.paper_id, role=role)
+                    if (record["match"]["model_context"] != self.model.max_model_len
+                            or record["match"]["output_tokens"] != self.model.max_output_tokens):
+                        raise ValueError("Human final resume changed its frozen token/output policy")
+                    for arm, invocation in zip(("F", "E"), prepared):
+                        replay_human_comparison(record, invocation, arm=arm, paper_id=paper.paper_id, role=role)
+                else:
+                    record = match_prepared_human_reviews(*prepared, paper_id=paper.paper_id, role=role,
+                        count_chat_tokens=lambda messages: count_chat_tokens(messages, self.model)["input_tokens"],
+                        count_text_tokens=counter, model_context=self.model.max_model_len,
+                        output_tokens=self.model.max_output_tokens, output_path=path)
+                receipts.append(binding(path))
+                quota_records.append(record)
+                for arm, recipe in zip(("F", "E"), (fixed, evolved)):
+                    key = value_sha256({"program_sha256": recipe["candidate"]["program_sha256"],
+                        "program_version": recipe["candidate"]["candidate_id"], "paper_id": paper.paper_id, "role": role,
+                        "comparison_key": recipe["key"]})
+                    self.human_matched_reads[key] = {"record": record, "arm": arm}
+        distribution = {}
+        for record in quota_records:
+            t = record["match"]["t"]
+            distribution[str(t)] = distribution.get(str(t), 0) + 1
+        count = len(quota_records)
+        all_zero = [row["paper_id"] for row in self.protocol.records("sealed_test")
+                    if all(record["match"]["t"] == 0 for record in quota_records if record["paper_id"] == row["paper_id"])]
+        summary = {"pair_count": count, "t_distribution": distribution,
+            "effective_nonzero_pairs": sum(record["match"]["t"] > 0 for record in quota_records),
+            "zero_ratio": sum(record["match"]["t"] == 0 for record in quota_records) / count,
+            "at_2048_ratio": sum(record["match"]["t"] == 2048 for record in quota_records) / count,
+            "identical_input_pairs": sum(record["arms"]["F"]["matched_messages"] == record["arms"]["E"]["matched_messages"] for record in quota_records),
+            "all_zero_papers": all_zero, "cohort_retained": True}
+        return atomic_write_json(self.root / "human-matched-quotas.json", {
+            "protocol": "human-final-quota-table-v1", "frozen_system": self.frozen_system,
+            "experiment_protocol_sha256": self.protocol.protocol_sha256,
+            "tokenizer_identity": tokenizer, "output_tokens": self.model.max_output_tokens,
+            "pairs": receipts, "summary": summary, "prepared_before_generation": True})
+
+    def _human_build(self, candidate, *, epoch, memory_enabled):
+        from .human_memory import build_human_memory
+        source = bound(self.config["memory_source"]["corpus"])
+        embedding, identity = self.embedding() if memory_enabled else (None, None)
+        directory = self.root / "memory" / f"e{epoch}" / candidate["candidate_id"] / f"r{candidate.get('revision', 0)}" / ("enabled" if memory_enabled else "empty")
+        return build_human_memory(corpus_path=source, program_path=bound(candidate["program"]),
+            program_version=candidate["candidate_id"], output_root=directory,
+            embedding_client=embedding, embedding_identity=identity, memory_enabled=memory_enabled,
+            require_bubblewrap=self.require_bubblewrap,
+            vector_cache_root=self.config["memory_source"].get("vector_cache_root"),
+            fixed_baseline=candidate["seed_kind"] == "human-rule-field-paragraph-v1")
+
     @timed('candidate_evaluation', 'epoch')
     def assess(self, recipe, *, epoch):
         candidate = recipe["candidate"]
         key, split = recipe["key"], recipe["split"]
         if split == "sealed_test" and self.frozen_system is None:
             raise ValueError("Final test requires a verified frozen system")
+        if self.human and split == "sealed_test" and recipe["memory_enabled"]:
+            expected = {value_sha256({"program_sha256": candidate["program_sha256"], "program_version": candidate["candidate_id"], "paper_id": pid, "role": role, "comparison_key": recipe["key"]})
+                        for pid in recipe["paper_ids"] for role in ROLES}
+            if not expected <= set(self.human_matched_reads):
+                raise ValueError("Human final generation requires all frozen matched quota pairs")
         directory = self.root / "assessments" / f"e{epoch}" / key / f"r{candidate.get('revision', 0)}"
         directory.mkdir(parents=True, exist_ok=True)
         generation_dir = self.root / "frozen-test-generation" / key if split == "sealed_test" else directory
@@ -311,22 +440,29 @@ class APISharedBackend:
         embedding = embedding_identity = None
         if recipe["kind"] != "coco_native":
             self._candidate_check(candidate)
-            embedding, embedding_identity = self.embedding()
             frozen = self.frozen_snapshots.get(candidate["candidate_id"])
-            if frozen is not None:
-                snapshots = {role: bound(frozen[role]) for role in ROLES}
+            if self.human:
+                if recipe["memory_enabled"]:
+                    embedding, embedding_identity = self.embedding()
+                snapshots = ({role: bound(frozen[role]) for role in ROLES} if frozen is not None
+                    else self._human_build(candidate, epoch=epoch, memory_enabled=recipe["memory_enabled"]))
             else:
-                sources = self._bootstrap(epoch) if recipe["memory_enabled"] else {role: [] for role in ROLES}
-                memory_dir = self.root / "memory" / f"e{epoch}" / candidate["candidate_id"] / f"r{candidate.get('revision', 0)}" / ("enabled" if recipe["memory_enabled"] else "empty")
-                with self.client(memory_dir / "requests") as client:
-                    for role in ROLES:
-                        path = memory_dir / f"{role}.json"
-                        build_memory_snapshot(role=role, program_path=bound(candidate["program"]),
-                            program_version=candidate["candidate_id"], review_paths=sources[role], evaluation_paths=[],
-                            output_path=path, seed_kind=candidate["seed_kind"], embedding_client=embedding,
-                            embedding_identity=embedding_identity, completion_client=client, completion_identity=self.model.identity(),
-                            require_bubblewrap=self.require_bubblewrap, memory_runtime=self.memory_runtime())
-                        snapshots[role] = path
+                embedding, embedding_identity = self.embedding()
+                frozen = self.frozen_snapshots.get(candidate["candidate_id"])
+                if frozen is not None:
+                    snapshots = {role: bound(frozen[role]) for role in ROLES}
+                else:
+                    sources = self._bootstrap(epoch) if recipe["memory_enabled"] else {role: [] for role in ROLES}
+                    memory_dir = self.root / "memory" / f"e{epoch}" / candidate["candidate_id"] / f"r{candidate.get('revision', 0)}" / ("enabled" if recipe["memory_enabled"] else "empty")
+                    with self.client(memory_dir / "requests") as client:
+                        for role in ROLES:
+                            path = memory_dir / f"{role}.json"
+                            build_memory_snapshot(role=role, program_path=bound(candidate["program"]),
+                                program_version=candidate["candidate_id"], review_paths=sources[role], evaluation_paths=[],
+                                output_path=path, seed_kind=candidate["seed_kind"], embedding_client=embedding,
+                                embedding_identity=embedding_identity, completion_client=client, completion_identity=self.model.identity(),
+                                require_bubblewrap=self.require_bubblewrap, memory_runtime=self.memory_runtime())
+                            snapshots[role] = path
         if self.execution:
             return self._assess_streaming(recipe=recipe, epoch=epoch, directory=directory,
                 generation_dir=generation_dir, rows=rows, snapshots=snapshots,
@@ -351,7 +487,7 @@ class APISharedBackend:
                             model_identity=self.model.identity(), program_version=candidate["candidate_id"], frozen_s2_path=s2,
                             s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
                             require_bubblewrap=self.require_bubblewrap, memory_enabled=recipe["memory_enabled"],
-                            memory_runtime=self.memory_runtime(), max_tokens=self.model.max_output_tokens)
+                            memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.model.max_output_tokens)
                         path = generation_dir / "reviews" / key / row["paper_id"] / f"{role}.json"
                         paper_reviews.append(path)
                         role_reviews[role].append({"paper_id": row["paper_id"], **binding(path)})
@@ -403,7 +539,7 @@ class APISharedBackend:
                         model_identity=self.model.identity(), program_version=candidate["candidate_id"], frozen_s2_path=s2,
                         s2_intervention=intervention, embedding_client=embedding, embedding_identity=embedding_identity,
                         require_bubblewrap=self.require_bubblewrap, memory_enabled=recipe["memory_enabled"],
-                        memory_runtime=self.memory_runtime(), max_tokens=self.model.max_output_tokens)
+                        memory_runtime=self._review_memory_runtime(recipe, row, role), max_tokens=self.model.max_output_tokens)
                 return generation_dir / "reviews" / key / row["paper_id"] / f"{role}.json"
             workers = (self.execution or {}).get("role_workers", 2 if self.execution is None else 1)
             with ThreadPoolExecutor(max_workers=min(workers, len(ROLES))) as executor:
@@ -712,7 +848,38 @@ class APISharedBackend:
                  "promotion_policy": {**binding(self.root / "failure-policy.json"), "evaluation_epoch": winner["evaluation_epoch"]}}
         return {**value, "freeze_id": value_sha256(value)}
 
+    def _write_human_report(self, state):
+        variants = []
+        for key, recipe in state["recipes"].items():
+            result = state["results"].get(key, {})
+            snapshots = result.get("identity", {}).get("snapshots", {})
+            builds = []
+            for ref in snapshots.values():
+                snapshot = validate_memory_snapshot_artifact(read_json(bound(ref)))
+                receipt_path = Path(ref["path"]).parent / "build-receipt.json"
+                if receipt_path.is_file():
+                    latest = read_json(receipt_path)
+                    frozen = latest.get("immutable_receipt", binding(receipt_path))
+                    if frozen not in builds:
+                        bound(frozen)
+                        builds.append(frozen)
+            variants.append({"key": key, "kind": recipe["kind"], "split": recipe["split"],
+                "memory_enabled": recipe["memory_enabled"], "candidate": recipe["candidate"],
+                "status": result.get("status", "not_run"), "score": result.get("static_score"),
+                "build_receipts": builds, "snapshots": snapshots})
+        quotas = self.root / "human-matched-quotas.json"
+        atomic_write_json(self.root / "human-memory-report.json", {
+            "protocol": "human-memory-experiment-report-v1",
+            "memory_source": self.config["memory_source"],
+            "experiment_protocol_sha256": self.protocol.protocol_sha256,
+            "generative_build_body_requests": 0, "primary_summary_enabled": False,
+            "comparison_scope": "matched-final-only; development uses the same cap",
+            "variants": variants, "build_receipt_selection": "latest_observed_immutable_invocation; full invocation history retained", "matched_quotas": binding(quotas) if quotas.is_file() else None,
+            "matched_summary": read_json(quotas)["summary"] if quotas.is_file() else None}, immutable=False)
+
     def write_report_input(self, state):
+        if self.human:
+            self._write_human_report(state)
         scopes = {}
         records = [{"recipe": state.get("result_recipes", {}).get(key, recipe),
                     "result": state["results"].get(key, {})} for key, recipe in state["recipes"].items()]
@@ -865,6 +1032,9 @@ def run_shared_final_test(*, protocol_path, output_root, frozen_system_path, rep
         winner = frozen["winner"]
         winner_recipe = frozen["recipes"][winner["key"]]
         state["recipes"].setdefault("champion", {**winner_recipe, "key": "champion", "kind": "champion", "split": "sealed_test", "paper_ids": paper_ids})
+        if backend.human:
+            quota_path = backend._prepare_human_final_matching(state["recipes"])
+            state["human_matched_quotas"] = binding(quota_path)
         atomic_write_json(state_path, state, immutable=False)
         try:
             if repair_evidence:

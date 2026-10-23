@@ -33,6 +33,20 @@ fence instead. Do not emit placeholders or omit unchanged functions.
 
 
 def interface_spec(runtime):
+    if runtime.get("source_mode") == "human":
+        return """HUMAN ORGANIZE-ONLY CONTRACT (human-rule-field-paragraph-v1):
+Only modify the body of KnowledgeBase.organize(self, source). Preserve every other
+AST node, imports, schemas, methods, constants and plan_review. Source is one
+immutable Review with source_id, fields (exact original text), and field_order.
+Return only dict span plans: source_id, field, start, end, target_roles, group, order.
+Indices are strict integer Unicode codepoint half-open intervals in that Review.
+No text/body/summary output. No toolkit calls, generation, network, other sources,
+state restoration or persistent mutable state. Partial selection is allowed.
+Route to QUAL/CLAR/SIGN/ORIG/POL (multiple allowed), or ALL for unclassified views.
+The host refills exact original text, validates routing, rejects globally empty
+indexes, builds fresh snapshots, and freezes the same readonly reader and budget.
+Historical reviews suggest checks; current-paper criticism needs current evidence.
+"""
     write_calls = max(0, runtime["build_llm_calls"] - 1)
     return f"""AgentReview memory program interface:
 
@@ -85,6 +99,20 @@ Execution:
 
 
 def reflection_prompt(*, code, score, iteration, interface):
+    if "HUMAN ORGANIZE-ONLY CONTRACT" in interface:
+        return f"""You evolve deterministic organization rules over immutable human reviews.
+Use development scores and trajectories to diagnose span selection, boundaries,
+grouping and role routing. Modify ONLY KnowledgeBase.organize's body. Do not
+change read, schemas, prompts, imports, plan_review, host validators or data scope.
+Partial indexing is allowed; source text is always refilled unchanged by the host.
+{interface}
+Development score: {score}; iteration: {iteration}
+Current program:
+```python
+{code}
+```
+{PATCH_FORMAT}
+"""
     return f"""You design executable memory programs using the M★ evolution method.
 Identify the causes of low development scores from complete review trajectories,
 retrieval records and CoCo feedback. Improve both memory design (schemas, storage,

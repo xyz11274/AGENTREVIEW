@@ -119,6 +119,8 @@ def _runtime_embedding_identity(
 
 
 def seed_program_path(seed_name: str) -> Path:
+    if seed_name == "human-rule-field-paragraph-v1":
+        return Path(__file__).resolve().parent / "seeds" / "human_rule.py"
     if seed_name not in BUILD_KINDS:
         raise ValueError(f"Unknown seed: {seed_name}")
     return Path(__file__).resolve().parent / "seeds" / f"{seed_name}.py"
@@ -243,6 +245,9 @@ def validate_memory_snapshot_artifact(
     """Validate the content-addressed envelope shared by all snapshot consumers."""
     if not isinstance(value, dict):
         raise TypeError(f"Memory snapshot must be an object: {path}")
+    if value.get("snapshot_protocol") == "human-role-memory-v1":
+        from .human_memory import validate_role_snapshot
+        return validate_role_snapshot(value)
     if value.get("snapshot_protocol") != "research-v2-memory-snapshot-v1":
         raise ValueError(f"Unsupported Memory snapshot protocol: {path}")
     if value.get("role") not in ROLES:
@@ -647,6 +652,15 @@ def retrieve_memory(
     )
     if snapshot_artifact.get("role") != role:
         raise ValueError("Memory snapshot role mismatch")
+    if snapshot_artifact.get("snapshot_protocol") == "human-role-memory-v1":
+        from .human_memory import retrieve_human_memory
+        return retrieve_human_memory(
+            paper=paper, role=role, program_path=program_path, artifact=snapshot_artifact,
+            embedding_client=embedding_client, embedding_identity=embedding_identity,
+            prepare_review_plan=prepare_review_plan, s2_retrieval_pool=s2_retrieval_pool,
+            s2_retrieval_pool_sha256=s2_retrieval_pool_sha256,
+            require_bubblewrap=require_bubblewrap, memory_enabled=memory_enabled,
+            memory_runtime=memory_runtime)
     seed_kind = str(snapshot_artifact.get("seed_kind") or "")
     if memory_enabled and seed_kind != "no_memory":
         if snapshot_artifact.get("build_identity", {}).get("memory_contract") != MEMORY_CONTRACT:

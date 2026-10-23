@@ -1,0 +1,60 @@
+{
+  "definitions": {
+    "reviewer_scored_candidate": "reviews message speaker exactly Reviewer and payload contains scores key; no invitation/note authentication.",
+    "value_body": "Any non-whitespace string recursively under payload.value; clean numeric text indices resolved against sentence_texts.",
+    "summary_only": "Scored Reviewer has nonempty summary_of_the_paper but empty/missing value body.",
+    "meta_body": "Any non-whitespace string recursively in metareview message payload, excluding scores; handles {field:{value:string}}.",
+    "raw_clean_meta_equal": "Full metareview object canonical JSON SHA256 equality, not only selected text fields."
+  },
+  "files": {
+    "train.jsonl": {
+      "stats": {
+        "reviewer_other_value_nonempty": 103343,
+        "reviewer_scored_candidates": 173728,
+        "reviewer_scored_value_nonempty": 173728,
+        "reviewer_scored_value_empty_or_missing": 0,
+        "reviewer_scored_summary_nonempty": 150060,
+        "reviewer_scored_summary_only": 0,
+        "reviewer_scored_value_and_summary_empty": 0,
+        "meta_messages": 57483,
+        "meta_body_nonempty": 41053,
+        "meta_body_empty_or_missing": 16430
+      },
+      "scored_value_empty_examples": [],
+      "seconds": 9.273
+    },
+    "train_clean.jsonl": {
+      "stats": {
+        "reviewer_other_value_nonempty": 65493,
+        "reviewer_scored_candidates": 132596,
+        "reviewer_scored_value_nonempty": 132596,
+        "reviewer_scored_value_empty_or_missing": 0,
+        "reviewer_scored_summary_nonempty": 109072,
+        "reviewer_scored_summary_only": 0,
+        "reviewer_scored_value_and_summary_empty": 0,
+        "meta_messages": 41234,
+        "meta_body_nonempty": 30363,
+        "meta_body_empty_or_missing": 10871,
+        "metareview_equal_to_raw_train": 34848
+      },
+      "scored_value_empty_examples": [],
+      "seconds": 10.325
+    },
+    "test.jsonl": {
+      "stats": {
+        "reviewer_other_value_nonempty": 8779,
+        "reviewer_scored_candidates": 14132,
+        "reviewer_scored_value_nonempty": 14132,
+        "reviewer_scored_value_empty_or_missing": 0,
+        "reviewer_scored_summary_nonempty": 9332,
+        "reviewer_scored_summary_only": 0,
+        "reviewer_scored_value_and_summary_empty": 0,
+        "meta_messages": 5115,
+        "meta_body_nonempty": 4215,
+        "meta_body_empty_or_missing": 900
+      },
+      "scored_value_empty_examples": [],
+      "seconds": 0.625
+    }
+  }
+}

@@ -705,6 +705,12 @@ def _run(program_path):
                 item = program.KnowledgeItem(**dict(command.get("item") or {}))
                 knowledge_base.write(item, str(command.get("raw_text") or ""))
                 value = None
+            elif name == "organize":
+                source = types.SimpleNamespace(**dict(command.get("source") or {}))
+                value = knowledge_base.organize(source)
+                if (not isinstance(value, list) or len(value) > 10000
+                        or len(json.dumps(value, ensure_ascii=False)) > 2000000):
+                    raise ValueError("organize must return a bounded JSON span plan")
             elif name == "read":
                 query = program.Query(**dict(command.get("query") or {}))
                 value = knowledge_base.read(query)

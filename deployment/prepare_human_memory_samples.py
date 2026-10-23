@@ -1,0 +1,102 @@
+"""Freeze scenario rules, inspect original fields, then select pending samples.
+
+This tool never creates an admitted corpus or calls a model.  Reruns are allowed
+only when all artifact bytes remain identical; use a new output root for changes.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "AgentReview"))
+
+from agentreview.research_v2.human_sampling import (
+    ACCEPTANCE, BUILD, build_planning_pool, default_sampling_policy, load_catalog,
+    scan_review_features, select_provisional_samples, stratum_key,
+)
+from agentreview.research_v2.io import atomic_write_json, file_sha256, read_json, value_sha256
+
+
+def prepare(*, catalog, availability, inventory, raw_train, output_root, manifests=None):
+    catalog, availability, inventory, raw_train = map(Path, (catalog, availability, inventory, raw_train))
+    root = Path(output_root).resolve()
+    availability_document = read_json(availability)
+    quotas = {stratum_key(row): {ACCEPTANCE: row["proposed_offline_acceptance_40_quota"],
+                               BUILD: row["proposed_train_build_125_quota"]}
+              for row in availability_document["sampling_plan"]["quotas"]}
+    if len(quotas) != 13 or sum(r[ACCEPTANCE] for r in quotas.values()) != 40 or sum(r[BUILD] for r in quotas.values()) != 125:
+        raise ValueError("Production provisional quotas require13 strata and40/125 papers")
+    if manifests is None:
+        manifests = {f"{family}/{split}": REPO / "data" / family / split / "manifest.json"
+                     for family in ("paired", "pilot-0930")
+                     for split in ("build", "static", "rotating", "sealed_test")}
+        manifests["historical-exposure"] = REPO / "data/provenance/historical-exposure.json"
+    refs = {"catalog": catalog, "availability": availability, "inventory": inventory,
+            "sampling_module": REPO / "AgentReview/agentreview/research_v2/human_sampling.py",
+            "launcher": Path(__file__), **{"manifest:" + k: Path(v) for k, v in manifests.items()}}
+    policy = default_sampling_policy(quotas)
+    policy["source_bindings"] = {key: {"path": str(path.resolve()), "sha256": file_sha256(path)}
+                                 for key, path in sorted(refs.items())}
+    policy["expected_raw_train_sha256"] = read_json(inventory)["files"]["train.jsonl"]["sha256"]
+    # This write occurs before raw feature inspection or sample ranking.
+    policy_path = atomic_write_json(root / "sampling-policy.json", policy, reject_symlink=True)
+    pool = build_planning_pool(load_catalog(catalog), {key: read_json(value) for key, value in manifests.items()})
+    measured_pool = {"paper_ids": len(pool["records"]),
+                     "formal_review_candidates": sum(r["formal_review_candidates"] for r in pool["records"]),
+                     "known_groups": len({r["known_family_key"] for r in pool["records"]})}
+    if "primary_planning_pool" in availability_document:
+        expected = availability_document["primary_planning_pool"]
+        if measured_pool != {"paper_ids": expected["pending_paper_ids"],
+                              "formal_review_candidates": expected["pending_reviews"],
+                              "known_groups": expected["known_link_groups"]}:
+            raise ValueError("Current metadata pool differs from audited availability")
+    features = scan_review_features(raw_train, pool["records"], policy,
+                                    expected_sha256=policy["expected_raw_train_sha256"])
+    if any(file_sha256(path) != policy["source_bindings"][key]["sha256"] for key, path in refs.items()):
+        raise ValueError("Sampling metadata changed after the scenario policy was frozen")
+    result = select_provisional_samples(pool["records"], features, policy)
+    result["sampling_policy"] = {"path": str(policy_path), "sha256": file_sha256(policy_path)}
+    result["raw_source_path"] = str(raw_train.resolve())
+    result["planning_pool"] = measured_pool
+    result["feature_audit"] = {
+        "papers_scanned": len(features["records"]),
+        "papers_with_unknown_or_empty_reviews": sum(r["quarantined_review_count"] > 0 for r in features["records"].values()),
+        "quarantined_review_count": sum(r["quarantined_review_count"] for r in features["records"].values()),
+        "eligible_review_count": sum(r["eligible_review_count"] for r in features["records"].values()),
+    }
+    atomic_write_json(root / "provisional-samples.json", result, reject_symlink=True)
+    # Compact, immutable evidence view; original review body text stays in train.
+    feature_rows = [{"paper_id": pid, "line": row["line"], "record_sha256": row["record_sha256"],
+                     **row["features"], "eligible_review_count": row["eligible_review_count"],
+                     "quarantined_review_count": row["quarantined_review_count"],
+                     "max_paragraph_codepoints": row["max_paragraph_codepoints"]}
+                    for pid, row in sorted(features["records"].items())]
+    atomic_write_json(root / "pool-feature-statistics.json", {
+        "policy_sha256": value_sha256(policy), "raw_source_sha256": features["raw_source_sha256"],
+        "feature_counts": {name: sum(bool(r[name]) for r in feature_rows)
+                           for name in features["records"][feature_rows[0]["paper_id"]]["features"]},
+        "rows": feature_rows,
+    }, reject_symlink=True)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    base = REPO / "docs/data-audits/openreview-20261023"
+    parser.add_argument("--catalog", type=Path, default=base / "paper-catalog.csv")
+    parser.add_argument("--availability", type=Path, default=base / "human-memory-sampling-availability.json")
+    parser.add_argument("--inventory", type=Path, default=base / "inventory.json")
+    parser.add_argument("--raw-train", type=Path, default=Path("/data/xyj/shengao/OpenReview/train.jsonl"))
+    parser.add_argument("--output-root", type=Path, required=True)
+    args = parser.parse_args()
+    result = prepare(**vars(args))
+    print(json.dumps({"status": result["status"], "admitted": result["admitted"],
+                      "cohort_sizes": {k: len(v) for k, v in result["cohorts"].items()},
+                      "scenario_coverage": result["acceptance_scenario_coverage"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

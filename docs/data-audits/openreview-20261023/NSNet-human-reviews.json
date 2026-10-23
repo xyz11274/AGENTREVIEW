@@ -1,0 +1,165 @@
+{
+  "purpose": "Read-only audit example, not approved build-memory material. NSNet is a current development evaluation paper and comes from OpenReview test.jsonl.",
+  "source_file": "/data/xyj/shengao/OpenReview/test.jsonl",
+  "source_file_sha256": "c82e7b95c868dc511f06a6b538c17f857a6b3eec06b79745a95d2385a47a0f8b",
+  "line_1_based": 3097,
+  "record_line_sha256": "2817ab83a462fbb5849b11c2b06204e2cbfa9e59d3177e7b87fb094baeed275f",
+  "paper_id": "f-FQE1fjPK",
+  "conference": "NeurIPS 2022",
+  "title": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems",
+  "formal_candidate_definition": "Reviewer speaker and scores key; original note IDs/invitations unavailable in this export.",
+  "messages": [
+    {
+      "locator": "reviews[0][0]",
+      "speaker": "Reviewer",
+      "original_payload": {
+        "scores": {
+          "Confidence": 3.0,
+          "Novelty": 2.0,
+          "Overall": 6.0,
+          "Presentation": 3.0,
+          "Solid": 2.0
+        },
+        "summary_of_the_paper": "The paper proposes NSNet, a novel graph neural network (GNN) framework taking the SAT solving problems as probabilistic inference problems. It proposes a new graph encoding for SAT formulas and employs a novel message passing mechanism to parameterize Belief Propagation in the latent space. Because of BP, NSNet can estimate both the marginals and the partition function of graphical models, which make it applicable to solve both SAT and #SAT problems. In particular, for solving SAT problems, NSNet can be trained in an unsupervised manner; for solving #SAT problems, NSNet is trained in a supervised manner.",
+        "value": {
+          "limitations": "The authors point out two limitations of NSNet. One is that NSNet cannot be applicable to unsatisfiable problems. However, this limitation makes NSNet not practical for solving real-world problems. Because one of the important functionality of SAT solvers is to check the satisfiability for both SAT and UNSAT problems. The second limitation is that NSNet has to be trained with supervised learning. The authors point potential research direction for solving this limitation which is inspiring for future research.",
+          "needs_ethics_review": "No",
+          "questions": "1. What is the reason to make NSNet-Sparrow less time-efficient than Sparrow?\n2. Can NSNet be scalable to large SAT problems with thousands and millions of variables, such as the ones in SAT competitions?\n3. How effective is NSNet in solving unsatisfiable problems?\n4. Is there any theoretical guarantee for the accuracy of NSNet in approximating the model count?",
+          "strengths_and_weaknesses": "Strengths:\n1. The paper is trying to solve two important problems (i.e., SAT and #SAT) which can impact many fields in computer science such as security, verification, etc.\n2. The method of utilizing a novel GNN that parametrizes BP in the latent space to do marginal inference among all satisfying solutions is interesting.\n3. The experimental results of NSNet in approximating model counting are promising.\n\nWeaknesses:\n1. The experimental results of NSNet in solving SAT problems are not good enough for practical usage. In addition, NSNet is not applicable for unsatisfiable problems.\n2. No theoretical guarantee provided for the accuracy of NSNet in approximating the model counts.\n\nOverall the motivation of the paper is convincing. It is trying to solve two important problems that can impact various kinds of fields in computer science. The idea of utilizing GNN to do marginal inference among all satisfying solutions for solving both SAT and #SAT problems is novel. \n\nFor solving SAT problems, NSNet can be trained in an unsupervised learning fashion without requiring labels of the data samples. However, I cannot be convinced by the experimental results that NSNet can be a preferable choice comparing to classic SAT solvers. First, the benchmarks utilized in the experiment are only form SATLIB. However, the instances in SATLIB are the ones that are small and relatively easy to solve. As mentioned in the paper, the number of variables in these benchmarks range from 100 to 600. However, the benchmarks in the SAT competition and the ones produced by practical applications can easily have thousands or even millions of variables. In addition, the runtime results in the appendix show that the SLS solver Sparrow takes only 245.44 seconds for solving all 9,260 testing instances, with an average of 0.02 seconds to solve each instance. From the results, I can tell that these benchmarks are easy to solve. I would recommend to do the experiments on the SAT competition benchmarks which are the one experimented by the NeuroCore solver (Selsam, Daniel, and Nikolaj Bjørner. \"Guiding high-performance SAT solvers with unsat-core predictions.\" International Conference on Theory and Applications of Satisfiability Testing. Springer, Cham, 2019). \n\nBesides, the authors only show that NSNet can outperform the state-of-the-art solver Sparrow in the solving accuracy. In the real world, what users of SAT solvers really care about is the time efficiency. However, as shown in the appendix, the solving runtime of NSNet-Sparrow is less efficient than the SLS solver Sparrow. This makes the current state of NSNet not practical for real-world usage. \n\nFor approximate model counting, the experimental results show that NSNet is able to outperform the state-of-the-art approximate model counter ApprxoMC in time efficiency. This makes NSNet a promising approach to consider in approximating the model count for SAT problems. However, the drawback of NSNet is that the approximation accuracy is not as good as ApproxMC. Besides, only the average of the counting accuracy is shown in the experiment. It could provide the readers with more insights if the authors can also provide the minimum and maximum approximation accuracy. In addition, I wonder if the authors can provide any theoretical guarantees/proofs about the approximate accuracy. "
+        }
+      },
+      "value_text_fields": {
+        "limitations": {
+          "text": "The authors point out two limitations of NSNet. One is that NSNet cannot be applicable to unsatisfiable problems. However, this limitation makes NSNet not practical for solving real-world problems. Because one of the important functionality of SAT solvers is to check the satisfiability for both SAT and UNSAT problems. The second limitation is that NSNet has to be trained with supervised learning. The authors point potential research direction for solving this limitation which is inspiring for future research.",
+          "sha256_utf8": "5ae2779227ec349e8513efa8ec72cd61baae6a2e7c1eb9bd06b90e1c46981f85"
+        },
+        "needs_ethics_review": {
+          "text": "No",
+          "sha256_utf8": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+        },
+        "questions": {
+          "text": "1. What is the reason to make NSNet-Sparrow less time-efficient than Sparrow?\n2. Can NSNet be scalable to large SAT problems with thousands and millions of variables, such as the ones in SAT competitions?\n3. How effective is NSNet in solving unsatisfiable problems?\n4. Is there any theoretical guarantee for the accuracy of NSNet in approximating the model count?",
+          "sha256_utf8": "cb8fce4c770fe248b35d7f3db0fa053692fe629dcaa4b782d553cb70b632d3c0"
+        },
+        "strengths_and_weaknesses": {
+          "text": "Strengths:\n1. The paper is trying to solve two important problems (i.e., SAT and #SAT) which can impact many fields in computer science such as security, verification, etc.\n2. The method of utilizing a novel GNN that parametrizes BP in the latent space to do marginal inference among all satisfying solutions is interesting.\n3. The experimental results of NSNet in approximating model counting are promising.\n\nWeaknesses:\n1. The experimental results of NSNet in solving SAT problems are not good enough for practical usage. In addition, NSNet is not applicable for unsatisfiable problems.\n2. No theoretical guarantee provided for the accuracy of NSNet in approximating the model counts.\n\nOverall the motivation of the paper is convincing. It is trying to solve two important problems that can impact various kinds of fields in computer science. The idea of utilizing GNN to do marginal inference among all satisfying solutions for solving both SAT and #SAT problems is novel. \n\nFor solving SAT problems, NSNet can be trained in an unsupervised learning fashion without requiring labels of the data samples. However, I cannot be convinced by the experimental results that NSNet can be a preferable choice comparing to classic SAT solvers. First, the benchmarks utilized in the experiment are only form SATLIB. However, the instances in SATLIB are the ones that are small and relatively easy to solve. As mentioned in the paper, the number of variables in these benchmarks range from 100 to 600. However, the benchmarks in the SAT competition and the ones produced by practical applications can easily have thousands or even millions of variables. In addition, the runtime results in the appendix show that the SLS solver Sparrow takes only 245.44 seconds for solving all 9,260 testing instances, with an average of 0.02 seconds to solve each instance. From the results, I can tell that these benchmarks are easy to solve. I would recommend to do the experiments on the SAT competition benchmarks which are the one experimented by the NeuroCore solver (Selsam, Daniel, and Nikolaj Bjørner. \"Guiding high-performance SAT solvers with unsat-core predictions.\" International Conference on Theory and Applications of Satisfiability Testing. Springer, Cham, 2019). \n\nBesides, the authors only show that NSNet can outperform the state-of-the-art solver Sparrow in the solving accuracy. In the real world, what users of SAT solvers really care about is the time efficiency. However, as shown in the appendix, the solving runtime of NSNet-Sparrow is less efficient than the SLS solver Sparrow. This makes the current state of NSNet not practical for real-world usage. \n\nFor approximate model counting, the experimental results show that NSNet is able to outperform the state-of-the-art approximate model counter ApprxoMC in time efficiency. This makes NSNet a promising approach to consider in approximating the model count for SAT problems. However, the drawback of NSNet is that the approximation accuracy is not as good as ApproxMC. Besides, only the average of the counting accuracy is shown in the experiment. It could provide the readers with more insights if the authors can also provide the minimum and maximum approximation accuracy. In addition, I wonder if the authors can provide any theoretical guarantees/proofs about the approximate accuracy. ",
+          "sha256_utf8": "cd93a3787163042643ff7f2f0dfa65bd6fc26f6771ff8b4cc2b15f80a463c305"
+        }
+      }
+    },
+    {
+      "locator": "reviews[1][0]",
+      "speaker": "Reviewer",
+      "original_payload": {
+        "scores": {
+          "Confidence": 4.0,
+          "Novelty": 3.0,
+          "Overall": 7.0,
+          "Presentation": 3.0,
+          "Solid": 3.0
+        },
+        "summary_of_the_paper": "This paper introduces NSNet, a GNN-style neural network approach to improve belief propagation (BP). GNN networks have previously been used for SAT, #SAT and QBF, but here it is paired with insights from the BP algorithm. The experimental evaluation demonstrates clear gains over the existing BPNN and F2 methods on #SAT in terms of prediction error and runtime. It also improves over NeuroSAT on plain SAT in terms of the number of solved instances. The paper also claims gains over ApproxMC3 which are not supported by the evidence.",
+        "value": {
+          "limitations": "No immediate societal impact.",
+          "needs_ethics_review": "No",
+          "questions": "Please respond to/refute the concerns raise in \"strengths and weaknesses\".",
+          "strengths_and_weaknesses": "Impact: This paper presents significant progress in cheap estimates of #SAT instances with belief propagation supported by GNNs, which is a strong result! The progress on plain SAT is probably irrelevant in practical terms, as there are much better exact SAT solvers. I also highly appreciate the clear statement on limitations of the approach.\n\nUnfortunately the paper includes some claims with respect to ApproxMC3 that I do not find convincing. I kindly ask the authors to carefully inspect these issues and either explain how I am wrong or revise the claims. The score I gave the paper reflect my current perception of the paper and I'd be happy to be proven wrong and will increase my score accordingly.\n\nQuestionable claim: \"This demonstrates that NSNet [...] gains more than three orders of speedups over ApproxMC3 at an acceptable cost of precision.\" This paper does not contain any evaluation about the impact of the precision loss on downstream applications, so calling them \"acceptable\" is not appropriate. Instead the authors should emphasize that they significantly reduce the accuracy gap between ApproxMC3 an the competing methods.\n\nBenchmarks: There are established #SAT benchmarks that are used for the evaluation of ApproxMC3. This paper does not even mention them, which is a serious omission, given the claims of gains over ApproxMC. Instead, the benchmarks chosen here are purely synthetic formulas. These synthetic formulas have no direct relation to #SAT as far as I can see, so I am even somewhat cautious about the comparison between BPNN, F2, and NSNet.\n\nComparison to ApproxMC: As far as I know, the ApproxMC solvers can be configured to achieve different trade-offs between speed and accuracy. The paper here appears to not consider that and instead claims gains in speed while trailing in accuracy. In other words, ApproxMC might be much faster if it is not forced to produce very exact results. I acknowledge that it might be hard to find an apples-to-apples comparison. But I believe that a better evaluation is necessary to support the claims made in the paper.\n\n=========\nUpdate after the rebuttal and discussion phase: The authors were able to address my concerns and I have to revise my view of the paper. The results on #SAT are pretty impressive. This is a method to quickly estimate the solution count of complicated formulas. Unfortunately the approach does not provide any guarantees on the accuracy, but this may still be very helpful in the field.\n\nI do not share the concerns about novelty raised by some other reviewers. While the method differs only in details from other published approaches, these details appear to be pretty important as the experiments suggest."
+        }
+      },
+      "value_text_fields": {
+        "limitations": {
+          "text": "No immediate societal impact.",
+          "sha256_utf8": "da4ccfe91a96f592aa037901f91d29c815ca418ac5dbf361e53282e653bfd63d"
+        },
+        "needs_ethics_review": {
+          "text": "No",
+          "sha256_utf8": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+        },
+        "questions": {
+          "text": "Please respond to/refute the concerns raise in \"strengths and weaknesses\".",
+          "sha256_utf8": "fab7860c39b77d7d930718f3d225450cfa595b9d6f167d934ee6009c85e0085a"
+        },
+        "strengths_and_weaknesses": {
+          "text": "Impact: This paper presents significant progress in cheap estimates of #SAT instances with belief propagation supported by GNNs, which is a strong result! The progress on plain SAT is probably irrelevant in practical terms, as there are much better exact SAT solvers. I also highly appreciate the clear statement on limitations of the approach.\n\nUnfortunately the paper includes some claims with respect to ApproxMC3 that I do not find convincing. I kindly ask the authors to carefully inspect these issues and either explain how I am wrong or revise the claims. The score I gave the paper reflect my current perception of the paper and I'd be happy to be proven wrong and will increase my score accordingly.\n\nQuestionable claim: \"This demonstrates that NSNet [...] gains more than three orders of speedups over ApproxMC3 at an acceptable cost of precision.\" This paper does not contain any evaluation about the impact of the precision loss on downstream applications, so calling them \"acceptable\" is not appropriate. Instead the authors should emphasize that they significantly reduce the accuracy gap between ApproxMC3 an the competing methods.\n\nBenchmarks: There are established #SAT benchmarks that are used for the evaluation of ApproxMC3. This paper does not even mention them, which is a serious omission, given the claims of gains over ApproxMC. Instead, the benchmarks chosen here are purely synthetic formulas. These synthetic formulas have no direct relation to #SAT as far as I can see, so I am even somewhat cautious about the comparison between BPNN, F2, and NSNet.\n\nComparison to ApproxMC: As far as I know, the ApproxMC solvers can be configured to achieve different trade-offs between speed and accuracy. The paper here appears to not consider that and instead claims gains in speed while trailing in accuracy. In other words, ApproxMC might be much faster if it is not forced to produce very exact results. I acknowledge that it might be hard to find an apples-to-apples comparison. But I believe that a better evaluation is necessary to support the claims made in the paper.\n\n=========\nUpdate after the rebuttal and discussion phase: The authors were able to address my concerns and I have to revise my view of the paper. The results on #SAT are pretty impressive. This is a method to quickly estimate the solution count of complicated formulas. Unfortunately the approach does not provide any guarantees on the accuracy, but this may still be very helpful in the field.\n\nI do not share the concerns about novelty raised by some other reviewers. While the method differs only in details from other published approaches, these details appear to be pretty important as the experiments suggest.",
+          "sha256_utf8": "95580d00c79da456a294c47d125cc046f1071b0a9c824ee144d564457dfd8efc"
+        }
+      }
+    },
+    {
+      "locator": "reviews[2][0]",
+      "speaker": "Reviewer",
+      "original_payload": {
+        "scores": {
+          "Confidence": 4.0,
+          "Novelty": 2.0,
+          "Overall": 3.0,
+          "Presentation": 3.0,
+          "Solid": 3.0
+        },
+        "summary_of_the_paper": "The paper proposes a neural model for the tasks of SAT and #SAT. For SAT solving, the paper proposes to learn marginal distributions and combine them with local search to get a feasible assignment. For #SAT, the paper learns the Bethe approximation of the partition function. Experiments verify the effectiveness of the proposed model.",
+        "value": {
+          "limitations": "N/A.",
+          "needs_ethics_review": "No",
+          "questions": "\n(1) Please give in-depth discussions on how your work is different from existing works regarding model architecture and learning losses. \n(2) Regarding learning losses, what new perspectives do we have? Simply applying existing/similar losses to learn a model is not good enough for NeurIPS. There is a similar work [1] that also uses the Bethe approximation of the partition function for #SAT.\n\n[1] https://arxiv.org/abs/2205.04423",
+          "strengths_and_weaknesses": "Strengths:\n\nThe paper proposes to learn NN models for solving SAT and #SAT with unsupervised learning.\n\nWeaknesses:\n\nThe contributions are incremental. Combing GNN with BP is not new, and the losses to learning the model are not novel."
+        }
+      },
+      "value_text_fields": {
+        "limitations": {
+          "text": "N/A.",
+          "sha256_utf8": "190a648f47ed454cf70ff2bd90dc842faae3f1fe19810cedf4bda2fbedb8201e"
+        },
+        "needs_ethics_review": {
+          "text": "No",
+          "sha256_utf8": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+        },
+        "questions": {
+          "text": "\n(1) Please give in-depth discussions on how your work is different from existing works regarding model architecture and learning losses. \n(2) Regarding learning losses, what new perspectives do we have? Simply applying existing/similar losses to learn a model is not good enough for NeurIPS. There is a similar work [1] that also uses the Bethe approximation of the partition function for #SAT.\n\n[1] https://arxiv.org/abs/2205.04423",
+          "sha256_utf8": "28d09911fa88b7fe9fd6c7384b64aa5959c7dbcb5f7714923e6f5c2c1ae37a80"
+        },
+        "strengths_and_weaknesses": {
+          "text": "Strengths:\n\nThe paper proposes to learn NN models for solving SAT and #SAT with unsupervised learning.\n\nWeaknesses:\n\nThe contributions are incremental. Combing GNN with BP is not new, and the losses to learning the model are not novel.",
+          "sha256_utf8": "c1f9a8d735f6c65a93c164bfc06a6e4e022a327a1ddd91fc653bb6c3a6042177"
+        }
+      }
+    },
+    {
+      "locator": "reviews[3][0]",
+      "speaker": "Reviewer",
+      "original_payload": {
+        "scores": {
+          "Confidence": 5.0,
+          "Novelty": 2.0,
+          "Overall": 5.0,
+          "Presentation": 3.0,
+          "Solid": 3.0
+        },
+        "summary_of_the_paper": "This paper provides a neural framework for SAT solving based on Belief Propagation. The authors propose a GNN architecture that captures BP in the latent space and they perform marginal inference using the trained model to obtain satisfying assignments for SAT. They also use the partition function estimation to approximately solve the model counting version of SAT, #SAT. The task for SAT is to find a satisfying assignment to problems that are known to be satisfiable. Equipped with this fact they manage to train the model in an unsupervised way by maximizing the log-likelihood of the model's prediction of being 1 (i.e., SAT). For #SAT they minimize the RMSE of model’s prediction and the true model count of a given formula.\n\nThey experimentally show that their approach outperforms vanilla BP and other neural approaches on SATLIB and BIRD benchmarks. For SAT they further experiment with initializing an SLS solver to obtain a true satisfying assignment.",
+        "value": {
+          "limitations": "See above",
+          "needs_ethics_review": "No",
+          "questions": "Given the close similarities between the proposed approach and some of the baselines used in the paper, it is interesting to have an intuitive explanation as to why NSNet achieves better results relative to other neural solvers, such as NeuroSAT and BPNN? Specifically a more thorough ablation and architectural comparison to BPNN is very welcome! Some example metrics to compare the models are number of parameters, number of inference time message passing iterations used for NeuroSAT and BPNN, etc.",
+          "strengths_and_weaknesses": "Strengths:\n========\nThe paper is well-written and well-motivated and has a principled way of deriving the GNN architecture from BP. The \n\nWeaknesses:\n===========\n\n[Novelty:] \nThe main issue with the paper is with the novelty of the proposed approach:\n- The use of BP in the context of SAT has been extensively explored in the past but in a neural and non-neural fashion. \n- The Neural SAT solvers although not directly designing their model architecture from BP, implicitly perform similar type of computation as NSNet. \n- Training the model for SAT in an unsupervised way using equation (9) is somewhat novel although the label of the instance still needs to be known a priori since the model is trained on only satisfiable instances. \n- Obtaining a satisfying assignment from variable biases is not novel as NeuroSAT also extracts satisfying assignments by training on a single bit of supervision. \n- Lastly initializing an SLS solver with neural predictions is also not novel and has been done by Li et al. [1] and others in the past.\n\nOn the #SAT front the use of variable biases and factor beliefs to predict the log of the model count of the given formula was also done by Kuck et al. in BPNN. \n\n[Results:]\nThe results are interesting and the proposed approach does indeed better on the chosen baselines in terms of solving accuracy of the initial assignments for SAT. When it comes to initializing the SLS solvers however, the results are more or less on par with vanilla BP (BP-Sparrow vs. NSNet-Sparrow). For #SAT, the authors use BPNN and ApproxMC3 (among others) as baselines and show superior RMSE wrt. BPNN and better runtime wrt. ApproxMC3 on BIRD benchmark. A criticism to approximate neural #SAT solvers, which also applies to BPNN, is that unlike ApproxMC3 and other probably approximately correct (or PAC) counters, they do not provide any guarantees that the results fall within a confidence interval of the true model count. This makes runtime comparison to ApproxMC3 unfair and limits the use case of these types of solvers, unlike [2] which improved the heuristic of an exact solver. Having said that NSNet clearly beats the BPNN on these benchmarks which is an interesting result.\n\n\n[1]: Li et al., “Combinatorial optimization with graph convolutional networks and guided tree search”\n\n[2]: Vaezipoor et al. “Learning Branching Heuristic for Propositional Model Counting” \n"
+        }
+      },
+      "value_text_fields": {
+        "limitations": {
+          "text": "See above",
+          "sha256_utf8": "1ad73eeca2a2dd57168e2573a8496943583974d7334cce12716fd984de989954"
+        },
+        "needs_ethics_review": {
+          "text": "No",
+          "sha256_utf8": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d"
+        },
+        "questions": {
+          "text": "Given the close similarities between the proposed approach and some of the baselines used in the paper, it is interesting to have an intuitive explanation as to why NSNet achieves better results relative to other neural solvers, such as NeuroSAT and BPNN? Specifically a more thorough ablation and architectural comparison to BPNN is very welcome! Some example metrics to compare the models are number of parameters, number of inference time message passing iterations used for NeuroSAT and BPNN, etc.",
+          "sha256_utf8": "e31d844a920c1b8bd872638a3be63a6c4c85dce4c68d741ae7b8be17b1630a9a"
+        },
+        "strengths_and_weaknesses": {
+          "text": "Strengths:\n========\nThe paper is well-written and well-motivated and has a principled way of deriving the GNN architecture from BP. The \n\nWeaknesses:\n===========\n\n[Novelty:] \nThe main issue with the paper is with the novelty of the proposed approach:\n- The use of BP in the context of SAT has been extensively explored in the past but in a neural and non-neural fashion. \n- The Neural SAT solvers although not directly designing their model architecture from BP, implicitly perform similar type of computation as NSNet. \n- Training the model for SAT in an unsupervised way using equation (9) is somewhat novel although the label of the instance still needs to be known a priori since the model is trained on only satisfiable instances. \n- Obtaining a satisfying assignment from variable biases is not novel as NeuroSAT also extracts satisfying assignments by training on a single bit of supervision. \n- Lastly initializing an SLS solver with neural predictions is also not novel and has been done by Li et al. [1] and others in the past.\n\nOn the #SAT front the use of variable biases and factor beliefs to predict the log of the model count of the given formula was also done by Kuck et al. in BPNN. \n\n[Results:]\nThe results are interesting and the proposed approach does indeed better on the chosen baselines in terms of solving accuracy of the initial assignments for SAT. When it comes to initializing the SLS solvers however, the results are more or less on par with vanilla BP (BP-Sparrow vs. NSNet-Sparrow). For #SAT, the authors use BPNN and ApproxMC3 (among others) as baselines and show superior RMSE wrt. BPNN and better runtime wrt. ApproxMC3 on BIRD benchmark. A criticism to approximate neural #SAT solvers, which also applies to BPNN, is that unlike ApproxMC3 and other probably approximately correct (or PAC) counters, they do not provide any guarantees that the results fall within a confidence interval of the true model count. This makes runtime comparison to ApproxMC3 unfair and limits the use case of these types of solvers, unlike [2] which improved the heuristic of an exact solver. Having said that NSNet clearly beats the BPNN on these benchmarks which is an interesting result.\n\n\n[1]: Li et al., “Combinatorial optimization with graph convolutional networks and guided tree search”\n\n[2]: Vaezipoor et al. “Learning Branching Heuristic for Propositional Model Counting” \n",
+          "sha256_utf8": "93c452751de948b269b758ddb148c7d96c2eed55959f90362a74b18d983c8be5"
+        }
+      }
+    }
+  ]
+}

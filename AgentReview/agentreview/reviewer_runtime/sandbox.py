@@ -463,6 +463,13 @@ class SandboxSession:
     def write(self, item, raw_text: str):
         return self._command("write", item=_value_dict(item), raw_text=str(raw_text))
 
+    def organize(self, source) -> list[dict[str, Any]]:
+        """Return a bounded JSON span plan; the host validates every reference."""
+        value = self._command("organize", source=_value_dict(source))
+        if not isinstance(value, list) or len(value) > 10000:
+            raise SandboxError("organize must return at most 10000 span plans")
+        return value
+
     def read(self, query) -> str:
         value = self._command("read", query=_value_dict(query))
         if not isinstance(value, str):

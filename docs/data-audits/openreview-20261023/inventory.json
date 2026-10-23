@@ -1,0 +1,1408 @@
+{
+  "audit_date": "2026-10-23",
+  "source_root": "/data/xyj/shengao/OpenReview",
+  "definitions": {
+    "paper_record": "One valid JSON object line. Unique paper counts use nonempty string id; train_clean is a derivative view, not new papers.",
+    "reviewer_scored_candidate": "Within reviews only: message is [speaker,payload], speaker exactly Reviewer, and scores key is present in payload. This is a schema-based formal-review candidate, not verified official invitation or original note ID.",
+    "reviewer_other_messages": "Reviewer message lacking scores key; question/comment may be substantive but are counted separately.",
+    "body": "Any nonempty string recursively in message payload excluding scores; reviews include payload.value.* and summary_of_the_paper. Metareview supports nested {field:{value:string}}. Clean numeric body arrays are dereferenced against sentence_texts. Summary provenance is not independently authenticated.",
+    "metareview": "Counted from separate metareview tree, with speaker distributions; never merged into reviewer-scored counts.",
+    "sentence_mapping": "In train_clean, body list-of-int values are dereferenced against sentence_texts; opinions lists are range-checked against parts. No inference about model-generated class labels.",
+    "raw_clean_normalized_body_match": "Ordered section/thread/message/body-field identity and text after collapsing whitespace; indexed train_clean text reconstructed by joining sentence_texts entries with one space. Score metadata is compared separately in structure.",
+    "catalog": "One row per unique nonempty paper id across all three files; per-source line numbers and review counts retained in sources_json. No abstract, author identifiers, full review text or paper body.",
+    "scope": "Reads three JSONL files only; no PDF/Markdown contents, network, models, AI rewriting, or original-data modifications.",
+    "preferred_human_text_source": "Use raw train.jsonl/test.jsonl payload.value.* strings as observed originals. No assertion that scores proves official invitation or that this dataset is an official raw note export. Non-value summary fields require provenance checks before being used as original human memory.",
+    "text_preservation_boundary": "All clean metadata and full metareview objects match corresponding raw train IDs. Clean review body reconstruction matches after whitespace collapse for 17,920 records and differs for 16,928; therefore sentence-index reconstruction is not certified lossless. First checked example ryjp1c9xg changes a raw question consisting of a single hyphen to an empty list.",
+    "asset_mapping": "Two roots checked independently: literal JSONL-parent/MD_path and extracted home/hexuan/AIReviewBenchmark/MD_path. No guessed alias symlink or source changes. Existence/nonempty from stat only; no MD/PDF content read. PDF archive not opened.",
+    "asset_clean_stats_basis": "Clean metadata byte-canonical equality to raw train was established for all 34,848 IDs by the primary scan; asset and title/abstract stats derived by joining those clean IDs to raw train, not a second clean parse."
+  },
+  "files": {
+    "train.jsonl": {
+      "path": "/data/xyj/shengao/OpenReview/train.jsonl",
+      "size_bytes": 1714924112,
+      "sha256": "940ea0cd7256d9a5e7c4aa68223626097f5cee8ab91372ec6cefe19774f008b5",
+      "stats": {
+        "lines": 45470,
+        "valid_json": 45470,
+        "paper_records": 45470,
+        "missing_or_invalid_id": 0,
+        "missing_title": 1,
+        "missing_abstract": 1,
+        "reviews_threads": 209827,
+        "reviews_messages": 630034,
+        "reviews_body_nonempty_messages": 624804,
+        "reviews_body_empty_messages": 7,
+        "reviews_body_missing_messages": 5223,
+        "speaker_Reviewer": 277224,
+        "reviewer_messages": 277224,
+        "reviewer_other_messages": 103496,
+        "reviewer_other_field_question": 387,
+        "speaker_Author": 349336,
+        "author_messages": 349336,
+        "reviewer_scored_candidates": 173728,
+        "reviewer_scored_candidates_with_nonempty_body": 173728,
+        "reviewer_scored_candidates_nonempty_scores_dict": 173728,
+        "reviewer_scored_candidates_with_any_nonnull_score": 173728,
+        "metareview_threads": 56426,
+        "metareview_messages": 57483,
+        "metareview_body_nonempty_messages": 41053,
+        "metareview_body_empty_messages": 16426,
+        "metareview_body_missing_messages": 4,
+        "meta_messages": 57483,
+        "papers_with_scored_reviewer_candidate": 44965,
+        "reviewer_other_field_comment": 102958,
+        "speaker_Unknown": 664,
+        "other_speaker_messages": 3474,
+        "speaker_AC": 2776,
+        "speaker_PC": 34,
+        "unique_valid_ids": 45470,
+        "duplicate_id_records": 0,
+        "ids_with_duplicate_records": 0
+      },
+      "speakers": {
+        "reviews": {
+          "Reviewer": 277224,
+          "Author": 349336,
+          "Unknown": 664,
+          "AC": 2776,
+          "PC": 34
+        },
+        "metareview": {
+          "PC": 37128,
+          "AC": 19501,
+          "Author": 653,
+          "Reviewer": 86,
+          "Unknown": 115
+        }
+      },
+      "schema": {
+        "top_level_key_counts": {
+          "MD_path": 35235,
+          "PDF_path": 45470,
+          "PDF_version_correct": 45470,
+          "conference": 45470,
+          "content": 45470,
+          "decision": 45470,
+          "id": 45470,
+          "metareview": 45470,
+          "reviews": 45470,
+          "tcdate": 45470
+        },
+        "top_level_types": {
+          "MD_path": {
+            "str": 35235
+          },
+          "PDF_path": {
+            "str": 35235,
+            "NoneType": 10235
+          },
+          "PDF_version_correct": {
+            "str": 35235,
+            "bool": 10235
+          },
+          "conference": {
+            "str": 45470
+          },
+          "content": {
+            "dict": 45470
+          },
+          "decision": {
+            "str": 45470
+          },
+          "id": {
+            "str": 45470
+          },
+          "metareview": {
+            "list": 45470
+          },
+          "reviews": {
+            "list": 45470
+          },
+          "tcdate": {
+            "int": 45284,
+            "NoneType": 186
+          }
+        },
+        "content_key_counts": {
+          "TL;DR": 10417,
+          "_bibtex": 44492,
+          "abstract": 45470,
+          "authorids": 45468,
+          "authors": 45470,
+          "conflicts": 190,
+          "keywords": 45470,
+          "paperhash": 45469,
+          "pdf": 45332,
+          "title": 45470,
+          "venue": 39148,
+          "venueid": 39148,
+          "community_implementations": 7495,
+          "author_emails": 2,
+          "code": 3339,
+          "data": 1690,
+          "withdrawal": 35,
+          "appendix": 506,
+          "full_presentation_video": 507,
+          "original_pdf": 2294,
+          "poster": 507,
+          "slides": 510,
+          "spotlight_video": 510,
+          "code_of_ethics": 28960,
+          "one-sentence_summary": 4579,
+          "supplementary_material": 22114,
+          "reviewed_version_(pdf)": 1960,
+          "acknowledgement_of_code_of_ethics": 2,
+          "one_line_summary": 1,
+          "resubmission": 7799,
+          "serve_as_reviewer": 3122,
+          "student_author": 7788,
+          "submission_guidelines": 26247,
+          "Please_choose_the_closest_area_that_your_submission_falls_into": 4642,
+          "anonymous_url": 23130,
+          "no_acknowledgement_section": 23130,
+          "TLDR": 14992,
+          "primary_area": 22411,
+          "reciprocal_reviewing": 2944,
+          "large_language_models": 11,
+          "other_comments_on_LLMs": 1,
+          "checklist": 2468,
+          "code_of_conduct": 2468,
+          "submission_history": 2468,
+          "submission_history_-_improvements_made": 2468,
+          "submission_history_-_venue_and_year": 2468,
+          "thumbnail": 2468,
+          "flagged_for_ethics_review": 185
+        },
+        "payload_key_counts": {
+          "reviews": {
+            "value": 630034,
+            "scores": 173728,
+            "summary_of_the_paper": 173728
+          },
+          "metareview": {
+            "comment": 35160,
+            "value": 1057,
+            "metareview": 17557,
+            "desk_reject_comments": 146,
+            "justification_for_why_not_higher_score": 9041,
+            "justification_for_why_not_lower_score": 9041,
+            "metareview:_summary,_strengths_and_weaknesses": 3560,
+            "summary_of_AC-reviewer_meeting": 1260,
+            "additional_comments_on_reviewer_discussion": 8427
+          }
+        },
+        "value_field_counts": {
+          "reviews": {
+            "question": 387,
+            "comment": 415745,
+            "review": 23667,
+            "main_review": 21601,
+            "needs_ethics_review": 150061,
+            "clarity,_quality,_novelty_and_reproducibility": 17459,
+            "strength_and_weaknesses": 17459,
+            "questions": 111001,
+            "strengths": 101744,
+            "weaknesses": 101744,
+            "limitations": 38558,
+            "strengths_and_weaknesses": 9257,
+            "rebuttal": 34951
+          },
+          "metareview": {
+            "comment": 1057
+          }
+        },
+        "score_key_counts": {
+          "Confidence": 173728,
+          "Novelty": 173728,
+          "Overall": 173728,
+          "Presentation": 173728,
+          "Solid": 173728
+        },
+        "body_field_type_counts": {
+          "reviews.value.question:str": 387,
+          "reviews.value.comment:str": 415745,
+          "reviews.value.review:str": 23667,
+          "reviews.summary_of_the_paper:NoneType": 23667,
+          "metareview.comment:str": 12879,
+          "metareview.value.comment:str": 1057,
+          "metareview.metareview:str": 3649,
+          "metareview.desk_reject_comments:str": 75,
+          "reviews.value.main_review:str": 21601,
+          "reviews.value.needs_ethics_review:str": 150061,
+          "reviews.summary_of_the_paper:str": 150061,
+          "reviews.value.clarity,_quality,_novelty_and_reproducibility:str": 17459,
+          "reviews.value.strength_and_weaknesses:str": 17459,
+          "metareview.justification_for_why_not_higher_score:str": 3560,
+          "metareview.justification_for_why_not_lower_score:str": 3560,
+          "metareview.metareview:_summary,_strengths_and_weaknesses:str": 3560,
+          "metareview.summary_of_AC-reviewer_meeting:str": 1260,
+          "reviews.value.questions:str": 111001,
+          "reviews.value.strengths:str": 101744,
+          "reviews.value.weaknesses:str": 101744,
+          "metareview.justification_for_why_not_higher_score:dict": 5481,
+          "metareview.justification_for_why_not_lower_score:dict": 5481,
+          "metareview.metareview:dict": 13908,
+          "metareview.comment:dict": 22281,
+          "metareview.additional_comments_on_reviewer_discussion:dict": 8427,
+          "metareview.desk_reject_comments:dict": 71,
+          "reviews.value.limitations:str": 38558,
+          "reviews.value.strengths_and_weaknesses:str": 9257,
+          "reviews.value.rebuttal:str": 34951
+        },
+        "first_record_shape": {
+          "MD_path": "str",
+          "PDF_path": "str",
+          "PDF_version_correct": "str",
+          "conference": "str",
+          "content": {
+            "TL;DR": "str",
+            "_bibtex": "str",
+            "abstract": "str",
+            "authorids": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "authors": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "conflicts": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "keywords": {
+              "type": "list",
+              "length": 1,
+              "first_item": "str"
+            },
+            "paperhash": "str",
+            "pdf": "str",
+            "title": "str",
+            "venue": "str",
+            "venueid": "str"
+          },
+          "decision": "str",
+          "id": "str",
+          "metareview": {
+            "type": "list",
+            "length": 1,
+            "first_item": {
+              "type": "list",
+              "length": 1,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "reviews": {
+            "type": "list",
+            "length": 5,
+            "first_item": {
+              "type": "list",
+              "length": 2,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "tcdate": "int"
+        }
+      },
+      "duplicate_examples": [],
+      "json_errors": [],
+      "seconds": 72.039,
+      "body_quality": {
+        "stats": {
+          "reviewer_other_value_nonempty": 103343,
+          "reviewer_scored_candidates": 173728,
+          "reviewer_scored_value_nonempty": 173728,
+          "reviewer_scored_value_empty_or_missing": 0,
+          "reviewer_scored_summary_nonempty": 150060,
+          "reviewer_scored_summary_only": 0,
+          "reviewer_scored_value_and_summary_empty": 0,
+          "meta_messages": 57483,
+          "meta_body_nonempty": 41053,
+          "meta_body_empty_or_missing": 16430
+        },
+        "scored_value_empty_examples": [],
+        "seconds": 9.273
+      },
+      "asset_inventory": {
+        "records": 45470,
+        "title_empty_after_unwrap": 1,
+        "abstract_empty_after_unwrap": 1,
+        "MD_path_missing_or_empty": 10235,
+        "PDF_path_missing_or_empty": 10235,
+        "declared_md_path_exists_from_jsonl_parent": 0,
+        "declared_md_content_nonempty": 0,
+        "declared_md_no_appendix_nonempty": 0,
+        "mapped_md_path_exists": 35235,
+        "mapped_md_content_nonempty": 26451,
+        "mapped_md_no_appendix_nonempty": 26451,
+        "declared_pdf_exists_from_jsonl_parent": 0,
+        "mapped_pdf_exists": 0,
+        "PDF_version_correct:openreview": 28539,
+        "PDF_version_correct:False": 10235,
+        "PDF_version_correct:arxiv": 6696
+      },
+      "metadata_field_types": {
+        "title:str": 19964,
+        "abstract:str": 19964,
+        "title:dict": 25506,
+        "abstract:dict": 25506
+      }
+    },
+    "train_clean.jsonl": {
+      "path": "/data/xyj/shengao/OpenReview/train_clean.jsonl",
+      "size_bytes": 2006369025,
+      "sha256": "6b5347f6325da98459960feba8982918d331e00517dde9cb053db3e8a6fc185b",
+      "stats": {
+        "lines": 34848,
+        "valid_json": 34848,
+        "paper_records": 34848,
+        "missing_or_invalid_id": 0,
+        "missing_title": 1,
+        "missing_abstract": 1,
+        "reviews_threads": 158966,
+        "reviews_messages": 434864,
+        "reviews_body_nonempty_messages": 430163,
+        "reviews_body_empty_messages": 18,
+        "reviews_body_missing_messages": 4683,
+        "speaker_Reviewer": 198248,
+        "reviewer_messages": 198248,
+        "reviewer_other_messages": 65652,
+        "reviewer_other_field_question": 385,
+        "speaker_Author": 234501,
+        "author_messages": 234501,
+        "reviewer_scored_candidates": 132596,
+        "reviewer_scored_candidates_with_nonempty_body": 132596,
+        "reviewer_scored_candidates_nonempty_scores_dict": 132596,
+        "reviewer_scored_candidates_with_any_nonnull_score": 132596,
+        "metareview_threads": 40359,
+        "metareview_messages": 41234,
+        "metareview_body_nonempty_messages": 30363,
+        "metareview_body_empty_messages": 10870,
+        "metareview_body_missing_messages": 1,
+        "meta_messages": 41234,
+        "papers_with_scored_reviewer_candidate": 34848,
+        "reviewer_other_field_comment": 65119,
+        "speaker_Unknown": 589,
+        "other_speaker_messages": 2115,
+        "speaker_AC": 1497,
+        "speaker_PC": 29,
+        "unique_valid_ids": 34848,
+        "duplicate_id_records": 0,
+        "ids_with_duplicate_records": 0
+      },
+      "speakers": {
+        "reviews": {
+          "Reviewer": 198248,
+          "Author": 234501,
+          "Unknown": 589,
+          "AC": 1497,
+          "PC": 29
+        },
+        "metareview": {
+          "PC": 27280,
+          "AC": 13240,
+          "Author": 562,
+          "Reviewer": 74,
+          "Unknown": 78
+        }
+      },
+      "schema": {
+        "top_level_key_counts": {
+          "MD_path": 34848,
+          "PDF_path": 34848,
+          "PDF_version_correct": 34848,
+          "conference": 34848,
+          "content": 34848,
+          "decision": 34848,
+          "id": 34848,
+          "metareview": 34848,
+          "reviews": 34848,
+          "tcdate": 34848,
+          "sentence_texts": 34848,
+          "parts": 34848,
+          "opinions": 34848,
+          "classify": 34848,
+          "opinions_md_by_category_dict": 34848
+        },
+        "top_level_types": {
+          "MD_path": {
+            "str": 34848
+          },
+          "PDF_path": {
+            "str": 34848
+          },
+          "PDF_version_correct": {
+            "str": 34848
+          },
+          "conference": {
+            "str": 34848
+          },
+          "content": {
+            "dict": 34848
+          },
+          "decision": {
+            "str": 34848
+          },
+          "id": {
+            "str": 34848
+          },
+          "metareview": {
+            "list": 34848
+          },
+          "reviews": {
+            "list": 34848
+          },
+          "tcdate": {
+            "int": 34848
+          },
+          "sentence_texts": {
+            "list": 34848
+          },
+          "parts": {
+            "list": 34848
+          },
+          "opinions": {
+            "list": 34848
+          },
+          "classify": {
+            "list": 34848
+          },
+          "opinions_md_by_category_dict": {
+            "dict": 34848
+          }
+        },
+        "content_key_counts": {
+          "TL;DR": 10253,
+          "_bibtex": 33958,
+          "abstract": 34848,
+          "authorids": 34846,
+          "authors": 34848,
+          "conflicts": 189,
+          "keywords": 34848,
+          "paperhash": 34847,
+          "pdf": 34848,
+          "title": 34848,
+          "venue": 28741,
+          "venueid": 28741,
+          "community_implementations": 7382,
+          "author_emails": 2,
+          "code": 3309,
+          "data": 1682,
+          "withdrawal": 16,
+          "appendix": 506,
+          "full_presentation_video": 507,
+          "original_pdf": 2260,
+          "poster": 507,
+          "slides": 510,
+          "spotlight_video": 510,
+          "code_of_ethics": 22532,
+          "one-sentence_summary": 4466,
+          "supplementary_material": 17259,
+          "reviewed_version_(pdf)": 1923,
+          "acknowledgement_of_code_of_ethics": 2,
+          "one_line_summary": 1,
+          "resubmission": 7620,
+          "serve_as_reviewer": 3038,
+          "student_author": 7620,
+          "submission_guidelines": 19876,
+          "Please_choose_the_closest_area_that_your_submission_falls_into": 4569,
+          "anonymous_url": 16843,
+          "no_acknowledgement_section": 16843,
+          "TLDR": 8976,
+          "primary_area": 13947,
+          "reciprocal_reviewing": 2409,
+          "checklist": 2426,
+          "code_of_conduct": 2426,
+          "submission_history": 2426,
+          "submission_history_-_improvements_made": 2426,
+          "submission_history_-_venue_and_year": 2426,
+          "thumbnail": 2426,
+          "flagged_for_ethics_review": 84
+        },
+        "payload_key_counts": {
+          "reviews": {
+            "value": 434864,
+            "scores": 132596,
+            "summary_of_the_paper": 132596
+          },
+          "metareview": {
+            "comment": 24833,
+            "value": 875,
+            "metareview": 11983,
+            "desk_reject_comments": 11,
+            "justification_for_why_not_higher_score": 7858,
+            "justification_for_why_not_lower_score": 7858,
+            "metareview:_summary,_strengths_and_weaknesses": 3532,
+            "summary_of_AC-reviewer_meeting": 1247,
+            "additional_comments_on_reviewer_discussion": 4044
+          }
+        },
+        "value_field_counts": {
+          "reviews": {
+            "question": 385,
+            "comment": 282238,
+            "review": 23523,
+            "main_review": 21288,
+            "needs_ethics_review": 109073,
+            "clarity,_quality,_novelty_and_reproducibility": 17319,
+            "strength_and_weaknesses": 17319,
+            "questions": 70466,
+            "strengths": 61296,
+            "weaknesses": 61296,
+            "limitations": 21772,
+            "strengths_and_weaknesses": 9170,
+            "rebuttal": 14962
+          },
+          "metareview": {
+            "comment": 875
+          }
+        },
+        "score_key_counts": {
+          "Confidence": 132596,
+          "Novelty": 132596,
+          "Overall": 132596,
+          "Presentation": 132596,
+          "Solid": 132596
+        },
+        "body_field_type_counts": {
+          "reviews.value.question:list": 385,
+          "reviews.value.comment:list": 282238,
+          "reviews.value.review:list": 23523,
+          "reviews.summary_of_the_paper:NoneType": 23523,
+          "metareview.comment:str": 12764,
+          "metareview.value.comment:str": 875,
+          "metareview.metareview:str": 3613,
+          "metareview.desk_reject_comments:str": 5,
+          "reviews.value.main_review:list": 21288,
+          "reviews.value.needs_ethics_review:list": 109073,
+          "reviews.summary_of_the_paper:str": 109073,
+          "reviews.value.clarity,_quality,_novelty_and_reproducibility:list": 17319,
+          "reviews.value.strength_and_weaknesses:list": 17319,
+          "metareview.justification_for_why_not_higher_score:str": 3532,
+          "metareview.justification_for_why_not_lower_score:str": 3532,
+          "metareview.metareview:_summary,_strengths_and_weaknesses:str": 3532,
+          "metareview.summary_of_AC-reviewer_meeting:str": 1247,
+          "reviews.value.questions:list": 70466,
+          "reviews.value.strengths:list": 61296,
+          "reviews.value.weaknesses:list": 61296,
+          "metareview.justification_for_why_not_higher_score:dict": 4326,
+          "metareview.justification_for_why_not_lower_score:dict": 4326,
+          "metareview.metareview:dict": 8370,
+          "metareview.comment:dict": 12069,
+          "metareview.additional_comments_on_reviewer_discussion:dict": 4044,
+          "metareview.desk_reject_comments:dict": 6,
+          "reviews.value.limitations:list": 21772,
+          "reviews.value.strengths_and_weaknesses:list": 9170,
+          "reviews.value.rebuttal:list": 14962
+        },
+        "first_record_shape": {
+          "MD_path": "str",
+          "PDF_path": "str",
+          "PDF_version_correct": "str",
+          "conference": "str",
+          "content": {
+            "TL;DR": "str",
+            "_bibtex": "str",
+            "abstract": "str",
+            "authorids": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "authors": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "conflicts": {
+              "type": "list",
+              "length": 3,
+              "first_item": "str"
+            },
+            "keywords": {
+              "type": "list",
+              "length": 1,
+              "first_item": "str"
+            },
+            "paperhash": "str",
+            "pdf": "str",
+            "title": "str",
+            "venue": "str",
+            "venueid": "str"
+          },
+          "decision": "str",
+          "id": "str",
+          "metareview": {
+            "type": "list",
+            "length": 1,
+            "first_item": {
+              "type": "list",
+              "length": 1,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "reviews": {
+            "type": "list",
+            "length": 5,
+            "first_item": {
+              "type": "list",
+              "length": 2,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "tcdate": "int",
+          "sentence_texts": {
+            "type": "list",
+            "length": 104,
+            "first_item": "str"
+          },
+          "parts": {
+            "type": "list",
+            "length": 33,
+            "first_item": "str"
+          },
+          "opinions": {
+            "type": "list",
+            "length": 22,
+            "first_item": {
+              "type": "list",
+              "length": 1,
+              "first_item": "int"
+            }
+          },
+          "classify": {
+            "type": "list",
+            "length": 22,
+            "first_item": {
+              "type": "list",
+              "length": 1,
+              "first_item": "str"
+            }
+          },
+          "opinions_md_by_category_dict": {
+            "CLAR-NOT": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 3,
+                "first_item": "int"
+              }
+            },
+            "QUAL-MET": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 7,
+                "first_item": "int"
+              }
+            },
+            "QUAL-CMP": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 12,
+                "first_item": "int"
+              }
+            },
+            "QUAL-EXP": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 3,
+                "first_item": "int"
+              }
+            },
+            "CLAR-WRT": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 9,
+                "first_item": "int"
+              }
+            },
+            "ORIG-COM": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "int"
+              }
+            },
+            "ORIG-MTH": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "int"
+              }
+            }
+          }
+        }
+      },
+      "duplicate_examples": [],
+      "json_errors": [],
+      "seconds": 65.521,
+      "clean_mapping": {
+        "papers_with_opinions": 34848,
+        "papers_with_sentence_texts": 34848,
+        "papers_with_parts": 34848,
+        "papers_with_classify": 34848,
+        "papers_with_opinions_md_by_category_dict": 34848,
+        "sentence_texts_entries": 5059708,
+        "parts_entries": 2175095,
+        "sentence_non_string_entries": 0,
+        "body_index_lists": 710107,
+        "body_index_references": 5059708,
+        "invalid_body_sentence_indices": 0,
+        "unique_referenced_sentence_entries": 5059708,
+        "unreferenced_sentence_entries": 0,
+        "opinion_groups": 1793917,
+        "opinion_part_index_references": 2177053,
+        "invalid_opinion_part_indices": 0,
+        "opinions_classify_length_mismatch_papers": 0,
+        "category_groups": 395324,
+        "parts_exactly_present_in_sentence_texts": 2175095,
+        "parts_not_exactly_present_in_sentence_texts": 0
+      },
+      "category_labels": {
+        "N/A": 183832,
+        "CLAR-NOT": 99418,
+        "QUAL-MET": 192324,
+        "QUAL-CMP": 220085,
+        "QUAL-EXP": 388917,
+        "CLAR-WRT": 300968,
+        "ORIG-COM": 25538,
+        "ORIG-MTH": 141566,
+        "QUAL-REP": 67650,
+        "ORIG-ANL": 61805,
+        "CLAR-FIG": 54534,
+        "ORIG-NEG": 2310,
+        "SIGN-SOT": 43613,
+        "SIGN-DOM": 23575,
+        "SIGN-BRD": 38340,
+        "POL-DAT": 1749,
+        "ORIG-PROB": 19185,
+        "QUAL-STA": 16517,
+        "ORIG-EXP": 11740,
+        "POL-ETH": 54760,
+        "POL-PLG": 1283,
+        "SIGN-IMP": 3638,
+        "POL-ANO": 581,
+        "POL-IMP": 12391
+      },
+      "raw_train_comparison": {
+        "id_present_in_raw_train": 34848,
+        "metadata_same": 34848,
+        "structure_same": 34848,
+        "body_normalized_same": 17920,
+        "body_exact_different": 34846,
+        "body_normalized_different": 16928,
+        "body_exact_same": 2
+      },
+      "normalized_body_mismatch_examples": [
+        {
+          "id": "ryjp1c9xg",
+          "line": 2,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "ry_4vpixl",
+          "line": 5,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "ryZqPN5xe",
+          "line": 7,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "ryT4pvqll",
+          "line": 9,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "ryQbbFile",
+          "line": 11,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "ry18Ww5ee",
+          "line": 15,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rkjZ2Pcxe",
+          "line": 18,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rkEFLFqee",
+          "line": 20,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJsiFTYex",
+          "line": 23,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJY3vK9eg",
+          "line": 27,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJY0-Kcll",
+          "line": 28,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJEgeXFex",
+          "line": 32,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJ8Je4clg",
+          "line": 33,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "rJ6DhP5xe",
+          "line": 34,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "r1te3Fqel",
+          "line": 39,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "r1aGWUqgg",
+          "line": 42,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "r1YNw6sxg",
+          "line": 43,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "r1S083cgx",
+          "line": 45,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "r17RD2oxe",
+          "line": 49,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        },
+        {
+          "id": "SygGlIBcel",
+          "line": 52,
+          "conference": "ICLR 2017",
+          "metadata_same": true,
+          "structure_same": true
+        }
+      ],
+      "body_quality": {
+        "stats": {
+          "reviewer_other_value_nonempty": 65493,
+          "reviewer_scored_candidates": 132596,
+          "reviewer_scored_value_nonempty": 132596,
+          "reviewer_scored_value_empty_or_missing": 0,
+          "reviewer_scored_summary_nonempty": 109072,
+          "reviewer_scored_summary_only": 0,
+          "reviewer_scored_value_and_summary_empty": 0,
+          "meta_messages": 41234,
+          "meta_body_nonempty": 30363,
+          "meta_body_empty_or_missing": 10871,
+          "metareview_equal_to_raw_train": 34848
+        },
+        "scored_value_empty_examples": [],
+        "seconds": 10.325
+      },
+      "asset_inventory": {
+        "records": 34848,
+        "title_empty_after_unwrap": 1,
+        "abstract_empty_after_unwrap": 1,
+        "MD_path_missing_or_empty": 0,
+        "PDF_path_missing_or_empty": 0,
+        "declared_md_path_exists_from_jsonl_parent": 0,
+        "declared_md_content_nonempty": 0,
+        "declared_md_no_appendix_nonempty": 0,
+        "mapped_md_path_exists": 34848,
+        "mapped_md_content_nonempty": 26092,
+        "mapped_md_no_appendix_nonempty": 26092,
+        "declared_pdf_exists_from_jsonl_parent": 0,
+        "mapped_pdf_exists": 0,
+        "PDF_version_correct:openreview": 28173,
+        "PDF_version_correct:arxiv": 6675
+      },
+      "metadata_field_types": {
+        "title:str": 19573,
+        "abstract:str": 19573,
+        "title:dict": 15275,
+        "abstract:dict": 15275
+      }
+    },
+    "test.jsonl": {
+      "path": "/data/xyj/shengao/OpenReview/test.jsonl",
+      "size_bytes": 137541105,
+      "sha256": "c82e7b95c868dc511f06a6b538c17f857a6b3eec06b79745a95d2385a47a0f8b",
+      "stats": {
+        "lines": 3900,
+        "valid_json": 3900,
+        "paper_records": 3900,
+        "missing_or_invalid_id": 0,
+        "missing_title": 0,
+        "missing_abstract": 0,
+        "reviews_threads": 17537,
+        "reviews_messages": 51717,
+        "reviews_body_nonempty_messages": 51677,
+        "reviews_body_empty_messages": 2,
+        "reviews_body_missing_messages": 38,
+        "speaker_Reviewer": 22940,
+        "reviewer_messages": 22940,
+        "reviewer_other_messages": 8808,
+        "reviewer_other_field_question": 634,
+        "speaker_Author": 28434,
+        "author_messages": 28434,
+        "reviewer_scored_candidates": 14132,
+        "reviewer_scored_candidates_with_nonempty_body": 14132,
+        "reviewer_scored_candidates_nonempty_scores_dict": 14132,
+        "reviewer_scored_candidates_with_any_nonnull_score": 14132,
+        "metareview_threads": 4945,
+        "metareview_messages": 5115,
+        "metareview_body_nonempty_messages": 4215,
+        "metareview_body_empty_messages": 898,
+        "metareview_body_missing_messages": 2,
+        "meta_messages": 5115,
+        "papers_with_scored_reviewer_candidate": 3900,
+        "reviewer_other_field_comment": 8147,
+        "speaker_Unknown": 119,
+        "other_speaker_messages": 343,
+        "speaker_AC": 221,
+        "speaker_PC": 3,
+        "unique_valid_ids": 3900,
+        "duplicate_id_records": 0,
+        "ids_with_duplicate_records": 0
+      },
+      "speakers": {
+        "reviews": {
+          "Reviewer": 22940,
+          "Author": 28434,
+          "Unknown": 119,
+          "AC": 221,
+          "PC": 3
+        },
+        "metareview": {
+          "PC": 3610,
+          "Author": 116,
+          "AC": 1371,
+          "Reviewer": 9,
+          "Unknown": 9
+        }
+      },
+      "schema": {
+        "top_level_key_counts": {
+          "MD_path": 3900,
+          "PDF_path": 3900,
+          "PDF_version_correct": 3900,
+          "conference": 3900,
+          "content": 3900,
+          "decision": 3900,
+          "id": 3900,
+          "metareview": 3900,
+          "reviews": 3900,
+          "tcdate": 3900
+        },
+        "top_level_types": {
+          "MD_path": {
+            "str": 3900
+          },
+          "PDF_path": {
+            "str": 3900
+          },
+          "PDF_version_correct": {
+            "str": 3879,
+            "bool": 21
+          },
+          "conference": {
+            "str": 3900
+          },
+          "content": {
+            "dict": 3900
+          },
+          "decision": {
+            "str": 3900
+          },
+          "id": {
+            "str": 3900
+          },
+          "metareview": {
+            "list": 3900
+          },
+          "reviews": {
+            "list": 3900
+          },
+          "tcdate": {
+            "int": 3900
+          }
+        },
+        "content_key_counts": {
+          "TL;DR": 1689,
+          "_bibtex": 3898,
+          "abstract": 3900,
+          "authorids": 3900,
+          "authors": 3900,
+          "community_implementations": 1147,
+          "conflicts": 300,
+          "keywords": 3900,
+          "paperhash": 3900,
+          "pdf": 3900,
+          "title": 3900,
+          "venue": 2822,
+          "venueid": 2822,
+          "author_emails": 5,
+          "data": 437,
+          "code": 564,
+          "withdrawal": 5,
+          "original_pdf": 300,
+          "appendix": 80,
+          "full_presentation_video": 80,
+          "poster": 80,
+          "slides": 80,
+          "spotlight_video": 80,
+          "code_of_ethics": 1500,
+          "one-sentence_summary": 484,
+          "reviewed_version_(pdf)": 176,
+          "supplementary_material": 1747,
+          "acknowledgement_of_code_of_ethics": 1,
+          "one_line_summary": 1,
+          "resubmission": 600,
+          "serve_as_reviewer": 300,
+          "student_author": 600,
+          "submission_guidelines": 1200,
+          "Please_choose_the_closest_area_that_your_submission_falls_into": 300,
+          "anonymous_url": 900,
+          "no_acknowledgement_section": 900,
+          "TLDR": 785,
+          "primary_area": 900,
+          "checklist": 300,
+          "code_of_conduct": 300,
+          "submission_history": 300,
+          "submission_history_-_improvements_made": 299,
+          "submission_history_-_venue_and_year": 299,
+          "thumbnail": 300,
+          "flagged_for_ethics_review": 13
+        },
+        "payload_key_counts": {
+          "reviews": {
+            "value": 51717,
+            "scores": 14132,
+            "summary_of_the_paper": 14132
+          },
+          "metareview": {
+            "comment": 3443,
+            "value": 170,
+            "metareview": 1200,
+            "justification_for_why_not_higher_score": 600,
+            "justification_for_why_not_lower_score": 600,
+            "metareview:_summary,_strengths_and_weaknesses": 300,
+            "summary_of_AC-reviewer_meeting": 90,
+            "additional_comments_on_reviewer_discussion": 299
+          }
+        },
+        "value_field_counts": {
+          "reviews": {
+            "question": 634,
+            "comment": 33938,
+            "review": 4799,
+            "main_review": 2296,
+            "needs_ethics_review": 9333,
+            "clarity,_quality,_novelty_and_reproducibility": 1116,
+            "strength_and_weaknesses": 1116,
+            "questions": 5920,
+            "strengths": 4847,
+            "weaknesses": 4847,
+            "limitations": 3591,
+            "strengths_and_weaknesses": 1073,
+            "rebuttal": 2975
+          },
+          "metareview": {
+            "comment": 170
+          }
+        },
+        "score_key_counts": {
+          "Confidence": 14132,
+          "Novelty": 14132,
+          "Overall": 14132,
+          "Presentation": 14132,
+          "Solid": 14132
+        },
+        "body_field_type_counts": {
+          "reviews.value.question:str": 634,
+          "reviews.value.comment:str": 33938,
+          "reviews.value.review:str": 4799,
+          "reviews.summary_of_the_paper:NoneType": 4800,
+          "metareview.comment:str": 2171,
+          "metareview.value.comment:str": 170,
+          "metareview.metareview:str": 601,
+          "reviews.value.main_review:str": 2296,
+          "reviews.value.needs_ethics_review:str": 9333,
+          "reviews.summary_of_the_paper:str": 9332,
+          "reviews.value.clarity,_quality,_novelty_and_reproducibility:str": 1116,
+          "reviews.value.strength_and_weaknesses:str": 1116,
+          "metareview.justification_for_why_not_higher_score:str": 300,
+          "metareview.justification_for_why_not_lower_score:str": 300,
+          "metareview.metareview:_summary,_strengths_and_weaknesses:str": 300,
+          "metareview.summary_of_AC-reviewer_meeting:str": 90,
+          "reviews.value.questions:str": 5920,
+          "reviews.value.strengths:str": 4847,
+          "reviews.value.weaknesses:str": 4847,
+          "metareview.justification_for_why_not_higher_score:dict": 300,
+          "metareview.justification_for_why_not_lower_score:dict": 300,
+          "metareview.metareview:dict": 599,
+          "metareview.comment:dict": 1272,
+          "metareview.additional_comments_on_reviewer_discussion:dict": 299,
+          "reviews.value.limitations:str": 3591,
+          "reviews.value.strengths_and_weaknesses:str": 1073,
+          "reviews.value.rebuttal:str": 2975
+        },
+        "first_record_shape": {
+          "MD_path": "str",
+          "PDF_path": "str",
+          "PDF_version_correct": "str",
+          "conference": "str",
+          "content": {
+            "TL;DR": "str",
+            "_bibtex": "str",
+            "abstract": "str",
+            "authorids": {
+              "type": "list",
+              "length": 2,
+              "first_item": "str"
+            },
+            "authors": {
+              "type": "list",
+              "length": 2,
+              "first_item": "str"
+            },
+            "community_implementations": "str",
+            "conflicts": {
+              "type": "list",
+              "length": 2,
+              "first_item": "str"
+            },
+            "keywords": {
+              "type": "list",
+              "length": 0,
+              "first_item": null
+            },
+            "paperhash": "str",
+            "pdf": "str",
+            "title": "str",
+            "venue": "str",
+            "venueid": "str"
+          },
+          "decision": "str",
+          "id": "str",
+          "metareview": {
+            "type": "list",
+            "length": 1,
+            "first_item": {
+              "type": "list",
+              "length": 1,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "reviews": {
+            "type": "list",
+            "length": 5,
+            "first_item": {
+              "type": "list",
+              "length": 3,
+              "first_item": {
+                "type": "list",
+                "length": 2,
+                "first_item": "str"
+              }
+            }
+          },
+          "tcdate": "int"
+        }
+      },
+      "duplicate_examples": [],
+      "json_errors": [],
+      "seconds": 5.813,
+      "body_quality": {
+        "stats": {
+          "reviewer_other_value_nonempty": 8779,
+          "reviewer_scored_candidates": 14132,
+          "reviewer_scored_value_nonempty": 14132,
+          "reviewer_scored_value_empty_or_missing": 0,
+          "reviewer_scored_summary_nonempty": 9332,
+          "reviewer_scored_summary_only": 0,
+          "reviewer_scored_value_and_summary_empty": 0,
+          "meta_messages": 5115,
+          "meta_body_nonempty": 4215,
+          "meta_body_empty_or_missing": 900
+        },
+        "scored_value_empty_examples": [],
+        "seconds": 0.625
+      },
+      "asset_inventory": {
+        "records": 3900,
+        "title_empty_after_unwrap": 0,
+        "abstract_empty_after_unwrap": 0,
+        "MD_path_missing_or_empty": 0,
+        "PDF_path_missing_or_empty": 0,
+        "declared_md_path_exists_from_jsonl_parent": 0,
+        "declared_md_content_nonempty": 0,
+        "declared_md_no_appendix_nonempty": 0,
+        "mapped_md_path_exists": 3900,
+        "mapped_md_content_nonempty": 2673,
+        "mapped_md_no_appendix_nonempty": 2673,
+        "declared_pdf_exists_from_jsonl_parent": 0,
+        "mapped_pdf_exists": 0,
+        "PDF_version_correct:openreview": 3058,
+        "PDF_version_correct:arxiv": 821,
+        "PDF_version_correct:False": 21
+      },
+      "metadata_field_types": {
+        "title:str": 2700,
+        "abstract:str": 2700,
+        "title:dict": 1200,
+        "abstract:dict": 1200
+      }
+    }
+  },
+  "cross_file_overlap": {
+    "train.jsonl & train_clean.jsonl": 34848,
+    "train.jsonl & test.jsonl": 0,
+    "train_clean.jsonl & test.jsonl": 0
+  },
+  "unique_paper_ids_union": 49370,
+  "train_clean_ids_absent_from_train": 0,
+  "train_ids_absent_from_train_clean": 10622,
+  "nsnet": [
+    {
+      "source_file": "test.jsonl",
+      "line": 3097,
+      "id": "f-FQE1fjPK",
+      "conference": "NeurIPS 2022",
+      "year": 2022,
+      "title": "NSNet: A General Neural Probabilistic Framework for Satisfiability Problems",
+      "reviews_threads": 5,
+      "reviews_messages": 15,
+      "reviews_body_nonempty_messages": 15,
+      "reviews_body_empty_messages": 0,
+      "reviews_body_missing_messages": 0,
+      "speaker_Reviewer": 7,
+      "reviewer_messages": 7,
+      "reviewer_scored_candidates": 4,
+      "reviewer_scored_candidates_with_nonempty_body": 4,
+      "reviewer_scored_candidates_nonempty_scores_dict": 4,
+      "reviewer_scored_candidates_with_any_nonnull_score": 4,
+      "speaker_Author": 8,
+      "author_messages": 8,
+      "reviewer_other_messages": 3,
+      "reviewer_other_field_comment": 3,
+      "metareview_threads": 2,
+      "metareview_messages": 2,
+      "meta_messages": 2
+    }
+  ],
+  "artifacts": {
+    "catalog_csv": "/tmp/agentreview_openreview_inventory_20261023_papers_compact.csv",
+    "conference_year_csv": "/tmp/agentreview_openreview_inventory_20261023_conference_year.csv",
+    "examples_json": "/tmp/agentreview_openreview_inventory_20261023_samples.json",
+    "schema_json": "/tmp/agentreview_openreview_inventory_20261023_schema.json",
+    "script": "/tmp/agentreview_openreview_inventory_20261023.py",
+    "verbose_catalog_csv": "/tmp/agentreview_openreview_inventory_20261023_papers.csv",
+    "bodycheck_json": "/tmp/agentreview_openreview_bodycheck_20261023.json",
+    "asset_json": "/tmp/agentreview_openreview_inventory_20261023_assets.json",
+    "asset_conference_year_csv": "/tmp/agentreview_openreview_inventory_20261023_assets_conference_year.csv",
+    "finalize_script": "/tmp/agentreview_openreview_finalize_20261023.py",
+    "bodycheck_script": "/tmp/agentreview_openreview_bodycheck_20261023.py",
+    "asset_script": "/tmp/agentreview_openreview_assets_20261023.py"
+  },
+  "corrections": {
+    "metareview_body_counts": "Final counts supersede the initial single-level traversal; corrected by a second recursive body scan recorded in bodycheck artifact. Per-paper catalogs omit meta body nonempty counts, retaining only exact message totals.",
+    "title_abstract": "Unwrap nested value fields before missingness counts and catalog titles; retain field type distribution to describe API-format variation."
+  },
+  "primary_raw_total": {
+    "paper_ids": 49370,
+    "reviewer_scored_candidates": 187860,
+    "reviewer_other_messages": 112304,
+    "author_messages": 377770,
+    "meta_messages": 62598
+  }
+}

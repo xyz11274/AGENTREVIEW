@@ -325,7 +325,8 @@ def prepare_review_invocation(
             "(capability unavailable due to an explicit diagnostic intervention)"
         )
 
-    memory_parts = ["[REVIEW EXPERIENCE]\n" + (memory_result["context"] or "(none)")]
+    human_mode = memory_result.get("source_mode") == "human"
+    memory_parts = ([memory_result["context"]] if memory_result["context"] else []) if human_mode else ["[REVIEW EXPERIENCE]\n" + (memory_result["context"] or "(none)")]
     if memory_enabled:
         for key, heading in (
             ("instruction_response", "[MEMORY RESPONSE INSTRUCTION]"),
@@ -354,7 +355,7 @@ def prepare_review_invocation(
             paper_context=paper_context,
         )
     ]
-    user_parts.extend(context_blocks[name] for name in plan["context_order"])
+    user_parts.extend(context_blocks[name] for name in plan["context_order"] if context_blocks[name] or not human_mode)
     messages = [
         {
             "role": "system",
@@ -397,8 +398,45 @@ def prepare_review_invocation(
             "prompt_sha256": value_sha256(messages),
         },
     }
-    return PreparedReviewInvocation(
-        messages=messages,
-        retrieval_provenance=provenance,
-        review_plan=plan,
-    )
+    if human_mode:
+        provenance["assembly"]["render_parts"] = {
+            "message_index": 1, "separator": "\n\n",
+            "order": ["paper", *plan["context_order"]],
+            "parts": {"paper": user_parts[0], **context_blocks},
+        }
+    prepared = PreparedReviewInvocation(messages=messages, retrieval_provenance=provenance, review_plan=plan)
+    if human_mode:
+        runtime = dict(memory_runtime or {})
+        match = runtime.get("matched_read")
+        if match is not None and memory_enabled:
+            from .human_comparison import replay_human_comparison
+            replay = replay_human_comparison(match["record"], prepared, arm=match["arm"])
+            messages = replay["messages"]
+            memory_result["context"] = replay["read"]["text"]
+            memory_result["human_read"] = replay["read"]
+            memory_result["memory_enabled"] = bool(replay["read"]["text"])
+            provenance["human_matching"] = replay["provenance"]
+            provenance["assembly"]["render_parts"]["parts"]["memory"] = replay["read"]["text"]
+            provenance["assembly"]["prompt_sha256"] = value_sha256(messages)
+            prepared = PreparedReviewInvocation(messages=messages, retrieval_provenance=provenance, review_plan=plan)
+        from .config import ModelConfig
+        from .token_accounting import count_chat_tokens, text_tokenizer
+        # Verify both the complete request and the memory block before generation.
+        if "model_context" in runtime and not runtime.get("prepare_for_matching"):
+            model = ModelConfig(**runtime["model_config"]) if runtime.get("model_config") else ModelConfig(
+                max_model_len=runtime["model_context"], max_output_tokens=runtime["review_output_tokens"])
+            amount = count_chat_tokens(messages, model)["input_tokens"]
+            if amount + runtime["review_output_tokens"] > runtime["model_context"]:
+                raise ReviewPlanError("Human request exceeds context with its frozen review output allowance")
+            empty = [dict(message) for message in messages]
+            render = provenance["assembly"]["render_parts"]
+            empty[render["message_index"]]["content"] = render["separator"].join(
+                render["parts"][part] for part in render["order"] if part != "memory" and render["parts"][part])
+            delta = amount - count_chat_tokens(empty, model)["input_tokens"]
+            block_tokens = len(text_tokenizer().encode(memory_result["context"], add_special_tokens=False).ids)
+            if not 0 <= delta <= 2048 or block_tokens > 2048:
+                raise ReviewPlanError("Human memory exceeds complete-chat or rendered-block budget")
+            provenance["assembly"]["human_budget"] = {"input_tokens": amount, "memory_delta": delta,
+                "memory_block_tokens": block_tokens, "output_tokens": runtime["review_output_tokens"],
+                "method": "deepseek-v4.1-local-estimate"}
+    return prepared

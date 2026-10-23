@@ -45,6 +45,8 @@ class SharedEvolution:
     def __init__(self, *, protocol, output_root, backend):
         self.protocol = protocol
         self.config = protocol.document
+        self.human = self.config.get("memory_source", {}).get("mode") == "human"
+        self.seed_names = ("human-rule-field-paragraph-v1",) if self.human else SEED_NAMES
         self.backend = backend
         self.root = Path(output_root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
@@ -301,7 +303,7 @@ class SharedEvolution:
         if self.controller.value.get("counting_contract") != "terminal-events-v2":
             return
         validate_frozen_policy(self.controller.value)
-        initial = [f"{prefix}-{seed}" for seed in SEED_NAMES for prefix in ("seed", "no-memory")] + ["coco-native"]
+        initial = [f"{prefix}-{seed}" for seed in self.seed_names for prefix in ("seed", "no-memory")] + ([] if self.human else ["coco-native"])
         if any(self.state["results"].get(key, {}).get("status") != "complete" for key in initial):
             raise EvolutionPaused("Terminal freeze requires all initial comparison arms")
         entries = []
@@ -343,17 +345,19 @@ class SharedEvolution:
                     return self.state
                 self.backend.preflight()
                 # Materialize all initial comparison identities before generation.
-                for seed in SEED_NAMES:
+                for seed in self.seed_names:
                     candidate = self.backend.seed(seed)
                     self._register(f"seed-{seed}", candidate, kind="seed")
                     self._register(f"no-memory-{seed}", candidate, kind="no_memory", memory_enabled=False)
-                self._register("coco-native", self.backend.native_identity(), kind="coco_native", memory_enabled=False)
-                for seed in SEED_NAMES:
+                if not self.human:
+                    self._register("coco-native", self.backend.native_identity(), kind="coco_native", memory_enabled=False)
+                for seed in self.seed_names:
                     for key in (f"seed-{seed}", f"no-memory-{seed}"):
                         result = self._evaluate(self.state["recipes"][key])
                         if result["status"] == "complete" and key.startswith("seed-"):
                             self._admit(key)
-                self._evaluate(self.state["recipes"]["coco-native"])
+                if not self.human:
+                    self._evaluate(self.state["recipes"]["coco-native"])
                 options = self.config["evolution"]
                 for ordinal in range(1, options["attempts"] + 1):
                     self.controller.require_running()

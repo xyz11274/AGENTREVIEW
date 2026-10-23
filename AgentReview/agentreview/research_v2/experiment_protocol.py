@@ -82,12 +82,13 @@ def _reference(value: Any, root: Path, name: str, *, read: bool) -> dict[str, st
     return {"path": str(path), "sha256": expected}
 
 
-def _identity(row: Any, name: str) -> dict[str, Any]:
+def _identity(row: Any, name: str, *, require_content: bool = True) -> dict[str, Any]:
     value = dict(_object(row, name))
     for field in ("paper_id", "title", "work_family"):
         _text(value.get(field), f"{name}.{field}")
     for field in ("content_sha256", "normalized_content_sha256"):
-        _digest(value.get(field), f"{name}.{field}")
+        if require_content or field in value:
+            _digest(value.get(field), f"{name}.{field}")
     versions = value.get("version_ids")
     if isinstance(versions, list) and len(versions) > 0:
         for version in versions:
@@ -98,14 +99,16 @@ def _identity(row: Any, name: str) -> dict[str, Any]:
 
 
 def _identity_keys(row: dict[str, Any]) -> set[tuple[str, str]]:
-    return {
+    keys = {
         ("id", row["paper_id"]),
         ("title", canonical_title(row["title"])),
-        ("content", row["content_sha256"]),
-        ("normalized_content", row["normalized_content_sha256"]),
         ("family", row["work_family"]),
         *(("id", version) for version in row["version_ids"]),
     }
+    for field, kind in (("content_sha256", "content"), ("normalized_content_sha256", "normalized_content")):
+        if field in row:
+            keys.add((kind, row[field]))
+    return keys
 
 
 def _validate_paper_asset(row: dict[str, Any], split: str, name: str) -> Paper:
@@ -211,6 +214,9 @@ class FrozenExperimentProtocol:
             raise ExperimentProtocolError(f"Purpose {purpose!r} requires split {expected_split!r}")
         if split == "sealed_test":
             _digest(frozen_system_sha256, "final_test.frozen_system_sha256")
+        if split == "build" and self.document.get("memory_source", {}).get("mode") == "human":
+            # Human corpus admission deliberately does not require paper Markdown.
+            return [Path(row["assets"]["paper"]["path"]) for row in self.records(split) if "paper" in row["assets"]]
         return [Path(row["assets"]["paper"]["path"]) for row in self.records(split)]
 
     def reference_assets(self, split: str, *, purpose: str, frozen_system_sha256: str | None = None) -> list[dict[str, str]]:
@@ -259,13 +265,27 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     _text(document.get("experiment_id"), "experiment_id")
     model = _validate_model(document.get("model"))
     document["model"] = model
+    human_corpus = None
+    memory_source = document.get("memory_source")
+    if memory_source is not None:
+        memory_source = _object(memory_source, "memory_source")
+        _choice(memory_source.get("mode"), {"human"}, "memory_source.mode")
+        memory_source["corpus"] = _reference(memory_source.get("corpus"), source.parent, "memory_source.corpus", read=True)
+        from .human_review_source import HumanSourceError, load_corpus
+        try:
+            # A test fixture opt-in is intentionally unavailable in this loader.
+            human_corpus = load_corpus(memory_source["corpus"]["path"])
+        except (HumanSourceError, OSError, KeyError, TypeError, ValueError) as exc:
+            raise ExperimentProtocolError(f"Human experiment requires a formally admitted raw train corpus: {exc}") from exc
+        memory_source["corpus_id"] = human_corpus["corpus_id"]
+    human_mode = human_corpus is not None
     generation = _object(document.get("generation"), "generation")
-    _integer(generation.get("memory_build_llm_calls"), "generation.memory_build_llm_calls")
+    _integer(generation.get("memory_build_llm_calls"), "generation.memory_build_llm_calls", 0 if human_mode else 1)
     if "paper_context_max_chars" in generation and generation["paper_context_max_chars"] is None:
         pass
     else:
         _integer(generation.get("paper_context_max_chars"), "generation.paper_context_max_chars")
-    _integer(generation.get("memory_read_llm_calls"), "generation.memory_read_llm_calls")
+    _integer(generation.get("memory_read_llm_calls"), "generation.memory_read_llm_calls", 0 if human_mode else 1)
     _integer(generation.get("native_num_fewshot"), "generation.native_num_fewshot", 0)
     if generation["native_num_fewshot"] == 0:
         pass
@@ -275,6 +295,9 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
             "positive counts require a partition-audited few-shot study identity inventory"
         )
     _choice(generation.get("memory_query_mode"), {"deterministic", "instruction"}, "generation.memory_query_mode")
+    if human_mode and (generation["memory_build_llm_calls"] != 0 or generation["memory_read_llm_calls"] != 0
+                       or generation["memory_query_mode"] != "deterministic"):
+        raise ExperimentProtocolError("Human main experiment requires zero build/read LLM calls and deterministic fixed Query/reader")
     evolution = _object(document.get("evolution"), "evolution")
     for field, minimum in (("attempts", 0), ("rotating_sample_size", 1), ("random_seed", 0)):
         _integer(evolution.get(field), f"evolution.{field}", minimum)
@@ -283,7 +306,24 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         pass
     else:
         raise ExperimentProtocolError("evolution.parent_temperature requires a finite positive number")
-    _choice(evolution.get("mutable_scope"), {"memory"}, "evolution.mutable_scope")
+    _choice(evolution.get("mutable_scope"), {"organize"} if human_mode else {"memory"}, "evolution.mutable_scope")
+    if human_mode:
+        _choice(evolution.get("organize_scope"), {"single_review"}, "evolution.organize_scope")
+        reader_policy = _object(memory_source.get("reader_policy"), "memory_source.reader_policy")
+        fixed_reader = {"protocol": "human-role-reader-v1", "summary_enabled": False,
+                        "config": {"top_k": 20, "memory_tokens": 2048, "before_tokens": 128,
+                                   "after_tokens": 128, "adjacent_tokens": 512}}
+        if value_sha256(reader_policy) != value_sha256(fixed_reader):
+            raise ExperimentProtocolError("Human main experiment requires the exact frozen human-role-reader-v1 policy without summary")
+        comparison = _object(document.get("human_comparison"), "human_comparison")
+        expected_comparison = {
+            "protocol": "human-final-matched-comparison-v1", "final_groups": ["N", "F_matched", "E_matched"],
+            "memory_cap": 2048, "max_options": 4096, "output_policy": "fixed",
+            "output_tokens": model["max_output_tokens"],
+            "freeze_all_pairs_before_generation": True, "summary_enabled": False,
+        }
+        if value_sha256(comparison) != value_sha256(expected_comparison):
+            raise ExperimentProtocolError("human_comparison requires only N/F_matched/E_matched, memory_cap=2048, max_options=4096 and the same fixed model output allowance")
     _choice(evolution.get("reflection_scope"), {"scores_and_traces"}, "evolution.reflection_scope")
     failure = _object(document.get("failure_policy"), "failure_policy")
     for field in ("candidate_repairs", "round_repairs", "candidate_failures"):
@@ -300,6 +340,24 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     embedding = _object(document.get("embedding"), "embedding")
     for field in ("provider", "model", "revision", "cache_path"):
         _text(embedding.get(field), f"embedding.{field}")
+    if human_mode:
+        compute = _object(embedding.get("human_compute_identity"), "embedding.human_compute_identity")
+        if compute.get("offline_fixture") is True or compute.get("test_only") is True:
+            raise ExperimentProtocolError("Formal human experiment cannot use offline fixture embedding identities")
+        for field in ("model_id", "model_revision", "input_format", "pooling", "dtype", "lane", "attention", "input_contract"):
+            _text(compute.get(field), f"embedding.human_compute_identity.{field}")
+        for field in ("batch_size", "max_length"):
+            _integer(compute.get(field), f"embedding.human_compute_identity.{field}")
+        runtime = _object(compute.get("runtime"), "embedding.human_compute_identity.runtime")
+        if not runtime:
+            raise ExperimentProtocolError("Embedding human runtime must explicitly bind nonempty dependency versions")
+        for package, version in runtime.items():
+            _text(package, "embedding.human_compute_identity.runtime.package")
+            _text(version, "embedding.human_compute_identity.runtime.version")
+        _digest(compute.get("tokenizer_sha256"), "embedding.human_compute_identity.tokenizer_sha256")
+        if (compute["model_id"] != embedding["model"] or compute["model_revision"] != embedding["revision"]
+                or type(compute.get("normalize")) is not bool):
+            raise ExperimentProtocolError("Human embedding compute identity must bind the selected original model/revision and explicit normalization")
     if isinstance(embedding.get("device"), str):
         pass
     else:
@@ -324,11 +382,18 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
     non_memory["review_policy_program"] = _reference(non_memory.get("review_policy_program"), source.parent, "non_memory_conditions.review_policy_program", read=True)
     if "initial_memory_programs" in document:
         seeds = _object(document["initial_memory_programs"], "initial_memory_programs")
-        if set(seeds) != {"vector_search", "llm_summarizer", "experience_learner"}:
-            raise ExperimentProtocolError("Initial programs require exactly the three original memory seed families")
+        expected_seeds = {"human-rule-field-paragraph-v1"} if human_mode else {"vector_search", "llm_summarizer", "experience_learner"}
+        if set(seeds) != expected_seeds:
+            raise ExperimentProtocolError("Initial programs require exactly " + ", ".join(sorted(expected_seeds)))
         document["initial_memory_programs"] = {
             name: _reference(ref, source.parent, f"initial_memory_programs.{name}", read=True)
             for name, ref in seeds.items()}
+        if human_mode:
+            from .human_organization import SEED_PATH
+            if document["initial_memory_programs"]["human-rule-field-paragraph-v1"]["sha256"] != file_sha256(SEED_PATH):
+                raise ExperimentProtocolError("Fixed human seed must retain human-rule-field-paragraph-v1 source identity")
+    elif human_mode:
+        raise ExperimentProtocolError("Human experiment requires its explicit frozen initial_memory_programs")
     dedup = _object(document.get("deduplication"), "deduplication")
     _choice(dedup.get("policy"), {"identity-family-normalized-content-v1"}, "deduplication.policy")
     dedup["family_audit"] = _reference(dedup.get("family_audit"), source.parent, "deduplication.family_audit", read=True)
@@ -369,7 +434,8 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
         split_paper_ids = set()
         for index, raw_row in enumerate(rows):
             name = f"splits.{split}.records[{index}]"
-            row = _identity(raw_row, name)
+            human_build = human_mode and split == "build"
+            row = _identity(raw_row, name, require_content=not human_build)
             if row["paper_id"] in split_paper_ids:
                 raise ExperimentProtocolError("A split cannot duplicate the same paper ID")
             split_paper_ids.add(row["paper_id"])
@@ -383,8 +449,8 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
                     if not (retain_history and split == previous[0] == "sealed_test"):
                         raise ExperimentProtocolError(f"Data identity overlap ({key[0]}): {previous} and {(split, row['paper_id'])}")
                 seen[key] = (split, row["paper_id"])
-            assets = _object(row.get("assets"), f"{name}.assets")
-            required_assets = {"paper"} if split == "build" else {"paper", "coco_reference"}
+            assets = _object(row.get("assets", {}) if human_build else row.get("assets"), f"{name}.assets")
+            required_assets = set() if human_build else ({"paper"} if split == "build" else {"paper", "coco_reference"})
             if required_assets <= set(assets):
                 pass
             else:
@@ -393,10 +459,36 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
                 asset_name: _reference(asset, manifest_path.parent, f"{name}.assets.{asset_name}", read=split != "sealed_test")
                 for asset_name, asset in assets.items()
             }
-            if split != "sealed_test":
+            if human_build:
+                if "paper" in row["assets"]:
+                    for field in ("content_sha256", "normalized_content_sha256"):
+                        _digest(row.get(field), f"{name}.{field}")
+                    _validate_paper_asset(row, split, name)
+                elif any(field in row for field in ("content_sha256", "normalized_content_sha256")):
+                    raise ExperimentProtocolError("Human build body hashes require an actual optional paper asset; missing Markdown must not use fabricated hashes")
+            elif split != "sealed_test":
                 _validate_paper_asset(row, split, name)
             normalized.append(row)
         splits[split] = normalized
+    if human_mode:
+        from .human_review_source import evaluation_identity_sha256
+        evaluation_hash = evaluation_identity_sha256(splits)
+        if human_corpus["admission_receipt"]["evaluation_identity_sha256"] != evaluation_hash:
+            raise ExperimentProtocolError("Human corpus family admission must bind the exact current evaluation identities")
+        source_identities = {}
+        for human_source in human_corpus["sources"]:
+            identity = human_source["paper_identity"]
+            existing = source_identities.setdefault(identity["paper_id"], identity)
+            if existing != identity:
+                raise ExperimentProtocolError("Human reviews disagree on their source paper/family identity")
+        if set(source_identities) != {row["paper_id"] for row in splits["build"]}:
+            raise ExperimentProtocolError("Human build manifest must contain exactly its admitted corpus paper IDs")
+        for row in splits["build"]:
+            identity = source_identities[row["paper_id"]]
+            if (canonical_title(row["title"]) != canonical_title(identity["title"])
+                    or row["work_family"] != identity["work_family"]
+                    or set(row["version_ids"]) != set(identity["version_ids"])):
+                raise ExperimentProtocolError("Human build metadata differs from admitted raw corpus/family receipt")
     audit_manifest_hashes = audit.get("split_manifest_sha256")
     if audit_manifest_hashes == {name: split_refs[name]["sha256"] for name in SPLIT_NAMES}:
         pass
@@ -481,3 +573,35 @@ def pending_experiment_template() -> dict[str, Any]:
             "family_audit": {"path": None, "sha256": None},
         },
     }
+
+
+def pending_human_experiment_template() -> dict[str, Any]:
+    """Non-executable human organize-only plan; no test fixture admission escape."""
+    value = pending_experiment_template()
+    value["memory_source"] = {
+        "mode": "human", "corpus": {"path": None, "sha256": None}, "corpus_id": None,
+        "vector_cache_root": None,
+        "reader_policy": {"protocol": "human-role-reader-v1", "summary_enabled": False,
+                          "config": {"top_k": 20, "memory_tokens": 2048, "before_tokens": 128,
+                                     "after_tokens": 128, "adjacent_tokens": 512}},
+    }
+    value["generation"].update(memory_build_llm_calls=0, memory_read_llm_calls=0,
+                               memory_query_mode="deterministic", native_num_fewshot=0)
+    value["evolution"].update(mutable_scope="organize", organize_scope="single_review")
+    value["initial_memory_programs"] = {"human-rule-field-paragraph-v1": {"path": None, "sha256": None}}
+    value["embedding"]["human_compute_identity"] = {
+        "model_id": None, "model_revision": None, "tokenizer_sha256": None,
+        "input_format": None, "pooling": None, "normalize": None,
+        "dtype": None, "lane": None, "runtime": {},
+        "attention": None, "batch_size": None, "max_length": None, "input_contract": None,
+    }
+    value["human_comparison"] = {
+        "protocol": "human-final-matched-comparison-v1", "final_groups": ["N", "F_matched", "E_matched"],
+        "memory_cap": 2048, "max_options": 4096, "output_policy": "fixed", "output_tokens": None,
+        "freeze_all_pairs_before_generation": True, "summary_enabled": False,
+    }
+    value["evidence_status"] = {
+        "source_admission": "pending_family_audit", "embedding_runtime": "pending_verification",
+        "offline_validation": "pending", "real_review_and_coco": "not_started",
+    }
+    return value

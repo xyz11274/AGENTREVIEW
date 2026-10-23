@@ -1,0 +1,83 @@
+{
+  "protocol": "human-memory-offline-validation-v1",
+  "date": "2026-10-23",
+  "baseline_commit": "1d2f7834dadc069ea44e718aa2ae1e4f82fb23fc",
+  "offline_only": true,
+  "evidence_kind": "offline_test_fixtures_not_real_model_receipts",
+  "real_embedding_calls": 0,
+  "real_generative_calls": 0,
+  "real_search_review_coco_runs": 0,
+  "validation_runs_overlap_not_independent_samples": true,
+  "validations": [
+    {
+      "name": "expanded_regression_before_final_human_prompt_tightening",
+      "receipt": "pytest-before-empty-prompt-tightening.xml",
+      "sha256": "b245b010361da213fb4d66b806d44b10c7a94c7271d3c74c6209c9884e9b8dc3",
+      "pytest_passed": 221,
+      "subtests_passed": 122,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 140.841
+    },
+    {
+      "name": "final_focused_after_last_code_change",
+      "receipt": "pytest-final-focused.xml",
+      "sha256": "790d84685432063f28ab4bc4133b3112f40e9787ebdcfdca23b135d3c2c0c344",
+      "pytest_passed": 117,
+      "subtests_passed": 76,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 49.927
+    }
+  ],
+  "last_code_change": "Move historical-evidence instruction into nonempty host-rendered memory block so it is counted in budget and absent for empty roles; final focused run covers all human tests, legacy review preparation and memory budget tests.",
+  "source_sha256": {
+    "AgentReview/agentreview/research_v2/experiment_protocol.py": "3bc63aacd11c4fe3a7b92119fa1b54ddc33065417beac343f3a245752f3792cf",
+    "AgentReview/agentreview/research_v2/human_comparison.py": "b0434fc5c132cef1edf3d8c613bfeda9ebad3b989a455ba0056eaa8a86842555",
+    "AgentReview/agentreview/research_v2/human_memory.py": "8087a774d87c324c928718e91739379d0a59b5f28bbc39ab3d45d3d4096fdd13",
+    "AgentReview/agentreview/research_v2/human_memory_runtime.py": "13c5ee601ee79fdda72ebd26dc199446bf1928d2a74c800bf2142792f216f87c",
+    "AgentReview/agentreview/research_v2/human_organization.py": "77e6da3dc973d8d71338fb717a25fd904f5ed55a472058d2604646351709ee43",
+    "AgentReview/agentreview/research_v2/human_review_source.py": "7f539aad8a16d135cf76991d4a2d51e023de4c6646d6a78675793e8b6a4db4a0",
+    "AgentReview/agentreview/research_v2/human_sampling.py": "f84ab8c9b85cdeae74d47a11e876fa4902ae0a07ba7d3ed53bf5853359b960a1",
+    "AgentReview/agentreview/research_v2/human_token_matching.py": "000b00b902179ba60bb6bbbb50d45020756088211348bcf98e50699ca928bf76",
+    "AgentReview/agentreview/research_v2/memory.py": "48df842c6a4c4efff9e5606d4723a0899e9a11b490a5b5736b952b60ac4a40aa",
+    "AgentReview/agentreview/research_v2/mstar_prompts.py": "8fa0673058fcfb742070992946e983ad23ced2ce353b2b4242f97683ff19eaaa",
+    "AgentReview/agentreview/research_v2/review_preparation.py": "c9ac3c0c031998cf605c319a15d6f4a4881be0d8029d5f106226aeff1089bfc5",
+    "AgentReview/agentreview/research_v2/seeds/human_rule.py": "ff3a0d96d73c64828f4fe2c86602e6aa435e769adaaaedd1c2d84eae5567a55c",
+    "AgentReview/agentreview/research_v2/shared_evolution.py": "fa9ce0aa35bd720a078841c2976adaf6a4e4d427e054b95d807ff54fd9e94aab",
+    "AgentReview/agentreview/research_v2/shared_experiment.py": "32c21a8aca8985d3078eccd96982764bd2fb89843eb874f6a8585e07f28f76d5",
+    "AgentReview/agentreview/reviewer_runtime/sandbox.py": "8cf6c9e1ecebe99b3a63610646b8383ee17b0c088551a759b8cc674f5b98c5c1",
+    "AgentReview/agentreview/reviewer_runtime/sandbox_worker.py": "f2fec50f88840b2e756e98cf5d25678e3084f9f9a5241a95bb50de49dde99e66",
+    "AgentReview/configs/human_memory_experiment.pending.json": "cb1f126088b180618426ab4cd97f0ae5e9e95f1bfcc34aab97c52076c2a44765",
+    "AgentReview/tests/test_human_comparison.py": "6dc4d45b53250fa8fdcd8e8bec78b493c72cd8ed7e23a14e76d7db50f0ad65eb",
+    "AgentReview/tests/test_human_experiment_protocol.py": "0c8e914b7cc18792b3d6063e8865779ef83eb0fb7c99ba578007bec42aed6c99",
+    "AgentReview/tests/test_human_final_matching.py": "aa6a6735620cc104fd285c013268ed08daeb45928fd8f41aebe63ec7498aebc1",
+    "AgentReview/tests/test_human_memory_adapter.py": "c7bef2f7712536e783442df6e4506123dd80b5d0514850792abb1e1227c7f3ec",
+    "AgentReview/tests/test_human_memory_runtime.py": "6f665b8ac9b8c0a1a4e8c0ec51255c631b98ec44d5ef8f01cf1ae62568689e40",
+    "AgentReview/tests/test_human_organization.py": "8a2c54ab5921264bfc18a30e0a1193c40c441874f90a2f010a0971283bd8279e",
+    "AgentReview/tests/test_human_review_source.py": "7215059b88f6618a9df7d160935be0e0f12db6f734d64117065c46e5ca458799",
+    "AgentReview/tests/test_human_sampling.py": "dddc406c917ab5719242a5057d9a8f195830dc1be58ad0c7dde758b41f5c36f3",
+    "AgentReview/tests/test_human_token_matching.py": "5197336bb69c56a62fcf4091678006806577603b38b3830f06012ce8fe6287ff",
+    "deployment/prepare_human_memory_samples.py": "fc50563cbe2e9b69b146ebc8e9f14aafe424124729edc26bfe20c49b2356501c"
+  },
+  "sampling": {
+    "offline_acceptance_40": {
+      "papers": 40,
+      "formal_review_candidates": 144,
+      "admitted": false
+    },
+    "train_build_125": {
+      "papers": 125,
+      "formal_review_candidates": 467,
+      "admitted": false
+    },
+    "status": "family_audit_pending",
+    "formal_corpus": false
+  },
+  "limitations": [
+    "No formal family-admitted 40/125 corpus yet",
+    "No real model/embedding compatibility or benefit acceptance",
+    "Token accounting is local estimate pending API calibration",
+    "Formal corpus validation currently repeatedly scans raw train"
+  ]
+}
