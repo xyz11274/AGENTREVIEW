@@ -6,6 +6,7 @@ No search, corpus embedding, experiment review or CoCo entrypoint is called.
 from __future__ import annotations
 
 import argparse
+from dataclasses import fields
 import hashlib
 import json
 import os
@@ -29,6 +30,32 @@ from agentreview.reviewer_identity import load_reviewer_suite
 
 def binding(path):
     return {"path": str(Path(path).resolve()), "sha256": file_sha256(path)}
+
+
+def load_model_config(path):
+    """Load the whole chosen API contract without adopting dataclass defaults."""
+    document = read_json(path)
+    if not isinstance(document, dict):
+        raise ValueError("Model configuration requires a JSON object")
+    model = document.get("model") if isinstance(document.get("model"), dict) else document
+    expected = {field.name for field in fields(ModelConfig)}
+    if set(model) != expected:
+        missing, unknown = sorted(expected - set(model)), sorted(set(model) - expected)
+        raise ValueError(f"Model parameters must all be explicit; missing={missing}, unknown={unknown}")
+    return ModelConfig(**model)
+
+
+def terminal_configuration_failure(failure):
+    """A shared credential/subscription fault makes further probes redundant."""
+    status = failure.get("http_status")
+    if status in {401, 403}:
+        return True
+    body = failure.get("sdk_error_body")
+    if not isinstance(body, dict):
+        return False
+    error = body.get("error", body)
+    return (status == 400 and isinstance(error, dict)
+            and error.get("code") in {"InvalidSubscription", "InvalidApiKey", "InvalidAPIKey"})
 
 
 def bounded_chunks(client, payload, timeout_seconds):
@@ -350,6 +377,8 @@ def run(root, config, execute=False, credential_file=None):
             except Exception as exc:
                 outcome["error"] = exception_diagnostic(exc)
                 outcome["failure"] = capture_failure(exc, directory)
+                if terminal_configuration_failure(outcome["failure"]):
+                    outcome["stop_reason"] = "deterministic_provider_configuration_error"
                 if (directory / "raw-stream.jsonl").exists():
                     outcome["raw_stream"] = binding(directory / "raw-stream.jsonl")
                 # Preserve any actual usage even when response assembly fails.
@@ -358,13 +387,17 @@ def run(root, config, execute=False, credential_file=None):
             outcome["elapsed_seconds"] = time.time() - started
             atomic_write_json(directory / "outcome.json", outcome, reject_symlink=True)
             outcomes.append(outcome)
-            if outcome.get("output_budget_violation"):
+            if outcome.get("output_budget_violation") or outcome.get("stop_reason"):
                 break
     finally:
         client.close()
     admission = publish_calibration(root, config)
     summary = {"protocol": "human-real-preflight-observations-v1", "test_only": False,
                "generation_attempts": len(outcomes), "generation_retries": 0,
+               "stopped_early": len(outcomes) < len(PURPOSES),
+               "stop_reason": (outcomes[-1].get("stop_reason") or
+                    ("output_budget_violation" if outcomes[-1].get("output_budget_violation") else None)) if outcomes else None,
+               "unattempted_purposes": list(PURPOSES[len(outcomes):]),
                "input_tokens_known": sum(known_usage(o, "prompt_tokens") for o in outcomes),
                "completion_tokens_known": sum(known_usage(o, "completion_tokens") for o in outcomes),
                "reasoning_tokens_known": sum(known_usage({"usage": (o.get("usage") or {}).get("completion_tokens_details")}, "reasoning_tokens") for o in outcomes),
@@ -376,21 +409,32 @@ def run(root, config, execute=False, credential_file=None):
     return summary
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", required=True)
+    parser.add_argument("--model-config", type=Path,
+                        help="Complete ModelConfig JSON, or an experiment JSON containing its model object")
     parser.add_argument("--credential-env-file", default="/data/xyj/.config/agentreview/0930.env")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--derive-existing-failures-only", action="store_true")
     parser.add_argument("--derived-output")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.derive_existing_failures_only:
         if args.execute or not args.derived_output:
             parser.error("Offline derivation requires --derived-output and forbids --execute")
         result = derive_existing_failures(args.output_root, args.derived_output)
         print(json.dumps({k: v for k, v in result.items() if k != "observations"}, ensure_ascii=False))
-        raise SystemExit(0)
-    # Deliberate preflight parameters, not silently adopted formal experiment values.
-    result = run(args.output_root, ModelConfig(temperature=0.0, enable_thinking=False, reasoning_effort="high",
-                 timeout_seconds=60.0), args.execute, args.credential_env_file)
+        return 0
+    if args.model_config is None:
+        parser.error("Preparing or executing probes requires --model-config with all API model parameters")
+    try:
+        config = load_model_config(args.model_config)
+    except (OSError, ValueError, TypeError) as exc:
+        parser.error(redact_error_text(str(exc)))
+    result = run(args.output_root, config, args.execute, args.credential_env_file)
     print(json.dumps({k: v for k, v in result.items() if k != "outcomes"}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,4 +1,6 @@
-# AgentReview 0930
+# AgentReview 1030
+
+2026-10-29 12:07 已启动人工原文记忆小规模全流程：125 篇/470 条来源、5/10/20 评价、三个随机 seed。入口与实测校准见[启动记录](docs/HUMAN_SMALLFLOW_1030_LAUNCH_20261029.md)，当前阶段与后续跨 seed 结果见[实时进度与结果](artifacts/human-smallflow-1030-20261029/monitoring/进度与结果.md)。下文保留各历史日期的基线说明。
 
 当前记忆库构建仅支持**人工评审原文＋规则组织（human）**。正式入口拒绝旧 AI 构建、缺失来源模式和旧快照，历史数据与结果保留追溯。最新准备版本为 [human 5/10/20 pending 配置](AgentReview/configs/human_memory_experiment.preflight-20261023.pending.json)，状态及证据见[正式来源准入与有限真实预检](docs/validation/human-preflight-20261023/README.md)。40/125 来源已准入，40 篇原文契约采用明确测试编码器；真实 embedding 仅完成 2 条功能观察，5 次生成预检均因订阅错误失败，因此仍不能正式启动。下文按日期保留的历史配置和实验结果不表示当前旧方法可启动。
 

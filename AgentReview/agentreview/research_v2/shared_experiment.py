@@ -66,7 +66,7 @@ def generation_identity():
     sources = [root / name for name in ("memory.py", "review.py", "review_preparation.py", "meta.py", "coco_native.py", "experiment_requests.py", "llm.py", "streaming.py", "config.py", "token_accounting.py", "retry.py", "embedding.py", "local_service.py", "constants.py", "request_admission.py", "runtime_limits.py", "execution_telemetry.py")]
     sources.extend(sorted(root.glob("human*.py")))
     sources.append(root / "seeds/human_rule.py")
-    sources.extend(root / name for name in ("io.py", "models.py", "s2.py", "data.py", "program_checks.py", "program_validation.py", "paper_pipeline.py", "embedding_remote.py"))
+    sources.extend(root / name for name in ("io.py", "models.py", "s2.py", "data.py", "program_checks.py", "program_validation.py", "paper_pipeline.py", "embedding_remote.py", "embedding_single_lane.py"))
     sources.extend([root.parent / name for name in ("reviewer_identity.py", "paper_context.py", "source_map.py")])
     sources.extend(sorted((root.parent / "reviewer_runtime").glob("*.py")))
     sources.extend(sorted((root.parents[1] / "memory_evolution").glob("embedding*.py")))
@@ -174,10 +174,13 @@ class APISharedBackend:
             self.embedding_client = embedding_client(ResearchConfig(
                 embedding_provider=config["provider"], embedding_model=config["model"],
                 embedding_revision=config["revision"], embedding_cache_path=config["cache_path"],
-                embedding_device=config["device"]), remote_service=config.get("remote_service"))
+                embedding_device=config["device"]), remote_service=config.get("remote_service"),
+                remote_single_lane_service=config.get("remote_single_lane_service"))
         config = self.config["embedding"]
         identity = {"provider": config["provider"], "model": config["model"],
                     "revision": config["revision"], "cache_path": str(Path(config["cache_path"]).resolve())}
+        if config.get("remote_single_lane_service") is not None:
+            identity["remote_provider_fingerprint"] = config["remote_single_lane_service"]["fingerprint"]
         if config.get("remote_service") is not None:
             identity.update(compute_identity=self.embedding_client.embedding_spec,
                             compute_fingerprint=self.embedding_client.embedding_fingerprint,

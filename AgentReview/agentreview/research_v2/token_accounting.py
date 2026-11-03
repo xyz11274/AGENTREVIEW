@@ -3,7 +3,10 @@
 from pathlib import Path
 from functools import lru_cache
 from collections import OrderedDict
+import copy
 import hashlib
+import json
+import re
 import threading
 
 from .io import file_sha256
@@ -19,13 +22,105 @@ ENCODER_SHA256 = "502bdaec8a3fd88ebc24c4721a7038fbe42f2063c664638127056107920035
 def tokenizer_identity():
     return {"method": "deepseek-v4.1-local-estimate", "source_revision": REVISION,
             "encoder_sha256": ENCODER_SHA256,
+            "literal_body_protocol": "typed-template-controls-raw-bpe-v1",
             "tokenizer": {"path": str(ROOT / "tokenizer.json"), "sha256": TOKENIZER_SHA256}}
 
 
-def text_tokenizer():
+def _structure_tokenizer():
     path = ROOT / "tokenizer.json"
     stat = path.stat()
     return _tokenizer(str(path), TOKENIZER_SHA256, stat.st_size, stat.st_mtime_ns)
+
+
+@lru_cache(maxsize=1)
+def _literal_resources(size, mtime_ns):
+    """Keep the pinned vocabulary/merges while disabling added-token matching."""
+    from tokenizers import Tokenizer
+    raw = (ROOT / "tokenizer.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TOKENIZER_SHA256:
+        raise ValueError("DeepSeek text tokenizer differs from its pinned source")
+    definition = json.loads(raw)
+    controls = {item["content"]: item["id"] for item in definition["added_tokens"]}
+    if any(item.get(key) for item in definition["added_tokens"]
+           for key in ("single_word", "lstrip", "rstrip")):
+        raise ValueError("Typed template control matching requires the pinned literal token boundaries")
+    structural = _structure_tokenizer()
+    if any(structural.token_to_id(text) != token_id for text, token_id in controls.items()):
+        raise ValueError("DeepSeek template control IDs differ from the pinned tokenizer")
+    definition["added_tokens"] = []
+    literal = Tokenizer.from_str(json.dumps(definition))
+    pattern = re.compile("|".join(re.escape(text) for text in sorted(controls, key=len, reverse=True)))
+    return literal, pattern, controls
+
+
+def text_tokenizer():
+    """Encode ordinary text literally, including spellings such as <think>."""
+    stat = (ROOT / "tokenizer.json").stat()
+    return _literal_resources(stat.st_size, stat.st_mtime_ns)[0]
+
+
+def _typed_chat_token_ids(messages, config):
+    """Only controls emitted by the upstream template receive reserved IDs.
+
+    Protect body marker spellings with reversible sentinels before rendering.
+    Restore them into ordinary text, merging all adjacent literal fragments
+    before BPE so neither markers nor the thinking prefix create fake boundaries.
+    Flat text is this runtime's supported API contract; richer forms fail closed.
+    """
+    allowed = {"role", "content", "reasoning_content", "wo_eos", "task"}
+    if (not isinstance(messages, list)
+            or any(not isinstance(message, dict) or set(message) - allowed
+                   or message.get("role") not in {"system", "user", "assistant", "latest_reminder"}
+                   or any(message.get(key) is not None and not isinstance(message[key], str)
+                          for key in ("content", "reasoning_content"))
+                   for message in messages)):
+        raise ValueError("Typed token accounting requires supported flat text messages without tools or media")
+    stat = (ROOT / "tokenizer.json").stat()
+    literal, control_pattern, controls = _literal_resources(stat.st_size, stat.st_mtime_ns)
+    options = {"thinking_mode": "thinking" if config.enable_thinking else "chat",
+               "reasoning_effort": config.reasoning_effort}
+    original = encode_messages(copy.deepcopy(messages), **options)
+    prefix = "__AR_LITERAL_" + hashlib.sha256(original.encode("utf-8")).hexdigest() + "_"
+    while prefix in original:
+        prefix += "_"
+    protected = {}
+    def mask(match):
+        sentinel = prefix + str(len(protected)) + "__"
+        protected[sentinel] = match.group(0)
+        return sentinel
+    masked = copy.deepcopy(messages)
+    for message in masked:
+        for key in ("content", "reasoning_content"):
+            if isinstance(message.get(key), str):
+                message[key] = control_pattern.sub(mask, message[key])
+    scaffold = encode_messages(masked, **options)
+    typed = re.compile(re.escape(prefix) + r"\d+__|" + control_pattern.pattern)
+    ids, ordinary, restored = [], [], []
+    cursor = 0
+    def flush():
+        if ordinary:
+            ids.extend(literal.encode("".join(ordinary), add_special_tokens=False).ids)
+            ordinary.clear()
+    for match in typed.finditer(scaffold):
+        text = scaffold[cursor:match.start()]
+        ordinary.append(text)
+        restored.append(text)
+        marker = match.group(0)
+        if marker in protected:
+            body = protected[marker]
+            ordinary.append(body)
+            restored.append(body)
+        else:
+            flush()
+            ids.append(controls[marker])
+            restored.append(marker)
+        cursor = match.end()
+    ordinary.append(scaffold[cursor:])
+    restored.append(scaffold[cursor:])
+    flush()
+    if "".join(restored) != original:
+        raise ValueError("Typed token framing changed the original upstream-rendered messages")
+    return ids
 
 
 class DeepSeekTextTokenCounter:
@@ -89,9 +184,7 @@ def _verify_encoder(size, mtime_ns):
 def count_chat_tokens(messages, config):
     stat = (ROOT / "encoding.py").stat()
     _verify_encoder(stat.st_size, stat.st_mtime_ns)
-    prompt = encode_messages(messages, thinking_mode="thinking" if config.enable_thinking else "chat",
-                             reasoning_effort=config.reasoning_effort)
-    count = len(text_tokenizer().encode(prompt, add_special_tokens=False).ids)
+    count = len(_typed_chat_token_ids(messages, config))
     return {"input_tokens": count, "max_model_len": config.max_model_len,
             "method": "deepseek-v4.1-local-estimate"}
 

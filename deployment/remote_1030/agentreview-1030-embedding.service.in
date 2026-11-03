@@ -1,0 +1,18 @@
+[Unit]
+Description=AgentReview 1030 fixed-lane FP32 human memory encoder
+
+[Service]
+Type=simple
+WorkingDirectory=<FILL_REMOTE_RUNTIME_ROOT>
+Environment=CUDA_VISIBLE_DEVICES=<FILL_ALLOCATED_GPU_IDS_COMMA_SEPARATED>
+Environment=HF_HOME=<FILL_REMOTE_HF_HOME>
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=PYTHONPATH=<FILL_REMOTE_RUNTIME_ROOT>/AgentReview
+ExecStart=<FILL_REMOTE_EMBEDDING_PYTHON> -s -B <FILL_REMOTE_RUNTIME_ROOT>/deployment/remote_1030/embedding_service.py --config <FILL_ABSOLUTE_COMPLETE_ENCODER_CONFIG>
+Restart=no
+KillMode=control-group
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

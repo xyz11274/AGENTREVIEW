@@ -375,6 +375,21 @@ def load_experiment_protocol(path: str | Path) -> FrozenExperimentProtocol:
             if (type(service.get(field)) not in (int, float)
                     or not math.isfinite(service[field]) or service[field] <= 0):
                 raise ExperimentProtocolError(f"Remote embedding requires finite positive {field}")
+    if "remote_single_lane_service" in embedding:
+        from urllib.parse import urlparse
+        if "remote_service" in embedding:
+            raise ExperimentProtocolError("Choose exactly one remote embedding service")
+        service = _object(embedding["remote_single_lane_service"], "embedding.remote_single_lane_service")
+        endpoint = urlparse(_text(service.get("url"), "embedding.remote_single_lane_service.url"))
+        if (endpoint.scheme not in {"http", "https"} or not endpoint.hostname
+                or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment):
+            raise ExperimentProtocolError("Remote single-lane embedding requires a credential-free HTTP(S) URL")
+        _digest(service.get("fingerprint"), "embedding.remote_single_lane_service.fingerprint")
+        if service.get("human_compute_identity") != embedding["human_compute_identity"]:
+            raise ExperimentProtocolError("Remote single-lane and human embedding identities must match")
+        timeout = service.get("timeout_seconds")
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+            raise ExperimentProtocolError("Remote single-lane embedding requires a finite positive timeout")
     non_memory = _object(document.get("non_memory_conditions"), "non_memory_conditions")
     _choice(non_memory.get("final_mode"), {"meta", "concat"}, "non_memory_conditions.final_mode")
     _choice(non_memory.get("s2_mode"), {"frozen", "off"}, "non_memory_conditions.s2_mode")

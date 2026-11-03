@@ -203,12 +203,14 @@ def test_only_a_complete_strictly_validated_calibration_publishes_verified(tmp_p
         validate_token_admission(binding(tmp_path / "calibration-candidate.json"), config)
 
 
-def test_five_offline_subscription_faults_then_restore_send_no_extra_calls(tmp_path, monkeypatch):
+@pytest.mark.parametrize("http_status", [400, 401, 403])
+def test_terminal_provider_fault_stops_probes_and_restore_sends_no_extra_calls(tmp_path, monkeypatch, http_status):
     import httpx
     import openai
     import run_human_real_preflight as module
-    from openai import BadRequestError
-    config = ModelConfig()
+    from openai import APIStatusError
+    config = ModelConfig(base_url="https://chosen-api.invalid/v1", model="chosen-request-model",
+                         response_model="chosen-response-model", api_key_env="CHOSEN_API_KEY")
     p = plan(config)
     monkeypatch.setattr(module, "synthetic_cases", lambda config: p)
     monkeypatch.setattr(module, "load_credential", lambda *args: monkeypatch.setenv(config.api_key_env, "EXPLICIT_OFFLINE_TEST_KEY"))
@@ -216,24 +218,81 @@ def test_five_offline_subscription_faults_then_restore_send_no_extra_calls(tmp_p
     class Transport:
         def __init__(self, **kwargs):
             assert kwargs["max_retries"] == 0
+            assert kwargs["base_url"] == config.base_url
+            assert kwargs["api_key"] == "EXPLICIT_OFFLINE_TEST_KEY"
             self.chat = self.completions = self
         def create(self, **payload):
             calls.append(payload)
-            response = httpx.Response(400, json={"error": {"code": "InvalidSubscription"}},
+            response = httpx.Response(http_status, json={"error": {"code": "InvalidSubscription"}},
                 request=httpx.Request("POST", "https://example.invalid/v1/chat/completions"),
                 headers={"x-request-id": "offline-" + str(len(calls))})
-            raise BadRequestError("Error code: 400 - offline subscription fault", response=response,
+            raise APIStatusError(f"Error code: {http_status} - offline subscription fault", response=response,
                                  body={"error": {"code": "InvalidSubscription"}})
         def close(self): pass
     monkeypatch.setattr(openai, "OpenAI", Transport)
     summary = module.run(tmp_path, config, execute=True)
-    assert len(calls) == summary["generation_attempts"] == 5
-    assert summary["usage_missing_count"] == 5 and summary["actual_api_input_tokens"] is None
-    assert all(o["status"] == "failed" and o["failure"]["http_status"] == 400 for o in summary["outcomes"])
+    assert len(calls) == summary["generation_attempts"] == 1
+    assert calls[0]["model"] == config.model
+    assert summary["usage_missing_count"] == 1 and summary["actual_api_input_tokens"] is None
+    assert all(o["status"] == "failed" and o["failure"]["http_status"] == http_status for o in summary["outcomes"])
+    assert summary["stopped_early"] is True
+    assert summary["stop_reason"] == "deterministic_provider_configuration_error"
+    assert summary["unattempted_purposes"] == list(PURPOSES[1:])
+    assert len(PreflightBudget(tmp_path, p).spent()) == 1
     assert read_json(tmp_path / "calibration-candidate.json")["status"] == "candidate_pending_validation"
     assert summary["token_admission"]["status"] == "failed"
     restored = module.run(tmp_path, config, execute=True)
-    assert restored["status"] == "restored_no_dispatch" and len(calls) == 5
+    assert restored["status"] == "restored_no_dispatch" and len(calls) == 1
+
+
+@pytest.mark.parametrize("nested", [False, True])
+def test_cli_prepares_selected_explicit_model_without_network(tmp_path, monkeypatch, nested):
+    import openai
+    import run_human_real_preflight as module
+    config = ModelConfig(base_url="https://chosen-api.invalid/v1", model="chosen-request-model",
+                         response_model="chosen-response-model", api_key_env="CHOSEN_API_KEY",
+                         timeout_seconds=7.0)
+    document = {"model": config.protocol_config(), "status": "pending"} if nested else config.protocol_config()
+    source = atomic_write_json(tmp_path / "explicit-model.json", document)
+    root = tmp_path / "prepared"
+    monkeypatch.setattr(openai, "OpenAI", lambda **kwargs: pytest.fail("Preparing a plan opened a network client"))
+    monkeypatch.setattr(module, "load_credential", lambda *args: pytest.fail("Preparing loaded credentials"))
+    assert module.main(["--output-root", str(root), "--model-config", str(source)]) == 0
+    prepared = read_json(root / "plan.json")
+    assert prepared["model_config"] == config.protocol_config()
+    assert all(row["request"]["payload"]["model"] == config.model and
+               row["request"]["model_identity"]["response_model"] == config.response_model
+               for row in prepared["requests"])
+
+
+@pytest.mark.parametrize("fault", ["missing_file_argument", "missing_field", "unknown_field"])
+def test_cli_rejects_implicit_or_unknown_model_parameters_before_preparation(tmp_path, monkeypatch, fault):
+    import run_human_real_preflight as module
+    root = tmp_path / "never-prepared"
+    args = ["--output-root", str(root), "--execute"]
+    if fault != "missing_file_argument":
+        model = ModelConfig().protocol_config()
+        if fault == "missing_field":
+            model.pop("base_url")
+        else:
+            model["api_key"] = "test-only-value"
+        source = atomic_write_json(tmp_path / "incomplete-model.json", {"model": model})
+        args += ["--model-config", str(source)]
+    monkeypatch.setattr(module, "run", lambda *args, **kwargs: pytest.fail("Invalid model configuration reached preparation"))
+    with pytest.raises(SystemExit) as error:
+        module.main(args)
+    assert error.value.code == 2
+    assert not root.exists()
+
+
+def test_cli_offline_derivation_needs_no_current_model_configuration(tmp_path, monkeypatch):
+    import run_human_real_preflight as module
+    calls = []
+    monkeypatch.setattr(module, "derive_existing_failures", lambda root, output: calls.append((root, output)) or {"new_real_requests": 0})
+    monkeypatch.setattr(module, "load_model_config", lambda *args: pytest.fail("Offline derivation loaded current model configuration"))
+    assert module.main(["--output-root", str(tmp_path / "old"), "--derive-existing-failures-only",
+                        "--derived-output", str(tmp_path / "derived")]) == 0
+    assert calls == [(str(tmp_path / "old"), str(tmp_path / "derived"))]
 
 
 def test_derived_failure_evidence_never_pretends_to_be_raw_http(tmp_path):
