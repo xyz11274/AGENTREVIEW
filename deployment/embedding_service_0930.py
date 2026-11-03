@@ -11,9 +11,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "AgentReview"))
 
 
 def gpu_state():

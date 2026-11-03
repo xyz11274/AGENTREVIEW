@@ -11,30 +11,18 @@ from agentreview.research_v2 import token_accounting as accounting
 from agentreview.research_v2.vendor.deepseek_v41 import encoding
 
 
-REPO = Path(__file__).resolve().parents[2]
-OBSERVATIONS = REPO / "artifacts/human-smallflow-1030-20261029"
-RECEIPTS = [
-    *[("generation-ready", name) for name in (
-        "empty_memory", "max_memory", "long_paper", "reference_normal", "reference_adversarial")],
-    *[("token-framing-probes", name) for name in (
-        "empty_memory_end_variant", "minimal_X", "minimal_fence_lf", "reference_normal_end_variant")],
-    *[("literal-marker-probes", name) for name in (
-        "qual_without_literal_think", "minimal_think", "minimal_end_think", "minimal_user_marker")],
-]
+OBSERVATIONS = json.loads(
+    (Path(__file__).resolve().parent / "fixtures/chat_token_observations.json").read_text()
+)["observations"]
 
 
-@pytest.mark.parametrize("group,name", RECEIPTS)
-def test_captured_api_prompt_tokens_match_without_rewriting_requests(group, name):
-    directory = OBSERVATIONS / group / name
-    if not directory.is_dir():
-        pytest.skip("Local historical API receipts are not distributed with every checkout")
-    request = json.loads((directory / "request.json").read_text())
-    response = json.loads((directory / "response.json").read_text())
-    messages = request["messages"]
-    before = copy.deepcopy(request)
-    config = ModelConfig(enable_thinking=request["payload"]["extra_body"]["thinking"]["type"] == "enabled")
-    assert accounting.count_chat_tokens(messages, config)["input_tokens"] == response["usage"]["prompt_tokens"]
-    assert request == before
+@pytest.mark.parametrize("observation", OBSERVATIONS, ids=lambda row: row["name"])
+def test_captured_api_prompt_tokens_match_without_rewriting_requests(observation):
+    messages = observation["messages"]
+    before = copy.deepcopy(messages)
+    config = ModelConfig(enable_thinking=observation["enable_thinking"])
+    assert accounting.count_chat_tokens(messages, config)["input_tokens"] == observation["observed_prompt_tokens"]
+    assert messages == before
 
 
 @pytest.mark.parametrize("body,expected", [

@@ -12,9 +12,13 @@ import json
 import os
 import re
 import shlex
+import sys
 import tempfile
 import time
 from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "AgentReview"))
 
 from agentreview.research_v2.config import ModelConfig
 from agentreview.research_v2.human_preflight import PreflightBudget, PURPOSES, LIMITS

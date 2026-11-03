@@ -83,7 +83,12 @@ end = time.monotonic_ns()
 Path(sys.argv[1], sys.argv[2]+'.json').write_text(json.dumps([start,end]))
 os._exit(0)
 """
-    children = [subprocess.Popen([sys.executable, "-c", script, str(tmp_path), str(i)]) for i in range(8)]
+    # pytest's pythonpath setting only updates the current interpreter; spawned
+    # Python processes need the source package location explicitly as well.
+    environment = dict(os.environ)
+    environment["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
+    children = [subprocess.Popen([sys.executable, "-c", script, str(tmp_path), str(i)],
+                                 env=environment) for i in range(8)]
     for child in children:
         assert child.wait(timeout=10) == 0
     events = []

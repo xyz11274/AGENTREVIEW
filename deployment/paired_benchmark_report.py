@@ -1,6 +1,7 @@
 """Paired Paper. deltas from validated final receipts, without score imputation."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -140,4 +141,7 @@ def report(root):
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(sys.argv[1]),ensure_ascii=False,indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, help="Study output directory containing the frozen final receipts")
+    args = parser.parse_args()
+    print(json.dumps(report(args.root),ensure_ascii=False,indent=2))

@@ -13,10 +13,14 @@ import json
 import math
 import os
 from pathlib import Path
+import sys
 import time
 from urllib.parse import urlsplit
 
 import httpx
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "AgentReview"))
 
 from agentreview.research_v2.io import atomic_write_json, file_sha256, value_sha256
 from agentreview.research_v2.human_memory_runtime import _HostAuthenticatedStore

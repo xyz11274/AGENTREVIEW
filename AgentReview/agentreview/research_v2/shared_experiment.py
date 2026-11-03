@@ -73,16 +73,59 @@ def generation_identity():
     sources.extend(sorted((root / "vendor/deepseek_v41").glob("*.*")))
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     backend = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "APISharedBackend")
-    methods = [node for node in backend.body if isinstance(node, ast.FunctionDef) and node.name in {"client", "embedding", "memory_runtime", "_review_memory_runtime", "_paper", "_s2", "_candidate_check", "_human_build", "_prepare_human_final_matching", "_generate_paper", "_assess_streaming", "_assess_coupled", "_assess_pipeline"}]
+    function_nodes = (ast.FunctionDef, ast.AsyncFunctionDef)
+    methods = {node.name: node for node in backend.body if isinstance(node, function_nodes)}
+    # Track same-module helpers and their imported bindings as well. Protecting
+    # self methods alone would still let bound() lose its input hash check.
+    metadata_functions = {"generation_identity", "runtime_identity"}
+    module_nodes = {node.name: node for node in tree.body
+                    if isinstance(node, (*function_nodes, ast.ClassDef))
+                    and node.name not in metadata_functions | {backend.name}}
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                module_nodes[alias.asname or alias.name] = ast.ImportFrom(
+                    module=node.module, names=[alias], level=node.level)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                module_nodes[alias.asname or alias.name.split(".")[0]] = ast.Import(names=[alias])
     # The generation section of assess ends when the score manifest is committed.
-    assess = next(node for node in backend.body if isinstance(node, ast.FunctionDef) and node.name == "assess")
     generation_nodes = []
-    for node in assess.body:
+    for node in methods["assess"].body:
         if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "manifest" for target in node.targets):
             break
         generation_nodes.append(node)
-    normalized = [ast.dump(node, include_attributes=False) for node in [*methods, *generation_nodes]]
-    return {"sources": [binding(path) for path in sources], "host_generation_ast_sha256": value_sha256(normalized),
+    else:
+        raise ValueError("Generation identity requires the explicit assess scoring boundary")
+    # Freeze the entry points and every local dependency they reference. A flat
+    # method allowlist missed output_tokens and snapshot authorization, allowing
+    # their behavior to change under an otherwise identical frozen generator.
+    # Direct names and self references are included automatically; new generation
+    # entry points or dynamic dispatch must update this contract and its tests.
+    included = {"__init__", "_prepare_human_final_matching"}
+    included_module = set()
+    declarations = [node for node in backend.body if not isinstance(node, function_nodes)]
+    class_header = [*backend.bases, *backend.keywords, *backend.decorator_list]
+    pending = [*generation_nodes, *declarations, *class_header,
+               *(methods[name] for name in sorted(included))]
+    while pending:
+        for node in ast.walk(pending.pop()):
+            if (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                    and node.value.id == "self" and node.attr in methods
+                    and node.attr not in included):
+                included.add(node.attr)
+                pending.append(methods[node.attr])
+            elif (isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)
+                  and node.id in module_nodes and node.id not in included_module):
+                included_module.add(node.id)
+                pending.append(module_nodes[node.id])
+    normalized = [ast.dump(node, include_attributes=False)
+                  for node in [*class_header, *declarations,
+                               *(methods[name] for name in sorted(included)), *generation_nodes,
+                               *(module_nodes[name] for name in sorted(included_module))]]
+    return {"sources": [binding(path) for path in sources],
+            "host_generation_ast_protocol": "api-backend-generation-dependency-closure-v1",
+            "host_generation_ast_sha256": value_sha256(normalized),
             "roles": {role: load_reviewer_suite().identity(role) for role in ROLES},
             "meta": load_meta_synthesizer().identity()}
 

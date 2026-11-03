@@ -1,4 +1,4 @@
-"""0930 shared-memory API experiment entry point."""
+"""Human-memory shared experiment and report entry point."""
 import argparse
 import json
 

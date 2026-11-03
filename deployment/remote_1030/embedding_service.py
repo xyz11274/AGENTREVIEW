@@ -14,9 +14,13 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "AgentReview"))
 
 
 def validate_config(config):
