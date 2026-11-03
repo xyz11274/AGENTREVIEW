@@ -1,0 +1,80 @@
+{
+  "protocol": "remote-coco-services-v1",
+  "status": "pending",
+  "services": {
+    "split": {
+      "base_url": "__FILL_LOCAL_SPLIT_BASE_URL__",
+      "model": "Qwen3-8B-Split",
+      "model_identity": {
+        "root": "${AGENTREVIEW_SPLIT_MODEL}",
+        "files": [
+          {
+            "path": "${AGENTREVIEW_SPLIT_MODEL}/__FILL_RELATIVE_MODEL_FILE__",
+            "sha256": "__FILL_SHA256__"
+          }
+        ]
+      },
+      "ssh": {
+        "target": "__FILL_SSH_TARGET__",
+        "identity_file": "${AGENTREVIEW_SSH_IDENTITY}",
+        "base_url": "__FILL_REMOTE_SPLIT_BASE_URL__",
+        "model_root": "${AGENTREVIEW_REMOTE_SPLIT_MODEL}",
+        "model_files": [
+          {
+            "relative_path": "__FILL_RELATIVE_MODEL_FILE__",
+            "sha256": "__FILL_SHA256__"
+          }
+        ],
+        "service_argv_sha256": "__FILL_OBSERVED_SERVICE_ARGV_SHA256__",
+        "guard": {
+          "role": "split",
+          "socket": "__FILL_REMOTE_GUARD_SOCKET__",
+          "argv_sha256": "__FILL_OBSERVED_GUARD_ARGV_SHA256__",
+          "source_files": [
+            {
+              "path": "__FILL_REMOTE_GUARD_SOURCE__",
+              "sha256": "__FILL_SHA256__"
+            }
+          ]
+        }
+      }
+    },
+    "classify": {
+      "base_url": "__FILL_LOCAL_CLASSIFY_BASE_URL__",
+      "model": "Qwen3-8B-Classify",
+      "model_identity": {
+        "root": "${AGENTREVIEW_CLASSIFY_MODEL}",
+        "files": [
+          {
+            "path": "${AGENTREVIEW_CLASSIFY_MODEL}/__FILL_RELATIVE_MODEL_FILE__",
+            "sha256": "__FILL_SHA256__"
+          }
+        ]
+      },
+      "ssh": {
+        "target": "__FILL_SSH_TARGET__",
+        "identity_file": "${AGENTREVIEW_SSH_IDENTITY}",
+        "base_url": "__FILL_REMOTE_CLASSIFY_BASE_URL__",
+        "model_root": "${AGENTREVIEW_REMOTE_CLASSIFY_MODEL}",
+        "model_files": [
+          {
+            "relative_path": "__FILL_RELATIVE_MODEL_FILE__",
+            "sha256": "__FILL_SHA256__"
+          }
+        ],
+        "service_argv_sha256": "__FILL_OBSERVED_SERVICE_ARGV_SHA256__",
+        "guard": {
+          "role": "classify",
+          "socket": "__FILL_REMOTE_GUARD_SOCKET__",
+          "argv_sha256": "__FILL_OBSERVED_GUARD_ARGV_SHA256__",
+          "source_files": [
+            {
+              "path": "__FILL_REMOTE_GUARD_SOURCE__",
+              "sha256": "__FILL_SHA256__"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

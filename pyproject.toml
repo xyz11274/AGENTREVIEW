@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentreview"
+dynamic = ["version"]
+description = "Human-review memory, specialist paper review, and shared organization evolution"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy==2.2.6",
+    "openai==2.6.0",
+    "tokenizers==0.22.2",
+    "requests==2.32.5",
+    "sentence-transformers==5.1.2",
+    "torch==2.7.1",
+    "transformers==4.57.1",
+    "codex-apply-patch==0.4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff"]
+embedding-acceleration = ["flash-attn==2.8.3"]
+
+[project.scripts]
+agentreview = "agentreview.research_v2.cli:main"
+agentreview-study = "agentreview.operations.study:main"
+agentreview-calibrate = "agentreview.operations.calibration:main"
+agentreview-monitor = "agentreview.operations.monitor:main"
+agentreview-tunnels = "agentreview.operations.tunnels:main"
+agentreview-embedding = "agentreview.services.embedding:main"
+agentreview-coco = "agentreview.services.coco:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "agentreview.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agentreview*", "memory_evolution*"]
+
+[tool.setuptools.package-data]
+agentreview = [
+    "resources/prompts/*.md",
+    "resources/identities/*.json",
+    "research_v2/vendor/deepseek_v41/LICENSE",
+    "research_v2/vendor/deepseek_v41/README.md",
+    "research_v2/vendor/deepseek_v41/tokenizer.json",
+    "research_v2/vendor/mstar/LICENSE",
+    "research_v2/vendor/mstar/manifest.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

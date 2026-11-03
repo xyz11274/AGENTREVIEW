@@ -1,15 +1,27 @@
-# Private credentials, workstation state and deployment configuration
-/.env
-.vscode/
-/config/1030-human-smallflow/*.local.json
-/deployment/remote_1030/*.local.json
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+configs/*.local.json
 
-# Generated experiment outputs, caches and shared model assets
-/artifacts/
-/assets/hf/
-/AgentReview/cache/
-/data/human-smallflow-1030-20261029/
+# Local datasets, model assets and generated experiment state
+data/
+artifacts/
 outputs*/
+assets/
+.cache/
+cache/
+
+# Python environments, build products and test caches
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
+.ruff_cache/
+.coverage
+htmlcov/
+.vscode/

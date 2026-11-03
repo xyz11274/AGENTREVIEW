@@ -1,0 +1,56 @@
+{
+  "protocol": "human-three-search-study-v1",
+  "status": "pending",
+  "study_id": "human-memory-study",
+  "output_root": "outputs/study",
+  "data_receipt": "${AGENTREVIEW_INPUTS}/receipt.json",
+  "model_config": "configs/model.local.json",
+  "credential_env_file": ".env",
+  "token_accounting_admission": "${AGENTREVIEW_INPUTS}/token-admission.json",
+  "embedding_identity": "${AGENTREVIEW_INPUTS}/embedding-identity.json",
+  "embedding_service_url": "__FILL_EMBEDDING_SERVICE_URL__",
+  "embedding_timeout_seconds": 180.0,
+  "random_seeds": [
+    0,
+    1000,
+    2000
+  ],
+  "candidate_attempts_per_search": 3,
+  "s2_mode": "off",
+  "s2_decision": "Matched condition: no Semantic Scholar retrieval in any comparison arm",
+  "output_budgets": {
+    "specialist": 4096,
+    "meta": 8192,
+    "reflection": "__FILL_REFLECTION_OUTPUT_TOKENS__"
+  },
+  "runtime_budget": {
+    "http_attempts": {
+      "cloud": "__FILL_CLOUD_HTTP_ATTEMPTS__",
+      "local": "__FILL_LOCAL_HTTP_ATTEMPTS__"
+    },
+    "wall_seconds": "__FILL_WALL_SECONDS__",
+    "request_wall_seconds": "__FILL_REQUEST_WALL_SECONDS__"
+  },
+  "scoring": {
+    "coco_root": "${AGENTREVIEW_COCO_ROOT}",
+    "hf_home": "${HF_HOME}",
+    "bert_score_model_root": "${AGENTREVIEW_BERT_MODEL}",
+    "remote_services": "configs/remote-services.local.json",
+    "timeout_seconds": 3600,
+    "max_stage_attempts": 1,
+    "split": {
+      "base_url": "__FILL_SPLIT_BASE_URL__",
+      "model": "Qwen3-8B-Split",
+      "model_root": "${AGENTREVIEW_SPLIT_MODEL}"
+    },
+    "classify": {
+      "base_url": "__FILL_CLASSIFY_BASE_URL__",
+      "model": "Qwen3-8B-Classify",
+      "model_root": "${AGENTREVIEW_CLASSIFY_MODEL}"
+    },
+    "python_executable": "${AGENTREVIEW_SCORING_PYTHON}"
+  },
+  "all_searches_frozen_before_any_test": true,
+  "never_select_a_run_by_test_score": true,
+  "claim_scope": "Small existing-cohort diagnostic of exact human-review memory and organize-only evolution; historical exposure is labeled; no statistical significance or strictly unseen-test claim"
+}

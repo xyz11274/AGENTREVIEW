@@ -1,0 +1,40 @@
+{
+  "serving_python": "${AGENTREVIEW_SERVING_PYTHON}",
+  "state_root": "outputs/coco",
+  "services": {
+    "split": {
+      "base_url": "__FILL_SPLIT_BASE_URL__",
+      "port": "__FILL_SPLIT_PORT__",
+      "gpus": [
+        "__FILL_ALLOCATED_SPLIT_GPU_IDS__"
+      ],
+      "model": "Qwen3-8B-Split",
+      "model_root": "${AGENTREVIEW_SPLIT_MODEL}",
+      "max_model_len": 65536,
+      "gpu_memory_utilization": 0.8,
+      "max_num_seqs": 1,
+      "max_num_batched_tokens": 2048,
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "minimum_free_mib": "__FILL_REQUIRED_FREE_MIB__",
+      "maximum_used_mib_before_start": "__FILL_EMPTY_GPU_ALLOWANCE_MIB__"
+    },
+    "classify": {
+      "base_url": "__FILL_CLASSIFY_BASE_URL__",
+      "port": "__FILL_CLASSIFY_PORT__",
+      "gpus": [
+        "__FILL_ALLOCATED_CLASSIFY_GPU_IDS__"
+      ],
+      "model": "Qwen3-8B-Classify",
+      "model_root": "${AGENTREVIEW_CLASSIFY_MODEL}",
+      "max_model_len": 32768,
+      "gpu_memory_utilization": 0.8,
+      "max_num_seqs": 1,
+      "max_num_batched_tokens": 2048,
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "minimum_free_mib": "__FILL_REQUIRED_FREE_MIB__",
+      "maximum_used_mib_before_start": "__FILL_EMPTY_GPU_ALLOWANCE_MIB__"
+    }
+  }
+}

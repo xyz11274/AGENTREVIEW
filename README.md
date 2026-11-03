@@ -1,48 +1,55 @@
-# AgentReview 1030
+# AgentReview
 
-当前正式路径使用**人工评审原文记忆、规则组织和共享组织程序自进化**。五个固定角色 `QUAL / CLAR / SIGN / ORIG / POL` 独立检索记忆，Meta 汇总完整 Final Review，官方 CoCo 流程评分。可演化范围是 `KnowledgeBase.organize`；原文、reader、角色职责和评价条件保持冻结。
+AgentReview 使用人工评审原文记忆、五个固定审稿角色、Meta 汇总和 CoCo 评分，离线演化共享的原文组织规则。候选只修改 `KnowledgeBase.organize`，原文内容、固定 reader 和角色职责保持冻结。
 
-人工审阅请从以下文档开始：
+- [架构说明与人工审查指南](docs/architecture.md)
+- [清理与重构说明](docs/cleanup.md)
+- [领域术语](CONTEXT.md)
 
-- [最新源码架构说明](docs/ARCHITECTURE_1030.md)：入口、目录、调用链、数据与模型身份、演化、恢复、评分以及逐层审查顺序。
-- [2026-11-03 清理与根因修复说明](docs/CLEANUP_1030_20261103.md)：具体更新、归档范围、验证证据和遗留限制。
-- [领域术语](CONTEXT.md)：人工原文记忆、候选、冻结、配对对照和评价边界。
+## 项目结构
 
-## 当前入口
-
-从仓库根目录执行，运行环境示例为本机已有的 Python：
-
-```bash
-/data/xyj/envs/coco-original/bin/python -s -B deployment/run_human_smallflow_1030.py --help
-/data/xyj/envs/coco-original/bin/python -s -B deployment/run_human_smallflow_1030.py status
+```text
+configs/             通用配置模板
+scripts/             生产命令的薄入口
+src/agentreview/     实验、记忆、审稿、评分与运维实现
+src/memory_evolution/ 编码适配器
+src/agentreview/resources/  随包分发的提示与冻结身份
+src/agentreview/research_v2/vendor/  上游许可与固定编码资源
+tests/               必要的行为、隔离和恢复回归
+docs/                当前架构与更新说明
+pyproject.toml       构建、依赖、命令和测试配置
 ```
 
-`status` 仅读取本地配置与状态。默认配置是 [study.pending.json](config/1030-human-smallflow/study.pending.json)，包含待填写预算，不能当作已经验收或正在运行的实验。`prepare` 只生成 pending 协议；`freeze` 会检查真实 token 校准、远端身份和 CoCo；`run` 会发起真实请求。需要运行时，使用显式填写的 `--study` 配置，按架构文档的准备与冻结步骤执行。
+代码仓不分发机器配置、论文数据集、旧实验输出、冻结运行实例和历史检验报告。源数据与运行产物由用户在仓库外管理；本地工作目录中的 `data/`、`outputs/` 等路径也被 Git 忽略。
 
-三个随机 seed 是 `0 / 1000 / 2000`，每次搜索允许 3 个新候选尝试；数据规模为 125 篇来源论文、470 条人工来源、5 篇 static、10 篇 rotating、20 篇最终评价。全部搜索冻结后才进行最终评价。当前设计保留历史暴露标注，不宣称严格未见测试或统计显著收益。
+## 安装与测试
 
-## 目录导航
-
-| 路径 | 用途 |
-|---|---|
-| `AgentReview/agentreview/research_v2/` | 人工来源验证、组织与检索、五角色审稿、Meta、共享演化、CoCo 交接和回执 |
-| `AgentReview/agentreview/reviewer_runtime/` | 候选程序隔离执行与受限工具 |
-| `AgentReview/tests/` | 离线契约、恢复、数据隔离和真实子进程入口测试 |
-| `config/1030-human-smallflow/` | 当前 study、模型及 embedding 模板；私有 `*.local.json` 被忽略 |
-| `deployment/remote_1030/` | 远端单 lane embedding 和 CoCo 部署工具 |
-| `data/` | 冻结论文、来源语料、分区和溯源；部分本地大数据不随 Git 分发 |
-| `docs/data-audits/`、`docs/validation/` | 当前冻结输入仍引用的来源与准入证据；不作为实验完成报告 |
-| `artifacts/` | 新运行输出；本次只保留当前输入依赖的历史校准文件 |
-
-部分文件仍使用 `0930` 名称，因为当前路径或离线契约测试继续调用它们。旧配置是兼容材料，当前 1030 入口见上文。已归档的旧运行记录及恢复账本不代表当前运行状态。
-
-## 环境与验证
-
-依赖见 [requirements-runtime.txt](AgentReview/requirements-runtime.txt)，测试工具见 [requirements-optional.txt](AgentReview/requirements-optional.txt)。本地 `.env` 和私有配置不纳入 Git。生成与 Judge 的模型、URL、环境变量名由显式配置提供；Split/Classify 保留官方实现和权重身份，Judge 沿用已授权的 DeepSeek 替换。
+需要 Python 3.11 或更新版本。在项目根目录执行：
 
 ```bash
-/data/xyj/envs/coco-original/bin/python -m pytest -q
-PYTHONPATH=AgentReview /data/xyj/envs/coco-original/bin/python -m agentreview.research_v2 --help
+python -m pip install -e '.[dev]'
+python -m pytest -q
+agentreview --help
 ```
 
-离线测试通过只说明实现与测试契约一致。本次清理没有启动实验、请求真实模型或操作模型服务；真实验收与实验收益需要另有完整回执。源码身份已更新，旧 frozen 协议不能直接用于恢复当前版本。
+`pyproject.toml` 是依赖和构建配置的唯一入口。测试默认不需要真实模型服务；需要官方 CoCo 源码的用例通过 `AGENTREVIEW_COCO_ROOT` 显式选择本地 checkout，未配置时跳过这些外部集成用例。
+
+## 配置与运行
+
+复制 [model.example.json](configs/model.example.json) 为本地模型配置，按 [study.json](configs/study.json) 填写预算和服务参数。真实响应模型身份必须显式填写；模板中的 `__FILL_...__` 不能用于正式运行。
+
+环境变量名称见 [.env.example](.env.example)。该文件只列名称；凭据由用户自己的环境或私有 `.env` 提供。`AGENTREVIEW_INPUTS` 指向外部输入包，`AGENTREVIEW_RAW_TRAIN` 明确指定可信人工评审原始导出。缓存位置可由 `AGENTREVIEW_CACHE_DIR` 配置，默认放用户缓存目录。
+
+```bash
+python scripts/study.py --help
+python scripts/study.py status --study configs/study.json
+python scripts/calibrate.py --help
+python scripts/embedding_service.py --help
+python scripts/coco_service.py --help
+python scripts/tunnels.py --help
+python scripts/monitor.py --help
+```
+
+工作区默认为当前目录，可通过 `AGENTREVIEW_WORKSPACE` 显式指定。配置支持相对路径和环境变量；私有配置、真实模型目录与运行观察不写入代码仓。`prepare` 准备协议，`freeze` 核验真实输入与服务身份，`run` 执行已冻结的实验；模板存在不表示实验已就绪。
+
+CoCo 官方提示、解析、缺段恢复、分类、fallback 和评分语义保持不变。Judge 沿用授权的 DeepSeek 替换，其结果身份需与原始 Judge 区分。离线测试通过不等于真实模型验收或记忆收益。
